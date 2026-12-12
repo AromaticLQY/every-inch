@@ -1,0 +1,61 @@
+{
+  "measuredAt": "2026-12-11T09:17:39.305Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "scope": "Local synchronous readCatalog service only. Repeated unchanged reads on a seeded SQLite database; not page latency, browser performance, concurrency throughput or production load.",
+  "dataset": {
+    "entities": {
+      "scenarios": 4,
+      "tasks": 11,
+      "sources": 22,
+      "products": 13,
+      "methods": 11,
+      "skills": 2,
+      "suites": 11,
+      "updates": 2
+    },
+    "serializedBytes": 164939
+  },
+  "protocol": {
+    "iterationsPerRound": 600,
+    "rounds": 7,
+    "warmups": 30,
+    "order": "alternating before/after",
+    "networkRequests": 0,
+    "cache": "one serialized snapshot, maximum 4 MiB; invalidate on connection change or SQLite data_version / total_changes; bypass in transactions"
+  },
+  "before": {
+    "millisecondsPerReadByRound": [
+      1.47200149,
+      1.1155037583333338,
+      1.2610041450000002,
+      1.20322177,
+      1.2344327483333337,
+      1.0565792533333327,
+      1.0490175950000002
+    ],
+    "medianMillisecondsPerRead": 1.20322177
+  },
+  "after": {
+    "millisecondsPerReadByRound": [
+      0.3073805983333333,
+      0.4060982366666667,
+      0.2762909483333336,
+      0.360177533333333,
+      0.3412449699999994,
+      0.2821452050000001,
+      0.29676631333333264
+    ],
+    "medianMillisecondsPerRead": 0.3073805983333333
+  },
+  "speedRatio": 3.914436293390216,
+  "limitations": [
+    "Same small seed dataset, one warm process, no real user workload.",
+    "Deep-copy and publication permission checks remain; no evaluation-result cache.",
+    "Every database change conservatively invalidates the catalog; write-heavy workload benefits can be lower."
+  ]
+}

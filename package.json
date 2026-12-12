@@ -1,0 +1,36 @@
+{
+  "name": "ai-raspberry-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "npm run validate && next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint src tests jobs scripts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "validate": "node --experimental-strip-types scripts/validate.ts",
+    "worker": "node --env-file-if-exists=.env.local --experimental-strip-types jobs/worker.ts",
+    "db:init": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/init-db.ts",
+    "demo:seed": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-demo.ts",
+    "backup": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/backup.ts",
+    "restore": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/restore.ts",
+    "eval:csv": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/run-local-csv.ts",
+    "smoke:http": "node --experimental-strip-types scripts/http-smoke.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.27.0",
+    "next": "^16.3.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.12",
+    "typescript": "^5"
+  },
+  "type": "module"
+}

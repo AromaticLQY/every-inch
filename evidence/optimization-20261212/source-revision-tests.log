@@ -1,0 +1,38 @@
+✔ source draft stays private until explicit acceptance and versioned content publication (30.221441ms)
+✔ manual merge preserves both originals, is idempotent and exposes no private reviewer reason (6.491279ms)
+✔ fixture and live provenance cannot merge or become an ordinary content draft (4.903023ms)
+✔ stale review and forged editor role never overwrite current source state (2.47359ms)
+✔ source binding is immutable and duplicate draft creation rolls back fully (8.865238ms)
+✔ editing a published article does not bypass withdrawal of its last valid publication (12.907343ms)
+✔ conditional headers are bounded and tied to the exact validated resource (179.428086ms)
+✔ absolute source deadline bounds stalled DNS work and rejects expired redirect budgets before networking (112.946934ms)
+✔ 304 reuses the saved excerpt and preserves content-change time while recording a real successful check (112.718339ms)
+✔ uncached or wrong-resource 304 never fabricates freshness or an empty valid source (98.518487ms)
+✔ same normalized excerpt avoids a content change and a changed excerpt remains unpublished (119.550942ms)
+✔ upstream failure keeps the last valid excerpt and freshness dates; cooldown makes no request (98.871339ms)
+✔ resource lease coalesces concurrent source checks and a lost worker cannot commit (104.411093ms)
+✔ changed canonical content becomes an immutable reviewable revision without overwriting the old packet or spending AI again (127.218595ms)
+✔ private source administration checks persisted roles and readonly writes remain blocked (89.834573ms)
+✔ coverage never calls the entire source pool healthy after just one successful URL (90.435464ms)
+✔ manual due batch is bounded and skips active, fresh, disabled, manual and cooldown sources (143.54939ms)
+✔ worker respects upstream Retry-After in the durable retry record without consuming immediate retries (124.539605ms)
+✔ same-hour idempotent terminal job is not reported as a newly queued source check (109.166304ms)
+✔ same-URL revision becomes the same content draft and only a fresh review can publish it (258.262446ms)
+✔ creating a first draft requires human fields and never fills them from raw text or old AI (154.948859ms)
+✔ stable request replay creates one version, and another payload or adoption is rejected (110.671623ms)
+✔ manual content edits and source/config/revision changes conflict without overwriting any version (131.644919ms)
+✔ a newer detected revision invalidates the context and selecting an older excerpt is explicit (108.499894ms)
+✔ omitting a revision binding preserves it and swapping to an old or unknown revision is blocked (111.952875ms)
+✔ changing reviewed copy invalidates publication and accepting a stale content version is rejected (120.712304ms)
+✔ revoked source permission blocks adoption and publishing while withdrawal remains possible (128.595144ms)
+✔ fixture jobs, forged roles and read-only mode cannot adopt or read private revisions (110.601198ms)
+✔ discarded revisions must be reopened and active adopted content cannot be silently dismissed (106.377238ms)
+✔ invalid task associations roll back the draft, adoption, receipt and review state together (111.99273ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1936.838424

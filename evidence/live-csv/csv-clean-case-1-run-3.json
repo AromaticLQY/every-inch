@@ -1,0 +1,55 @@
+{
+  "batch": "dd72ed51-2585-49d6-88b1-0a283efc11fa",
+  "caseId": "csv-clean-case-1",
+  "repetition": 3,
+  "startedAt": "2026-11-01T10:54:42.282Z",
+  "endedAt": "2026-11-01T10:54:42.308Z",
+  "environment": "live",
+  "executionMode": "manual",
+  "origin": "first_party_test",
+  "implementation": "Original local deterministic Python csv + Decimal recipe, not a model API or named AI app test",
+  "python": "Python 3.12.14",
+  "inputHash": "b0dbb4ae3ace816aaac2f47297c7c7aa954b025f2b5179c2d8b479f9d9a83dba",
+  "outputHash": "c77880a4e5b175b2daff6f228a5a4edb830554b6f8fc8d3285fbef3d52e510e2",
+  "protocolHash": "736e62f6b2cc975d465ae160dcb2b8eeab19d519150936cdd9a471561c36ddd8",
+  "actual": {
+    "rows": [
+      {
+        "id": "A",
+        "amount": "10",
+        "currency": "CNY"
+      },
+      {
+        "id": "B",
+        "amount": "20",
+        "currency": "CNY"
+      },
+      {
+        "id": "C",
+        "amount": "",
+        "currency": "CNY"
+      }
+    ],
+    "totals": {
+      "CNY": "30"
+    },
+    "inputRows": 4,
+    "outputRows": 3,
+    "removedDuplicates": 1,
+    "missingAmounts": 1,
+    "csv": "id,amount,currency\nA,10,CNY\nB,20,CNY\nC,,CNY\n"
+  },
+  "stdout": "{\"rows\": [{\"id\": \"A\", \"amount\": \"10\", \"currency\": \"CNY\"}, {\"id\": \"B\", \"amount\": \"20\", \"currency\": \"CNY\"}, {\"id\": \"C\", \"amount\": \"\", \"currency\": \"CNY\"}], \"totals\": {\"CNY\": \"30\"}, \"inputRows\": 4, \"outputRows\": 3, \"removedDuplicates\": 1, \"missingAmounts\": 1, \"csv\": \"id,amount,currency\\nA,10,CNY\\nB,20,CNY\\nC,,CNY\\n\"}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "automaticChecksPassed": true,
+  "failure": null,
+  "humanReview": "pending",
+  "humanBaselineMinutes": null,
+  "totalHumanMinutes": null,
+  "localInvocationCost": 0,
+  "currency": "USD",
+  "costScope": "No paid external service invoked; does not include machine ownership or human review costs",
+  "runId": "8515accb-9ad6-4c83-89b9-bf2e16440db2",
+  "evidenceId": "835e74a2-2f4d-43d5-909e-ca1433a2a27f"
+}

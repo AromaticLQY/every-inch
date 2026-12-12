@@ -1,0 +1,5 @@
+id,amount,currency
+A,10,CNY
+B,20,EUR
+B,20,EUR
+C,,EUR

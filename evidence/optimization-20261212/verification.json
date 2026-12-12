@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Hong_Kong",
+  "recordedAt": "2026-12-11T18:25:07.799532+00:00",
+  "baseArchiveVersion": 30,
+  "environment": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "next": "16.3.4",
+    "react": "19.2.4",
+    "storage": "local SQLite WAL"
+  },
+  "checks": {
+    "cleanDependencyInstall": {
+      "exitCode": 0,
+      "command": "npm ci --ignore-scripts --no-audit --no-fund"
+    },
+    "tests": {
+      "exitCode": 0,
+      "total": 188,
+      "pass": 188,
+      "fail": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "exitCode": 0
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "productionBuild": {
+      "exitCode": 0
+    },
+    "http": {
+      "exitCode": 0,
+      "checks": 54,
+      "source": "evidence/http-smoke.json"
+    },
+    "runtimeTracing": {
+      "scope": "Next production output file tracing; excludes source-package files not required at runtime",
+      "uniqueFiles": 1192,
+      "forbiddenFiles": [],
+      "migrations": [
+        "db/migrations/001_initial.sql",
+        "db/migrations/002_evidence_retention.sql",
+        "db/migrations/003_relations.sql",
+        "db/migrations/004_catalog_seed.sql",
+        "db/migrations/005_review_history.sql",
+        "db/migrations/006_editorial_reviews.sql",
+        "db/migrations/007_catalog_admin.sql",
+        "db/migrations/008_maintenance_cost_ledger.sql",
+        "db/migrations/009_publication.sql",
+        "db/migrations/010_source_freshness.sql",
+        "db/migrations/011_source_revision_drafts.sql",
+        "db/migrations/012_queue_dispatch.sql"
+      ],
+      "status": "passed"
+    }
+  },
+  "measurements": {
+    "sourceListPayload": {
+      "metric": "source-list-payload",
+      "syntheticItems": 100,
+      "beforeBytes": 2370881,
+      "afterBytes": 59481,
+      "reductionPercent": 97.49,
+      "scope": "sourceItems JSON only; original fixtures, not browser latency or real production traffic"
+    },
+    "queue": {
+      "source": "evidence/optimization-20261212/queue-benchmark.json",
+      "scope": "Synthetic idle local SQLite queue only; no network, model calls, browser latency or real product execution."
+    }
+  },
+  "constraints": {
+    "newServers": 0,
+    "newDependencies": 0,
+    "paidModelCalls": 0,
+    "externalSourceFetches": 0,
+    "productionDeployment": "not performed",
+    "browserVisualQA": "not performed; previously documented managed-preview incompatibility remains unresolved",
+    "realAIProductEvaluation": "no new run; synthetic software tests are not product evidence"
+  },
+  "newMigrations": [
+    "011_source_revision_drafts.sql",
+    "012_queue_dispatch.sql"
+  ]
+}

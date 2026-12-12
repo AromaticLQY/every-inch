@@ -1,0 +1,2197 @@
+{
+  "measuredAt": "2026-12-11T09:28:50.352018+00:00",
+  "traces": [
+    {
+      "trace": ".next/server/app/page.js.nft.json",
+      "fileCount": 243,
+      "buckets": {
+        ".next": {
+          "count": 24,
+          "bytes": 1043703,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1248lyq._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1q4pe63._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/search/page.js.nft.json",
+      "fileCount": 243,
+      "buckets": {
+        ".next": {
+          "count": 24,
+          "bytes": 1035622,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0_43m_g._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1uy19c4._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/tools/page.js.nft.json",
+      "fileCount": 244,
+      "buckets": {
+        ".next": {
+          "count": 25,
+          "bytes": 1029020,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0u8q07u._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/admin/page.js.nft.json",
+      "fileCount": 131,
+      "buckets": {
+        ".next": {
+          "count": 28,
+          "bytes": 681345,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0ui6q9z._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "db": {
+          "count": 10,
+          "bytes": 32770,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql",
+            "db/migrations/004_catalog_seed.sql",
+            "db/migrations/005_review_history.sql"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/evaluations/page.js.nft.json",
+      "fileCount": 245,
+      "buckets": {
+        ".next": {
+          "count": 26,
+          "bytes": 1035976,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__10jofsu._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1gpr80c._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/login/page.js.nft.json",
+      "fileCount": 125,
+      "buckets": {
+        ".next": {
+          "count": 22,
+          "bytes": 550266,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0cgapn3._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "db": {
+          "count": 10,
+          "bytes": 32770,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql",
+            "db/migrations/004_catalog_seed.sql",
+            "db/migrations/005_review_history.sql"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/_not-found/page.js.nft.json",
+      "fileCount": 123,
+      "buckets": {
+        ".next": {
+          "count": 20,
+          "bytes": 542137,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0w0ysrx._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "db": {
+          "count": 10,
+          "bytes": 32770,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql",
+            "db/migrations/004_catalog_seed.sql",
+            "db/migrations/005_review_history.sql"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/_global-error/page.js.nft.json",
+      "fileCount": 114,
+      "buckets": {
+        ".next": {
+          "count": 11,
+          "bytes": 350453,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1io3bae._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1lj45wk._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "db": {
+          "count": 10,
+          "bytes": 32770,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql",
+            "db/migrations/004_catalog_seed.sql",
+            "db/migrations/005_review_history.sql"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/compare/page.js.nft.json",
+      "fileCount": 245,
+      "buckets": {
+        ".next": {
+          "count": 26,
+          "bytes": 1044828,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1vt3u9r._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1wg0i-1._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/methods/page.js.nft.json",
+      "fileCount": 243,
+      "buckets": {
+        ".next": {
+          "count": 24,
+          "bytes": 1049599,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1hm6-6n._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1hwg4p5._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/skills/page.js.nft.json",
+      "fileCount": 242,
+      "buckets": {
+        ".next": {
+          "count": 23,
+          "bytes": 1025612,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__122g049._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1d283um._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/discover/page.js.nft.json",
+      "fileCount": 245,
+      "buckets": {
+        ".next": {
+          "count": 26,
+          "bytes": 1031716,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0cm3pgn._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/tools/[slug]/page.js.nft.json",
+      "fileCount": 246,
+      "buckets": {
+        ".next": {
+          "count": 27,
+          "bytes": 1088186,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__12g8a50._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1cfuswz._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/api/[...path]/route.js.nft.json",
+      "fileCount": 225,
+      "buckets": {
+        ".next": {
+          "count": 5,
+          "bytes": 694808,
+          "examples": [
+            ".next/server/chunks/[externals]__0a96oh2._.js",
+            ".next/server/chunks/[root-of-the-server]__0y4po5z._.js",
+            ".next/server/chunks/[turbopack]_runtime.js",
+            ".next/server/chunks/_next-internal_server_app_api_[___path]_route_actions_1xh_5e2.js",
+            ".next/server/app/api/[...path]/route_client-reference-manifest.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 94,
+          "bytes": 1580137,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/scenarios/[slug]/page.js.nft.json",
+      "fileCount": 244,
+      "buckets": {
+        ".next": {
+          "count": 25,
+          "bytes": 1091731,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__16edq60._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/evaluations/[slug]/page.js.nft.json",
+      "fileCount": 246,
+      "buckets": {
+        ".next": {
+          "count": 27,
+          "bytes": 1090995,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1gpr80c._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1yv4a_9._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/me/trials/page.js.nft.json",
+      "fileCount": 243,
+      "buckets": {
+        ".next": {
+          "count": 24,
+          "bytes": 1041628,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1w14d90._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/me/saved/page.js.nft.json",
+      "fileCount": 243,
+      "buckets": {
+        ".next": {
+          "count": 24,
+          "bytes": 1040915,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0fs1z-9._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/methods/[slug]/page.js.nft.json",
+      "fileCount": 246,
+      "buckets": {
+        ".next": {
+          "count": 27,
+          "bytes": 1103567,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1608w4u._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/stacks/[slug]/page.js.nft.json",
+      "fileCount": 245,
+      "buckets": {
+        ".next": {
+          "count": 26,
+          "bytes": 1102048,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0l7p5yi._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js",
+            ".next/server/chunks/ssr/[turbopack]_runtime.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    },
+    {
+      "trace": ".next/server/app/discover/[slug]/page.js.nft.json",
+      "fileCount": 246,
+      "buckets": {
+        ".next": {
+          "count": 27,
+          "bytes": 1082312,
+          "examples": [
+            ".next/server/chunks/ssr/[root-of-the-server]__0-uyuv9._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__00z_mj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0j26pto._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__0jegsj2._.js",
+            ".next/server/chunks/ssr/[root-of-the-server]__1tipi1b._.js"
+          ]
+        },
+        "content": {
+          "count": 5,
+          "bytes": 228613,
+          "examples": [
+            "content/catalog.ts",
+            "content/evaluations/_template.md",
+            "content/evaluations/eval-interview-proposal-001.md",
+            "content/methods/_template.md",
+            "content/sources.yaml"
+          ]
+        },
+        "db": {
+          "count": 20,
+          "bytes": 65540,
+          "examples": [
+            "db/migrations/001_initial.sql",
+            "db/migrations/001_initial.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/002_evidence_retention.sql",
+            "db/migrations/003_relations.sql"
+          ]
+        },
+        "eslint.config.mjs": {
+          "count": 1,
+          "bytes": 489,
+          "examples": [
+            "eslint.config.mjs"
+          ]
+        },
+        "jobs": {
+          "count": 2,
+          "bytes": 1814,
+          "examples": [
+            "jobs/adapters/csv_clean.py",
+            "jobs/worker.ts"
+          ]
+        },
+        "next.config.ts": {
+          "count": 1,
+          "bytes": 1603,
+          "examples": [
+            "next.config.ts"
+          ]
+        },
+        "node_modules": {
+          "count": 93,
+          "bytes": 1394499,
+          "examples": [
+            "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+            "node_modules/@swc/helpers/esm/_interop_require_default.js",
+            "node_modules/@swc/helpers/package.json",
+            "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+            "node_modules/next/dist/client/components/hooks-server-context.js"
+          ]
+        },
+        "package-lock.json": {
+          "count": 1,
+          "bytes": 213710,
+          "examples": [
+            "package-lock.json"
+          ]
+        },
+        "package.json": {
+          "count": 1,
+          "bytes": 1479,
+          "examples": [
+            "package.json"
+          ]
+        },
+        "public": {
+          "count": 1,
+          "bytes": 1357,
+          "examples": [
+            "public/qa-responsive.html"
+          ]
+        },
+        "src": {
+          "count": 93,
+          "bytes": 694064,
+          "examples": [
+            "src/app/admin/page.tsx",
+            "src/app/api/[...path]/route.ts",
+            "src/app/compare/error.tsx",
+            "src/app/compare/loading.tsx",
+            "src/app/compare/page.tsx"
+          ]
+        },
+        "tsconfig.json": {
+          "count": 1,
+          "bytes": 726,
+          "examples": [
+            "tsconfig.json"
+          ]
+        }
+      }
+    }
+  ],
+  "uniqueFileCount": 353,
+  "union": {
+    ".next": {
+      "count": 143,
+      "bytes": 2416512,
+      "examples": [
+        ".next/server/app/_global-error/page/react-loadable-manifest.json",
+        ".next/server/app/_global-error/page_client-reference-manifest.js",
+        ".next/server/app/_not-found/page/react-loadable-manifest.json",
+        ".next/server/app/_not-found/page_client-reference-manifest.js",
+        ".next/server/app/admin/page/react-loadable-manifest.json",
+        ".next/server/app/admin/page_client-reference-manifest.js",
+        ".next/server/app/api/[...path]/route_client-reference-manifest.js",
+        ".next/server/app/compare/page/react-loadable-manifest.json"
+      ]
+    },
+    "content": {
+      "count": 5,
+      "bytes": 228613,
+      "examples": [
+        "content/catalog.ts",
+        "content/evaluations/_template.md",
+        "content/evaluations/eval-interview-proposal-001.md",
+        "content/methods/_template.md",
+        "content/sources.yaml"
+      ]
+    },
+    "db": {
+      "count": 10,
+      "bytes": 32770,
+      "examples": [
+        "db/migrations/001_initial.sql",
+        "db/migrations/002_evidence_retention.sql",
+        "db/migrations/003_relations.sql",
+        "db/migrations/004_catalog_seed.sql",
+        "db/migrations/005_review_history.sql",
+        "db/migrations/006_editorial_reviews.sql",
+        "db/migrations/007_catalog_admin.sql",
+        "db/migrations/008_maintenance_cost_ledger.sql"
+      ]
+    },
+    "eslint.config.mjs": {
+      "count": 1,
+      "bytes": 489,
+      "examples": [
+        "eslint.config.mjs"
+      ]
+    },
+    "jobs": {
+      "count": 2,
+      "bytes": 1814,
+      "examples": [
+        "jobs/adapters/csv_clean.py",
+        "jobs/worker.ts"
+      ]
+    },
+    "next.config.ts": {
+      "count": 1,
+      "bytes": 1603,
+      "examples": [
+        "next.config.ts"
+      ]
+    },
+    "node_modules": {
+      "count": 94,
+      "bytes": 1580137,
+      "examples": [
+        "node_modules/@swc/helpers/cjs/_interop_require_default.cjs",
+        "node_modules/@swc/helpers/esm/_interop_require_default.js",
+        "node_modules/@swc/helpers/package.json",
+        "node_modules/next/dist/build/adapter/setup-node-env.external.js",
+        "node_modules/next/dist/client/components/hooks-server-context.js",
+        "node_modules/next/dist/client/components/static-generation-bailout.js",
+        "node_modules/next/dist/client/lib/console.js",
+        "node_modules/next/dist/compiled/@opentelemetry/api/index.js"
+      ]
+    },
+    "package-lock.json": {
+      "count": 1,
+      "bytes": 213710,
+      "examples": [
+        "package-lock.json"
+      ]
+    },
+    "package.json": {
+      "count": 1,
+      "bytes": 1479,
+      "examples": [
+        "package.json"
+      ]
+    },
+    "public": {
+      "count": 1,
+      "bytes": 1357,
+      "examples": [
+        "public/qa-responsive.html"
+      ]
+    },
+    "src": {
+      "count": 93,
+      "bytes": 694064,
+      "examples": [
+        "src/app/admin/page.tsx",
+        "src/app/api/[...path]/route.ts",
+        "src/app/compare/error.tsx",
+        "src/app/compare/loading.tsx",
+        "src/app/compare/page.tsx",
+        "src/app/discover/[slug]/page.tsx",
+        "src/app/discover/error.tsx",
+        "src/app/discover/loading.tsx"
+      ]
+    },
+    "tsconfig.json": {
+      "count": 1,
+      "bytes": 726,
+      "examples": [
+        "tsconfig.json"
+      ]
+    }
+  },
+  "comparison": {
+    "beforeUniqueFiles": 486,
+    "afterUniqueFiles": 353,
+    "beforeSumOfCurrentFileBytes": 6155414,
+    "afterSumOfCurrentFileBytes": 5173274,
+    "excludedNonRuntimeBeforeFiles": 133,
+    "excludedNonRuntimeBeforeBytes": 982807,
+    "excludedNonRuntimeAfterFiles": 0,
+    "note": "File sizes are uncompressed bytes of unique paths referenced by server traces at each audit time. Not archive size, compressed transfer bytes, deployed bundle size, or request latency. Application code also changed between builds."
+  },
+  "verification": {
+    "excludedArtifactDirectoriesAbsent": true,
+    "environmentFilesAbsent": true,
+    "runtimeMigrationUniqueCount": 10,
+    "migrationFiles": [
+      "db/migrations/001_initial.sql",
+      "db/migrations/002_evidence_retention.sql",
+      "db/migrations/003_relations.sql",
+      "db/migrations/004_catalog_seed.sql",
+      "db/migrations/005_review_history.sql",
+      "db/migrations/006_editorial_reviews.sql",
+      "db/migrations/007_catalog_admin.sql",
+      "db/migrations/008_maintenance_cost_ledger.sql",
+      "db/migrations/009_publication.sql",
+      "db/migrations/010_source_freshness.sql"
+    ],
+    "apiTraceFileCount": 225,
+    "privateRuntimeDirectoryTracedFiles": 0
+  }
+}

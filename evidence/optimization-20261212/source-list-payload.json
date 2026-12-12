@@ -1,0 +1,8 @@
+{
+  "metric": "source-list-payload",
+  "syntheticItems": 100,
+  "beforeBytes": 2370881,
+  "afterBytes": 59481,
+  "reductionPercent": 97.49,
+  "scope": "sourceItems JSON only; original fixtures, not browser latency or real production traffic"
+}

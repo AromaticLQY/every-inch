@@ -1,0 +1,16 @@
+✔ cached catalog preserves independent nested objects and sees same-connection writes immediately (72.140764ms)
+✔ catalog refreshes after another process commits and after reconnecting to another database (260.219877ms)
+✔ uncommitted catalog reads never survive rollback in the process cache (78.410069ms)
+✔ catalog keeps last published content during edits and removes it immediately on withdrawal (61.777382ms)
+✔ hot catalog reads never bypass fresh publication permissions (81.522965ms)
+✔ two independent trial writers using the same token commit exactly one update (540.634076ms)
+✔ parallel startup rechecks migrations after acquiring the writer lock (259.681023ms)
+✔ failed startup closes the half-open connection and can retry a corrected migration (198.39552ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1748.634532

@@ -1,0 +1,173 @@
+{
+  "measuredAt": "2026-12-11T18:16:47.255Z",
+  "scope": "Synthetic idle local SQLite queue only; no network, model calls, browser latency or real product execution.",
+  "environment": {
+    "node": "v24.24.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "storage": "temporary local SQLite WAL database"
+  },
+  "counts": {
+    "succeeded": 20000,
+    "queuedFuture": 4000,
+    "runningFresh": 2000
+  },
+  "original": {
+    "iterations": 200,
+    "rounds": 7,
+    "millisecondsPerPoll": [
+      1.10183007,
+      1.0982363999999996,
+      1.0744908549999996,
+      0.9779319699999997,
+      1.2017575650000003,
+      1.1061598500000003,
+      1.3537623050000003
+    ],
+    "medianMilliseconds": 1.10183007
+  },
+  "readOnlyWithOriginalIndex": {
+    "iterations": 200,
+    "rounds": 7,
+    "millisecondsPerPoll": [
+      0.5674080399999991,
+      0.4815474199999994,
+      0.46973805000000085,
+      0.4934490750000009,
+      0.5237089700000002,
+      0.46293524000000164,
+      0.4300382650000006
+    ],
+    "medianMilliseconds": 0.4815474199999994
+  },
+  "readOnlyWithPartialIndexes": {
+    "iterations": 200,
+    "rounds": 7,
+    "millisecondsPerPoll": [
+      0.05648365500000182,
+      0.05265848999999889,
+      0.04989746999999852,
+      0.04842971000000034,
+      0.05647930000000088,
+      0.05425138500000003,
+      0.06147643499999958
+    ],
+    "medianMilliseconds": 0.05425138500000003
+  },
+  "plansBefore": [
+    {
+      "id": 1,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCAN CONSTANT ROW"
+    },
+    {
+      "id": 4,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 1"
+    },
+    {
+      "id": 9,
+      "parent": 4,
+      "notused": 62,
+      "detail": "SEARCH jobs USING INDEX jobs_queue (status=?)"
+    },
+    {
+      "id": 23,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 2"
+    },
+    {
+      "id": 27,
+      "parent": 23,
+      "notused": 54,
+      "detail": "SEARCH jobs USING COVERING INDEX jobs_queue (status=?)"
+    },
+    {
+      "id": 43,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 3"
+    },
+    {
+      "id": 48,
+      "parent": 43,
+      "notused": 62,
+      "detail": "SEARCH jobs USING INDEX jobs_queue (status=? AND retry_after=?)"
+    },
+    {
+      "id": 70,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 4"
+    },
+    {
+      "id": 75,
+      "parent": 70,
+      "notused": 50,
+      "detail": "SEARCH jobs USING INDEX jobs_queue (status=? AND retry_after<?)"
+    }
+  ],
+  "plansAfter": [
+    {
+      "id": 1,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCAN CONSTANT ROW"
+    },
+    {
+      "id": 4,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 1"
+    },
+    {
+      "id": 8,
+      "parent": 4,
+      "notused": 53,
+      "detail": "SEARCH jobs USING COVERING INDEX jobs_queued_dispatch (cancel_requested=?)"
+    },
+    {
+      "id": 19,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 2"
+    },
+    {
+      "id": 23,
+      "parent": 19,
+      "notused": 46,
+      "detail": "SEARCH jobs USING COVERING INDEX jobs_running_expiry (status=? AND lease_until<?)"
+    },
+    {
+      "id": 41,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 3"
+    },
+    {
+      "id": 46,
+      "parent": 41,
+      "notused": 61,
+      "detail": "SEARCH jobs USING INDEX jobs_queued_dispatch (cancel_requested=? AND retry_after=?)"
+    },
+    {
+      "id": 66,
+      "parent": 0,
+      "notused": 0,
+      "detail": "SCALAR SUBQUERY 4"
+    },
+    {
+      "id": 71,
+      "parent": 66,
+      "notused": 50,
+      "detail": "SEARCH jobs USING INDEX jobs_queued_dispatch (cancel_requested=? AND retry_after<?)"
+    }
+  ],
+  "limitations": [
+    "Synthetic 26,000 jobs; production job distribution and filesystem latency may differ.",
+    "Reports CPU/wall time per empty poll, not user-facing speedup.",
+    "Worker poll interval stays 1 second. These changes do not create a scheduler or start a worker."
+  ]
+}

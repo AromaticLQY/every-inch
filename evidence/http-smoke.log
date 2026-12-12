@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ai-raspberry-rebuild@1.0.0 smoke:http
+> node --experimental-strip-types scripts/http-smoke.ts
+
+{
+  "status": "passed",
+  "checks": 36,
+  "details": [
+    "production server starts with real migrations and local persistent SQLite",
+    "HTTP200 /",
+    "HTTP200 /methods",
+    "HTTP200 /methods/meeting-actions",
+    "HTTP200 /evaluations",
+    "HTTP200 /evaluations/meeting-actions",
+    "HTTP200 /compare?evaluation=meeting-actions&products=meeting-actions-chatgpt,meeting-actions-claude",
+    "HTTP200 /tools",
+    "HTTP200 /discover",
+    "HTTP200 /me/trials",
+    "HTTP200 /admin",
+    "HTTP200 /methods?language=zh-CN",
+    "legacy redirect /workbench?tab=puzzle -> /me/trials",
+    "legacy redirect /all -> /discover",
+    "legacy redirect /daily -> /discover",
+    "legacy redirect /assistant -> /methods",
+    "legacy redirect /methods/method-material-inbox -> /methods/bookmark-kit",
+    "legacy redirect /methods/method-project-questions -> /methods/interview-proposal",
+    "unknown method renders not-found + noindex (HTTP200; Next streaming semantics)",
+    "unknown method API returns actual HTTP404",
+    "anonymous private endpoint denied",
+    "real login cookies and user/admin role separation",
+    "method detail keeps a safe filtered return link and starts at actual steps",
+    "after publishing v2, v1 still renders its frozen title/steps/trial version; missing version never falls back",
+    "source editor rejects stale configuration tokens over actual HTTP",
+    "source draft -> needs_review -> accepted provenance -> publication, idempotency and private review isolation",
+    "editing a draft retains last valid publication until explicit withdrawal, then provenance can be returned",
+    "structured product conditions persist, reject stale edits and reach the public current-version facts service",
+    "owner-scoped create/read/update across two actual sessions",
+    "HTTP202 idempotent job -> separate worker -> persisted waiting_review",
+    "multipart evidence + result + review; fixture never leaks into live reports",
+    "unknown cost/labor remain null; idempotent ledgers and editor-only reads do not invent a zero baseline",
+    "expired evidence -> idempotent maintenance scan -> versioned acknowledgement -> public result withdrawal",
+    "new protocol materials default private including titles/license; only admins can change publication policy",
+    "admin explicitly grants and withdraws material visibility with CAS; frozen protocol hash remains unchanged",
+    "authenticated personal export and deletion"
+  ]
+}

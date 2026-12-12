@@ -1,0 +1,36 @@
+✔ migrations persist published entities and frozen hashes (103.557774ms)
+✔ cookie authentication, real owner isolation and role restrictions (65.202812ms)
+✔ public API respects privacy, time and verification constraints without widening unknown conditions (12.500238ms)
+✔ cross-site CSRF and unbounded/chunked input are rejected (1.375663ms)
+✔ SSRF validates hosts, IP ranges, redirects and canonical parameters (4.896478ms)
+✔ scoring hard gates, missing dimensions, pending review and failed execution cannot become winners (1.517657ms)
+✔ queue deduplicates requests, fences expired leases and recovers after process stop (2.852459ms)
+✔ separate worker processes cannot claim the same persisted lease, and finite retries stop (303.70251ms)
+✔ worker fixture creates pending demo runs, blocks origin escalation and requires evidence review (11.007428ms)
+✔ content publication needs review and version guard, prior valid content survives draft edits (180.442219ms)
+✔ backup and restore rebind private evidence paths on a clean destination (598.80905ms)
+✔ read-only serverless preview explicitly rejects authenticated writes (23.270198ms)
+✔ content source attribution requires the registered host and preserves semantic query parameters (18.813993ms)
+✔ admin runs bind the displayed protocol version and overview retains frozen history (14.515795ms)
+✔ AI failure retains the fetched source packet and cannot publish or overwrite it (11.464944ms)
+✔ conditional headers are bounded and tied to the exact validated resource (172.058124ms)
+✔ absolute source deadline bounds stalled DNS work and rejects expired redirect budgets before networking (186.229101ms)
+✔ 304 reuses the saved excerpt and preserves content-change time while recording a real successful check (132.704558ms)
+✔ uncached or wrong-resource 304 never fabricates freshness or an empty valid source (107.834277ms)
+✔ same normalized excerpt avoids a content change and a changed excerpt remains unpublished (101.337629ms)
+✔ upstream failure keeps the last valid excerpt and freshness dates; cooldown makes no request (104.81643ms)
+✔ resource lease coalesces concurrent source checks and a lost worker cannot commit (235.77086ms)
+✔ changed canonical content becomes an immutable reviewable revision without overwriting the old packet or spending AI again (135.517126ms)
+✔ private source administration checks persisted roles and readonly writes remain blocked (113.282093ms)
+✔ coverage never calls the entire source pool healthy after just one successful URL (103.599701ms)
+✔ manual due batch is bounded and skips active, fresh, disabled, manual and cooldown sources (142.010517ms)
+✔ worker respects upstream Retry-After in the durable retry record without consuming immediate retries (122.960934ms)
+✔ same-hour idempotent terminal job is not reported as a newly queued source check (129.231078ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2019.04017

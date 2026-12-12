@@ -1,0 +1,27 @@
+{
+  "measuredAt": "2026-12-11T09:29:12.453244+00:00",
+  "scope": "Three lazy admin workspaces from final build manifest. Local gzip size, not a before/after browser transfer or render measurement. Initial HTML is unauthenticated HTTP capture.",
+  "chunks": [
+    {
+      "path": "static/chunks/0gfwkh9c25-kr.js",
+      "bytes": 25486,
+      "gzipBytes": 7003,
+      "includedInInitialHtml": false
+    },
+    {
+      "path": "static/chunks/12wg3gfbk7j4j.js",
+      "bytes": 25003,
+      "gzipBytes": 8101,
+      "includedInInitialHtml": false
+    },
+    {
+      "path": "static/chunks/3tjyz-0kxmn3q.js",
+      "bytes": 7592,
+      "gzipBytes": 3161,
+      "includedInInitialHtml": false
+    }
+  ],
+  "sumBytes": 58081,
+  "sumGzipBytes": 18265,
+  "initialHtmlContainsAny": false
+}

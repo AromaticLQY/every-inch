@@ -1,0 +1,11 @@
+✔ public API and page service use identical multiword ranking; hard privacy filter is not weakened (105.631194ms)
+✔ public API validators change immediately after writes and never apply to personal/session data (12.282523ms)
+✔ freshness starts unknown; private source material remains role scoped and queueing does not fetch (16.196715ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 680.817605

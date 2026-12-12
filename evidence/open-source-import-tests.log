@@ -1,0 +1,20 @@
+(node:38) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/1b3ed6efbb2f/raspberry-rebuild/tests/import-source.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/1b3ed6efbb2f/raspberry-rebuild/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual observed OSS metadata becomes an unverified candidate, never a published Chinese item (2.777467ms)
+✔ identical records in one packet and repeated imports are idempotent even if fetchedAt changes (1.099253ms)
+✔ source changes create an attributed revision, never silently overwrite the previous draft (0.560162ms)
+✔ canonicalization removes tracking and fragments but preserves meaningful parameters (0.334442ms)
+✔ unknown sources, credential URLs, HTTP, internal hosts and unregistered paths are rejected (0.732191ms)
+✔ canonical declarations cannot point at a different version or erase resource parameters (0.296095ms)
+✔ license changes and private drafts stop the import for manual review (0.315524ms)
+✔ CLI writes one real candidate file, skips a second import and preserves old bytes on invalid input (2.819991ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.152059

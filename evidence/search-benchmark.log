@@ -1,0 +1,27 @@
+{
+  "executedAt": "2026-12-11T09:21:33.837Z",
+  "node": "v24.24.0",
+  "scope": "28 hand-authored regression queries on 11 seeded methods. Includes vocabulary used to design aliases; not held-out evaluation, production traffic, user validation or an end-to-end browser timing.",
+  "baseline": "Original getMethods whole-query substring match over title, summary, input, output, fit, task title and aliases; original catalogue order.",
+  "positiveQueries": 24,
+  "negativeQueries": 4,
+  "before": {
+    "top1": 3,
+    "top3": 3,
+    "correctEmpty": 4
+  },
+  "after": {
+    "top1": 24,
+    "top3": 24,
+    "correctEmpty": 4
+  },
+  "matchingLatencyMs": {
+    "runs": 500,
+    "p50": 0.31538499999999203,
+    "p95": 0.47483599999998205,
+    "p99": 0.6008660000000248,
+    "includes": "query parsing, public method document construction and scoring; excludes DB, network and rendering"
+  },
+  "modelRequests": 0,
+  "additionalDependencies": 0
+}

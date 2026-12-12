@@ -1,0 +1,55 @@
+{
+  "batch": "dd72ed51-2585-49d6-88b1-0a283efc11fa",
+  "caseId": "csv-clean-case-5",
+  "repetition": 3,
+  "startedAt": "2026-11-01T10:54:43.150Z",
+  "endedAt": "2026-11-01T10:54:43.171Z",
+  "environment": "live",
+  "executionMode": "manual",
+  "origin": "first_party_test",
+  "implementation": "Original local deterministic Python csv + Decimal recipe, not a model API or named AI app test",
+  "python": "Python 3.12.14",
+  "inputHash": "71e234dc38daa198084ea9df5f94d2497954ee3a3a76bf47f70b5b05ed96f166",
+  "outputHash": "3d047dd8e7eda5c69eed5249c92dc2273f7501cdfdfda5521ff348b5326ec882",
+  "protocolHash": "736e62f6b2cc975d465ae160dcb2b8eeab19d519150936cdd9a471561c36ddd8",
+  "actual": {
+    "rows": [
+      {
+        "id": "refund",
+        "amount": "-5",
+        "currency": "CNY"
+      },
+      {
+        "id": "zero",
+        "amount": "0",
+        "currency": "CNY"
+      },
+      {
+        "id": "blank",
+        "amount": "",
+        "currency": "CNY"
+      }
+    ],
+    "totals": {
+      "CNY": "-5"
+    },
+    "inputRows": 4,
+    "outputRows": 3,
+    "removedDuplicates": 1,
+    "missingAmounts": 1,
+    "csv": "id,amount,currency\nrefund,-5,CNY\nzero,0,CNY\nblank,,CNY\n"
+  },
+  "stdout": "{\"rows\": [{\"id\": \"refund\", \"amount\": \"-5\", \"currency\": \"CNY\"}, {\"id\": \"zero\", \"amount\": \"0\", \"currency\": \"CNY\"}, {\"id\": \"blank\", \"amount\": \"\", \"currency\": \"CNY\"}], \"totals\": {\"CNY\": \"-5\"}, \"inputRows\": 4, \"outputRows\": 3, \"removedDuplicates\": 1, \"missingAmounts\": 1, \"csv\": \"id,amount,currency\\nrefund,-5,CNY\\nzero,0,CNY\\nblank,,CNY\\n\"}\n",
+  "stderr": "",
+  "exitCode": 0,
+  "automaticChecksPassed": true,
+  "failure": null,
+  "humanReview": "pending",
+  "humanBaselineMinutes": null,
+  "totalHumanMinutes": null,
+  "localInvocationCost": 0,
+  "currency": "USD",
+  "costScope": "No paid external service invoked; does not include machine ownership or human review costs",
+  "runId": "5953e343-7fcc-4a74-8d48-efd156602479",
+  "evidenceId": "d7a1d73b-086f-4e6d-99b1-246301cf0a74"
+}

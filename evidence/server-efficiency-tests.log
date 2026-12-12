@@ -1,0 +1,48 @@
+✔ migrations persist published entities and frozen hashes (102.144184ms)
+✔ cookie authentication, real owner isolation and role restrictions (61.393941ms)
+✔ public API respects privacy, time and verification constraints without widening unknown conditions (17.19277ms)
+✔ cross-site CSRF and unbounded/chunked input are rejected (1.756286ms)
+✔ SSRF validates hosts, IP ranges, redirects and canonical parameters (4.847722ms)
+✔ scoring hard gates, missing dimensions, pending review and failed execution cannot become winners (1.396414ms)
+✔ queue deduplicates requests, fences expired leases and recovers after process stop (2.51568ms)
+✔ separate worker processes cannot claim the same persisted lease, and finite retries stop (276.759166ms)
+✔ worker fixture creates pending demo runs, blocks origin escalation and requires evidence review (10.779899ms)
+✔ content publication needs review and version guard, prior valid content survives draft edits (30.839227ms)
+✔ backup and restore rebind private evidence paths on a clean destination (370.347218ms)
+✔ read-only serverless preview explicitly rejects authenticated writes (20.381083ms)
+✔ content source attribution requires the registered host and preserves semantic query parameters (11.730747ms)
+✔ admin runs bind the displayed protocol version and overview retains frozen history (8.266747ms)
+✔ AI failure retains the fetched source packet and cannot publish or overwrite it (7.7042ms)
+✔ source draft stays private until explicit acceptance and versioned content publication (25.601868ms)
+✔ manual merge preserves both originals, is idempotent and exposes no private reviewer reason (5.619967ms)
+✔ fixture and live provenance cannot merge or become an ordinary content draft (4.363993ms)
+✔ stale review and forged editor role never overwrite current source state (2.129809ms)
+✔ source binding is immutable and duplicate draft creation rolls back fully (7.66066ms)
+✔ editing a published article does not bypass withdrawal of its last valid publication (14.021242ms)
+✔ two independent writers with the same protocol token commit exactly one immutable version (458.473984ms)
+✔ only exact known original hashes are public; a new version stays private without modifying frozen packets (46.079195ms)
+✔ all public catalog, report and API surfaces hide private input, expected answer and prompt while admin retains originals (30.952558ms)
+✔ publication controls require admin role and exact CAS; failed decisions leave metadata and frozen hash unchanged (27.062749ms)
+✔ redacted attachments do not authorize inline text; confirm requires explicit outputRedacted true (12.04761ms)
+✔ historical outputs without consent and changed prose stay hidden; rejected review needs no output consent (13.022237ms)
+✔ domain publication writes check persisted roles, rejecting forged and stale user objects without changes (66.197883ms)
+✔ domain publication writes reject both read-only preview modes before opening or mutating storage (5.911596ms)
+✔ cached catalog preserves independent nested objects and sees same-connection writes immediately (99.276254ms)
+✔ catalog refreshes after another process commits and after reconnecting to another database (319.091853ms)
+✔ uncommitted catalog reads never survive rollback in the process cache (94.936801ms)
+✔ catalog keeps last published content during edits and removes it immediately on withdrawal (66.63053ms)
+✔ hot catalog reads never bypass fresh publication permissions (66.066235ms)
+✔ two independent trial writers using the same token commit exactly one update (399.784827ms)
+✔ parallel startup rechecks migrations after acquiring the writer lock (222.786305ms)
+✔ new source requests remain compatible; existing records require a read token without changing original state (9.067169ms)
+✔ admin metadata and save response carry the same revision; stale tokens never overwrite or add audit history (23.929558ms)
+✔ two processes editing one SQLite source revision produce exactly one winner (242.742493ms)
+✔ tokens advance strictly even when two same-process saves share one clock tick (4.485076ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1968.662333

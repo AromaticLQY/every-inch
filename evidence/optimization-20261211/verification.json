@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "recordedAt": "2026-12-11T09:29:50.395258+00:00",
+  "base": {
+    "libraryVersion": 29,
+    "archiveSHA256": "b32d23ef3803bb07a4596f96dff6614a525c294d8b9012a91beb26ef32305cce",
+    "unchangedFromBase": [
+      "content/catalog.ts",
+      "MASTER_PROMPT.txt",
+      "METHOD_REFERENCE.md"
+    ]
+  },
+  "automaticTests": {
+    "passed": 151,
+    "failed": 0,
+    "skipped": 0,
+    "log": "tests.log"
+  },
+  "httpChecks": {
+    "passed": 46,
+    "log": "http-smoke.log",
+    "executedAt": "2026-12-11T09:26:42.584Z",
+    "scope": "Single production Node process on loopback; includes full HTML transfer, excludes browser rendering/assets/hydration; one observation per page, not a performance score"
+  },
+  "lint": {
+    "exitCode": 0,
+    "log": "lint.log"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "log": "typecheck.log"
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "build.log",
+    "warning": "Dynamic runtime filesystem tracing warning remains; explicit output exclusions verified in final traces."
+  },
+  "cleanInstall": {
+    "exitCode": 0,
+    "log": "clean-install.log",
+    "scope": "Independent directory, npm ci --no-audit --no-fund. Optional unrs-resolver postinstall not approved by environment npm policy; not bypassed."
+  },
+  "search": {
+    "positiveRegressionTop1Before": 3,
+    "positiveRegressionTop1After": 24,
+    "positiveQueries": 24,
+    "negativeQueries": 4,
+    "p95Milliseconds": 0.47483599999998205,
+    "scope": "28 hand-authored regression queries on 11 seeded methods. Includes vocabulary used to design aliases; not held-out evaluation, production traffic, user validation or an end-to-end browser timing."
+  },
+  "catalogRead": {
+    "beforeMedianMs": 1.203,
+    "afterMedianMs": 0.307,
+    "speedupApproximate": 3.91,
+    "scope": "Hot read microbenchmark only; see ../catalog-performance.json"
+  },
+  "conditionalResponse": {
+    "route": "/api/methods",
+    "beforeBodyBytes": 58967,
+    "unchangedBodyBytes": 0,
+    "status": 304,
+    "scope": "Actual production HTTP; excludes headers and does not imply no server work"
+  },
+  "colorContrast": {
+    "checked": 39,
+    "passed": 39,
+    "minimum": 5.42,
+    "scope": "Static authored colors, selected normal text at 4.5:1. Does not evaluate rendered backgrounds, images, focus, zoom, keyboard, or screen readers."
+  },
+  "trace": {
+    "beforeUniqueFiles": 486,
+    "afterUniqueFiles": 353,
+    "removedNonRuntimeBytes": 982807,
+    "migrationFilesRetained": 10,
+    "scope": "Uncompressed traced files, not deployed artifact or network size"
+  },
+  "newServers": 0,
+  "newProductionServices": 0,
+  "externalModelCalls": 0,
+  "newLiveUpstreamChecks": 0,
+  "productionDeployed": false,
+  "browserQA": {
+    "verified": false,
+    "reason": "Managed sites-preview injected --host/--strictPort into Next dev. Stopped with unknown option --host. No network or alternative hosting workaround."
+  },
+  "liveProductEvaluations": "No new AI product evaluations; original deterministic CSV evidence retained, not mislabeled."
+}

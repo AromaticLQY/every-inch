@@ -1,0 +1,72 @@
+{
+  "kind": "bounded-open-source-metadata-import",
+  "observedAt": "2026-11-01T10:47:18.195Z",
+  "sourceId": "src-autogen-releases",
+  "repository": "microsoft/autogen",
+  "retrieval": {
+    "repositoryMetadataUrl": "https://github.com/microsoft/autogen",
+    "releaseApiUrl": "https://api.github.com/repos/microsoft/autogen/releases/latest",
+    "releaseUrl": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+    "releaseId": "251006347",
+    "originalPublishedAt": "2025-09-30T06:18:26Z",
+    "license": {
+      "content": "CC-BY-4.0",
+      "code": "MIT",
+      "contentUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE",
+      "codeUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE-CODE",
+      "contentBlobSha": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+      "codeBlobSha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "attribution": "Microsoft AutoGen contributors",
+      "note": "Repository content license and software license are distinct. This import stores release metadata and one short excerpt only; no repository code or full release body is copied."
+    },
+    "retainedContent": "One release metadata record and one short release-note excerpt; no source code or complete release body."
+  },
+  "inputFile": "fixtures/oss-autogen-release.json",
+  "inputSha256": "ba2ed1eabfb9d702228ccbadafa8c6c0621348f00724bb7b9e2fc49acb616c79",
+  "outputFile": "evidence/imported-candidates.json",
+  "outputSha256": "51f360e92df4c0cb0ec2a81263d51aff7bdd38f1f227dfed1c5b3e6c288849e1",
+  "commands": [
+    "node --experimental-strip-types scripts/import-source.ts --input fixtures/oss-autogen-release.json --output evidence/imported-candidates.json",
+    "node --experimental-strip-types --test tests/import-source.test.ts",
+    "npx eslint scripts/import-source.ts tests/import-source.test.ts"
+  ],
+  "nodeVersion": "v24.22.1",
+  "firstRun": {
+    "received": 1,
+    "imported": 1,
+    "duplicates": 0,
+    "totalCandidates": 1,
+    "stage": "needs_review",
+    "publicItemsCreated": 0,
+    "output": "/workspace/scratch/1b3ed6efbb2f/raspberry-rebuild/evidence/imported-candidates.json"
+  },
+  "secondRun": {
+    "received": 1,
+    "imported": 0,
+    "duplicates": 1,
+    "totalCandidates": 1,
+    "stage": "needs_review",
+    "publicItemsCreated": 0,
+    "output": "/workspace/scratch/1b3ed6efbb2f/raspberry-rebuild/evidence/imported-candidates.json"
+  },
+  "candidateContentHash": "5f731312cd2403950de1fa00d55978ce07b75d9e58601729f533a8f17f8eb92b",
+  "candidateStage": "needs_review",
+  "publicItemsCreated": 0,
+  "checks": {
+    "taskRelevance": "pending",
+    "chineseTranslation": "pending",
+    "chineseTitle": "pending"
+  },
+  "targetedTests": {
+    "passed": 8,
+    "failed": 0,
+    "log": "evidence/open-source-import-tests.log"
+  },
+  "targetedEslint": "passed",
+  "limits": [
+    "Importer is a local single-writer CLI and does not fetch network resources or insert a production database row.",
+    "English title and original source excerpt are retained as pending-review data, not translated or published content.",
+    "Metadata import is not a live product evaluation or evidence that an AutoGen workflow has been tested.",
+    "Original 2025 release date is preserved separately from the 2026 retrieval/import time."
+  ]
+}

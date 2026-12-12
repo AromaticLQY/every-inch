@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "src-autogen-releases",
+    "kind": "github_release",
+    "repository": "microsoft/autogen",
+    "url": "https://github.com/microsoft/autogen",
+    "apiUrl": "https://api.github.com/repos/microsoft/autogen/releases/latest",
+    "fetchedAt": "2026-11-01T10:47:18.195Z",
+    "license": {
+      "content": "CC-BY-4.0",
+      "code": "MIT",
+      "contentUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE",
+      "codeUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE-CODE",
+      "contentBlobSha": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+      "codeBlobSha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "attribution": "Microsoft AutoGen contributors",
+      "note": "Repository content license and software license are distinct. This import stores release metadata and one short excerpt only; no repository code or full release body is copied."
+    }
+  },
+  "records": [
+    {
+      "externalId": "251006347",
+      "originalTitle": "python-v0.7.5",
+      "originalUrl": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+      "canonicalUrl": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+      "publisher": "microsoft/autogen",
+      "language": "en",
+      "publishedAt": "2025-09-30T06:18:26Z",
+      "updatedAt": "2025-09-30T06:18:26Z",
+      "tag": "python-v0.7.5",
+      "excerpt": "Support linear memory in RedisMemory",
+      "draft": false,
+      "prerelease": false
+    }
+  ]
+}

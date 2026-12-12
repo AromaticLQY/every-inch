@@ -1,0 +1,21 @@
+✔ method return paths retain canonical task conditions without redirect payloads (1.557357ms)
+✔ external, protocol-relative and unexpected internal return targets are rejected (0.599333ms)
+✔ invalid controlled values cannot acquire meaning during return normalization (1.199357ms)
+✔ authored task retrieval set resolves concrete tasks and rejects unrelated conjuncts (174.451022ms)
+✔ keywords are conjunctive across fields; zero result is not silently broadened (5.684457ms)
+✔ full-width Latin, punctuation, case and repeated terms normalize without extra score (46.733519ms)
+✔ specific product names rank above incidental product references without claiming quality (4.924531ms)
+✔ query work is bounded; a generic request does not return the full catalogue (1.840364ms)
+✔ ranking keeps the eligible candidate set and never relaxes hard filters (0.29204ms)
+✔ only explicit public search fields are indexed; raw prompts, private cases and drafts cannot leak (8.87802ms)
+✔ editing public content changes the next lookup without a timed stale index (7.379722ms)
+✔ category counts and stable pagination preserve all results without duplication (14.137536ms)
+✔ search is pure and leaves frozen protocol bodies and content order unchanged (5.178705ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.281942

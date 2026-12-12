@@ -1,0 +1,5 @@
+{
+  "exitCode": 1,
+  "scope": "Fresh package directory; npm ci --offline --ignore-scripts using existing registry cache; no external download or install scripts",
+  "success": false
+}

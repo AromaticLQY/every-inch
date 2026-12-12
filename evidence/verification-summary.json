@@ -1,0 +1,85 @@
+{
+  "checkedAtHongKong": "2026-11-02T00:42:37.988000+08:00",
+  "executedAtUTC": "2026-11-01T16:42:37.988Z",
+  "environment": {
+    "node": "24.22.1",
+    "npm": "11.9.0",
+    "python": "3.12.14",
+    "next": "16.3.4",
+    "react": "19.2.4",
+    "platform": "Linux"
+  },
+  "applicationChecks": {
+    "tests": {
+      "exitCode": 0,
+      "total": 107,
+      "passed": 107,
+      "failed": 0,
+      "log": "evidence/tests.log"
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "log": "evidence/build.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "evidence/lint.log"
+    },
+    "applicationTypecheck": {
+      "exitCode": 0,
+      "log": "evidence/typecheck.log"
+    },
+    "contentValidation": {
+      "exitCode": 0,
+      "catalogHash": "5854912375fd08bf2dc98cd48e36ef15ef6cba2929037e7d35f67685bc7868d7",
+      "counts": {
+        "scenarios": 4,
+        "tasks": 11,
+        "products": 13,
+        "methods": 11,
+        "sources": 22,
+        "suites": 11,
+        "updates": 2,
+        "skills": 2
+      },
+      "log": "evidence/validation.log"
+    },
+    "productionHttp": {
+      "exitCode": 0,
+      "checks": 36,
+      "log": "evidence/http-smoke.json"
+    },
+    "priorFreshOfflineInstallation": {
+      "exitCode": 1,
+      "scope": "Fresh package directory; npm ci --offline --ignore-scripts using existing registry cache; no external download or install scripts",
+      "success": false,
+      "lockfileUnchangedSinceCheck": true
+    }
+  },
+  "actualExecution": {
+    "kind": "actual_local_recipe_execution",
+    "totalRuns": 15,
+    "automaticPasses": 15,
+    "humanReview": "pending",
+    "subjectiveScores": null,
+    "evidence": "evidence/live-csv/summary.json"
+  },
+  "notVerified": [
+    "browser screenshots/interactions at required widths",
+    "Lighthouse",
+    "real AI product output or human baseline",
+    "new deployment",
+    "hosted durable production resources",
+    "fresh networked npm ci"
+  ],
+  "noPaidModelCalls": true,
+  "newDeployment": "not retried after source-upload review rejection; pending explicit approval",
+  "incrementalCapabilities": [
+    "version-preserving task journey",
+    "source editorial review and safe provenance",
+    "structured model/plan administration and public facts",
+    "bounded maintenance and typed cost/labor ledgers",
+    "independent publication controls",
+    "two-process source/protocol concurrency"
+  ]
+}

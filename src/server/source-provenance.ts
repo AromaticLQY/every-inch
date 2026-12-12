@@ -1,0 +1,3 @@
+import { db } from './db.ts';
+/** Public metadata only: reviewer reasons, source bodies and AI drafts are private. */
+export function contentRelatedSources(contentId:string){return db().prepare("SELECT DISTINCT s.source_id,s.canonical_url,l.relation,s.body FROM source_item_content c JOIN source_item_links l ON l.related_item_id=c.source_item_id JOIN source_items s ON s.id=l.source_item_id WHERE c.content_id=? AND s.status='deduplicated'").all(contentId).filter(r=>JSON.parse(String(r.body)).environment==='live').map(r=>({sourceId:String(r.source_id),sourceUrl:String(r.canonical_url),relation:String(r.relation) as 'duplicate'|'reprint'|'update',note:'人工归并的参考来源，不构成本站实测。'}));}

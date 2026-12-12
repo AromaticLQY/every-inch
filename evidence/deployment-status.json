@@ -1,0 +1,9 @@
+{
+  "status": "blocked",
+  "attemptedAction": "Upload reconstructed non-public source to existing Vercel project and replace its current deployment",
+  "projectName": "ai-raspberry-final-preview",
+  "reviewReason": "This deploys a large non-public source bundle to a Vercel production target and replaces the project’s current deployment, but the user did not explicitly authorize sending this source to that destination.",
+  "retried": false,
+  "newDeploymentCreated": false,
+  "existingSiteVersion": "V22"
+}

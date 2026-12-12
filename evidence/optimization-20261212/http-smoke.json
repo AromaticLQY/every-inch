@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "executedAt": "2026-12-11T18:24:32.257Z",
+  "checks": [
+    "production server starts with real migrations and local persistent SQLite",
+    "HTTP200 /",
+    "HTTP200 /methods",
+    "HTTP200 /methods/meeting-actions",
+    "HTTP200 /evaluations",
+    "HTTP200 /evaluations/meeting-actions",
+    "HTTP200 /compare?evaluation=meeting-actions&products=meeting-actions-chatgpt,meeting-actions-claude",
+    "HTTP200 /tools",
+    "HTTP200 /tools/chatgpt",
+    "HTTP200 /scenarios/marketing",
+    "HTTP200 /stacks/meeting-actions",
+    "HTTP200 /skills",
+    "HTTP200 /search?q=%E4%BC%9A%E8%AE%AE%20%E8%B4%9F%E8%B4%A3%E4%BA%BA",
+    "HTTP200 /me/saved",
+    "HTTP200 /discover",
+    "HTTP200 /me/trials",
+    "HTTP200 /admin",
+    "HTTP200 /methods?language=zh-CN",
+    "legacy redirect /workbench?tab=puzzle -> /me/trials",
+    "legacy redirect /all -> /discover",
+    "legacy redirect /daily -> /discover",
+    "legacy redirect /assistant -> /methods",
+    "legacy redirect /methods/method-material-inbox -> /methods/bookmark-kit",
+    "legacy redirect /methods/method-project-questions -> /methods/interview-proposal",
+    "unknown method renders not-found + noindex (HTTP200; Next streaming semantics)",
+    "unknown method API returns actual HTTP404",
+    "anonymous private endpoint denied",
+    "unchanged public API revalidates with 304: 58967 body bytes -> 0 (headers excluded)",
+    "multiword task search reaches the matching method via actual HTTP",
+    "three discovery pages retain applied queries and expose unknown strict filters with recoverable empty states",
+    "tool pagination and out-of-range recovery preserve the active task",
+    "HTTP tool filters normalize whitespace consistently with page search",
+    "freshness public aggregate starts unverified and exposes no source material",
+    "real login cookies and user/admin role separation",
+    "source health and revisions require editor role; private reads remain no-store",
+    "method detail keeps a safe filtered return link and starts at actual steps",
+    "legacy method links retain the frozen version and filtered return path",
+    "four detail routes expose page-specific document titles; fixture evaluation is labelled in the title",
+    "comparison SSR includes change-selection, full accessible table and preserved fixture navigation",
+    "after publishing v2, v1 still renders its frozen title/steps/trial version; missing version never falls back",
+    "source editor rejects stale configuration tokens over actual HTTP",
+    "source draft -> needs_review -> accepted provenance -> publication, idempotency and private review isolation",
+    "editing a draft retains last valid publication until explicit withdrawal, then provenance can be returned",
+    "HTTP source revision creates one draft idempotently while the previous public version remains visible",
+    "HTTP revision publication requires a fresh content-bound review and excludes original text from public output",
+    "structured product conditions persist, reject stale edits and reach the public current-version facts service",
+    "owner-scoped create/read/update across two actual sessions",
+    "HTTP202 idempotent job -> separate worker -> persisted waiting_review",
+    "multipart evidence + result + review; fixture never leaks into live reports",
+    "unknown cost/labor remain null; idempotent ledgers and editor-only reads do not invent a zero baseline",
+    "expired evidence -> idempotent maintenance scan -> versioned acknowledgement -> public result withdrawal",
+    "new protocol materials default private including titles/license; only admins can change publication policy",
+    "admin explicitly grants and withdraws material visibility with CAS; frozen protocol hash remains unchanged",
+    "authenticated personal export and deletion"
+  ],
+  "pageMeasurements": [
+    {
+      "path": "/",
+      "milliseconds": 226.33,
+      "htmlBytes": 55158
+    },
+    {
+      "path": "/methods",
+      "milliseconds": 59.87,
+      "htmlBytes": 80765
+    },
+    {
+      "path": "/methods/meeting-actions",
+      "milliseconds": 47.12,
+      "htmlBytes": 63081
+    },
+    {
+      "path": "/evaluations",
+      "milliseconds": 34.98,
+      "htmlBytes": 77489
+    },
+    {
+      "path": "/evaluations/meeting-actions",
+      "milliseconds": 19.22,
+      "htmlBytes": 49764
+    },
+    {
+      "path": "/compare?evaluation=meeting-actions&products=meeting-actions-chatgpt,meeting-actions-claude",
+      "milliseconds": 23.03,
+      "htmlBytes": 39839
+    },
+    {
+      "path": "/tools",
+      "milliseconds": 27.71,
+      "htmlBytes": 68627
+    },
+    {
+      "path": "/tools/chatgpt",
+      "milliseconds": 33.22,
+      "htmlBytes": 44729
+    },
+    {
+      "path": "/scenarios/marketing",
+      "milliseconds": 29.84,
+      "htmlBytes": 45804
+    },
+    {
+      "path": "/stacks/meeting-actions",
+      "milliseconds": 36.06,
+      "htmlBytes": 62489
+    },
+    {
+      "path": "/skills",
+      "milliseconds": 17.11,
+      "htmlBytes": 17816
+    },
+    {
+      "path": "/search?q=%E4%BC%9A%E8%AE%AE%20%E8%B4%9F%E8%B4%A3%E4%BA%BA",
+      "milliseconds": 21.15,
+      "htmlBytes": 39950
+    },
+    {
+      "path": "/me/saved",
+      "milliseconds": 10.18,
+      "htmlBytes": 75454
+    },
+    {
+      "path": "/discover",
+      "milliseconds": 18.7,
+      "htmlBytes": 31422
+    },
+    {
+      "path": "/me/trials",
+      "milliseconds": 34.39,
+      "htmlBytes": 75568
+    },
+    {
+      "path": "/admin",
+      "milliseconds": 6.5,
+      "htmlBytes": 10711
+    },
+    {
+      "path": "/methods?language=zh-CN",
+      "milliseconds": 16.12,
+      "htmlBytes": 84352
+    }
+  ],
+  "measurementScope": "Single production Node process on loopback; includes full HTML transfer, excludes browser rendering/assets/hydration; one observation per page, not a performance score",
+  "authentication": "real local sessions; random private test password not retained",
+  "data": "original fixture only",
+  "productionDeployment": "not performed",
+  "browserVerification": "not performed; managed preview injects unsupported Vite flags into Next.js"
+}

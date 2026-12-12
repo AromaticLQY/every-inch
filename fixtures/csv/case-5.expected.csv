@@ -1,0 +1,4 @@
+id,amount,currency
+refund,-5,CNY
+zero,0,CNY
+blank,,CNY

@@ -1,0 +1,13 @@
+{"metric":"source-list-payload","syntheticItems":100,"beforeBytes":2370881,"afterBytes":59481,"reductionPercent":97.49,"scope":"sourceItems JSON only; original fixtures, not browser latency or real production traffic"}
+✔ three discovery APIs share page matching, preserve legacy pagination and strict task constraints (110.252713ms)
+✔ revision drafting endpoints are private, role checked and do not return list data for a missing revision (1.322653ms)
+✔ established public publication metadata is read without taking a writer lock; withdrawals still apply immediately (7.134693ms)
+✔ admin source queue sends short previews; opening review still returns exact full originals and claims (37.55005ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 735.545449

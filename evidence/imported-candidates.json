@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "candidates": [
+    {
+      "id": "import-81bd5f4ca1325f067e25366b",
+      "sourceId": "src-autogen-releases",
+      "externalId": "251006347",
+      "canonicalUrl": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+      "originalUrl": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+      "originalTitle": "python-v0.7.5",
+      "publisher": "microsoft/autogen",
+      "originalLanguage": "en",
+      "publishedAt": "2025-09-30T06:18:26Z",
+      "sourceUpdatedAt": "2025-09-30T06:18:26Z",
+      "discoveredAt": "2026-11-01T10:49:14.416Z",
+      "fetchedAt": "2026-11-01T10:47:18.195Z",
+      "contentHash": "5f731312cd2403950de1fa00d55978ce07b75d9e58601729f533a8f17f8eb92b",
+      "excerpt": "Support linear memory in RedisMemory",
+      "tag": "python-v0.7.5",
+      "attribution": "Microsoft AutoGen contributors",
+      "license": {
+        "content": "CC-BY-4.0",
+        "code": "MIT",
+        "contentUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE",
+        "codeUrl": "https://github.com/microsoft/autogen/blob/main/LICENSE-CODE",
+        "contentBlobSha": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+        "codeBlobSha": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+        "attribution": "Microsoft AutoGen contributors",
+        "note": "Repository content license and software license are distinct. This import stores release metadata and one short excerpt only; no repository code or full release body is copied."
+      },
+      "stage": "needs_review",
+      "publicationStatus": "draft",
+      "verification": "unverified",
+      "evidenceOrigin": "vendor_claim",
+      "checks": {
+        "taskRelevance": "pending",
+        "chineseTranslation": "pending",
+        "chineseTitle": "pending"
+      },
+      "relation": "new",
+      "previousCandidateId": null
+    }
+  ]
+}

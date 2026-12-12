@@ -1,0 +1,10 @@
+✔ unchanged public representations revalidate with 304 and zero body bytes (12.574505ms)
+✔ withdrawals, missing permissions, private data and writes never reuse public validators (4.050452ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 264.844989

@@ -1,0 +1,14 @@
+✔ source draft stays private until explicit acceptance and versioned content publication (24.659266ms)
+✔ manual merge preserves both originals, is idempotent and exposes no private reviewer reason (4.917968ms)
+✔ fixture and live provenance cannot merge or become an ordinary content draft (3.510157ms)
+✔ stale review and forged editor role never overwrite current source state (2.506175ms)
+✔ source binding is immutable and duplicate draft creation rolls back fully (6.349556ms)
+✔ editing a published article does not bypass withdrawal of its last valid publication (9.203023ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 356.89899

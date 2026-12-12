@@ -1,0 +1,20 @@
+{
+  "scope": "Next production output file tracing; excludes source-package files not required at runtime",
+  "uniqueFiles": 1192,
+  "forbiddenFiles": [],
+  "migrations": [
+    "db/migrations/001_initial.sql",
+    "db/migrations/002_evidence_retention.sql",
+    "db/migrations/003_relations.sql",
+    "db/migrations/004_catalog_seed.sql",
+    "db/migrations/005_review_history.sql",
+    "db/migrations/006_editorial_reviews.sql",
+    "db/migrations/007_catalog_admin.sql",
+    "db/migrations/008_maintenance_cost_ledger.sql",
+    "db/migrations/009_publication.sql",
+    "db/migrations/010_source_freshness.sql",
+    "db/migrations/011_source_revision_drafts.sql",
+    "db/migrations/012_queue_dispatch.sql"
+  ],
+  "status": "passed"
+}

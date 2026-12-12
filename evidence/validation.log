@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ai-raspberry-rebuild@1.0.0 validate
+> node --experimental-strip-types scripts/validate.ts
+
+{
+  "valid": true,
+  "counts": {
+    "scenarios": 4,
+    "tasks": 11,
+    "products": 13,
+    "methods": 11,
+    "sources": 22,
+    "suites": 11,
+    "updates": 2,
+    "skills": 2
+  },
+  "sha256": "5854912375fd08bf2dc98cd48e36ef15ef6cba2929037e7d35f67685bc7868d7",
+  "bareClaimNegativeCheck": "rejected as expected",
+  "liveProductResults": "not seeded; awaiting real authorized runs"
+}

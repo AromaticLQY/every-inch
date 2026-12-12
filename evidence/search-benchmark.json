@@ -1,0 +1,251 @@
+{
+  "executedAt": "2026-12-11T09:21:33.837Z",
+  "node": "v24.24.0",
+  "scope": "28 hand-authored regression queries on 11 seeded methods. Includes vocabulary used to design aliases; not held-out evaluation, production traffic, user validation or an end-to-end browser timing.",
+  "baseline": "Original getMethods whole-query substring match over title, summary, input, output, fit, task title and aliases; original catalogue order.",
+  "positiveQueries": 24,
+  "negativeQueries": 4,
+  "before": {
+    "top1": 3,
+    "top3": 3,
+    "correctEmpty": 4
+  },
+  "after": {
+    "top1": 24,
+    "top3": 24,
+    "correctEmpty": 4
+  },
+  "matchingLatencyMs": {
+    "runs": 500,
+    "p50": 0.31538499999999203,
+    "p95": 0.47483599999998205,
+    "p99": 0.6008660000000248,
+    "includes": "query parsing, public method document construction and scoring; excludes DB, network and rendering"
+  },
+  "modelRequests": 0,
+  "additionalDependencies": 0,
+  "rows": [
+    {
+      "query": "会议纪要转行动清单",
+      "expected": "meeting-actions",
+      "before": [
+        "meeting-actions"
+      ],
+      "after": [
+        "meeting-actions"
+      ]
+    },
+    {
+      "query": "会议 负责人",
+      "expected": "meeting-actions",
+      "before": [],
+      "after": [
+        "meeting-actions"
+      ]
+    },
+    {
+      "query": "帮我把会议记录变成待办",
+      "expected": "meeting-actions",
+      "before": [],
+      "after": [
+        "meeting-actions"
+      ]
+    },
+    {
+      "query": "meeting action items",
+      "expected": "meeting-actions",
+      "before": [],
+      "after": [
+        "meeting-actions"
+      ]
+    },
+    {
+      "query": "Excel去重",
+      "expected": "csv-clean",
+      "before": [],
+      "after": [
+        "csv-clean"
+      ]
+    },
+    {
+      "query": "清洗 CSV",
+      "expected": "csv-clean",
+      "before": [
+        "csv-clean"
+      ],
+      "after": [
+        "csv-clean"
+      ]
+    },
+    {
+      "query": "重复行",
+      "expected": "csv-clean",
+      "before": [],
+      "after": [
+        "csv-clean"
+      ]
+    },
+    {
+      "query": "客户访谈 提案",
+      "expected": "interview-proposal",
+      "before": [],
+      "after": [
+        "interview-proposal"
+      ]
+    },
+    {
+      "query": "interview proposal",
+      "expected": "interview-proposal",
+      "before": [],
+      "after": [
+        "interview-proposal"
+      ]
+    },
+    {
+      "query": "商品 上架",
+      "expected": "product-listing",
+      "before": [],
+      "after": [
+        "product-listing"
+      ]
+    },
+    {
+      "query": "product listing",
+      "expected": "product-listing",
+      "before": [],
+      "after": [
+        "product-listing"
+      ]
+    },
+    {
+      "query": "商品对比",
+      "expected": "product-compare",
+      "before": [],
+      "after": [
+        "product-compare"
+      ]
+    },
+    {
+      "query": "sku comparison",
+      "expected": "product-compare",
+      "before": [],
+      "after": [
+        "product-compare"
+      ]
+    },
+    {
+      "query": "生成练习题",
+      "expected": "study-kit",
+      "before": [],
+      "after": [
+        "study-kit"
+      ]
+    },
+    {
+      "query": "lesson quiz",
+      "expected": "study-kit",
+      "before": [],
+      "after": [
+        "study-kit"
+      ]
+    },
+    {
+      "query": "培训 教程",
+      "expected": "study-tutorial",
+      "before": [],
+      "after": [
+        "study-tutorial"
+      ]
+    },
+    {
+      "query": "整理收藏夹",
+      "expected": "bookmark-kit",
+      "before": [],
+      "after": [
+        "bookmark-kit"
+      ]
+    },
+    {
+      "query": "bookmark",
+      "expected": "bookmark-kit",
+      "before": [],
+      "after": [
+        "bookmark-kit"
+      ]
+    },
+    {
+      "query": "如何做周报",
+      "expected": "data-brief",
+      "before": [],
+      "after": [
+        "data-brief"
+      ]
+    },
+    {
+      "query": "weekly report",
+      "expected": "data-brief",
+      "before": [],
+      "after": [
+        "data-brief"
+      ]
+    },
+    {
+      "query": "资料调研",
+      "expected": "cited-brief",
+      "before": [],
+      "after": [
+        "cited-brief"
+      ]
+    },
+    {
+      "query": "研究 简报",
+      "expected": "cited-brief",
+      "before": [
+        "cited-brief"
+      ],
+      "after": [
+        "cited-brief"
+      ]
+    },
+    {
+      "query": "广告文案",
+      "expected": "channel-copy",
+      "before": [],
+      "after": [
+        "channel-copy"
+      ]
+    },
+    {
+      "query": "social copy",
+      "expected": "channel-copy",
+      "before": [],
+      "after": [
+        "channel-copy"
+      ]
+    },
+    {
+      "query": "编程机器学习",
+      "expected": null,
+      "before": [],
+      "after": []
+    },
+    {
+      "query": "会议 香蕉",
+      "expected": null,
+      "before": [],
+      "after": []
+    },
+    {
+      "query": "医疗诊断",
+      "expected": null,
+      "before": [],
+      "after": []
+    },
+    {
+      "query": "Ethereum trading",
+      "expected": null,
+      "before": [],
+      "after": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS catalog_seed(id TEXT PRIMARY KEY,content_hash TEXT NOT NULL,seeded_at TEXT NOT NULL);

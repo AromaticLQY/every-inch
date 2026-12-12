@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "license": "本项目原创合成测试包；非真实业务或个人资料。",
+  "rule": "保留字符串编号；完全相同整行去重；空金额保留；按币种分别使用十进制定点数汇总，不推断汇率。",
+  "cases": [
+    {
+      "id": "csv-clean-case-1",
+      "file": "case-1.csv",
+      "title": "基础重复与缺失",
+      "sha256": "b0dbb4ae3ace816aaac2f47297c7c7aa954b025f2b5179c2d8b479f9d9a83dba",
+      "expected": {
+        "rows": [
+          {
+            "id": "A",
+            "amount": "10",
+            "currency": "CNY"
+          },
+          {
+            "id": "B",
+            "amount": "20",
+            "currency": "CNY"
+          },
+          {
+            "id": "C",
+            "amount": "",
+            "currency": "CNY"
+          }
+        ],
+        "totals": {
+          "CNY": "30"
+        },
+        "inputRows": 4,
+        "outputRows": 3,
+        "removedDuplicates": 1,
+        "missingAmounts": 1
+      },
+      "expectedFile": "case-1.expected.csv",
+      "expectedSha256": "e969af18851adf2b8b8237474c2106663ced883248b144c193278abcec442f7a"
+    },
+    {
+      "id": "csv-clean-case-2",
+      "file": "case-2.csv",
+      "title": "前导零与小数",
+      "sha256": "ab78f5110814f6b3725bdd9fd5e811bd72e4a66691166933501f1a9a4be1db85",
+      "expected": {
+        "rows": [
+          {
+            "id": "001",
+            "amount": "1.10",
+            "currency": "CNY"
+          },
+          {
+            "id": "002",
+            "amount": "2.20",
+            "currency": "CNY"
+          },
+          {
+            "id": "003",
+            "amount": "",
+            "currency": "CNY"
+          }
+        ],
+        "totals": {
+          "CNY": "3.30"
+        },
+        "inputRows": 3,
+        "outputRows": 3,
+        "removedDuplicates": 0,
+        "missingAmounts": 1
+      },
+      "expectedFile": "case-2.expected.csv",
+      "expectedSha256": "ab78f5110814f6b3725bdd9fd5e811bd72e4a66691166933501f1a9a4be1db85"
+    },
+    {
+      "id": "csv-clean-case-3",
+      "file": "case-3.csv",
+      "title": "币种不能直接相加",
+      "sha256": "83eb0a9d608c570c2f58ad443c999b48b3c10e46c8ca88e4992fb636232ed8f0",
+      "expected": {
+        "rows": [
+          {
+            "id": "A",
+            "amount": "10",
+            "currency": "CNY"
+          },
+          {
+            "id": "B",
+            "amount": "20",
+            "currency": "EUR"
+          },
+          {
+            "id": "C",
+            "amount": "",
+            "currency": "EUR"
+          }
+        ],
+        "totals": {
+          "CNY": "10",
+          "EUR": "20"
+        },
+        "inputRows": 4,
+        "outputRows": 3,
+        "removedDuplicates": 1,
+        "missingAmounts": 1
+      },
+      "expectedFile": "case-3.expected.csv",
+      "expectedSha256": "839249903211ea4353c8b0f7feb727538415e2d95f58833145882532b0f5925e"
+    },
+    {
+      "id": "csv-clean-case-4",
+      "file": "case-4.csv",
+      "title": "带逗号的编号",
+      "sha256": "fc38a43c992cd6d026f8d75ff970046a2309192b6709acf6e501f4b6321181f9",
+      "expected": {
+        "rows": [
+          {
+            "id": "A,1",
+            "amount": "5",
+            "currency": "CNY"
+          },
+          {
+            "id": "B,2",
+            "amount": "7",
+            "currency": "CNY"
+          }
+        ],
+        "totals": {
+          "CNY": "12"
+        },
+        "inputRows": 3,
+        "outputRows": 2,
+        "removedDuplicates": 1,
+        "missingAmounts": 0
+      },
+      "expectedFile": "case-4.expected.csv",
+      "expectedSha256": "c66ed6256e00c0c5ad3d0b7567dd797e01ec1e5dc850c10c1a48685b6b61d699"
+    },
+    {
+      "id": "csv-clean-case-5",
+      "file": "case-5.csv",
+      "title": "负数零值与缺失",
+      "sha256": "71e234dc38daa198084ea9df5f94d2497954ee3a3a76bf47f70b5b05ed96f166",
+      "expected": {
+        "rows": [
+          {
+            "id": "refund",
+            "amount": "-5",
+            "currency": "CNY"
+          },
+          {
+            "id": "zero",
+            "amount": "0",
+            "currency": "CNY"
+          },
+          {
+            "id": "blank",
+            "amount": "",
+            "currency": "CNY"
+          }
+        ],
+        "totals": {
+          "CNY": "-5"
+        },
+        "inputRows": 4,
+        "outputRows": 3,
+        "removedDuplicates": 1,
+        "missingAmounts": 1
+      },
+      "expectedFile": "case-5.expected.csv",
+      "expectedSha256": "1fdc60639df5d4c3c3bd077528def13982f385e72db8da33c8772dee45f88099"
+    }
+  ],
+  "inputEncoding": "UTF-8",
+  "outputEncoding": "UTF-8",
+  "delimiter": ",",
+  "rowOrder": "first occurrence retained",
+  "header": [
+    "id",
+    "amount",
+    "currency"
+  ],
+  "numericRule": "Decimal arithmetic for nonblank amount, grouped by currency; never sum different currencies. Empty means missing, not zero."
+}

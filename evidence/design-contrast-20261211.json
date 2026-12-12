@@ -1,0 +1,280 @@
+{
+  "scope": "Static authored colors, selected normal text at 4.5:1. Does not evaluate rendered backgrounds, images, focus, zoom, keyboard, or screen readers.",
+  "checks": [
+    {
+      "label": "light: ink / bg",
+      "foreground": "#20232b",
+      "background": "#f7f8fa",
+      "contrast": 14.78,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: muted / bg",
+      "foreground": "#606673",
+      "background": "#f7f8fa",
+      "contrast": 5.42,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: ink / paper",
+      "foreground": "#20232b",
+      "background": "#fff",
+      "contrast": 15.71,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: muted / paper",
+      "foreground": "#606673",
+      "background": "#fff",
+      "contrast": 5.76,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: accent / paper",
+      "foreground": "#9d2f50",
+      "background": "#fff",
+      "contrast": 7.1,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: button-ink / accent",
+      "foreground": "#fff",
+      "background": "#9d2f50",
+      "contrast": 7.1,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: button-ink / accent-hover",
+      "foreground": "#fff",
+      "background": "#7f203e",
+      "contrast": 9.64,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 0 title",
+      "foreground": "#4b2534",
+      "background": "#f6e5eb",
+      "contrast": 10.74,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 0 description",
+      "foreground": "#535d66",
+      "background": "#f6e5eb",
+      "contrast": 5.54,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 1 title",
+      "foreground": "#39422d",
+      "background": "#ecebd9",
+      "contrast": 8.76,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 1 description",
+      "foreground": "#535d66",
+      "background": "#ecebd9",
+      "contrast": 5.58,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 2 title",
+      "foreground": "#2f4163",
+      "background": "#e6ecf8",
+      "contrast": 8.61,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 2 description",
+      "foreground": "#535d66",
+      "background": "#e6ecf8",
+      "contrast": 5.67,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 3 title",
+      "foreground": "#244c40",
+      "background": "#e1efea",
+      "contrast": 8.13,
+      "normalTextAA": true
+    },
+    {
+      "label": "light: task 3 description",
+      "foreground": "#535d66",
+      "background": "#e1efea",
+      "contrast": 5.67,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: ink / bg",
+      "foreground": "#edf0f3",
+      "background": "#17191d",
+      "contrast": 15.39,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: muted / bg",
+      "foreground": "#a9b1bb",
+      "background": "#17191d",
+      "contrast": 8.12,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: ink / paper",
+      "foreground": "#edf0f3",
+      "background": "#20242a",
+      "contrast": 13.63,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: muted / paper",
+      "foreground": "#a9b1bb",
+      "background": "#20242a",
+      "contrast": 7.2,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: accent / paper",
+      "foreground": "#ee8aa7",
+      "background": "#20242a",
+      "contrast": 6.55,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: button-ink / accent",
+      "foreground": "#25151b",
+      "background": "#ee8aa7",
+      "contrast": 7.35,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: button-ink / accent-hover",
+      "foreground": "#25151b",
+      "background": "#f4b2c5",
+      "contrast": 10.0,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 0 title",
+      "foreground": "#f1d8e2",
+      "background": "#392b33",
+      "contrast": 9.99,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 0 description",
+      "foreground": "#bcc6c5",
+      "background": "#392b33",
+      "contrast": 7.67,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 1 title",
+      "foreground": "#e1e6cf",
+      "background": "#30352a",
+      "contrast": 9.84,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 1 description",
+      "foreground": "#bcc6c5",
+      "background": "#30352a",
+      "contrast": 7.21,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 2 title",
+      "foreground": "#d8e3f8",
+      "background": "#2b3242",
+      "contrast": 9.93,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 2 description",
+      "foreground": "#bcc6c5",
+      "background": "#2b3242",
+      "contrast": 7.34,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 3 title",
+      "foreground": "#d4e9df",
+      "background": "#263a33",
+      "contrast": 9.52,
+      "normalTextAA": true
+    },
+    {
+      "label": "dark: task 3 description",
+      "foreground": "#bcc6c5",
+      "background": "#263a33",
+      "contrast": 6.93,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: rose label",
+      "foreground": "#604251",
+      "background": "#f3ecef",
+      "contrast": 7.54,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: rose paper",
+      "foreground": "#604251",
+      "background": "#fffefc",
+      "contrast": 8.7,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: green label",
+      "foreground": "#3a594a",
+      "background": "#e9f0e9",
+      "contrast": 6.69,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: green paper",
+      "foreground": "#3a594a",
+      "background": "#fffefc",
+      "contrast": 7.69,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: blue label",
+      "foreground": "#3e566a",
+      "background": "#eaf0f4",
+      "contrast": 6.66,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: blue paper",
+      "foreground": "#3e566a",
+      "background": "#fffefc",
+      "contrast": 7.59,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: sand label",
+      "foreground": "#6a5c3b",
+      "background": "#f4f0e4",
+      "contrast": 5.75,
+      "normalTextAA": true
+    },
+    {
+      "label": "output: sand paper",
+      "foreground": "#6a5c3b",
+      "background": "#fffefc",
+      "contrast": 6.5,
+      "normalTextAA": true
+    },
+    {
+      "label": "exhibit: top caption",
+      "foreground": "#d6e4dc",
+      "background": "#263b3a",
+      "contrast": 9.04,
+      "normalTextAA": true
+    }
+  ],
+  "passed": 39,
+  "total": 39
+}

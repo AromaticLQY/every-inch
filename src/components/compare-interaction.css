@@ -1,0 +1,119 @@
+.candidate-fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.candidate-fieldset legend {
+  padding: 0 0 15px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.candidate-option:has(input:disabled) {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.candidate-option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.compare-selection-disclosure,
+.compare-detail-disclosure {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  margin: 22px 0;
+  min-width: 0;
+}
+.compare-selection-disclosure > summary,
+.compare-detail-disclosure > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  list-style: none;
+  min-height: 60px;
+}
+.compare-selection-disclosure > summary::-webkit-details-marker,
+.compare-detail-disclosure > summary::-webkit-details-marker { display: none; }
+.compare-selection-disclosure > summary strong,
+.compare-detail-disclosure > summary strong { font-size: 16px; display: block; }
+.compare-selection-disclosure > summary small,
+.compare-detail-disclosure > summary small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.compare-selection-edit {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 14px;
+}
+.compare-selection-edit::after,
+.compare-detail-disclosure > summary > span:last-child::after {
+  content: "+";
+  margin-left: 10px;
+  font-size: 18px;
+}
+.compare-selection-disclosure[open] .compare-selection-edit::after,
+.compare-detail-disclosure[open] > summary > span:last-child::after { content: "−"; }
+.compare-selection-disclosure .candidate-picker { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+.compare-overview { margin: 28px 0; }
+.compare-overview .section-head { margin-bottom: 16px; }
+.compare-overview .section-head h2 { font-size: 21px; }
+.compare-overview .section-head p { font-size: 13px; color: var(--muted); }
+.compare-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+.compare-summary-card {
+  min-width: 0;
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.compare-summary-card header { min-height: 110px; }
+.compare-summary-card h3 { font-size: 20px; margin: 14px 0 7px; overflow-wrap: anywhere; }
+.compare-summary-card header > p { font-size: 13px; color: var(--muted); margin: 0; }
+.compare-summary-card dl { margin: 16px 0; }
+.compare-summary-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.compare-summary-card dt { color: var(--muted); }
+.compare-summary-card dd { text-align: right; margin: 0; font-weight: 600; }
+.compare-summary-card > a { font-size: 13px; min-height: 44px; }
+.compare-detail-disclosure > summary > span:last-child { flex-shrink: 0; font-size: 13px; }
+.compare-detail-disclosure .compare-collapse { display: none; }
+.compare-detail-disclosure[open] .compare-collapse { display: inline; }
+.compare-detail-disclosure[open] .compare-expand { display: none; }
+.compare-scroll-hint { padding: 0 24px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.compare-detail-disclosure .research-table-wrap { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+.compare-detail-disclosure .compare-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 1px 0 var(--border);
+}
+.compare-detail-disclosure .compare-table thead th:first-child { background: var(--soft); }
+.compare-detail-disclosure .compare-table summary { min-height: 44px; }
+@media (max-width: 640px) {
+  .compare-selection-disclosure > summary,
+  .compare-detail-disclosure > summary { padding: 17px 16px; gap: 12px; }
+  .compare-summary-card { padding: 19px; }
+  .compare-summary-card header { min-height: 0; }
+  .compare-detail-disclosure .compare-table th:first-child { width: 114px; padding: 14px 12px; }
+  .compare-scroll-hint { padding: 0 16px; }
+}
