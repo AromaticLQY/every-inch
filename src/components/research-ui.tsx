@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+
 import type {
-  Catalog,
   EvaluationReport,
   EvaluationRun,
-  EvaluationSuite,
   Source,
   Verification,
 } from "@/lib/domain";
@@ -56,28 +54,6 @@ export function ResearchBreadcrumbs({
     </nav>
   );
 }
-export function ResearchEmpty({
-  title,
-  children,
-  reset,
-}: {
-  title: string;
-  children: React.ReactNode;
-  reset?: string;
-}) {
-  return (
-    <div className="empty-state">
-      <h2>{title}</h2>
-      <p>{children}</p>
-      {reset && (
-        <Link href={reset} className="button secondary">
-          清除筛选
-          <ArrowRight size={15} />
-        </Link>
-      )}
-    </div>
-  );
-}
 export function SourceReferences({
   ids,
   sources,
@@ -99,7 +75,6 @@ export function SourceReferences({
               className="research-source-ref"
             >
               T{source.tier} · {source.name}
-              <ArrowUpRight size={12} />
             </a>
           ) : (
             <span key={id} className="badge neutral">
@@ -111,70 +86,6 @@ export function SourceReferences({
         <span className="badge neutral">未验证</span>
       )}
     </span>
-  );
-}
-export function SourceRegister({
-  ids,
-  catalog,
-}: {
-  ids: string[];
-  catalog: Catalog;
-}) {
-  return (
-    <div className="source-register">
-      {[...new Set(ids)].map((id) => {
-        const source = catalog.sources.find((item) => item.id === id);
-        return source ? (
-          <article id={`source-${source.id}`} key={id}>
-            <div>
-              <span className="badge neutral">T{source.tier}</span>
-              <strong>{source.name}</strong>
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`打开出处：${source.name}`}
-              >
-                <ExternalLink size={16} />
-              </a>
-            </div>
-            <p>{source.trustBasis}</p>
-            {source.tier === 4 && (
-              <p className="notice warning">厂商自述，未独立验证。</p>
-            )}
-            <small>
-              {source.licenseNote} ·{" "}
-              {source.checkedAt
-                ? `核对 ${dateLabel(source.checkedAt)}`
-                : "访问与许可待核对"}
-            </small>
-          </article>
-        ) : null;
-      })}
-    </div>
-  );
-}
-export function ProtocolMeta({
-  suite,
-  report,
-}: {
-  suite: EvaluationSuite;
-  report: EvaluationReport;
-}) {
-  const publicRuns = report.runs;
-  const cases = new Set(publicRuns.map((run) => run.caseId)).size;
-  const last = [...publicRuns]
-    .filter((run) => run.endedAt)
-    .sort((a, b) =>
-      (b.endedAt ?? "").localeCompare(a.endedAt ?? ""),
-    )[0]?.endedAt;
-  return (
-    <div className="protocol-meta">
-      <span>协议 v{suite.version}</span>
-      <span>{suite.candidates.length} 个候选方案</span>
-      <span>{cases} 个已公开案例</span>
-      <span>{dateLabel(last, "暂无公开实测日期")}</span>
-    </div>
   );
 }
 /** Only safe summary counts/reasons are used; draft outputs remain private. */
@@ -189,42 +100,42 @@ export function evaluationStage(report: EvaluationReport) {
   );
   if (report.comparable)
     return {
-      label: "已有同协议证据",
-      title: `${valid} 条已确认运行记录`,
+      label: "已有成绩",
+      title: `${valid} 次已核对`,
       description:
-        "结论只适用于本任务及已覆盖条件，请结合硬门槛和原始证据判断。",
+        "只说明它在这套题、这些条件下的表现。换件事就得重新考。",
     };
   if (report.candidates.some((item) => item.reason === "evidence_unavailable"))
     return {
-      label: "证据待重新核对",
-      title: "部分证据当前不可用",
-      description: "有关证据已失效或不再满足公开条件，相关评分暂停展示。",
+      label: "证据失效",
+      title: "有几份证据打不开了",
+      description: "证据核对好之前，分数先不给看。",
     };
   if (report.candidates.some((item) => item.reason === "awaiting_review"))
     return {
-      label: "待人工复核",
-      title: `${total} 次运行已记录`,
+      label: "等人核对",
+      title: `考了 ${total} 次，等人核对`,
       description:
-        "已记录的运行等待人工核对；输出、评分和证据获准公开前，不形成推荐。",
+        "核对完才公开答卷和分数。",
     };
   if (report.candidates.some((item) => item.gateStatus === "fail"))
     return {
-      label: "有硬门槛未通过",
-      title: valid ? `${valid} 条已确认运行记录` : "先核对失败记录",
+      label: "碰了底线",
+      title: valid ? `${valid} 次已核对` : "先看它错在哪",
       description:
-        "关键门槛失败不能被平均分掩盖，请逐案例查看原因，不作直接使用推荐。",
+        "碰了底线就不算合格，平均分再高也没用。逐题看它错在哪。",
     };
   if (total > 0)
     return {
-      label: "证据待补齐",
-      title: valid ? `${valid} 条已确认运行记录` : `${total} 次运行已记录`,
+      label: "还没考完",
+      title: valid ? `${valid} 次已核对` : `考了 ${total} 次`,
       description:
-        "已有部分记录，但覆盖或评分依据仍不足；暂无可比总分，候选方案不分先后。",
+        "题没做全，先不给总分，也不分先后。",
     };
   return {
-    label: "待真实试用",
-    title: "先公开协议，再形成结论",
-    description: "还没有已记录的运行。暂无可比总分，未测不等于零分。",
+    label: "还没考",
+    title: "题出好了，还没有工具交卷",
+    description: "还没考，所以没有分数。没考不等于零分。",
   };
 }
 export function RunOrigin({ run }: { run: EvaluationRun }) {

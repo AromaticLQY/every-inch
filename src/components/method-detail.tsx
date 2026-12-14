@@ -1,29 +1,54 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ChevronRight, FlaskConical, Info } from "lucide-react";
 import type { Catalog, Method } from "@/lib/domain";
-import { CopyButton, FavoriteButton } from "./actions";
-import { OutcomePreview } from "./method-cards";
-import { Badge, CheckList, SourceBadges, VerificationBadge } from "./ui";
+import { countPlaceholders } from "@/lib/redpen";
 import { methodDetailPath, safeMethodReturn } from "@/lib/method-paths";
+import { PRACTICE_BY_METHOD } from "../../content/practice";
+import { FavoriteButton } from "./actions";
+import { MethodRows } from "./cards";
+import { Workbench, type Exam } from "./workbench";
 
-export function MethodDetail({method,catalog,currentVersion,returnTo}:{method:Method;catalog:Catalog;currentVersion?:number;returnTo?:string}) {
- const task=catalog.tasks.find(t=>t.id===method.taskId);const scenario=catalog.scenarios.find(s=>s.id===task?.scenarioId);const suite=catalog.suites.find(s=>s.taskId===method.taskId);const products=method.productIds.map(id=>catalog.products.find(p=>p.id===id)).filter((p):p is Catalog["products"][number]=>Boolean(p));const sourceIds=[...new Set([...method.sourceIds,...method.steps.flatMap(s=>s.sourceIds),...method.claims.flatMap(c=>c.sourceIds)])];const sources=sourceIds.map(id=>catalog.sources.find(s=>s.id===id)).filter((s):s is Catalog["sources"][number]=>Boolean(s));
- const privacy=method.privacy==="local"?"可在本地处理":method.privacy==="public-only"?"只使用公开或脱敏材料":"使用前确认产品隐私条件";
- const start=`/me/trials?method=${encodeURIComponent(method.slug)}&version=${method.version}`;
- const backTo=safeMethodReturn(returnTo);
- return <div className="container method-detail-container"><nav className="breadcrumbs" aria-label="当前位置"><Link href={backTo}>{backTo==="/methods"?"找方法":"返回筛选结果"}</Link><ChevronRight size={12}/>{scenario&&<><Link href={`/scenarios/${scenario.slug}`}>{scenario.title}</Link><ChevronRight size={12}/></>}<span>方法详情</span></nav>
- <header className="method-intro"><div><span className="eyebrow">{task?.title||"任务方法"}</span><h1>{method.title}</h1><p>{method.summary}</p><div className="metadata"><span>{task?.difficulty==="intermediate"?"需要一些经验":"适合入门"}</span><span>首次尝试预计 {task?.minutes??20} 分钟</span><span>方法 v{method.version}</span><VerificationBadge value={method.verification} testedAt={method.testedAt}/></div><div className="method-actions"><a className="button" href="#steps">从第一步开始 <ArrowRight size={16}/></a><FavoriteButton id={method.id} version={method.version} label={method.title}/></div></div></header>
- {currentVersion!==undefined&&currentVersion!==method.version&&<div className="notice warning"><Info size={17}/><p>正在查看已保留的方法 v{method.version}。当前公开版本为 v{currentVersion}；本页步骤、收藏和新建试用继续使用 v{method.version}。 <Link className="text-link" href={methodDetailPath(method.slug,backTo)}>查看当前版本</Link></p></div>}
- <section className="evidence-summary" aria-labelledby="method-evidence-title"><div><h2 id="method-evidence-title">这份方法，证据到哪一步？ <VerificationBadge value={method.verification} testedAt={method.testedAt}/></h2><p>{method.testedAt?`最后记录的实测日期为 ${method.testedAt.slice(0,10)}。请核对具体产品、套餐和测试条件。`:"尚无完整的产品实测结论。下方是原创演示样例和可复查步骤，不代表这些产品已经在同一任务下通过对照评测。"}</p></div>{suite?<Link className="text-link" href={`/evaluations/${suite.slug}`}>查看任务评测 <ArrowRight size={16}/></Link>:<Link className="text-link" href="/evaluations">查看场景评测 <ArrowRight size={16}/></Link>}</section>
- <section className="method-overview" aria-label="成果样例与适用条件"><div><OutcomePreview method={method} large/><details className="sample-input"><summary><ChevronDown size={14}/>展开这份样例的完整输入与输出</summary><div className="grid-2"><div><h3>样例输入</h3><pre>{method.sample.input}</pre></div><div><h3>样例输出</h3><pre>{method.sample.output}</pre></div></div></details></div><div className="method-fit"><div><h2>适合谁</h2><p>{method.fit}</p></div><div><h2>这次不适合</h2><p>{method.notFit}</p></div><div><h2>开始前准备好</h2><ul>{method.prerequisites.map((item,i)=><li key={i}>{item}</li>)}</ul></div><div><Badge>{privacy}</Badge><p className="muted">先用一份小样；不要直接上传私密材料。</p></div></div></section>
- <div className="method-detail-body"><div className="method-detail-main">
- <section className="panel" id="steps"><div className="section-head"><h2>照着这几步做</h2><Badge>{method.steps.length} 个步骤</Badge></div><div className="method-steps">{method.steps.map((step,index)=>{const product=catalog.products.find(p=>p.id===step.productId);return <details className="method-step" key={step.id} open={index<3}><summary><span>{index+1}</span><strong>{step.title}</strong><ChevronDown size={16}/></summary><div className="method-step-body"><div className="metadata"><span>{step.actor}</span>{product&&<Link className="text-link" href={`/tools/${product.slug}`}>{product.name}<ArrowUpRight size={12}/></Link>}<VerificationBadge value={step.verification}/></div><p>{step.action}</p><div className="step-io"><div><span>带入</span><p>{step.input}</p></div><div><span>得到</span><p>{step.output}</p></div></div><p className="step-check"><CheckCircle2 size={15}/><span>{step.check}</span></p><p className="step-recovery"><strong>卡住时：</strong>{step.recovery}</p><SourceBadges ids={step.sourceIds} sources={catalog.sources}/>{step.verification==="unverified"&&<span className="muted" style={{fontSize:12,marginLeft:8}}>具体操作尚未实测</span>}</div></details>;})}</div><div className="method-step-next"><div><strong>做过一遍，留下这次的结果</strong><p>记录条件和卡点，继续保留方法 v{method.version}。</p></div><Link className="button secondary" href={start}>记录我的试用 <ArrowRight size={15}/></Link></div></section>
- <section className="panel"><h2>为什么这样组合</h2><p className="intro-copy">{method.why}</p><div className="related-tools">{products.map(product=><Link className="related-tool" href={`/tools/${product.slug}`} key={product.id}><strong>{product.name}<ArrowUpRight size={14}/></strong><p>{product.summary}</p></Link>)}</div></section>
- <section className="panel" id="copyable-assets"><div className="prompt-toolbar"><h2>可直接使用的提示词</h2><CopyButton text={method.prompt}/></div><pre className="prompt-block">{method.prompt}</pre><p className="editorial-note"><Info size={14}/>先替换其中的材料和要求；提示词不是产品效果保证。</p></section>
- <section className="panel"><h2>交付前，自己检查一遍</h2><CheckList items={method.checks}/></section>
- <section className="panel"><h2>最容易卡住的地方</h2><div className="stuck-list">{method.stuck.map((item,i)=><div key={i}><strong>{item.problem}</strong><p>{item.solution}</p></div>)}</div></section>
- {method.alternatives.length>0&&<section className="panel"><h2>缺少某个工具时</h2><div className="alternative-list">{method.alternatives.map((alternative,i)=>{const product=catalog.products.find(p=>p.id===alternative.productId);return <div key={i}>{product?<Link href={`/tools/${product.slug}`}>{product.name} <ArrowUpRight size={13}/></Link>:<strong>替代路径</strong>}<p>{alternative.difference}</p></div>;})}</div></section>}
- <section className="panel" id="sources"><h2>出处与尚未验证的部分</h2><p className="intro-copy">官方资料用于确认能力声明；本站是否实际试过、在哪些条件下试过，单独记录。T4 为厂商自述，不能当作独立验证。</p><div className="stack">{method.claims.map((claim,i)=><div key={i}><p>{claim.text}</p><div className="metadata" style={{marginTop:7}}><SourceBadges ids={claim.sourceIds} sources={catalog.sources}/><VerificationBadge value={claim.verification}/></div>{claim.note&&<p className="muted" style={{fontSize:13,marginTop:7}}>{claim.note}</p>}</div>)}</div><hr className="divider"/><div className="method-source-list">{sources.map(source=><article className="source-entry" id={`source-${source.id}`} key={source.id}><div className="source-entry-title"><Badge>T{source.tier}</Badge><strong>{source.name}</strong></div><a href={source.url} target="_blank" rel="noopener noreferrer">{source.url} ↗</a><p>{source.trustBasis} · {source.licenseNote}</p><p>{source.checkedAt?`资料核验：${source.checkedAt.slice(0,10)}`:"资料链接待再次核验"}{source.tier===4?" · 厂商自述，未独立验证":""}</p></article>)}</div></section>
- </div><aside className="method-sidebar"><div className="panel"><h2>这次尝试</h2><dl><div><dt>你带来的材料</dt><dd>{method.input}</dd></div><div><dt>准备交付什么</dt><dd>{method.output}</dd></div><div><dt>预算条件</dt><dd>{method.budget==="free"?"可尝试免费方案，额度需核对":method.budget==="paid"?"可能需要付费权限":"按产品当前套餐确认"}</dd></div><div><dt>验证状态</dt><dd>{method.testedAt?`实测记录 ${method.testedAt.slice(0,10)}`:"完整实测待完成"}</dd></div></dl><Link className="button" href={start}>开始我的试用 <ArrowRight size={15}/></Link></div>{suite&&<div className="notice" style={{marginTop:16}}><FlaskConical size={17}/><p>同任务比较只在同一版协议下进行，未知结果不算零分。<br/><Link className="text-link" href={`/evaluations/${suite.slug}`}>看评测协议 <ArrowRight size={13}/></Link></p></div>}</aside></div>
- </div>;
+const CHAT_TOOLS = ["chatgpt", "claude", "kimi", "gemini", "notebooklm"];
+
+export function MethodDetail({ method, catalog, currentVersion, returnTo, exam }: { method: Method; catalog: Catalog; currentVersion?: number; returnTo?: string; exam?: Exam | null }) {
+  const task = catalog.tasks.find(item => item.id === method.taskId), scenario = catalog.scenarios.find(item => item.id === task?.scenarioId), suite = catalog.suites.find(item => item.taskId === method.taskId);
+  const saved = PRACTICE_BY_METHOD.get(method.id), practice = saved && countPlaceholders(method.prompt) === saved.fields.length ? saved : null;
+  const products = method.productIds.flatMap(id => catalog.products.find(item => item.id === id) ?? []);
+  const chat = products.filter(item => CHAT_TOOLS.includes(item.id)).slice(0, 2);
+  const tools = (chat.length ? chat : catalog.products.filter(item => item.id === "chatgpt")).map(item => ({ name: item.name, url: item.url }));
+  const sources = [...new Set([...method.sourceIds, ...method.steps.flatMap(item => item.sourceIds), ...method.claims.flatMap(item => item.sourceIds)])].flatMap(id => catalog.sources.find(item => item.id === id) ?? []);
+  const backTo = safeMethodReturn(returnTo);
+  const near = (item: Method) => catalog.tasks.find(entry => entry.id === item.taskId)?.scenarioId === scenario?.id ? 0 : 1;
+  const next = catalog.methods.filter(item => item.id !== method.id).sort((a, b) => near(a) - near(b)).slice(0, 3);
+  return <div className="container method-page">
+    <header className="method-top"><div>
+      <nav className="crumbs" aria-label="当前位置"><Link href={backTo}>{backTo === "/methods" ? "照着做" : "返回筛选结果"}</Link>{scenario && <Link href={`/scenarios/${scenario.slug}`}>{scenario.title}</Link>}</nav>
+      <h1>{method.title}</h1><p className="page-lead">{method.summary}</p>
+      <p className="method-facts">大约 {task?.minutes ?? 20} 分钟，{method.budget === "paid" ? "可能要付费" : "免费版能试"}，{method.testedAt ? `${method.testedAt.slice(0, 10)} 实测过` : "还没拿产品实测过"}。</p>
+      <div className="method-actions"><a className="button" href="#steps">开始做</a><FavoriteButton id={method.id} version={method.version} label={method.title} /></div>
+    </div><figure className="sheet"><SamplePaper text={method.sample.output} /><figcaption>做完大概长这样。{method.sample.label}</figcaption></figure></header>
+    {currentVersion !== undefined && currentVersion !== method.version && <p className="notice warning">你在看旧版 v{method.version}，现在是 v{currentVersion}。<Link className="text-link" href={methodDetailPath(method.slug, backTo)}>看新版</Link></p>}
+    <section id="steps" className="bench-section" aria-labelledby="steps-title"><header><h2 id="steps-title">{exam ? "拿这道题考考它" : "跟着做一遍"}</h2>{practice && <p>最容易翻车的地方：{practice.trap}</p>}</header><Workbench key={`${method.id}:${method.version}:${exam?.id ?? ""}`} method={method} practice={practice} tools={tools} exam={exam} /></section>
+
+    {method.steps.length !== 4 && <section className="part"><header><h2>每一步怎么做</h2></header><ol className="plain-steps">{method.steps.map(step => <li key={step.id}><h3>{step.title}</h3><p>{step.action}</p><p>做对了吗：{step.check}</p><p>卡住了：{step.recovery}</p></li>)}</ol></section>}
+
+    <section className="part" aria-labelledby="fit-title"><header><h2 id="fit-title">动手之前</h2></header><dl className="facts"><div><dt>适合</dt><dd>{method.fit}</dd></div><div><dt>别用在</dt><dd>{method.notFit}</dd></div><div><dt>先备好</dt><dd>{method.prerequisites.join("；")}</dd></div></dl></section>
+
+    <section className="part" aria-labelledby="good-title"><header><h2 id="good-title">怎样算做好了</h2></header><div className="good"><p>{method.why}</p><ul>{method.checks.map(item => <li key={item}>{item}</li>)}</ul></div></section>
+
+    <section className="part" aria-labelledby="stuck-title"><header><h2 id="stuck-title">别人卡在这</h2></header><dl className="facts is-long">{method.stuck.map(item => <div key={item.problem}><dt>{item.problem}</dt><dd>{item.solution}</dd></div>)}</dl></section>
+
+    {method.alternatives.length > 0 && <section className="part" aria-labelledby="swap-title"><header><h2 id="swap-title">换个工具也行</h2></header><ul className="rows">{method.alternatives.map(item => { const product = catalog.products.find(entry => entry.id === item.productId); return product ? <li key={item.productId}><Link href={`/tools/${product.slug}`}><h3>{product.name}</h3><p>{item.difference}</p></Link></li> : null; })}</ul></section>}
+
+    <section className="part" aria-labelledby="next-title"><header><h2 id="next-title">接着做</h2>{suite && <Link className="go" href={`/evaluations/${suite.slug}`}>拿这件事考考 AI</Link>}</header><MethodRows methods={next} catalog={catalog} /></section>
+
+    <details className="method-more"><summary>出处和没验证的部分</summary><div>{method.claims.map(item => <p key={item.text}>{item.text}{item.note ? ` ${item.note}` : ""}</p>)}<ul>{sources.map(source => <li key={source.id} id={`source-${source.id}`}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a><span>{source.checkedAt ? `${source.checkedAt.slice(0, 10)} 看过` : "还没核对"}</span></li>)}</ul><p><Link className="text-link" href={`/me/trials?method=${encodeURIComponent(method.slug)}&version=${method.version}`}>不用跟做台，直接手写一条记录</Link></p></div></details>
+  </div>;
+}
+
+/** 样例只做最基本的排版：表格、代码块、段落。 */
+export function SamplePaper({ text }: { text: string }) {
+  const groups: { table: boolean; lines: string[] }[] = [];
+  for (const line of text.split("\n")) { if (/^\s*```/.test(line)) continue; const table = (line.match(/\|/g) ?? []).length >= 2, last = groups.at(-1); if (last && last.table === table && table) last.lines.push(line); else groups.push({ table, lines: [line] }); }
+  const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split("|").map(cell => cell.trim());
+  return <div className="redpen-text">{groups.map((group, index) => { if (!group.table) return <p key={index}>{group.lines[0]}</p>; const rows = group.lines.filter(line => !/^[\s|:-]+$/.test(line)).map(cells); return <div className="redpen-table" key={index}><table><thead><tr>{rows[0].map((cell, i) => <th scope="col" key={i}>{cell}</th>)}</tr></thead><tbody>{rows.slice(1).map((row, r) => <tr key={r}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>; })}</div>;
 }

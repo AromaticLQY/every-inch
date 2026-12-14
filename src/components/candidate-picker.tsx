@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+
 import { useId, useRef, useState, type FormEvent } from "react";
 import type { Candidate } from "@/lib/domain";
 import { compareSelectionCountIssue } from "@/lib/compare-selection";
@@ -39,7 +39,7 @@ export function InteractiveCandidatePicker({
       <input type="hidden" name="selection" value="1" />
       {environment === "fixture" && <input type="hidden" name="environment" value="fixture" />}
       <fieldset className="candidate-fieldset" aria-describedby={`${hintId}${attempted && issue ? ` ${errorId}` : ""}`}>
-        <legend>选择 2–4 个方案</legend>
+        <legend>挑 2 到 4 个</legend>
         <div className="candidate-grid">
           {candidates.map(candidate => {
             const checked = chosen.includes(candidate.id);
@@ -66,9 +66,9 @@ export function InteractiveCandidatePicker({
         </div>
       </fieldset>
       <div className="candidate-picker-actions">
-        <button type="submit" className="button">并排比较 <ArrowRight size={15} aria-hidden="true" /></button>
+        <button type="submit" className="button">开始比</button>
         <p id={hintId} role="status" aria-live="polite" aria-atomic="true">
-          已选 {chosen.length} 个{chosen.length >= 4 ? "，取消一个后可更换方案。" : " · 只比较本任务、这一版协议。"}
+          已选 {chosen.length} 个{chosen.length >= 4 ? "，先取消一个再换。" : "，考的是同一套题。"}
         </p>
       </div>
       {attempted && issue && <p ref={error} id={errorId} tabIndex={-1} className="notice error" role="alert">{issue} 已选方案仍保留。</p>}

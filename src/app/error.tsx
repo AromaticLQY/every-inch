@@ -6,12 +6,12 @@ import { useTransition } from "react";
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const [pending, startTransition] = useTransition();
   return <div className="container empty-state"><section className="panel">
-    <h1>这次没能读取完整内容</h1>
-    <p>重新读取当前页面，或回到任务入口继续浏览。</p>
+    <h1>这一页没打开</h1>
+    <p>可能是网络，也可能是我们的问题。再试一次。</p>
     <div className="account-actions">
-      <button className="button" disabled={pending} onClick={() => startTransition(retry)}>{pending ? "正在重新读取…" : "重新读取"}</button>
-      <Link className="button secondary" href="/methods">回到找方法</Link>
+      <button className="button" disabled={pending} onClick={() => startTransition(retry)}>{pending ? "正在试…" : "再试一次"}</button>
+      <Link className="button secondary" href="/methods">看所有方法</Link>
     </div>
-    <p role="status" aria-live="polite">{pending ? "正在重试，请稍候。" : ""}</p>
+    <p role="status" aria-live="polite">{pending ? "正在重试。" : ""}</p>
   </section></div>;
 }

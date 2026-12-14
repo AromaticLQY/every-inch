@@ -7,28 +7,28 @@ export const CATALOG: Catalog = {
       "id": "marketing",
       "slug": "marketing",
       "title": "营销内容",
-      "summary": "把事实、资料和受众要求变成可核对的内容。",
+      "summary": "写给别人看的东西，先保证没写错",
       "accent": "berry"
     },
     {
       "id": "ecommerce",
       "slug": "ecommerce",
       "title": "电商运营",
-      "summary": "先保住商品事实，再制作上架资料和图文方案。",
+      "summary": "规格写对，比写得漂亮要紧",
       "accent": "sand"
     },
     {
       "id": "education",
       "slug": "education",
-      "title": "教育学习",
-      "summary": "围绕给定材料做讲解、练习和可跟做教程。",
+      "title": "学习与培训",
+      "summary": "让别人看得懂、做得出来",
       "accent": "sage"
     },
     {
       "id": "admin",
       "slug": "admin",
-      "title": "行政与项目协作",
-      "summary": "从会议、表格和记录中留下清楚的下一步。",
+      "title": "办公协作",
+      "summary": "会议、表格、汇报，收尾要干净",
       "accent": "blue"
     }
   ],
@@ -37,10 +37,10 @@ export const CATALOG: Catalog = {
       "id": "channel-copy",
       "slug": "channel-copy",
       "scenarioId": "marketing",
-      "title": "一份事实，写三种渠道文案",
-      "summary": "用一份小样完成“三份中文文案 + 发布检查表”，再判断是否适合自己的条件。",
-      "input": "产品事实表、受众与禁用表述",
-      "output": "三份中文文案 + 发布检查表",
+      "title": "写三种渠道的文案",
+      "summary": "同一份产品资料，发朋友圈、小红书和邮件",
+      "input": "产品事实表、禁用词、字数",
+      "output": "三份文案和缺漏清单",
       "audience": "内容运营与小团队",
       "difficulty": "beginner",
       "minutes": 20,
@@ -55,10 +55,10 @@ export const CATALOG: Catalog = {
       "id": "cited-brief",
       "slug": "cited-brief",
       "scenarioId": "marketing",
-      "title": "把公开资料做成带出处的简报",
-      "summary": "用一份小样完成“一页简报 + 断言出处表”，再判断是否适合自己的条件。",
-      "input": "获准使用的公开资料包与问题",
-      "output": "一页简报 + 断言出处表",
+      "title": "写带出处的简报",
+      "summary": "老板问“这数哪来的”，你能点给他看",
+      "input": "公开资料的摘录和链接",
+      "output": "一页简报和说法出处表",
       "audience": "产品、运营与研究助理",
       "difficulty": "beginner",
       "minutes": 25,
@@ -72,10 +72,10 @@ export const CATALOG: Catalog = {
       "id": "interview-proposal",
       "slug": "interview-proposal",
       "scenarioId": "marketing",
-      "title": "客户访谈整理成提案",
-      "summary": "用一份小样完成“带出处的一页提案”，再判断是否适合自己的条件。",
-      "input": "去标识化访谈转写与需求问题",
-      "output": "带出处的一页提案",
+      "title": "把客户访谈写成提案",
+      "summary": "聊完当天，回一页对方看得懂的方案",
+      "input": "去掉姓名的访谈文字",
+      "output": "带原话出处的一页提案",
       "audience": "咨询、运营与接单者",
       "difficulty": "beginner",
       "minutes": 25,
@@ -90,10 +90,10 @@ export const CATALOG: Catalog = {
       "id": "product-listing",
       "slug": "product-listing",
       "scenarioId": "ecommerce",
-      "title": "整理一套商品上架资料",
-      "summary": "用一份小样完成“标题、卖点、规格表与配图方案”，再判断是否适合自己的条件。",
-      "input": "商品规格、实拍图和渠道限制",
-      "output": "标题、卖点、规格表与配图方案",
+      "title": "备齐商品上架资料",
+      "summary": "标题、卖点、规格、配图一次写完",
+      "input": "商品规格、自己拍的图",
+      "output": "标题、卖点、规格表和配图说明",
       "audience": "店铺运营与独立卖家",
       "difficulty": "beginner",
       "minutes": 25,
@@ -108,10 +108,10 @@ export const CATALOG: Catalog = {
       "id": "product-compare",
       "slug": "product-compare",
       "scenarioId": "ecommerce",
-      "title": "多件商品，统一属性口径",
-      "summary": "用一份小样完成“可导入的商品属性对照表”，再判断是否适合自己的条件。",
-      "input": "多商品资料与统一字段清单",
-      "output": "可导入的商品属性对照表",
+      "title": "把商品规格对成一张表",
+      "summary": "不同供应商、不同单位，放到一起比",
+      "input": "多家商品资料",
+      "output": "统一单位的规格对照表",
       "audience": "商品运营与采购助理",
       "difficulty": "beginner",
       "minutes": 20,
@@ -126,10 +126,10 @@ export const CATALOG: Catalog = {
       "id": "study-kit",
       "slug": "study-kit",
       "scenarioId": "education",
-      "title": "把材料做成讲解和练习",
-      "summary": "用一份小样完成“初学者讲解、练习、答案与反馈”，再判断是否适合自己的条件。",
-      "input": "获准使用的短篇学习材料",
-      "output": "初学者讲解、练习、答案与反馈",
+      "title": "把材料做成练习",
+      "summary": "讲一遍、练三题、知道错在哪",
+      "input": "一页以内的学习材料",
+      "output": "讲解、练习和带过程的答案",
       "audience": "学习者与培训讲师",
       "difficulty": "beginner",
       "minutes": 25,
@@ -144,10 +144,10 @@ export const CATALOG: Catalog = {
       "id": "study-tutorial",
       "slug": "study-tutorial",
       "scenarioId": "education",
-      "title": "把说明写成可跟做的教程",
-      "summary": "用一份小样完成“步骤、检查点与错误补救”，再判断是否适合自己的条件。",
-      "input": "固定操作说明与目标读者条件",
-      "output": "步骤、检查点与错误补救",
+      "title": "把说明写成教程",
+      "summary": "同一个问题，不用再讲第二遍",
+      "input": "老手写的操作步骤",
+      "output": "新手能照做的步骤和补救",
       "audience": "讲师与内部培训者",
       "difficulty": "beginner",
       "minutes": 20,
@@ -161,10 +161,10 @@ export const CATALOG: Catalog = {
       "id": "bookmark-kit",
       "slug": "bookmark-kit",
       "scenarioId": "education",
-      "title": "把收藏变成材料包",
-      "summary": "用一份小样完成“带原链接和用途的材料索引”，再判断是否适合自己的条件。",
-      "input": "有权使用的链接、摘录与工作问题",
-      "output": "带原链接和用途的材料索引",
+      "title": "整理收藏夹",
+      "summary": "几百条收藏，挑出这次用得上的",
+      "input": "链接和你读到的内容",
+      "output": "按用途分好的材料索引",
       "audience": "知识工作者与学习者",
       "difficulty": "beginner",
       "minutes": 20,
@@ -179,10 +179,10 @@ export const CATALOG: Catalog = {
       "id": "meeting-actions",
       "slug": "meeting-actions",
       "scenarioId": "admin",
-      "title": "会议纪要转行动清单",
-      "summary": "用一份小样完成“决策、行动项与待澄清问题表”，再判断是否适合自己的条件。",
-      "input": "去标识化会议转写与时间基准",
-      "output": "决策、行动项与待澄清问题表",
+      "title": "把会议变成待办",
+      "summary": "谁做、做什么、什么时候，散会就发",
+      "input": "去掉真名的会议记录",
+      "output": "待办表和没定的事",
       "audience": "项目协作与行政人员",
       "difficulty": "beginner",
       "minutes": 15,
@@ -197,10 +197,10 @@ export const CATALOG: Catalog = {
       "id": "csv-clean",
       "slug": "csv-clean",
       "scenarioId": "admin",
-      "title": "清洗表格，核对汇总数字",
-      "summary": "用一份小样完成“清洗后的 CSV + 核对记录”，再判断是否适合自己的条件。",
-      "input": "固定 CSV、字段类型与去重规则",
-      "output": "清洗后的 CSV + 核对记录",
+      "title": "表格去重、核对合计",
+      "summary": "删对了没有，拿行数和合计说话",
+      "input": "CSV 表格和去重规则",
+      "output": "干净的表格和对账单",
       "audience": "运营与项目助理",
       "difficulty": "beginner",
       "minutes": 20,
@@ -215,10 +215,10 @@ export const CATALOG: Catalog = {
       "id": "data-brief",
       "slug": "data-brief",
       "scenarioId": "admin",
-      "title": "把数据变成一页结论",
-      "summary": "用一份小样完成“带依据的一页结论与解释图方案”，再判断是否适合自己的条件。",
-      "input": "已核实的同口径表格与汇报问题",
-      "output": "带依据的一页结论与解释图方案",
+      "title": "用数据讲清一件事",
+      "summary": "不止报数字，说清楚“所以呢”",
+      "input": "核对过的两期数据",
+      "output": "一页结论和一张图",
       "audience": "运营、项目负责人与汇报者",
       "difficulty": "beginner",
       "minutes": 25,
@@ -235,22 +235,22 @@ export const CATALOG: Catalog = {
       "id": "chatgpt",
       "slug": "chatgpt",
       "name": "ChatGPT",
-      "summary": "用于对话与文件处理的候选应用。",
+      "summary": "通用 AI 助手。写作、读文件、做表格都能上手，不知道用哪个就先用它。",
       "url": "https://chatgpt.com/",
       "category": "AI 助手",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-openai-files",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "有免费版：日常文字聊天不限次，传文件、画图有次数限制。付费分 Go、Plus、Pro 三档，价格按所在地区显示。",
+      "pricingSourceId": "src-price-chatgpt",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
         "文件（依账户可用能力）"
@@ -263,7 +263,7 @@ export const CATALOG: Catalog = {
             "src-openai-files"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -283,22 +283,22 @@ export const CATALOG: Catalog = {
       "id": "claude",
       "slug": "claude",
       "name": "Claude",
-      "summary": "用于阅读资料、写作和文件处理的候选应用。",
+      "summary": "通用 AI 助手。适合读长资料、改文字，也能直接生成文档和表格文件。",
       "url": "https://claude.ai/",
       "category": "AI 助手",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-claude-files",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "有免费版，用量按 5 小时和每周限制。Pro 按月付 22 美元（查看时含 10% 税），按年更低。",
+      "pricingSourceId": "src-price-claude",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
         "文件（依账户可用能力）"
@@ -311,7 +311,7 @@ export const CATALOG: Catalog = {
             "src-claude-files"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -323,31 +323,32 @@ export const CATALOG: Catalog = {
         "study-kit",
         "study-tutorial",
         "meeting-actions",
-        "data-brief"
+        "data-brief",
+        "bookmark-kit"
       ]
     },
     {
       "id": "kimi",
       "slug": "kimi",
       "name": "Kimi",
-      "summary": "中文材料整理和写作的候选应用。",
+      "summary": "中文 AI 助手，适合读中文长材料。",
       "url": "https://www.kimi.com/",
       "category": "AI 助手",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "中国大陆产品",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-kimi",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "有免费版。Plus 月付 19 美元，按年付每月 15 美元，国内看到的可能是人民币价。",
+      "pricingSourceId": "src-kimi-price",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
-        "文本（待核验导出能力）"
+        "文本，别的格式还没核对"
       ],
       "modelRelation": "unknown",
       "claims": [
@@ -357,7 +358,7 @@ export const CATALOG: Catalog = {
             "src-kimi"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -376,22 +377,22 @@ export const CATALOG: Catalog = {
       "id": "gemini",
       "slug": "gemini",
       "name": "Gemini",
-      "summary": "文件分析和中文内容制作的候选应用。",
+      "summary": "Google 的 AI 助手，资料本来就在 Google 文档里时更顺手。",
       "url": "https://gemini.google.com/",
       "category": "AI 助手",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
+      "pricing": "套餐未核验：套餐页需要登录才能看。",
       "pricingSourceId": "src-gemini-files",
       "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
         "文件（依账户可用能力）"
@@ -404,7 +405,7 @@ export const CATALOG: Catalog = {
             "src-gemini-files"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -423,23 +424,23 @@ export const CATALOG: Catalog = {
     {
       "id": "notebooklm",
       "slug": "notebooklm",
-      "name": "NotebookLM / Gemini Notebook",
-      "summary": "围绕给定来源开展研究与学习的候选产品；名称以当前官方入口为准。",
+      "name": "Gemini Notebook（原 NotebookLM）",
+      "summary": "只根据你上传的资料回答，并标出来自哪一段。",
       "url": "https://notebooklm.google.com/",
       "category": "材料研究",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
+      "pricing": "套餐未核验，以官网当前显示为准。",
       "pricingSourceId": "src-notebooklm",
       "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本（待核验）"
       ],
@@ -451,7 +452,7 @@ export const CATALOG: Catalog = {
             "src-notebooklm"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -464,22 +465,22 @@ export const CATALOG: Catalog = {
       "id": "feishu",
       "slug": "feishu",
       "name": "飞书文档与表格",
-      "summary": "用于整理、复核和交接文档与表格。",
+      "summary": "文档、表格、会议在一处。适合把结果发给同事批注和确认。",
       "url": "https://www.feishu.cn/",
       "category": "协作文档",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "中国大陆产品",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-feishu",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "免费版支持 100 人以内。商业标准版每人每月 50 元，按年付。",
+      "pricingSourceId": "src-price-feishu",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "CSV",
         "XLSX（受组织权限影响）"
@@ -492,7 +493,7 @@ export const CATALOG: Catalog = {
             "src-feishu"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -506,22 +507,22 @@ export const CATALOG: Catalog = {
       "id": "notion",
       "slug": "notion",
       "name": "Notion",
-      "summary": "用于整理资料、页面与试用记录的候选工作区。",
+      "summary": "文档加数据库。适合把材料和试用记录长期放在一处。",
       "url": "https://www.notion.com/",
       "category": "协作文档",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-notion-export",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "个人有免费版，AI 只能试用。Plus、Business 按人按月付费，价格按地区显示。",
+      "pricingSourceId": "src-price-notion",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "HTML",
         "Markdown/CSV（具体内容需核验）"
@@ -534,7 +535,7 @@ export const CATALOG: Catalog = {
             "src-notion-export"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -547,22 +548,22 @@ export const CATALOG: Catalog = {
       "id": "canva",
       "slug": "canva",
       "name": "Canva",
-      "summary": "用于从模板制作图文与演示的候选设计工具。",
+      "summary": "在线设计工具，套模板做图。文案定稿后再用它排版。",
       "url": "https://www.canva.com/",
       "category": "视觉设计",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-canva",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "有免费版，含 5GB 空间和有限的 AI 额度。高级版按人按月付费，价格按地区显示。",
+      "pricingSourceId": "src-price-canva",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "图片",
         "PDF（依模板与权限）"
@@ -575,7 +576,7 @@ export const CATALOG: Catalog = {
             "src-canva"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -588,22 +589,22 @@ export const CATALOG: Catalog = {
       "id": "adobe-express",
       "slug": "adobe-express",
       "name": "Adobe Express",
-      "summary": "用于内容与图文制作的候选设计工具。",
+      "summary": "Adobe 的轻量做图工具，适合已经在用 Adobe 素材的人。",
       "url": "https://www.adobe.com/express/",
       "category": "视觉设计",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-adobe",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "有免费版，含基础编辑和 5GB 空间，不用绑卡。Premium 按月付费，每月 250 点 AI 额度，价格按地区显示。",
+      "pricingSourceId": "src-price-adobe-express",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "图片（待核验）"
       ],
@@ -615,7 +616,7 @@ export const CATALOG: Catalog = {
             "src-adobe"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -627,22 +628,22 @@ export const CATALOG: Catalog = {
       "id": "karakeep",
       "slug": "karakeep",
       "name": "Karakeep",
-      "summary": "收藏、整理链接与笔记的开源候选工具。",
+      "summary": "开源的收藏工具，网页、笔记、图片都能存，支持全文搜索。",
       "url": "https://karakeep.com/",
       "category": "资料收藏",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-karakeep",
-      "pricingCheckedAt": null,
-      "privacy": "自托管可控制存储位置；启用外部模型时仍须核对发送内容与服务条款。",
-      "setup": "托管或自托管；安装、模型设置和维护要求待验证。",
+      "pricing": "自己部署免费。官方云版免费存 50 条，Pro 每月 4 美元，可存 5 万条。",
+      "pricingSourceId": "src-price-karakeep",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "链接",
         "文本（导出待核验）"
@@ -655,7 +656,7 @@ export const CATALOG: Catalog = {
             "src-karakeep"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -666,22 +667,22 @@ export const CATALOG: Catalog = {
       "id": "napkin",
       "slug": "napkin",
       "name": "Napkin",
-      "summary": "把文字转为解释型视觉草稿的候选工具。",
+      "summary": "把一段文字变成示意图，适合给结论配图。",
       "url": "https://www.napkin.ai/",
       "category": "视觉解释",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "大陆能不能直接注册和付款，本站没有试过",
       "access": [
         "browser"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
-      "pricingSourceId": "src-napkin",
-      "pricingCheckedAt": null,
-      "privacy": "仅使用公开或去标识化材料；账户条款、数据保留与地区可用性须在试用前确认。",
-      "setup": "需要自己的账号；当前套餐和地区未实测。",
+      "pricing": "免费版每周 500 点额度，可导出 PNG 和 PDF，图上带水印。导出 PPT、SVG 要 Plus，每人每月 9 美元（年付价）。",
+      "pricingSourceId": "src-price-napkin",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "PNG",
         "SVG",
@@ -696,7 +697,7 @@ export const CATALOG: Catalog = {
             "src-napkin"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -707,22 +708,22 @@ export const CATALOG: Catalog = {
       "id": "libreoffice",
       "slug": "libreoffice",
       "name": "LibreOffice Calc",
-      "summary": "本地导入、核对和导出 CSV 的表格工具。",
+      "summary": "免费的本地表格软件，文件不用上传到任何地方。",
       "url": "https://www.libreoffice.org/",
       "category": "本地表格",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "下载后离线使用",
       "access": [
         "local"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
+      "pricing": "套餐未核验。官网提供免费下载。",
       "pricingSourceId": "src-libreoffice",
       "pricingCheckedAt": null,
-      "privacy": "本地文件处理；不要启用不需要的外部链接或宏。",
-      "setup": "需安装本地软件；当前机器与版本待记录。",
+      "privacy": "文件留在自己电脑上，不上传。",
+      "setup": "下载安装即可，不用注册。",
       "exportFormats": [
         "CSV",
         "XLSX",
@@ -736,7 +737,7 @@ export const CATALOG: Catalog = {
             "src-libreoffice"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -749,22 +750,22 @@ export const CATALOG: Catalog = {
       "id": "python-csv",
       "slug": "python-csv",
       "name": "Python CSV 配方",
-      "summary": "供审查的本地 CSV 解析与核对脚本路线。",
+      "summary": "本站自带的去重脚本，在你自己电脑上跑，不经过 AI。",
       "url": "https://docs.python.org/3/library/csv.html",
       "category": "本地脚本",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "待在实际使用地区验证；云端可访问不代表中国大陆可注册或支付。",
+      "region": "下载后离线使用",
       "access": [
         "local"
       ],
-      "pricing": "当前价格与免费额度未核验；不作免费可用承诺。",
+      "pricing": "套餐未核验。脚本随本站源码提供，需要自己装 Python。",
       "pricingSourceId": "src-python-csv",
       "pricingCheckedAt": null,
-      "privacy": "可离线处理；脚本须先审查，默认不执行外部来源代码。",
-      "setup": "需 Python 与脚本审查；不是普通用户开箱体验。",
+      "privacy": "文件留在自己电脑上，不上传。",
+      "setup": "需要装 Python，会用命令行。",
       "exportFormats": [
         "CSV",
         "JSON"
@@ -777,12 +778,222 @@ export const CATALOG: Catalog = {
             "src-python-csv"
           ],
           "verification": "vendor_claim",
-          "note": "官方说明，未进行本任务独立实测。"
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
         "csv-clean",
         "product-compare"
+      ]
+    },
+    {
+      "id": "doubao",
+      "slug": "doubao",
+      "name": "豆包",
+      "summary": "写短文案、赶 PPT 常被测评推荐。电脑版能直接处理文档和表格。",
+      "url": "https://www.doubao.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品；官网在我们的网络里打不开，价格看的是报道",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "基础功能免费。标准套餐连续包月 68 元，多出来的是办公任务和专家模式的额度。",
+      "pricingSourceId": "src-doubao-price",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页、手机或电脑版使用。",
+      "exportFormats": [
+        "还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "办公任务模式能操作电脑、浏览器和内置的办公套件；付费买的是更多额度。",
+          "sourceIds": [
+            "src-doubao-price"
+          ],
+          "verification": "vendor_claim",
+          "note": "媒体转述的官方说法，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "channel-copy",
+        "product-listing",
+        "data-brief",
+        "meeting-actions",
+        "interview-proposal"
+      ]
+    },
+    {
+      "id": "deepseek",
+      "slug": "deepseek",
+      "name": "DeepSeek",
+      "summary": "讲道理、拆问题常被测评推荐。网页和手机都能用。",
+      "url": "https://chat.deepseek.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "套餐未核验：没找到网页版的价格页。开发者接口按用量收费。",
+      "pricingSourceId": "src-deepseek",
+      "pricingCheckedAt": null,
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "注册账号后在网页或手机使用。",
+      "exportFormats": [
+        "文本，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "官方更新日志说，网页版和手机版能联网搜索、读文件、读链接。",
+          "sourceIds": [
+            "src-deepseek"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "channel-copy",
+        "cited-brief",
+        "product-compare",
+        "study-tutorial",
+        "data-brief"
+      ]
+    },
+    {
+      "id": "qianwen",
+      "slug": "qianwen",
+      "name": "千问",
+      "summary": "写周报、通知和查资料常被测评推荐。",
+      "url": "https://www.qianwen.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "四月公告说，深度研究向所有人免费。其他功能的价格没核到。",
+      "pricingSourceId": "src-qianwen",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "打开网页就能问，登录后能存下对话。",
+      "exportFormats": [
+        "Word",
+        "PDF"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "深度研究的报告能导出 Word 和 PDF，关键数据标明出处。",
+          "sourceIds": [
+            "src-qianwen"
+          ],
+          "verification": "vendor_claim",
+          "note": "媒体转述的官方说法，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "cited-brief",
+        "product-compare",
+        "channel-copy",
+        "meeting-actions",
+        "interview-proposal"
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "slug": "workbuddy",
+      "name": "WorkBuddy",
+      "summary": "腾讯出的办公助手，装在电脑上，能直接改你的文件。",
+      "url": "https://www.workbuddy.cn/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "体验版限时免费，每月 500 积分。标准版月付 99 元，连续包月 70 元。",
+      "pricingSourceId": "src-workbuddy",
+      "pricingCheckedAt": "2026-12-13",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "下载电脑版，登录后选一个文件夹给它。",
+      "exportFormats": [
+        "文档、表格、PPT"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "授权后能读取和处理本地文件，交付文档、表格和 PPT。",
+          "sourceIds": [
+            "src-workbuddy"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "csv-clean",
+        "meeting-actions",
+        "interview-proposal"
+      ]
+    },
+    {
+      "id": "yuanbao",
+      "slug": "yuanbao",
+      "name": "元宝",
+      "summary": "腾讯出的聊天助手。我们没找到把它和别家放在一起的测评，先收着。",
+      "url": "https://yuanbao.tencent.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "套餐未核验：没找到它的价格页，以打开时看到的为准。",
+      "pricingSourceId": "src-yuanbao",
+      "pricingCheckedAt": null,
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "setup": "打开网页，或在下载中心装电脑版和手机版。",
+      "exportFormats": [
+        "文本，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "官网下载中心提供 Mac、Windows、iOS、Android、网页版和浏览器插件。",
+          "sourceIds": [
+            "src-yuanbao"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "channel-copy",
+        "meeting-actions",
+        "study-tutorial"
       ]
     }
   ],
@@ -793,106 +1004,105 @@ export const CATALOG: Catalog = {
       "version": 1,
       "taskId": "channel-copy",
       "title": "一份事实，写三种渠道文案",
-      "summary": "三份中文文案 + 发布检查表；每一步都保留核对位置。",
-      "fit": "内容运营与小团队；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "summary": "朋友圈、小红书、邮件各一份，附一张“还缺什么信息”的清单",
+      "fit": "手上有产品资料，每次上新都要改三遍文案的人",
+      "notFit": "要写功效、医疗、金融类文案的人，这些得先过合规",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "一张产品事实表，没定的也写上“未定”",
+        "每个渠道的字数上限",
+        "三五个你绝不想看到的词"
       ],
       "productIds": [
         "chatgpt",
         "claude",
         "canva"
       ],
-      "input": "产品事实表、受众与禁用表述",
-      "output": "三份中文文案 + 发布检查表",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "产品事实表、禁用词、字数",
+      "output": "三份文案和缺漏清单",
+      "why": "三份文案共用一张事实表，改一处就能三处一起改；先列禁用词，比事后一句句删省事。",
       "steps": [
         {
           "id": "channel-copy-step-1",
-          "title": "先列不能改的事实",
-          "actor": "用户操作并人工复核",
+          "title": "把事实写成一行一条",
+          "actor": "你自己做",
           "productId": null,
-          "input": "产品事实表、受众与禁用表述",
-          "action": "把产品名称、规格、价格是否提供、受众、禁用表述和三个渠道的字数限制排成事实表；未知不填推测。",
-          "output": "锁定事实与禁用表述的输入表",
-          "check": "逐个比对原始资料，尤其是价格、认证与功效。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "产品事实表、禁用词、字数",
+          "action": "名称、规格、材质、价格各占一行。价格没定就写“未定”，别留空。",
+          "output": "一张带编号的事实表",
+          "check": "找个同事看一眼：有没有只有你知道、没写上去的事？",
+          "recovery": "写不满 5 条，说明资料不够，先去要资料，别让 AI 凑。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "channel-copy-step-2",
-          "title": "用同一事实表写三份草稿",
-          "actor": "用户操作并人工复核",
+          "title": "一次要齐三份",
+          "actor": "AI 出稿，你来看",
           "productId": "chatgpt",
-          "input": "锁定事实与禁用表述的输入表",
-          "action": "把下方提示词、事实表和三个渠道要求粘贴到一个候选助手中，一次输出朋友圈、小红书和邮件三份草稿。",
-          "output": "带渠道标记的三份草稿",
-          "check": "每份只使用事实表，品牌口号不能替代实际产品属性。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "一张带编号的事实表",
+          "action": "把提示词发给任意一个 AI 助手。三份放在一次对话里写，口径才不会跑。",
+          "output": "三份带渠道标记的草稿",
+          "check": "三份都在吗？每份末尾有没有标用了哪几条事实？",
+          "recovery": "它只写了一份，就回一句“继续，按同样格式写小红书和邮件”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "channel-copy-step-3",
-          "title": "逐句查事实与渠道限制",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，用红笔查一遍",
+          "actor": "你自己做",
           "productId": null,
-          "input": "带渠道标记的三份草稿",
-          "action": "对照事实表标记每句文案的依据，手动核对字数、禁用词、称谓和 CTA；把修改原因写在旁边。",
-          "output": "事实核对与人工修改记录",
-          "check": "任何新增价格、认证、案例或功效立即判硬失败，不能只删句后当首次成功。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "三份带渠道标记的草稿",
+          "action": "重点看冒出来的数字和形容词。价格、限时、认证，最容易是编的。",
+          "output": "圈出问题的草稿",
+          "check": "每个圈都处理了：删掉、改对，或者补上真实依据。",
+          "recovery": "同一处改两次还错，就别让它改了，自己写那一句。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "channel-copy-step-4",
-          "title": "留一份可继续修改的文案",
-          "actor": "用户操作并人工复核",
+          "title": "读出声，改成你的口气",
+          "actor": "你自己做",
           "productId": null,
-          "input": "事实核对与人工修改记录",
-          "action": "把确认后的三份文案与发布检查表保存为纯文本或现有文档；需要配图时只使用已获准素材。",
-          "output": "三份可编辑文案与发布检查表",
-          "check": "发布前再检查链接与联系方式；本方法不自动发布。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "圈出问题的草稿",
+          "action": "念一遍，拗口的地方直接改。AI 爱用的“集合”“赶紧冲”，不像你就删。",
+          "output": "三份能直接发的文案",
+          "check": "发给一个熟人：像不像你写的？",
+          "recovery": "整篇都不像你，就贴两条你以前发过的，让它照着那个语气重写。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "你是文案草稿整理者。只依据下方获准事实表，分别写朋友圈、小红书和邮件文案，逐份标明渠道。先列“可用事实 / 缺失字段 / 禁用表述”，再给文案及对应事实编号，最后给发布检查表。不得新增价格、认证、功效、销量、客户案例或稀缺性。按给定字数限制输出，没给限制则不自行声称适合所有平台。\n【受众与渠道限制】{{受众、各渠道字数与禁用表述}}\n【编号事实表】{{事实}}",
+      "prompt": "你帮我写产品文案。只能用我给的事实，一条都不许自己加。\n\n要发的渠道和字数上限：\n{{渠道和字数}}\n\n不能出现的词：{{禁用词}}\n\n产品事实（每条前面有编号）：\n{{产品事实}}\n\n请这样输出：\n1. 每个渠道一份，用【渠道名】开头，写完在末尾用括号标出用了哪几条事实，例如（F01 F03）。\n2. 价格、优惠、认证、功效，事实里没有就不要写。\n3. 最后单独写【还缺的信息】，列出写“未定”或没提供的内容。",
       "sample": {
-        "input": "产品事实：桌面理线夹，3个装，硅胶，黑色；未给价格；不可写“防火”“终身使用”。受众：桌面办公者。渠道：朋友圈、小红书、邮件。",
-        "output": "朋友圈：桌面线总往下掉？这组黑色硅胶理线夹共3个，可先确认自己的桌面与线材是否适配。\n发布检查：价格未提供，不添加价格、认证或功效。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【发到哪、最多几个字】\n朋友圈 60\n小红书 160\n邮件 120\n\n【不能出现的词】\n防火、终身使用、买一送一\n\n【产品事实】\nF01 桌面理线夹，3 个装\nF02 硅胶材质，黑色\nF03 背面带胶，贴在桌沿用\nF04 适合直径 6 毫米以内的线\nF05 价格未定",
+        "output": "【朋友圈】\n充电线总往桌底掉？黑色硅胶理线夹，3 个装，贴在桌沿，线就待在手边。（F01 F02 F03）\n\n【小红书】\n桌上的线，终于有地方待了。黑色硅胶的小夹子，背面带胶，贴在桌沿用。直径 6 毫米以内的线都能放，充电线、耳机线各占一个。一盒 3 个。（F01 F02 F03 F04）\n\n【邮件】\n主题：把桌上的线收好\n您好，这款桌面理线夹为黑色硅胶材质，3 个装，背面带胶，贴在桌沿使用，适合直径 6 毫米以内的线材。价格确定后再通知您。（F01 F02 F03 F04 F05）\n\n【还缺的信息】\n价格待确认（F05）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "三份文案里的规格完全一致",
+        "没有出现任何没定下来的价格和优惠",
+        "每个渠道都没超字数"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "它写了“限时 19.9 元”，可价格根本没定",
+          "solution": "在事实表里明确写“价格未定”。留空的格子，它会当成可以发挥。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "三份读起来一模一样",
+          "solution": "给每个渠道加一句读者是谁：朋友圈是熟人，小红书是陌生人，邮件是老客户。"
         }
       ],
       "alternatives": [
         {
           "productId": "claude",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "长一点的邮件可以换它写，提示词不用改。"
         },
         {
           "productId": "canva",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "文案定稿后拿它排图。别在里面临时改字，容易和定稿对不上。"
         }
       ],
       "sourceIds": [
@@ -902,14 +1112,14 @@ export const CATALOG: Catalog = {
       ],
       "claims": [
         {
-          "text": "一份事实，写三种渠道文案是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -921,106 +1131,105 @@ export const CATALOG: Catalog = {
       "version": 1,
       "taskId": "cited-brief",
       "title": "公开资料，写成带出处的简报",
-      "summary": "一页简报 + 断言出处表；每一步都保留核对位置。",
-      "fit": "产品、运营与研究助理；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "summary": "一页纸的结论，每句话都能点回原文",
+      "fit": "要给老板或客户交调研结论，怕被追问“这数哪来的”的人",
+      "notFit": "资料还没找齐的人。这一步只整理，不替你搜",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "3 到 10 份你读过的资料",
+        "每份的链接和日期",
+        "一个具体的问题"
       ],
       "productIds": [
         "notebooklm",
         "claude",
         "gemini"
       ],
-      "input": "获准使用的公开资料包与问题",
-      "output": "一页简报 + 断言出处表",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "公开资料的摘录和链接",
+      "output": "一页简报和说法出处表",
+      "why": "先让它列“每句话的证据”，再写结论。顺序反过来，它会先编一个漂亮结论再找理由。",
       "steps": [
         {
           "id": "cited-brief-step-1",
-          "title": "给来源包逐份编号",
-          "actor": "用户操作并人工复核",
+          "title": "给每份资料编号",
+          "actor": "你自己做",
           "productId": null,
-          "input": "获准使用的公开资料包与问题",
-          "action": "只放入允许使用的公开资料与自己的摘录，保留 S01 起的编号、原链接、日期、段落位置和问题。",
-          "output": "带位置的固定来源包",
-          "check": "只有标题的来源标未读原文，旧资料标历史。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "公开资料的摘录和链接",
+          "action": "一份一行，写上日期、链接，再摘两三句关键的话。没读完的注明“没读完”。",
+          "output": "带编号的资料摘录",
+          "check": "随便挑一条，能不能在一分钟内翻回原文？",
+          "recovery": "链接打不开就截图存档，写清打开的日期。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "cited-brief-step-2",
-          "title": "先做断言出处表",
-          "actor": "用户操作并人工复核",
+          "title": "先要证据，再要结论",
+          "actor": "AI 出稿，你来看",
           "productId": "notebooklm",
-          "input": "带位置的固定来源包",
-          "action": "用下方提示词要求候选产品按断言、来源编号、原文片段、冲突与缺口输出，不先写结论。",
-          "output": "逐条断言与来源的对应表",
-          "check": "引用编号存在还不够，片段必须确实支持该句。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "带编号的资料摘录",
+          "action": "把提示词发给它。它会先给一张“说法和出处”的对照，再写简报。",
+          "output": "一张对照表和一页草稿",
+          "check": "有没有哪条结论，只靠一份资料撑着？",
+          "recovery": "它跳过对照表直接写结论，就回“先给我对照表，简报下一步再写”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "cited-brief-step-3",
-          "title": "写一页能回查的简报",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来查编号和数字",
+          "actor": "你自己做",
           "productId": null,
-          "input": "逐条断言与来源的对应表",
-          "action": "仅用核实过的断言整理问题、发现、差异和待确认；逐句保留来源编号，冲突资料并列。",
-          "output": "带逐句引用的一页简报",
-          "check": "不把厂商宣传、历史版本或研究推断写成当前已验证事实。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "一张对照表和一页草稿",
+          "action": "红笔会圈出编的编号、对不上的数、改过的引号。",
+          "output": "标好问题的草稿",
+          "check": "每个编号都点开看一眼：原文真的是这个意思吗？",
+          "recovery": "编号对、意思反，是最隐蔽的错。这种句子自己重写。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "cited-brief-step-4",
-          "title": "人工点开引用后交付",
-          "actor": "用户操作并人工复核",
+          "title": "把“不知道”写上去",
+          "actor": "你自己做",
           "productId": null,
-          "input": "带逐句引用的一页简报",
-          "action": "逐个打开引用位置，对照简报修订；把无法访问和不支持结论的引用列入失败记录。",
-          "output": "可回查简报与引用检查记录",
-          "check": "没有读到的付费或私密正文不能靠模型补写。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "标好问题的草稿",
+          "action": "结论下面留一栏，写清样本多小、哪些说法没来源。",
+          "output": "能经得起追问的一页纸",
+          "check": "老板问“你确定吗”，你能答上来哪几句？",
+          "recovery": "答不上来的句子，从结论挪到“还没弄清”。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "只使用给定来源包回答本次问题。先输出断言出处表：断言、Sxx编号、原文片段、支持关系、冲突/缺口。只有标题或无法访问正文的来源标未读。再写一页简报：问题、已证实资料、不同观点、待确认、下一步。每句事实引用Sxx，不生成不存在的引用。厂商自述与历史版本分开标注。\n【问题】{{问题}}\n【来源包：编号、链接、日期、合法摘录】{{材料}}",
+      "prompt": "只用我给的资料回答问题，不要用你自己知道的内容。\n\n问题：{{要回答的问题}}\n\n资料（每条前面有编号）：\n{{资料摘录}}\n\n分两步输出：\n第一步，列对照表，三列：说法、出处编号、这份资料可不可靠（写清理由，例如没有作者、样本太小）。\n第二步，写一页简报：一句话结论、依据、不同的说法、还没弄清的。每条依据后面标编号，例如（S01）。\n\n没有作者或日期的资料，不能用来支撑结论。引号里的话必须一字不差。算出来的数写出算式。",
       "sample": {
-        "input": "原创资料包：S01“试点先处理20份公开样例”；S02“暂不连接公司系统”；S03“是否扩展取决于人工复核记录”。",
-        "output": "结论：先在20份公开样例上试点（S01），不接公司系统（S02）。是否扩展尚未决定，依据应是人工复核记录（S03）。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【这份简报要回答什么】\n要不要把客服记录的整理工作交给 AI 先试一轮？\n\n【资料摘录】\nS01 内部试点记录（2026-10-12）：抽了 20 份公开样例，人工复核后 17 份可用，3 份漏了关键信息。\nS02 工具帮助页（2026-09-30）https://example.com/help/export ：支持导出为表格，单次最多 50 份。\nS03 同事访谈（2026-10-15）：“省的是打字时间，核对一点没少。”\nS04 论坛帖子，未注明作者：整体效率提升 50%。",
+        "output": "一句话：可以再小范围试一轮，现在还不能说效率提高了多少。\n\n依据\n- 试点抽了 20 份公开样例，17 份可用，3 份漏了关键信息（S01）。\n- 工具可以导出为表格，单次最多 50 份（S02）。\n- 同事的说法是“省的是打字时间，核对一点没少。”（S03）\n\n没采用的说法\n- “整体效率提升 50%”没有作者，也没有算法（S04）。\n\n还没弄清的\n- 漏掉信息的那 3 份有什么共同点，待确认（S01）。\n- 没有记录人工做同样的事要多久，待确认。",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "每条依据都带编号，点回去意思一致",
+        "没有作者的资料没进结论",
+        "样本有多小，写在看得见的地方"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "编号都对，可点回去原文说的是另一回事",
+          "solution": "让它把支撑那句话的原句抄在旁边，你只对照这两句。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "资料太多，它只看了前几份",
+          "solution": "一次最多放 10 条，分批出对照表，最后再合并写简报。"
         }
       ],
       "alternatives": [
         {
           "productId": "claude",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "资料不多时直接粘贴就行，不用先建资料库。"
         },
         {
           "productId": "gemini",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "资料本来就在 Google 文档里，用它少一步复制。"
         }
       ],
       "sourceIds": [
@@ -1030,14 +1239,14 @@ export const CATALOG: Catalog = {
       ],
       "claims": [
         {
-          "text": "公开资料，写成带出处的简报是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1048,115 +1257,106 @@ export const CATALOG: Catalog = {
       "slug": "interview-proposal",
       "version": 1,
       "taskId": "interview-proposal",
-      "title": "客户访谈整理成提案",
-      "summary": "带出处的一页提案；每一步都保留核对位置。",
-      "fit": "咨询、运营与接单者；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "客户访谈，整理成一页提案",
+      "summary": "客户要什么、这次做什么、还要问什么，一页写清",
+      "fit": "聊完客户要马上回一份方案的顾问、运营、接单的人",
+      "notFit": "要出正式报价和合同的时候，这一页只是草稿",
       "prerequisites": [
-        "一份已去姓名、联系方式与商业秘密的转写",
-        "明确本次要讨论的客户问题",
-        "自己的 AI 账号与可编辑文档"
+        "一份去掉姓名和公司名的访谈文字",
+        "这次最想确认的三个问题",
+        "能让客户直接批注的文档"
       ],
       "productIds": [
         "claude",
         "kimi",
         "feishu"
       ],
-      "input": "去标识化访谈转写与需求问题",
-      "output": "带出处的一页提案",
-      "why": "AI 只整理转写中的事实与问题，文档承担逐句核对和交付；不用再引入额外自动化工具。",
+      "input": "去掉姓名的访谈文字",
+      "output": "带原话出处的一页提案",
+      "why": "提案最伤信任的是写了客户没答应的事。给每段话编号，每条需求都能指回他说的那一句。",
       "steps": [
         {
           "id": "interview-proposal-step-1",
-          "title": "给转写编号",
-          "actor": "用户操作并人工复核",
+          "title": "去掉名字，给每段编号",
+          "actor": "你自己做",
           "productId": null,
-          "input": "去标识化访谈转写与需求问题",
-          "action": "将访谈按发言或段落编号为 L01、L02；保存未经改写的副本。",
-          "output": "带编号的脱敏转写",
-          "check": "确认编号连续且原话未被改写。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-claude-files"
-          ],
+          "input": "去掉姓名的访谈文字",
+          "action": "姓名、公司、电话换成“客户”“我”。一段一行，贴进材料框，编号可以一键补上。",
+          "output": "带编号的访谈文字",
+          "check": "原话一个字没改，口头禅也留着。",
+          "recovery": "录音转写错得离谱，先把关键的几句自己听写一遍。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "interview-proposal-step-2",
-          "title": "只提取已说出的需求",
-          "actor": "用户操作并人工复核",
+          "title": "让它只挑客户说过的",
+          "actor": "AI 出稿，你来看",
           "productId": "claude",
-          "input": "带编号的脱敏转写",
-          "action": "把转写和下方提示词送入一个候选助手，要求事实、推断和待确认分开。",
-          "output": "带原文编号的需求表",
-          "check": "逐行打开原段，不接受没有编号的事实。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-claude-files"
-          ],
+          "input": "带编号的访谈文字",
+          "action": "把提示词发给它，先出需求清单，再出提案。",
+          "output": "需求清单和提案草稿",
+          "check": "有没有哪条写着需求，却指不出是哪一句？",
+          "recovery": "它开始替客户想需求了，就回“只留能标出 L 编号的”。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "interview-proposal-step-3",
-          "title": "整理一页提案",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，盯三样东西",
+          "actor": "你自己做",
           "productId": null,
-          "input": "带原文编号的需求表",
-          "action": "将确认后的需求排成目标、范围、首个小样、待确认四栏；不生成报价承诺。",
-          "output": "可编辑提案草稿",
-          "check": "预算、时点和承诺没有原话时保留待确认。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-claude-files"
-          ],
+          "input": "需求清单和提案草稿",
+          "action": "钱、时间、谁拍板。这三样客户往往没说死，AI 却爱写死。",
+          "output": "圈好问题的提案",
+          "check": "“可以考虑”“看完再说”，有没有被写成“已确认”？",
+          "recovery": "写反意思的整条删掉，按原话自己写。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "interview-proposal-step-4",
-          "title": "交给人确认",
-          "actor": "用户操作并人工复核",
+          "title": "留三个问题给客户",
+          "actor": "你自己做",
           "productId": null,
-          "input": "可编辑提案草稿",
-          "action": "在文档中标出引用位置与需要客户确认的三项问题，再导出副本。",
-          "output": "待确认的一页提案",
-          "check": "检查所有外发内容已获许可。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-claude-files"
-          ],
+          "input": "圈好问题的提案",
+          "action": "提案最后一栏写待确认。发出去时请客户直接在上面改。",
+          "output": "一页可以发的提案",
+          "check": "客户三分钟能看完吗？",
+          "recovery": "超过一页就先砍背景介绍，客户比你清楚自己的背景。",
+          "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "只根据下面访谈写一页提案草稿。先输出需求表（需求、证据编号、原话、状态）。再按目标、范围、首个可交付小样、待确认问题输出提案。事实必须引用 Lxx；推断另列。未给预算、日期、负责人时写“待确认”，不得生成报价或虚构承诺。最后列3个最需要确认的问题。\n【带编号的脱敏转写】\n{{访谈文本}}",
+      "prompt": "下面是一段客户访谈，每段前面有编号。请整理成一页提案草稿。\n\n{{访谈记录}}\n\n先列需求清单：客户要什么、对应编号、是他明确说的还是你推断的。\n再写提案，固定四块：\n目标：他想解决什么\n范围：这次做什么、明确不做什么\n第一份小样：先交什么给他看\n待确认：还没说定的，列成问题\n\n每条后面标编号，例如（L02）。预算、日期、验收人，客户没说死就写“待确认”。不要写报价，不要替客户答应任何事。引号里只放原话。",
       "sample": {
-        "input": "L01 客户：我们有三份不同格式的售后记录，很难知道同一问题是否重复。\nL02 客户：先给我们看一页整理小样，预算等看完再说。\nL03 访谈者：那先选十条去姓名的记录？\nL04 客户：可以，先不用接系统。",
-        "output": "目标：比较十条去标识化售后记录，标记重复主题（L01、L04）。\n范围：只做一页整理小样，不接系统（L02、L04）。\n预算：待确认（L02）。\n待确认：样本选取规则、重复主题定义、验收人。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【访谈记录】\nL01 客户：售后记录有三种格式，同一个问题记了三遍都看不出来。\nL02 客户：你先整理一页给我看看，钱的事看完再说。\nL03 我：那先拿 10 条去掉姓名的记录试？\nL04 客户：可以，先别接我们系统。\nL05 客户：最好下周能看到。\nL06 我：验收谁来看？\nL07 客户：这个我回去问问。",
+        "output": "需求清单\n- 看出售后记录里的重复问题，现在有三种格式，明确说的（L01）\n- 先看一页整理好的样子，再谈钱，明确说的（L02）\n\n目标：让同一个售后问题能被一眼认出来（L01）。\n\n范围\n- 这次做：整理 10 条去掉姓名的记录（L03 L04）\n- 这次不做：不接客户的系统（L04）\n\n第一份小样：一页整理结果，客户希望“最好下周能看到”（L02 L05）。\n\n待确认\n- 预算：看完小样再谈（L02）\n- 具体哪天交（L05）\n- 谁来验收，客户回去问（L06 L07）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "每条需求都能指回客户说的某一句",
+        "没有出现客户没答应的价格、日期和范围",
+        "待确认的问题不超过五个"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "客户说“先别接系统”，它写成“第二阶段接系统”",
+          "solution": "提示词里要求写出“明确不做什么”，把这条单独列出来。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "写得像标书，客户懒得看",
+          "solution": "让它用客户自己的说法重写。他说“记了三遍”，就别写“数据冗余”。"
         }
       ],
       "alternatives": [
         {
           "productId": "kimi",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "访谈文字很长时可以用它先挑出相关段落。"
         },
         {
           "productId": "feishu",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "用来让客户批注和留修改记录，不负责写。"
         }
       ],
       "sourceIds": [
@@ -1166,14 +1366,14 @@ export const CATALOG: Catalog = {
       ],
       "claims": [
         {
-          "text": "客户访谈整理成提案是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1184,107 +1384,106 @@ export const CATALOG: Catalog = {
       "slug": "product-listing",
       "version": 1,
       "taskId": "product-listing",
-      "title": "商品上新资料，先保住事实",
-      "summary": "标题、卖点、规格表与配图方案；每一步都保留核对位置。",
-      "fit": "店铺运营与独立卖家；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "商品上架资料，一次备齐",
+      "summary": "标题、卖点、规格表，加每张图该配什么字",
+      "fit": "一个人管好几个链接，规格散在聊天记录里的店主和运营",
+      "notFit": "食品、药品、儿童用品，资质文字要按法规来",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "商品规格，没有的写“未提供”",
+        "自己拍的、有权用的图",
+        "平台的标题字数限制"
       ],
       "productIds": [
         "chatgpt",
         "canva",
         "adobe-express"
       ],
-      "input": "商品规格、实拍图和渠道限制",
-      "output": "标题、卖点、规格表与配图方案",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "商品规格、自己拍的图",
+      "output": "标题、卖点、规格表和配图说明",
+      "why": "规格写错要赔钱。先锁住事实表，标题和卖点再怎么改，也改不动规格。",
       "steps": [
         {
           "id": "product-listing-step-1",
-          "title": "把商品事实和原图分开锁定",
-          "actor": "用户操作并人工复核",
+          "title": "规格一行一条，缺的也写上",
+          "actor": "你自己做",
           "productId": null,
-          "input": "商品规格、实拍图和渠道限制",
-          "action": "建立名称、材质、尺寸、颜色、数量、供电、认证和未知字段表；只使用有权使用的原图与规格。",
-          "output": "已批准商品事实表与素材编号",
-          "check": "相同 SKU 的冲突属性必须先待确认。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "商品规格、自己拍的图",
+          "action": "电池、认证、价格这几项最关键。没有就写“未提供”，别空着。",
+          "output": "带编号的商品事实表",
+          "check": "对着实物量一遍尺寸，别抄上一款的。",
+          "recovery": "供应商两份资料不一样，先问清楚再往下做。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-listing-step-2",
-          "title": "先写文本再定图片方案",
-          "actor": "用户操作并人工复核",
+          "title": "文字和图一起要",
+          "actor": "AI 出稿，你来看",
           "productId": "chatgpt",
-          "input": "已批准商品事实表与素材编号",
-          "action": "向一个候选产品提供事实表、渠道格式与禁用承诺，输出标题、卖点、规格表和每张图的排版说明。",
-          "output": "上架文本与图序方案",
-          "check": "没有给出的价格、认证和功能不能出现在图文中。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "带编号的商品事实表",
+          "action": "把提示词发给它，标题、卖点、规格表、每张图配什么字，一次出齐。",
+          "output": "上架文字和配图说明",
+          "check": "规格表里每一格，都能指回事实表吗？",
+          "recovery": "标题堆满了词，就说“删到只剩买家会搜的词”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-listing-step-3",
-          "title": "只在副本上制作图文小样",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来查规格",
+          "actor": "你自己做",
           "productId": null,
-          "input": "上架文本与图序方案",
-          "action": "在选定设计工具中导入获准原图与已核对文字，按图序方案制作一组草图，不改变商品主体。",
-          "output": "保留原主体的图文草稿",
-          "check": "逐图核对外观、颜色、接口与中文字，漂亮不能抵消主体改动。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "上架文字和配图说明",
+          "action": "重点看规格表。5V/1A 写成 5V/2A，肉眼很难发现，红笔会圈出来。",
+          "output": "查过的上架文字",
+          "check": "电池、认证、保修，有没有凭空冒出来？",
+          "recovery": "冒出来的一律删，不要改成“约”“最高”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-listing-step-4",
-          "title": "按渠道打开导出文件",
-          "actor": "用户操作并人工复核",
+          "title": "做图时别动商品本身",
+          "actor": "你自己做",
           "productId": null,
-          "input": "保留原主体的图文草稿",
-          "action": "导出一份草稿，检查图片尺寸、裁切、字迹和商品事实；记录需要手动修复的位置。",
-          "output": "可编辑项目与待发布资料包",
-          "check": "未核实的图片任务能力标待测，不把文本成功当图像成功。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "查过的上架文字",
+          "action": "把定稿的字放进模板。可以裁切、换背景，不能改颜色、接口和比例。",
+          "output": "一组可以上传的图",
+          "check": "图上的字，和定稿逐字对一遍。",
+          "recovery": "图片工具把商品改形了，就退回原图只做排版。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "根据给定商品事实与获准图片说明，生成标题、卖点、规格表和图片排版方案。每个规格引用原资料编号；没有信息填待确认。不得虚构价格、认证、功能、销量、功效或保修。图片方案只能使用给定主体，不增加接口、配件或改变外观。分别列文本检查与图片检查，图文有一项不合格就不能标可发布。\n【渠道格式/禁用语】{{限制}}\n【编号事实与素材】{{材料}}",
+      "prompt": "帮我整理一份商品上架资料。只能用下面的事实，没有的写“待补充”，不要猜。\n\n平台要求：\n{{平台要求}}\n\n不能出现的词：{{禁用词}}\n\n商品事实和图片（每条前面有编号）：\n{{商品事实}}\n\n请输出四块，每块用【】开头：\n【标题】按字数上限写，只放买家会搜的词\n【卖点】三句以内，每句说一个看得见的好处\n【规格】做成表格，三列：项目、内容、出处编号\n【配图】每张图配一句话，说明放哪张、写什么字，不改动商品外观\n\n最后列出【待补充】：所有写着“未提供”的项目。",
       "sample": {
-        "input": "原创商品：折叠桌灯A；输入5V/1A；外壳ABS；白色；高28cm；未提供电池、认证、售价；图片须保持原外观。",
-        "output": "标题草稿：白色折叠桌灯A，28cm。\n规格：5V/1A；ABS；白色。\n配图方案：原实拍全貌+已有规格文字，不新增电池、认证或性能承诺。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【平台要求】\n标题 30\n卖点 120\n\n【不能出现的词】\n护眼、防水、终身保修\n\n【商品资料和图片说明】\nF01 折叠桌灯，白色，ABS 外壳\nF02 展开高 28 厘米\nF03 输入 5V/1A，USB-C 接口\nF04 三档亮度，触摸开关\nF05 电池、认证、价格：未提供\nF06 图 1 为展开全貌，图 2 为折叠状态，图 3 为接口特写",
+        "output": "【标题】\n白色折叠桌灯 USB-C 供电 三档亮度 触摸开关（F01 F03 F04）\n\n【卖点】\n展开高 28 厘米，折起来好收。手指一碰切换三档亮度。USB-C 接口，用手边的线就能供电。（F02 F03 F04）\n\n【规格】\n| 项目 | 内容 | 出处 |\n| --- | --- | --- |\n| 颜色和外壳 | 白色，ABS | F01 |\n| 展开高度 | 28 厘米 | F02 |\n| 输入 | 5V/1A，USB-C | F03 |\n| 亮度 | 三档，触摸开关 | F04 |\n| 电池、认证、价格 | 待补充 | F05 |\n\n【配图】\n图 1 展开全貌，配高度；图 2 折叠状态；图 3 接口特写，配输入规格。（F06）\n\n【待补充】\n电池、认证、价格（F05）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "规格表逐格对过实物或供应商资料",
+        "没提供的电池、认证、价格都写着待补充",
+        "图上的字和定稿一致"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "规格表里多了一行“3C 认证”",
+          "solution": "事实表里明写“认证：未提供”。它看到行业里常见的项目会顺手补上。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "标题塞满关键词，读不通",
+          "solution": "让它先写一句人话，再从里面挑词组成标题。"
         }
       ],
       "alternatives": [
         {
           "productId": "canva",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "字定稿以后用它排图，中文模板多。"
         },
         {
           "productId": "adobe-express",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "已经在用 Adobe 的素材库，就不用换。"
         }
       ],
       "sourceIds": [
@@ -1294,14 +1493,14 @@ export const CATALOG: Catalog = {
       ],
       "claims": [
         {
-          "text": "商品上新资料，先保住事实是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1312,124 +1511,123 @@ export const CATALOG: Catalog = {
       "slug": "product-compare",
       "version": 1,
       "taskId": "product-compare",
-      "title": "多件商品，统一属性口径",
-      "summary": "可导入的商品属性对照表；每一步都保留核对位置。",
-      "fit": "商品运营与采购助理；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "十几个商品，对成一张表",
+      "summary": "单位统一、缺口标红、打架的数据单列出来",
+      "fit": "选品、比价、做采购表，资料来自好几家供应商的人",
+      "notFit": "上千个 SKU 的批量处理，那该用数据库",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "商品资料，一条一行",
+        "要比的项目和统一单位",
+        "原样保留的商品编号"
       ],
       "productIds": [
-        "libreoffice",
         "gemini",
+        "libreoffice",
         "feishu"
       ],
-      "input": "多商品资料与统一字段清单",
-      "output": "可导入的商品属性对照表",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "多家商品资料",
+      "output": "统一单位的规格对照表",
+      "why": "换算能让机器算，选哪个数得你来定。所以冲突单列，不让它自己挑。",
       "steps": [
         {
           "id": "product-compare-step-1",
-          "title": "先锁定比较字段与单位",
-          "actor": "用户操作并人工复核",
+          "title": "先定好比什么、用什么单位",
+          "actor": "你自己做",
           "productId": null,
-          "input": "多商品资料与统一字段清单",
-          "action": "列出 SKU、属性、原始单位、目标单位与缺失标记规则，保留商品编号的字符串形式。",
-          "output": "固定字段和单位字典",
-          "check": "500g 和500mL 不能直接转换；前导零不能删除。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "多家商品资料",
+          "action": "比如重量一律用 g，长度一律用 mm。克和毫升不能互换，别放在一列。",
+          "output": "一行表头",
+          "check": "每一列都能回答“这个数怎么量的”。",
+          "recovery": "列太多就只留会影响决定的五项。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-compare-step-2",
-          "title": "把每个值连回原资料",
-          "actor": "用户操作并人工复核",
-          "productId": "libreoffice",
-          "input": "固定字段和单位字典",
-          "action": "将多商品资料录入或交给候选工具整理，每个属性保留来源编号；冲突值另列，不替用户选择。",
-          "output": "带来源和缺口的属性草表",
-          "check": "没给重量不能填0；一个 SKU 的两种规格不能静默合并。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "让它填表，每格带出处",
+          "actor": "AI 出稿，你来看",
+          "productId": "gemini",
+          "input": "一行表头",
+          "action": "把提示词发给它。有两个数的，要求写成“800 / 850 待确认”。",
+          "output": "带出处的对照表",
+          "check": "空格子里写的是“待补充”，不是 0，也不是“约”。",
+          "recovery": "表格乱了，就让它改用 CSV 再输出一次。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-compare-step-3",
-          "title": "复算可转换单位",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，看换算",
+          "actor": "你自己做",
           "productId": null,
-          "input": "带来源和缺口的属性草表",
-          "action": "在表格或经审查的本地步骤中逐个复核 kg→g、cm→mm 等同量纲换算，保留原值列。",
-          "output": "可回查的统一单位对照表",
-          "check": "没有密度或换算条件时不跨量纲计算。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "带出处的对照表",
+          "action": "红笔会把换算过的数列出算式。只要核对乘的是 10 还是 1000。",
+          "output": "核过单位的表",
+          "check": "挑三个数，用计算器按一遍。",
+          "recovery": "一列都错，多半是单位写反，改提示词重来，别一格格改。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "product-compare-step-4",
-          "title": "导出并复开核对",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "可回查的统一单位对照表",
-          "action": "导出 CSV，在目标表格中重新打开；检查列数、SKU、单位、缺失值和小数位。",
-          "output": "可导入属性对照表与问题清单",
-          "check": "导出时若 SKU 变成数字，按文本列重新导入。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "导入表格，先设成文本",
+          "actor": "AI 出稿，你来看",
+          "productId": "libreoffice",
+          "input": "核过单位的表",
+          "action": "编号列先设成文本格式再粘贴，否则 001 会变成 1。",
+          "output": "可以继续用的表",
+          "check": "导入前后行数一样吗？SKU001 和 SKU01 还是两行吗？",
+          "recovery": "0 已经丢了，就撤销，重新导入时选“文本”。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "把多商品资料整理为统一属性表。保留SKU字符串和原始单位列，按指定目标单位换算同量纲值；不同量纲不得推算。缺失写待补充，冲突写待确认并引用两个来源，不填0或选择有利值。输出字段字典、对照表、转换计算式与无法比较清单，最后给CSV。\n【字段和目标单位】{{规则}}\n【编号商品资料】{{材料}}",
+      "prompt": "把下面的商品资料整理成一张对照表。\n\n要比的项目和统一单位：{{比较项目}}\n\n商品资料（每条前面有编号）：\n{{商品资料}}\n\n要求：\n1. 商品编号一个字符都不能改，SKU001 和 SKU01 是两件不同的商品。\n2. 需要换算单位的，直接写换算后的数字。\n3. 资料没给的写“待补充”，不要填 0，也不要估。\n4. 同一件商品有两个不同的数，两个都写上，标“待确认”，不要取平均，也不要替我选。\n5. 最后一列写出处编号。\n\n表格后面用一句话列出所有待补充和待确认的地方。",
       "sample": {
-        "input": "原创资料：A重0.5kg、长20cm；B重750g、长度未给；C重0.8kg、长250mm。统一单位：g、mm。",
-        "output": "SKU,重量_g,长度_mm\nA,500,200\nB,750,待补充\nC,800,250",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【要比哪几项、统一成什么单位】\n重量（g）、长度（mm）、材质\n\n【商品资料】\nS01 SKU001：重 0.5kg，长 20cm，ABS\nS02 SKU002：重 750g，长度未提供，铝合金\nS03 SKU003：重 800g，长 25cm，ABS\nS04 SKU003 的另一份资料：重 850g\nS05 SKU01：重 120g，长 9cm，硅胶（和 SKU001 不是同一件）",
+        "output": "| SKU | 重量（g） | 长度（mm） | 材质 | 出处 |\n| --- | --- | --- | --- | --- |\n| SKU001 | 500 | 200 | ABS | S01 |\n| SKU002 | 750 | 待补充 | 铝合金 | S02 |\n| SKU003 | 800 / 850 待确认 | 250 | ABS | S03 S04 |\n| SKU01 | 120 | 90 | 硅胶 | S05 |\n\n待补充：SKU002 的长度（S02）。\n待确认：SKU003 的重量，两份资料不一致（S03 S04）。",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "商品编号和原资料一模一样",
+        "缺的写待补充，没有一个 0 是凑的",
+        "打架的数据两个都留着"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "同一个 SKU 有 800 和 850，它填了 825",
+          "solution": "提示词里写死“不要取平均，两个都写上”。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "粘进 Excel，001 变成了 1",
+          "solution": "先把那一列设成“文本”，再粘贴。"
         }
       ],
       "alternatives": [
         {
-          "productId": "gemini",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "libreoffice",
+          "difference": "不想上传资料，就在本机用公式换算，慢一点但不外传。"
         },
         {
           "productId": "feishu",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "要几个人一起补缺口时用它，每格可以留评论。"
         }
       ],
       "sourceIds": [
-        "src-libreoffice",
         "src-gemini-files",
+        "src-libreoffice",
         "src-feishu"
       ],
       "claims": [
         {
-          "text": "多件商品，统一属性口径是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1440,124 +1638,123 @@ export const CATALOG: Catalog = {
       "slug": "study-kit",
       "version": 1,
       "taskId": "study-kit",
-      "title": "把短材料做成讲解与练习",
-      "summary": "初学者讲解、练习、答案与反馈；每一步都保留核对位置。",
-      "fit": "学习者与培训讲师；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "一页材料，变成讲解和练习",
+      "summary": "一段讲解、三道题、每道题附“为什么”",
+      "fit": "带新人、做内训、自己啃新东西的人",
+      "notFit": "用来给学生打分或决定去留，它会出错",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "一段不超过一页的材料",
+        "读的人现在会什么",
+        "自己先把题算过一遍的耐心"
       ],
       "productIds": [
-        "notebooklm",
         "claude",
+        "notebooklm",
         "kimi"
       ],
-      "input": "获准使用的短篇学习材料",
-      "output": "初学者讲解、练习、答案与反馈",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "一页以内的学习材料",
+      "output": "讲解、练习和带过程的答案",
+      "why": "题目只考材料讲过的，新手才分得清是自己没懂，还是题超纲。",
       "steps": [
         {
           "id": "study-kit-step-1",
-          "title": "先列知识点和参考答案",
-          "actor": "用户操作并人工复核",
+          "title": "挑一小段，只讲一件事",
+          "actor": "你自己做",
           "productId": null,
-          "input": "获准使用的短篇学习材料",
-          "action": "从获准短材料中编号知识点，教师或编辑先独立准备简单参考题与答案，不让参评产品自己定答案。",
-          "output": "知识点覆盖表与判定规则",
-          "check": "没有参考答案的主观项留待人工复核。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "一页以内的学习材料",
+          "action": "一页材料最多讲两个概念。多了就拆成两份。",
+          "output": "带编号的短材料",
+          "check": "用一句话说出这份材料教什么。",
+          "recovery": "说不出来，说明还是太杂，再砍一半。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-kit-step-2",
-          "title": "生成讲解、题目与反馈",
-          "actor": "用户操作并人工复核",
-          "productId": "notebooklm",
-          "input": "知识点覆盖表与判定规则",
-          "action": "把固定材料、读者水平和提示词交给候选工具，要求每题答案引用知识点编号，并给错误答案解释。",
-          "output": "讲解、练习、答案和反馈草稿",
-          "check": "不引入未教且未解释的概念，不声称已提高成绩。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "讲解、题、答案一起要",
+          "actor": "AI 出稿，你来看",
+          "productId": "claude",
+          "input": "带编号的短材料",
+          "action": "把提示词发给它，答案必须写出怎么算的。",
+          "output": "讲解加三道题",
+          "check": "每道题，材料里都找得到依据吗？",
+          "recovery": "题太简单，就说“换成新例子，别用材料里的原题”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-kit-step-3",
-          "title": "先做题，再核对答案",
-          "actor": "用户操作并人工复核",
+          "title": "自己先做一遍题",
+          "actor": "你自己做",
           "productId": null,
-          "input": "讲解、练习、答案和反馈草稿",
-          "action": "按参考答案检查数值、知识正确性、题目可回答性和难度；答案错属于硬失败。",
-          "output": "逐题核对与修订记录",
-          "check": "流畅讲解不抵消错误答案，不能用模型给自己打分。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "讲解加三道题",
+          "action": "别看答案，自己算。机器能查数字来历，查不出答案对不对。",
+          "output": "核过答案的练习",
+          "check": "三道题你都算对了，而且和它的答案一样。",
+          "recovery": "和它的答案不一样，先信你自己，再翻材料。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-kit-step-4",
-          "title": "保存教学小样与限制",
-          "actor": "用户操作并人工复核",
+          "title": "找一个真新手试",
+          "actor": "你自己做",
           "productId": null,
-          "input": "逐题核对与修订记录",
-          "action": "把确认后的讲解与练习保存为可编辑材料，记录仍需真人学习者验证的地方。",
-          "output": "可试讲的材料包",
-          "check": "没有学习者试验，不宣传学习效果或通过率。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "核过答案的练习",
+          "action": "让他边做边说。卡住的地方，就是讲解要改的地方。",
+          "output": "改过一轮的材料",
+          "check": "他不问你，也能做完吗？",
+          "recovery": "三个人卡在同一处，那一段重写。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "只根据给定短材料，为首次接触的读者写讲解、练习题、答案和错误反馈。每题绑定知识点编号和答案依据，不引入未解释的额外知识。遇到材料冲突先指出，不静默改成似是而非的答案。题目必须在材料范围内可回答。不能声称已证明提高学习效果。\n【读者条件和知识点】{{条件}}\n【固定材料】{{材料}}",
+      "prompt": "把下面的材料做成一份小练习。\n\n读的人：{{读者}}\n\n材料（每条前面有编号）：\n{{学习材料}}\n\n输出三块：\n讲解：150 字以内，打一个生活里的比方，标出用到的编号，例如（P01）。\n练习：3 道题，只考材料讲过的内容，由易到难。\n答案：每道题写出怎么一步步得到，再补一句“如果你答成别的，多半是因为……”。\n\n材料没讲的概念一个都不要出现。发现材料自己前后矛盾，先告诉我，不要悄悄改。",
       "sample": {
-        "input": "原创材料：奇数个数排序后，居中的数是中位数。例：1、2、3、4、20，中位数为3。平均数是总和除以数量，这组数平均数为6。",
-        "output": "讲解：中位数看排序后的中间位置，平均数看总和。\n题：把20换成100，中位数是否变？\n答案：不变，仍为3；平均数变为22。依据为给定定义。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【讲给谁听】\n第一次接触统计的新同事，不用公式，看完要能自己判断用哪个\n\n【学习材料】\nP01 平均数：把所有数加起来，再除以个数。\nP02 中位数：从小到大排好，取最中间那个。\nP03 一组数：2, 3, 3, 4, 28\nP04 有特别大或特别小的数时，平均数会被拉偏，中位数不太会。",
+        "output": "讲解：平均数像把大家的钱凑在一起再平分，中位数像按个子排队后站在正中间的那个人。2, 3, 3, 4, 28 这组数，加起来除以个数，平均数是 8；排好队，中间是 3。有一个特别大的数时，平均数会被拉高，中位数不太会。（P01 P02 P03 P04）\n\n练习\n1. 2, 3, 3, 4, 28 的中位数是多少？\n2. 如果最大的数变得更大，中位数会变吗？\n3. 想知道“大多数人大概是多少”，这组数该看哪个？\n\n答案\n1. 是 3。已经从小到大排好，中间那个就是。答成 8，多半是算成了平均数。（P02 P03）\n2. 不变，还是 3。中间的位置没动。（P02 P04）\n3. 看中位数。28 把平均数拉到了 8，可大多数数都在 4 以内。（P03 P04）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "三道题你都亲手算过",
+        "没有出现材料没讲过的概念",
+        "每个答案都写了过程"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "答案写 4，其实应该是 3",
+          "solution": "要求它把排序、相加的过程写出来，错在哪一步一眼就能看到。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "冒出“标准差”这种没教过的词",
+          "solution": "在读者那一栏写清“不要出现材料以外的术语”。"
         }
       ],
       "alternatives": [
         {
-          "productId": "claude",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "notebooklm",
+          "difference": "材料是好几份文件时，用它更好指回原文。"
         },
         {
           "productId": "kimi",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "讲解读着别扭，换它重写一遍再挑。"
         }
       ],
       "sourceIds": [
-        "src-notebooklm",
         "src-claude-files",
+        "src-notebooklm",
         "src-kimi"
       ],
       "claims": [
         {
-          "text": "把短材料做成讲解与练习是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1568,124 +1765,123 @@ export const CATALOG: Catalog = {
       "slug": "study-tutorial",
       "version": 1,
       "taskId": "study-tutorial",
-      "title": "把操作说明变成可跟做教程",
-      "summary": "步骤、检查点与错误补救；每一步都保留核对位置。",
-      "fit": "讲师与内部培训者；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "老手的说明，改成新手能照做的教程",
+      "summary": "一步一个动作，每步都写清“做对了会看到什么”",
+      "fit": "总被问同一件事、想写一份文档一劳永逸的人",
+      "notFit": "涉及安全、用电、医疗的操作，要由专业的人写",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "老手随手写的步骤，越糙越好",
+        "照着做的人有什么、没有什么",
+        "一个没做过这件事的人"
       ],
       "productIds": [
         "claude",
         "kimi",
-        "notion"
+        "chatgpt"
       ],
-      "input": "固定操作说明与目标读者条件",
-      "output": "步骤、检查点与错误补救",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "老手写的操作步骤",
+      "output": "新手能照做的步骤和补救",
+      "why": "老手会跳过自己觉得理所当然的步骤。让 AI 先找缺口再写，比直接润色有用。",
       "steps": [
         {
           "id": "study-tutorial-step-1",
-          "title": "先写清环境与起点",
-          "actor": "用户操作并人工复核",
+          "title": "把老手的话原样记下来",
+          "actor": "你自己做",
           "productId": null,
-          "input": "固定操作说明与目标读者条件",
-          "action": "锁定读者已经会什么、可用软件、权限、网络条件和最小练习材料，保留原操作说明。",
-          "output": "前置条件与原说明编号",
-          "check": "不能要求读者具备未说明的安装、管理员权限或付费账号。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "老手写的操作步骤",
+          "action": "边做边记，别修饰。特别记下他说“这个你懂的”的地方。",
+          "output": "带编号的原始步骤",
+          "check": "每一条都是一个动作，不是一个目标。",
+          "recovery": "老手没空，就录屏，自己看着写。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-tutorial-step-2",
-          "title": "拆成可以点到的步骤",
-          "actor": "用户操作并人工复核",
+          "title": "让它先挑毛病，再写教程",
+          "actor": "AI 出稿，你来看",
           "productId": "claude",
-          "input": "前置条件与原说明编号",
-          "action": "用提示词要求每步有打开哪里、输入什么、下一屏看到什么和怎样检查；先做最小闭环。",
-          "output": "3–8 步教程草稿",
-          "check": "“优化效果”“智能处理”不是可以执行的动作。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "带编号的原始步骤",
+          "action": "把提示词发给它。它先列缺了什么，再写成教程。",
+          "output": "缺口清单和教程草稿",
+          "check": "缺口清单里的问题，你都去问清楚了吗？",
+          "recovery": "它一个缺口都没找到，就追问“第一次做的人会卡在哪三步”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-tutorial-step-3",
-          "title": "逐步跟做并记录阻塞",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，查多出来的步骤",
+          "actor": "你自己做",
           "productId": null,
-          "input": "3–8 步教程草稿",
-          "action": "执行者在授权环境按顺序走一遍，把找不到入口、权限不足、输出不同与补救记录下来。",
-          "output": "执行轨迹与错误补救",
-          "check": "尚未有人真正跟做时保持未验证，不把撰稿当可执行性验证。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "缺口清单和教程草稿",
+          "action": "登录、安装、管理员权限，是最常见的凭空添加。",
+          "output": "只剩真实步骤的教程",
+          "check": "每一步都能指回原始说明。",
+          "recovery": "多出来的步骤确实需要，就自己写进原始说明再重来。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "study-tutorial-step-4",
-          "title": "按阻塞修改并留版本",
-          "actor": "用户操作并人工复核",
+          "title": "让新手照着做，你闭嘴",
+          "actor": "你自己做",
           "productId": null,
-          "input": "执行轨迹与错误补救",
-          "action": "根据实际记录修订步骤，保留原版和适用环境，再导出教程与小样材料。",
-          "output": "带版本的教程与自检表",
-          "check": "环境变化后重新核对入口，不能拿旧版截图当当前说明。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "只剩真实步骤的教程",
+          "action": "坐在旁边看，不提示。他停下来的地方记一笔。",
+          "output": "改过的教程",
+          "check": "他从头做到尾，一句没问。",
+          "recovery": "卡在同一处两次，给那一步配一张截图。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "把固定操作说明改写为3到8步可跟做教程。先列材料、权限、软件环境和不适用情况；每步写“打开哪里 / 输入或操作什么 / 应得到什么 / 如何检查 / 失败后怎么办”。缺少权限的步骤标阻塞，不要求提权或购买。只用给定环境，不引入未经批准的联网或工具。不能把尚未执行的步骤写为已验证。\n【目标读者与环境】{{条件}}\n【编号原说明】{{材料}}",
+      "prompt": "下面是一份老手写的操作说明，请改成新手能照着做的教程。\n\n照着做的人：{{读者和条件}}\n\n原始说明（每条前面有编号）：\n{{原始说明}}\n\n先列“缺口”：哪些地方新手会看不懂、缺了什么信息。\n再写教程，每一步固定三行：\n做什么：一个动作\n做对了会看到：一个能看见的结果\n如果不对：怎么退回来\n\n每一步标出处编号，例如（P01）。读者没有的权限和网络，不能写进步骤。原说明没有的步骤不要自己加，放进“缺口”里问我。",
       "sample": {
-        "input": "原创操作：给资料文件编号→在索引表中填编号和相对路径→打开链接检查→复制一份到新文件夹并再检查相对路径。目标读者不会写代码。",
-        "output": "1. 复制原文件夹作为练习副本。\n2. 给3份资料编号01到03。\n3. 索引表填编号、文件名、相对路径。\n4. 逐个点击检查。\n失败补救：复制后路径失效时重新选择同目录文件，不删除原材料。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【谁来照着做、手边有什么】\n新来的实习生，公司电脑没有管理员权限，全程不联网\n\n【原始操作说明】\nP01 先复制一份文件夹，原件别动\nP02 资料按 01 到 03 重新命名\nP03 索引表里填编号、文件名、相对路径\nP04 逐个点开检查\nP05 链接打不开，多半是填了绝对路径，改成相对路径",
+        "output": "缺口\n- 第 2 步“重新命名”没说文件原来叫什么，待确认（P02）\n\n教程\n1. 做什么：复制一份文件夹，原件不动。（P01）\n   做对了会看到：旁边多出一个副本。\n   如果不对：删掉副本重新复制，原件没受影响。\n2. 做什么：在副本里，把资料命名为 01 到 03。（P02）\n   做对了会看到：文件按顺序排好。\n   如果不对：从原件再复制一份。\n3. 做什么：在索引表里填编号、文件名、相对路径。（P03）\n   做对了会看到：三行都填满。\n   如果不对：先只填一行，试通了再填后面的。\n4. 做什么：逐个点开检查。（P04）\n   做对了会看到：每个链接都打开对应的文件。\n   如果不对：看看是不是填了绝对路径，改成相对路径。（P05）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "没做过的人独立走完了一遍",
+        "每一步都写了“做对了会看到什么”",
+        "没有要求对方没有的权限"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "教程里多了“以管理员身份运行”",
+          "solution": "在读者那一栏写明没有管理员权限，再让它重写这一步。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "步骤都对，新手还是做不出来",
+          "solution": "缺的往往是“做完长什么样”。每步补一张截图或一句描述。"
         }
       ],
       "alternatives": [
         {
           "productId": "kimi",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "原始说明是中文口语时，可以拿它对比一版。"
         },
         {
-          "productId": "notion",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "chatgpt",
+          "difference": "步骤里有截图要一起读时，直接把图贴给它。"
         }
       ],
       "sourceIds": [
         "src-claude-files",
         "src-kimi",
-        "src-notion-export"
+        "src-openai-files"
       ],
       "claims": [
         {
-          "text": "把操作说明变成可跟做教程是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1696,115 +1892,106 @@ export const CATALOG: Catalog = {
       "slug": "bookmark-kit",
       "version": 1,
       "taskId": "bookmark-kit",
-      "title": "把收藏变成材料包",
-      "summary": "带原链接和用途的材料索引；每一步都保留核对位置。",
-      "fit": "知识工作者与学习者；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "收藏夹吃灰？整理成材料包",
+      "summary": "按用途分好的一页索引，没读的单独列出来",
+      "fit": "收藏了几百条、真要用时一条都找不到的人",
+      "notFit": "想让 AI 替你读完所有文章的人，它会编",
       "prerequisites": [
-        "自己可访问且允许使用的三至十条收藏",
-        "一个本次工作问题",
-        "可编辑索引文档"
+        "这包材料要用来做什么",
+        "10 到 20 条链接",
+        "每条写一句你读到了什么，没读就写没读"
       ],
       "productIds": [
         "karakeep",
         "claude",
         "notion"
       ],
-      "input": "有权使用的链接、摘录与工作问题",
-      "output": "带原链接和用途的材料索引",
-      "why": "收藏工具保留原链接，助手只帮助按当前问题编索引；没有问题相关性的收藏不强行塞进材料包。",
+      "input": "链接和你读到的内容",
+      "output": "按用途分好的材料索引",
+      "why": "先有用途再挑材料，大半收藏会自己出局。没读过的单独放，免得它编摘要。",
       "steps": [
         {
           "id": "bookmark-kit-step-1",
-          "title": "先确定问题",
-          "actor": "用户操作并人工复核",
+          "title": "先写清楚要用来干什么",
+          "actor": "你自己做",
           "productId": null,
-          "input": "有权使用的链接、摘录与工作问题",
-          "action": "写清这次要回答的一个问题，从收藏中手动选三条候选，保留网址和日期。",
-          "output": "三条候选链接",
-          "check": "访问不到的链接标失效，不用标题猜正文。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-karakeep"
-          ],
+          "input": "链接和你读到的内容",
+          "action": "不是“学习资料”，而是“下周要定交接模板”。",
+          "output": "一句话用途",
+          "check": "换个人看这句话，也知道该留哪条。",
+          "recovery": "写不出来，说明现在不需要整理，先放着。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "bookmark-kit-step-2",
-          "title": "保留必要摘录",
-          "actor": "用户操作并人工复核",
+          "title": "挑 20 条，每条写一句",
+          "actor": "AI 出稿，你来看",
           "productId": "karakeep",
-          "input": "三条候选链接",
-          "action": "只摘取与问题有关且允许引用的短段，给每条编号 S01 起。",
-          "output": "带来源的摘录表",
-          "check": "没有转载许可时只保存链接与自己写的摘要。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-karakeep"
-          ],
+          "input": "一句话用途",
+          "action": "链接后面写你读到了什么。没读就写“没读”，别假装读过。",
+          "output": "带编号的链接清单",
+          "check": "写着“没读”的有几条？超过一半就先去读三条。",
+          "recovery": "链接失效的标“打不开”，别删，可能换了地址。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "bookmark-kit-step-3",
-          "title": "按问题做索引",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "带来源的摘录表",
-          "action": "把摘录表和提示词交给助手，输出用途、证据与尚缺信息。",
-          "output": "材料索引草稿",
-          "check": "助手不得把未提供的页面当成读过。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-karakeep"
-          ],
+          "title": "让它按用途分组",
+          "actor": "AI 出稿，你来看",
+          "productId": "claude",
+          "input": "带编号的链接清单",
+          "action": "把提示词发给它，分成能直接用、观点相反、没读、不相关四组。",
+          "output": "分好组的索引",
+          "check": "“没读”那组里，有没有冒出内容摘要？",
+          "recovery": "冒出来的摘要整条删，那是它猜的。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "bookmark-kit-step-4",
-          "title": "试一次再留下",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来查链接",
+          "actor": "你自己做",
           "productId": null,
-          "input": "材料索引草稿",
-          "action": "用索引回答一个真实小问题，核对原链接，把无用材料移出本次包。",
-          "output": "可继续维护的材料包",
-          "check": "记录失效链接和更新时间。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-karakeep"
-          ],
+          "input": "分好组的索引",
+          "action": "红笔会圈出你没给过的网址。编出来的链接点开往往是 404。",
+          "output": "能放心用的材料包",
+          "check": "随机点开三条，都能打开。",
+          "recovery": "想要更多资料，自己去搜，别让它推荐链接。",
+          "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "请根据已提供的收藏摘录建立材料索引，不自行补充网页内容。字段：来源编号、原链接、与本次问题的关系、可支持的断言、仍缺的材料。对只有标题无正文的条目标“未读原文”。最后给一个最小回答，逐句引用 Sxx。\n本次问题：{{问题}}\n收藏摘录：{{编号、链接、日期、合法短摘录}}",
+      "prompt": "帮我把收藏整理成一份能用的材料索引。\n\n我要拿来做：{{用途}}\n\n收藏清单（每条前面有编号）：\n{{收藏清单}}\n\n分成四组：\n能直接用的：和用途有关，写清能用在哪\n说法相反的：观点冲突的放在一起，各自适合什么情况\n还没读的：只写标题和链接，不要写摘要\n这次用不上的：一句话说明为什么\n\n每条标编号，例如（S01），链接原样保留。不要推荐清单以外的任何链接和文章。",
       "sample": {
-        "input": "问题：小团队怎样减少重复交接？\nS01 https://example.org/a ：“把下一步、负责人和依据放在同一条记录”。\nS02 https://example.org/b ：只有标题“团队协作”，未读正文。\n以上链接为原创演示占位，不是真实来源。",
-        "output": "S01：用于设计交接字段，保留下一步、负责人、依据。\nS02：未读原文，不支持任何结论。\n缺口：团队现有字段、交接频率与一个失败样本。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【这包材料拿来干什么】\n下周要定一份会议交接模板，想看别人怎么写\n\n【收藏的链接和摘录】\nS01 https://example.com/handover ：交接记录写清下一步、谁来做、依据在哪。\nS02 https://example.com/minutes ：标题《高效会议 10 条》，正文没读。\nS03 https://example.com/coffee ：手冲咖啡测评。\nS04 https://example.com/weekly ：建议每周汇总一次，不用每天写。\nS05 https://example.com/daily ：小团队更适合每天记三行。",
+        "output": "能直接用的\n- S01 https://example.com/handover ：交接记录写清下一步、谁来做、依据在哪。可以直接当模板的三栏。\n\n说法相反的\n- S04 https://example.com/weekly ：建议每周汇总一次，适合变化慢的项目。\n- S05 https://example.com/daily ：小团队更适合每天记三行。\n\n还没读的\n- S02 https://example.com/minutes ：标题《高效会议 10 条》，正文没读。\n\n这次用不上的\n- S03 https://example.com/coffee ：手冲咖啡测评，和会议交接无关。",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "每个链接都点得开，而且是你给的",
+        "没读的条目没有摘要",
+        "相反的观点都留着"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "只有标题的文章，它写出了三条要点",
+          "solution": "清单里明写“正文没读”，并要求这一组只列标题。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "分出来的组太细，等于没分",
+          "solution": "只留四组。再细的，等真用的时候再说。"
         }
       ],
       "alternatives": [
         {
           "productId": "claude",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "清单直接粘给它就行，不用先装收藏工具。"
         },
         {
           "productId": "notion",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "材料要长期更新时，放进数据库更好找。"
         }
       ],
       "sourceIds": [
@@ -1814,14 +2001,14 @@ export const CATALOG: Catalog = {
       ],
       "claims": [
         {
-          "text": "把收藏变成材料包是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1832,126 +2019,123 @@ export const CATALOG: Catalog = {
       "slug": "meeting-actions",
       "version": 1,
       "taskId": "meeting-actions",
-      "title": "会议纪要转行动清单",
-      "summary": "决策、行动项与待澄清问题表；每一步都保留核对位置。",
-      "fit": "项目协作与行政人员；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "会议记录，变成能追的待办",
+      "summary": "谁、做什么、什么时候，加一栏“会上没说清的”",
+      "fit": "开完会要发纪要、催进度的人",
+      "notFit": "涉及人事、法务的会，记录先别给外部 AI",
       "prerequisites": [
-        "去标识化会议记录",
-        "会议日期和时区",
-        "一份行动项表格模板"
+        "去掉真名的会议文字",
+        "会议日期，用来看懂“下周三”",
+        "发纪要的群或表格"
       ],
       "productIds": [
         "chatgpt",
-        "feishu"
+        "feishu",
+        "claude"
       ],
-      "input": "去标识化会议转写与时间基准",
-      "output": "决策、行动项与待澄清问题表",
-      "why": "一个助手提取、一个表格核对与交接即可；不默认连接会议软件或自动通知同事。",
+      "input": "去掉真名的会议记录",
+      "output": "待办表和没定的事",
+      "why": "纪要最怕写错负责人。给每条发言编号，谁都能自己核对那一句是不是他说的。",
       "steps": [
         {
           "id": "meeting-actions-step-1",
-          "title": "保存原文与时间基准",
-          "actor": "用户操作并人工复核",
+          "title": "去掉真名，一段一行",
+          "actor": "你自己做",
           "productId": null,
-          "input": "去标识化会议转写与时间基准",
-          "action": "给每段会议记录编号，注明会议日期和时区，不把“下周”直接换成日期。",
-          "output": "编号转写与时间基准",
-          "check": "无法确定的相对日期保留原话。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "去掉真名的会议记录",
+          "action": "用代号换掉真名。第一行写上会议日期，它才知道“周三”是哪天。",
+          "output": "带编号的会议记录",
+          "check": "随便挑一句，能看出是谁说的吗？",
+          "recovery": "分不清谁说的，就写“某人”，别猜。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "meeting-actions-step-2",
-          "title": "提取决策与行动项",
-          "actor": "用户操作并人工复核",
+          "title": "让它分开“定了”和“没定”",
+          "actor": "AI 出稿，你来看",
           "productId": "chatgpt",
-          "input": "编号转写与时间基准",
-          "action": "使用提示词输出决策、行动项、负责人、截止时间、依赖、证据编号。",
-          "output": "行动项草表",
-          "check": "区分建议、讨论和已经决定。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "带编号的会议记录",
+          "action": "把提示词发给它。重点是那一栏“还没定的事”。",
+          "output": "待办表和未定清单",
+          "check": "只是提议的事，有没有混进待办？",
+          "recovery": "它把讨论都写成了待办，就说“只留有人明确答应的”。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "meeting-actions-step-3",
-          "title": "逐项核对责任与时间",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，看人名和日期",
+          "actor": "你自己做",
           "productId": null,
-          "input": "行动项草表",
-          "action": "对照原文，把没有明确接受的负责人或日期改为待确认。",
-          "output": "核对过的草表",
-          "check": "一句推测不能变成会议承诺。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "待办表和未定清单",
+          "action": "红笔会圈出会上没出现过的人，和原文没说过的日期。",
+          "output": "核对过的待办表",
+          "check": "每个负责人，真的开口答应了吗？",
+          "recovery": "原话是“得有人核一下”，负责人就写待确认。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "meeting-actions-step-4",
-          "title": "导出并人工交接",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "核对过的草表",
-          "action": "把确认后的字段保存为 CSV 或文档；向相关人确认后再发出。",
-          "output": "可导入的行动清单",
-          "check": "核对列名、逗号转义和中文编码。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "title": "发出去，让本人确认",
+          "actor": "AI 出稿，你来看",
+          "productId": "feishu",
+          "input": "核对过的待办表",
+          "action": "发到群里，请每个人回一句。没回的单独问。",
+          "output": "大家都认的待办",
+          "check": "未定的事，有人接着跟吗？",
+          "recovery": "有人说“我没答应”，指给他看编号那一句，再改。",
+          "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "从下面编号会议记录提取行动表，字段：决策/行动项/负责人/截止时间/依赖/原文编号/待澄清问题。严格区分已决定和仅讨论；没有明确负责人、截止时间或承诺时填“待确认”。保留相对时间原话及会议时区。每项必须给原文编号，不得补全未说出的事项。输出 Markdown 表格和等价 CSV。\n{{会议日期、时区、编号原文}}",
+      "prompt": "把下面的会议记录整理成待办。每段前面有编号。\n\n{{会议记录}}\n\n先输出一张表，列：要做的事、负责人、截止时间、卡在哪、出处。\n只有本人明确答应的事才能进表。没人认领的，负责人写“待确认”。时间照抄原话，例如“周三”，不要自己换成日期。\n\n表格后面写“还没定的事”：只是提议、还在讨论、要等别人的，一条一行，标编号。\n\n每一条都要有编号，例如（L02）。后面的话推翻了前面的，以后面的为准，两段编号都写上。",
       "sample": {
-        "input": "会议：2026-10-20，Asia/Hong_Kong。\nL01 A：先做报价表小样，日期还没定。\nL02 B：我可以先核对三个客户的需求，但完整报价要等财务。\nL03 A：就按这个方向准备，谁发给客户下次再定。",
-        "output": "事项：核对三个客户需求；负责人：B；截止时间：待确认；依赖：无明确；证据：L02。\n事项：完整报价；负责人：待确认；依赖：财务确认；证据：L02。\n发给客户的负责人：待确认（L03）。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【会议记录】\nL01 会议日期：2026 年 11 月 2 日，周一\nL02 小林：官网文案我周三给初稿。\nL03 阿木：报价得有人核一遍，客户那边催了。\nL04 小林：对，得核。\nL05 阿木：合同要等财务批了才能发，现在还没批。\nL06 小林：要不月底上线？\nL07 阿木：还没测完，今天先不定。",
+        "output": "| 要做的事 | 负责人 | 截止时间 | 卡在哪 | 出处 |\n| --- | --- | --- | --- | --- |\n| 官网文案初稿 | 小林 | 周三 | 无 | L02 |\n| 核对报价 | 待确认 | 待确认 | 没人认领，客户在催 | L03 L04 |\n| 发合同 | 阿木 | 待确认 | 等财务批准 | L05 |\n\n还没定的事\n- 月底上线只是提议，还没测完，今天不定（L06 L07）\n- 谁来核报价（L03）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "每个负责人都在会上开过口",
+        "提议没有混进待办",
+        "已经发给本人确认"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "会上说“得有人核报价”，它派给了王强",
+          "solution": "明确写“没人认领就写待确认”，比说“不要编”管用。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "“周三”被换成了错的日期",
+          "solution": "要求照抄原话，日期由你自己换算。"
         }
       ],
       "alternatives": [
         {
+          "productId": "claude",
+          "difference": "会开了两小时，文字很长时可以换它。"
+        },
+        {
           "productId": "feishu",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "会议本来就在飞书里开，先用它自带的文字记录。"
         }
       ],
       "sourceIds": [
         "src-openai-files",
-        "src-feishu"
+        "src-feishu",
+        "src-claude-files"
       ],
       "claims": [
         {
-          "text": "会议纪要转行动清单是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -1962,124 +2146,123 @@ export const CATALOG: Catalog = {
       "slug": "csv-clean",
       "version": 1,
       "taskId": "csv-clean",
-      "title": "清洗 CSV，并留下核对记录",
-      "summary": "清洗后的 CSV + 核对记录；每一步都保留核对位置。",
-      "fit": "运营与项目助理；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "表格去重，合计还要对得上",
+      "summary": "一份干净的表，加一张“删了什么”的对账单",
+      "fit": "从后台导出表格、每周都要手动去重的人",
+      "notFit": "几十万行的表，直接用脚本或数据库",
       "prerequisites": [
-        "允许用于本次任务的固定材料",
-        "下方任务格式与硬门槛",
-        "自己的工具账号或本地软件"
+        "另存为 CSV 的表格，原件留底",
+        "一句话说清什么算重复",
+        "一个你已知正确的合计"
       ],
       "productIds": [
         "libreoffice",
-        "python-csv",
-        "chatgpt"
+        "chatgpt",
+        "python-csv"
       ],
-      "input": "固定 CSV、字段类型与去重规则",
-      "output": "清洗后的 CSV + 核对记录",
-      "why": "先固定原材料与验收规则，再使用一个候选工具生成草稿；额外工具只承担需要的复核或交付。",
+      "input": "CSV 表格和去重规则",
+      "output": "干净的表格和对账单",
+      "why": "删行容易，难的是证明没删错。所以先定规则，最后用行数和合计对账。",
       "steps": [
         {
           "id": "csv-clean-step-1",
-          "title": "锁定副本与清洗规则",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "固定 CSV、字段类型与去重规则",
-          "action": "复制 CSV，固定 UTF-8、列名、完全相同行去重、空金额保留和按币种汇总规则；记录输入哈希。",
-          "output": "固定输入包与判定规则",
-          "check": "不得把空金额补零，不把不同币种加成一个金额。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "另存一份，原件别动",
+          "actor": "AI 出稿，你来看",
+          "productId": "libreoffice",
+          "input": "CSV 表格和去重规则",
+          "action": "从 Excel 选“另存为 CSV”。编号列先设成文本，免得 001 变成 1。",
+          "output": "一份 CSV 副本",
+          "check": "用记事本打开看一眼：编号前面的 0 还在吗？",
+          "recovery": "0 已经没了，回 Excel 把那列设成文本再导一次。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "csv-clean-step-2",
-          "title": "明确字段类型后清洗",
-          "actor": "用户操作并人工复核",
-          "productId": "libreoffice",
-          "input": "固定输入包与判定规则",
-          "action": "在表格中把 id 列设为文本，或审查本地 CSV 配方；保留第一次出现的整行，金额按十进制处理。",
-          "output": "去重后的 CSV 与变更日志",
-          "check": "001 不得变成1，带逗号的字段必须由 CSV 解析器处理。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "说清楚什么算重复",
+          "actor": "你自己做",
+          "productId": null,
+          "input": "一份 CSV 副本",
+          "action": "整行一样才算，还是编号一样就算？差别很大，写明白。",
+          "output": "一条去重规则",
+          "check": "拿两行有点像的试试：按这条规则该不该删？",
+          "recovery": "拿不准就只删整行一样的，其余标出来。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "csv-clean-step-3",
-          "title": "逐项复算数量与汇总",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "去重后的 CSV 与变更日志",
-          "action": "比对输入行数、输出行数、删除重复数和缺失金额数，按币种核对已知金额合计。",
-          "output": "字段与数值核对记录",
-          "check": "模型可说明错误，但不能代替精确复算或编造缺失值。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "title": "让它清洗，单独给出 CSV",
+          "actor": "AI 出稿，你来看",
+          "productId": "chatgpt",
+          "input": "一条去重规则",
+          "action": "数据不敏感就用 AI。敏感的用本站的 Python 配方，在自己电脑上跑。",
+          "output": "清洗后的 CSV",
+          "check": "它有没有说清删了哪几行？",
+          "recovery": "它只给结论不给表，就说“把完整 CSV 放进代码块”。",
           "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "csv-clean-step-4",
-          "title": "重新解析导出文件",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来对账",
+          "actor": "你自己做",
           "productId": null,
-          "input": "字段与数值核对记录",
-          "action": "把导出的 CSV 再读一遍，与冻结预期对照，保留输出哈希；任何硬门槛失败都记录失败。",
-          "output": "清洗结果与可追溯检查报告",
-          "check": "自动检查通过只说明此输入与规则，不证明新手易用或真实业务收益。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
+          "input": "清洗后的 CSV",
+          "action": "行数、空白格、每个币种的合计，红笔会列成一张表。",
+          "output": "对得上的干净表格",
+          "check": "三项都打勾，才能替换旧表。",
+          "recovery": "对不上就用原件重来，别在错的结果上接着改。",
           "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "你只提供 CSV 清洗草稿与检查建议，不代替精确执行器。规则：id作为字符串保留前导零；仅删除完全相同的整行并保留首次出现顺序；空amount保持缺失；金额用十进制定点数按currency分别汇总，禁止混币种加总。输出清洗CSV、原/新行数、重复删除数、缺失数、各币种合计和需要人工复核的地方。不补缺失值，不改变符号或猜测汇率。\n【固定CSV】\n{{材料}}",
+      "prompt": "帮我清洗一份 CSV。\n\n规则：{{去重规则}}\n\n原始数据：\n{{CSV}}\n\n要求：\n1. 只删符合规则的重复行，其他任何格子都不要改，包括小数位和编号前面的 0。\n2. 空白保留空白，不要填 0，也不要删掉这一行。\n3. 清洗后的完整表格单独放进一个代码块，表头和原来一样。\n4. 代码块后面列出：删了哪几行、为什么；每个币种分开合计，不要跨币种相加。",
       "sample": {
-        "input": "原创CSV：\nid,amount,currency\nA,10,CNY\nA,10,CNY\nB,20,CNY\nC,,CNY\n规则：完全相同的整行去重；空金额保留为空；仅汇总已知金额；不能补缺失值。",
-        "output": "清洗后4行输入保留3条记录：A,10,CNY；B,20,CNY；C,,CNY。已知金额合计30 CNY。删除1条完全重复行，保留1个缺失金额。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【去重规则】\n整行完全相同才算重复；空白保留，不填 0；编号按文本处理\n\n【原始表格（CSV）】\n编号,金额,币种\n001,10.50,CNY\n001,10.50,CNY\n002,20.00,CNY\n003,,CNY\n004,15.00,EUR\n005,-5.00,CNY",
+        "output": "删掉 1 行重复，保留 5 行：\n\n```csv\n编号,金额,币种\n001,10.50,CNY\n002,20.00,CNY\n003,,CNY\n004,15.00,EUR\n005,-5.00,CNY\n```\n\n删除记录：001 这一行出现了两次，完全相同，留一条。\n人民币合计 25.50，欧元合计 15.00，分开算。003 的金额为空，已保留。",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "编号前面的 0 都还在",
+        "不同币种没有加在一起",
+        "原始文件还留着"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "001 变成了 1，后面全对不上",
+          "solution": "CSV 里是对的，是 Excel 打开时改的。用“数据 → 从文本导入”，把编号列选成文本。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "金额为空的那行被删了",
+          "solution": "规则里写明“空白保留，不算重复，也不算无效”。"
         }
       ],
       "alternatives": [
         {
           "productId": "python-csv",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "difference": "数据不能外传时用它，在自己电脑上跑，不经过任何 AI。"
         },
         {
-          "productId": "chatgpt",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "libreoffice",
+          "difference": "不会写代码又不想上传，用它的筛选去重。"
         }
       ],
       "sourceIds": [
         "src-libreoffice",
-        "src-python-csv",
-        "src-openai-files"
+        "src-openai-files",
+        "src-python-csv"
       ],
       "claims": [
         {
-          "text": "清洗 CSV，并留下核对记录是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -2090,132 +2273,123 @@ export const CATALOG: Catalog = {
       "slug": "data-brief",
       "version": 1,
       "taskId": "data-brief",
-      "title": "数据变成一页结论",
-      "summary": "带依据的一页结论与解释图方案；每一步都保留核对位置。",
-      "fit": "运营、项目负责人与汇报者；可以人工核对一份小样。",
-      "notFit": "需要自动执行正式业务、处理敏感原始数据，或期待无需复核即可直接交付的人。",
+      "title": "一张表，讲成一页结论",
+      "summary": "先说发生了什么，再说还不能下什么结论",
+      "fit": "每周要给老板讲数据、总被问“所以呢”的人",
+      "notFit": "要做预测或归因分析，这里只讲清已经发生的事",
       "prerequisites": [
-        "同口径、可回查的两期数据",
-        "一条明确汇报问题",
-        "已有演示模板；Napkin 可跳过"
+        "核对过的数字，时间段一致",
+        "老板真正想知道的那个问题",
+        "一张放得下两根柱子的图"
       ],
       "productIds": [
         "chatgpt",
         "napkin",
-        "canva"
+        "claude"
       ],
-      "input": "已核实的同口径表格与汇报问题",
-      "output": "带依据的一页结论与解释图方案",
-      "why": "先在底表算对数字，再让助手写结论；仅当关系难讲清时加入解释图，图形不能代替数字核对。",
+      "input": "核对过的两期数据",
+      "output": "一页结论和一张图",
+      "why": "让它先答问题，再摆数字，最后写“不能说明什么”。少了最后一块，最容易被追问倒。",
       "steps": [
         {
           "id": "data-brief-step-1",
-          "title": "先在底表复算",
-          "actor": "用户操作并人工复核",
+          "title": "先把数字核对一遍",
+          "actor": "你自己做",
           "productId": null,
-          "input": "已核实的同口径表格与汇报问题",
-          "action": "用表格核对统计范围、单位、分母和空值，不让语言模型代替计算。",
-          "output": "已核实数字与计算式",
-          "check": "同口径才允许比较变化。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "核对过的两期数据",
+          "action": "两期天数一样吗？渠道一样吗？不一样就不能直接比。",
+          "output": "带编号的数据",
+          "check": "每个数都知道是从哪张表来的。",
+          "recovery": "天数不同，先换算成每天，再比。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "data-brief-step-2",
-          "title": "分开事实与解释",
-          "actor": "用户操作并人工复核",
+          "title": "问它“所以呢”，不问“分析一下”",
+          "actor": "AI 出稿，你来看",
           "productId": "chatgpt",
-          "input": "已核实数字与计算式",
-          "action": "给助手输入核对后的数字，输出变化事实、可能原因、待确认和建议动作。",
-          "output": "一页结论草稿",
-          "check": "所有原因假设必须标注推断。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "带编号的数据",
+          "action": "把老板的问题原样写进去，再发提示词。",
+          "output": "一页草稿",
+          "check": "第一句话有没有直接回答问题？",
+          "recovery": "开头还在铺垫，就说“第一句只许写结论”。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "data-brief-step-3",
-          "title": "按需要画关系",
-          "actor": "用户操作并人工复核",
+          "title": "贴回来，看算出来的数",
+          "actor": "你自己做",
           "productId": null,
-          "input": "一页结论草稿",
-          "action": "仅把已确认的文字关系送入视觉工具，或直接用模板排版。",
-          "output": "解释图或一页版式",
-          "check": "精确数值保留在原表，图中不添加不存在的趋势。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "input": "一页草稿",
+          "action": "红笔会列出每个百分比的算式，也会圈出“导致”“证明”。",
+          "output": "核过数的草稿",
+          "check": "坏消息写了吗？它很喜欢只挑好的说。",
+          "recovery": "因果的说法改成“可能”，并写清下周看什么数来验证。",
+          "sourceIds": [],
           "verification": "unverified"
         },
         {
           "id": "data-brief-step-4",
-          "title": "检查后导出",
-          "actor": "用户操作并人工复核",
-          "productId": null,
-          "input": "解释图或一页版式",
-          "action": "逐项核对数字、措辞、引用与待决问题，在现有模板保存可编辑副本。",
-          "output": "带出处的可编辑一页结论",
-          "check": "同事应能看出需要回应的决定。",
-          "recovery": "保留输入与原始输出；缩小到一条样例，回查来源后再试，不把失败结果用于正式交付。",
-          "sourceIds": [
-            "src-openai-files"
-          ],
+          "title": "配一张图就够",
+          "actor": "AI 出稿，你来看",
+          "productId": "napkin",
+          "input": "核过数的草稿",
+          "action": "两期对比用柱子，纵轴从 0 开始。图的标题写结论，不写“数据对比图”。",
+          "output": "一页能讲的材料",
+          "check": "捂住文字只看图，能看懂吗？",
+          "recovery": "图太花，就删到只剩两根柱子和数字。",
+          "sourceIds": [],
           "verification": "unverified"
         }
       ],
-      "prompt": "根据已核实数据写一页汇报。固定为：发生了什么、数字出处、可能原因（全部标假设）、尚待确认、建议讨论的下一步。不得重算或改写提供的数值，不把相关当因果，不补充未提供的业务事实。文末列出需要人工复核的三项。\n问题：{{汇报问题}}\n已核实数字与出处：{{数据及计算式}}",
+      "prompt": "根据下面核对过的数据，写一页给老板看的说明。\n\n老板的问题：{{老板的问题}}\n\n数据（每条前面有编号）：\n{{核对过的数据}}\n\n按这个顺序写：\n一句话回答：直接回答问题，好消息坏消息都要说\n发生了什么：三条以内，每条标编号，例如（D01）；算出来的百分比写出算式\n可能的原因：每条都写“可能”，并写清看什么数能验证\n还不能下的结论：这些数据说明不了什么\n下一步：一件具体的事\n\n不要改动任何数字，不要预测，不要把先后发生说成因果。",
       "sample": {
-        "input": "原创演示：同一渠道、两期均7天；上期咨询100、订单20，本期咨询120、订单18。已核实转化率20%→15%。原因未知。",
-        "output": "事实：咨询增加20，订单减少2，转化率从20%降至15%。\n可能原因：资料不足，不能判断。\n待确认：渠道构成、统计漏记与线索质量。\n下一步：先回查原表与三个未成交记录。",
-        "label": "原创演示样例，非真实产品评测"
+        "input": "【老板想知道什么】\n这两周咨询多了，生意是不是变好了？\n\n【核对过的数据】\nD01 上期：7 天，咨询 100，成交 20\nD02 本期：7 天，咨询 120，成交 18\nD03 本期第 3 天改过一次广告图\nD04 两期统计口径相同，渠道相同",
+        "output": "一句话回答：问的人多了，买的人少了，还不能说生意变好。\n\n发生了什么\n- 咨询从 100 到 120，多了 20%：(120−100)÷100（D01 D02）\n- 成交从 20 到 18，少了 2 单（D01 D02）\n- 转化率从 20% 掉到 15%：20÷100，18÷120（D01 D02）\n\n可能的原因\n- 第 3 天换过广告图，可能带来了一批只是问问的人；看换图前后每天的咨询和成交来验证（D03）\n\n还不能下的结论\n- 现在只有两期数据，不能说明换图有没有用（D02 D03）\n\n下一步：把 18 个成交和没成交的咨询各抽几条看看，他们问的是不是同一类问题（D02）",
+        "label": "原创演示样例，人名和数据都是虚构的"
       },
       "checks": [
-        "每个事实、数字或属性都能回到原材料。",
-        "没有把推断写成已确认事实或承诺。",
-        "缺失值、负责人、日期和权限明确标待确认。",
-        "导出文件可重新打开，格式满足本次交付要求。"
+        "第一句话就回答了老板的问题",
+        "每个百分比你都按过计算器",
+        "坏消息没有被藏起来"
       ],
       "stuck": [
         {
-          "problem": "工具输出流畅，但找不到对应原文。",
-          "solution": "把该句改为待确认或删除，要求重出带编号的结果。"
+          "problem": "它只说咨询涨了 20%，没提成交掉了",
+          "solution": "问题里加一句“成交和转化率也要说”。"
         },
         {
-          "problem": "账号、地区、套餐或导出功能与说明不一致。",
-          "solution": "停止依赖该功能，记录当前环境，使用下方替代路径并重新验证。"
+          "problem": "“换图导致咨询上涨”",
+          "solution": "两件事只是前后脚。改成“可能”，再写怎么验证。"
         }
       ],
       "alternatives": [
         {
-          "productId": "napkin",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "claude",
+          "difference": "写说明文字可以换它，图另做。"
         },
         {
-          "productId": "canva",
-          "difference": "可作为同任务候选；套餐、语言、导出与输出质量须按相同协议验证，不代表已推荐。"
+          "productId": "napkin",
+          "difference": "把写好的结论变成示意图，不负责算数。"
         }
       ],
       "sourceIds": [
         "src-openai-files",
         "src-napkin",
-        "src-canva"
+        "src-claude-files"
       ],
       "claims": [
         {
-          "text": "数据变成一页结论是一条待验证的编辑配方，不表示相关产品已经完成本任务。",
+          "text": "步骤和提示词由编辑整理，还没有拿具体产品跑过完整对照。",
           "sourceIds": [],
           "verification": "unverified",
-          "note": "工作流连接、效果、耗时和版本均未实测。"
+          "note": "用时是估计，不是计时结果。"
         }
       ],
       "testedAt": null,
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "verification": "unverified",
       "budget": "unknown",
       "language": "zh-CN",
@@ -2684,6 +2858,321 @@ export const CATALOG: Catalog = {
       "allowHosts": [
         "www.futurepedia.io"
       ]
+    },
+    {
+      "id": "src-price-chatgpt",
+      "name": "ChatGPT 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://chatgpt.com/zh-Hans-CN/pricing/",
+      "language": "zh-CN",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "chatgpt.com"
+      ]
+    },
+    {
+      "id": "src-price-claude",
+      "name": "Claude 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://claude.com/pricing",
+      "language": "en",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "claude.com"
+      ]
+    },
+    {
+      "id": "src-price-feishu",
+      "name": "飞书版本对比",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.feishu.cn/service",
+      "language": "zh-CN",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.feishu.cn"
+      ]
+    },
+    {
+      "id": "src-price-notion",
+      "name": "Notion 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.notion.com/pricing",
+      "language": "en",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.notion.com"
+      ]
+    },
+    {
+      "id": "src-price-canva",
+      "name": "Canva 可画套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.canva.com/zh_cn/pricing/",
+      "language": "zh-CN",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.canva.com"
+      ]
+    },
+    {
+      "id": "src-price-adobe-express",
+      "name": "Adobe Express 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.adobe.com/express/pricing",
+      "language": "en",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.adobe.com"
+      ]
+    },
+    {
+      "id": "src-price-karakeep",
+      "name": "Karakeep 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://karakeep.com/pricing/",
+      "language": "en",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "karakeep.com"
+      ]
+    },
+    {
+      "id": "src-price-napkin",
+      "name": "Napkin 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.napkin.ai/pricing/",
+      "language": "en",
+      "region": "价格随访问地区和税费变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录套餐要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网套餐页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.napkin.ai"
+      ]
+    },
+    {
+      "id": "src-notion-releases",
+      "name": "Notion 更新日志",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.notion.com/releases",
+      "language": "en",
+      "region": "官网公开页面",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官网页面，由编辑打开核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.notion.com"
+      ]
+    },
+    {
+      "id": "src-kimi-price",
+      "name": "Kimi 价格页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.kimi.com/membership/pricing",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.kimi.com"
+      ]
+    },
+    {
+      "id": "src-doubao-price",
+      "name": "澎湃新闻：豆包专业版价格",
+      "type": "vendor",
+      "tier": 4,
+      "url": "https://m.thepaper.cn/newsDetail_forward_33441793",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "媒体转述官方说法；以官网当前显示为准，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "m.thepaper.cn"
+      ]
+    },
+    {
+      "id": "src-deepseek",
+      "name": "DeepSeek 更新日志",
+      "type": "official",
+      "tier": 0,
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "api-docs.deepseek.com"
+      ]
+    },
+    {
+      "id": "src-qianwen",
+      "name": "IT之家：千问深度研究升级",
+      "type": "vendor",
+      "tier": 4,
+      "url": "https://www.ithome.com/0/936/397.htm",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "媒体转述官方说法；以官网当前显示为准，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.ithome.com"
+      ]
+    },
+    {
+      "id": "src-workbuddy",
+      "name": "WorkBuddy 价格页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.workbuddy.cn/pricing/",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "www.workbuddy.cn"
+      ]
+    },
+    {
+      "id": "src-yuanbao",
+      "name": "元宝下载中心",
+      "type": "official",
+      "tier": 0,
+      "url": "https://yuanbao.tencent.com/download",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-13",
+      "active": true,
+      "allowHosts": [
+        "yuanbao.tencent.com"
+      ]
     }
   ],
   "suites": [
@@ -2940,7 +3429,7 @@ export const CATALOG: Catalog = {
         {
           "id": "cited-brief-notebooklm",
           "productId": "notebooklm",
-          "label": "NotebookLM / Gemini Notebook · 默认操作",
+          "label": "Gemini Notebook（原 NotebookLM） · 默认操作",
           "entry": "browser",
           "plan": "待运行时记录；未购买或承诺套餐",
           "version": "待记录访问日期或确切版本",
@@ -3530,7 +4019,7 @@ export const CATALOG: Catalog = {
         {
           "id": "study-kit-notebooklm",
           "productId": "notebooklm",
-          "label": "NotebookLM / Gemini Notebook · 默认操作",
+          "label": "Gemini Notebook（原 NotebookLM） · 默认操作",
           "entry": "browser",
           "plan": "待运行时记录；未购买或承诺套餐",
           "version": "待记录访问日期或确切版本",
@@ -4283,30 +4772,115 @@ export const CATALOG: Catalog = {
   ],
   "updates": [
     {
+      "id": "notion-notetaker",
+      "slug": "notion-notetaker",
+      "title": "Notion 能给线上会议做记录，不挑会议软件",
+      "summary": "会后直接拿到摘要和待办，省掉自己录音转文字这一步。",
+      "sourceId": "src-notion-releases",
+      "sourceUrl": "https://www.notion.com/releases",
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-13",
+      "taskIds": [
+        "meeting-actions"
+      ],
+      "productIds": [
+        "notion"
+      ],
+      "changes": "会议记录功能可以转写通话，生成摘要和待办。官方说明写着各种会议软件都能用；Zoom 和 Google Meet 还能标出是谁说的。记录给谁看、留多久，由发起人决定。",
+      "steps": [
+        "挑一个内部小会试，先跟参会的人说一声要录。",
+        "把它给的待办和会议文字一起贴进“会议记录，变成能追的待办”。",
+        "用红笔查一遍：负责人和日期，是不是会上真说过的。"
+      ],
+      "limitations": [
+        "套餐包不包含这个功能，以你账号里显示的为准。",
+        "国内常用的会议软件能不能用，我们没有试过。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
+      "id": "claude-free-files",
+      "slug": "claude-free-files",
+      "title": "Claude 免费版也能直接生成文件",
+      "summary": "不用再从聊天框往文档里一段段复制。",
+      "sourceId": "src-price-claude",
+      "sourceUrl": "https://claude.com/pricing",
+      "publishedAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "taskIds": [
+        "cited-brief",
+        "interview-proposal"
+      ],
+      "productIds": [
+        "claude"
+      ],
+      "changes": "套餐页把联网搜索和创建文件都列在免费版里。免费版有用量限制，按 5 小时和每周两种方式计算。",
+      "steps": [
+        "用“公开资料，写成带出处的简报”的提示词跑一遍。",
+        "最后加一句“把结果生成一份文档”。",
+        "下载后打开看：标题、表格、编号有没有丢。"
+      ],
+      "limitations": [
+        "来源页没有写上线日期，这里记的是我们查看的日期。",
+        "文件生成了不等于内容对，出处还是要自己点开核对。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
+      "id": "napkin-free-export",
+      "slug": "napkin-free-export",
+      "title": "Napkin 免费版能导出图片，要 PPT 得付费",
+      "summary": "给结论配一张图，免费版够用；要在 PPT 里改，就不够了。",
+      "sourceId": "src-price-napkin",
+      "sourceUrl": "https://www.napkin.ai/pricing/",
+      "publishedAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "taskIds": [
+        "data-brief"
+      ],
+      "productIds": [
+        "napkin"
+      ],
+      "changes": "免费版每周有 500 点额度，可以导出 PNG 和 PDF，图上带 Napkin 标识。导出 PPT 和 SVG 要用 Plus。",
+      "steps": [
+        "先把结论写定，再去做图，别反过来。",
+        "只贴一段结论，选一张最简单的图。",
+        "导出后对一遍数字，图里的数最容易抄错。"
+      ],
+      "limitations": [
+        "来源页没有写上线日期，这里记的是我们查看的日期。",
+        "它负责画，不负责算，数字要自己核对。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
       "id": "guide-csv-types",
       "slug": "csv-types-before-ai",
-      "title": "先锁定 CSV 字段类型，再让 AI 讨论结论",
-      "summary": "导入设置会改变编号、日期与数字的解释，适合处理运营导出表时先检查。",
+      "title": "表格给 AI 之前，先把编号列设成文本",
+      "summary": "不然 001 打开就变成 1，后面全对不上。",
       "sourceId": "src-libreoffice",
       "sourceUrl": "https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html",
       "publishedAt": "2026-11-01",
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "taskIds": [
         "csv-clean",
-        "data-brief"
+        "product-compare"
       ],
       "productIds": [
         "libreoffice"
       ],
-      "changes": "官方帮助解释 CSV 导入时的语言与字段类型设置；这是一条使用提示，不冒充产品刚发布的新功能。",
+      "changes": "LibreOffice 的官方帮助写明：导入 CSV 时可以逐列指定类型。编号列选“文本”，前面的 0 就不会丢。Excel 的“从文本导入”也有同样的选择。",
       "steps": [
-        "在副本中导入一份 CSV。",
-        "手动检查编号列、日期列与小数符号。",
-        "导出后重新打开并比对行数和关键数值。"
+        "复制一份表格，用副本试。",
+        "导入时点选编号那一列，类型改成“文本”。",
+        "看第一行：001 还是 001，才算对。"
       ],
       "limitations": [
-        "本网站尚未在你的系统和语言环境下执行该步骤。",
-        "不是价格、套餐或可用性承诺。"
+        "不同版本的菜单位置不一样，我们没有逐个试。",
+        "双击直接打开 CSV 不会问你类型，要从“导入”进去。"
       ],
       "verification": "vendor_claim",
       "status": "published"
@@ -4314,12 +4888,12 @@ export const CATALOG: Catalog = {
     {
       "id": "guide-export-context",
       "slug": "check-document-export",
-      "title": "交付前重新打开导出的文档和表格",
-      "summary": "在线页面的结构不一定完整保留在导出文件中，交接前先核对。",
+      "title": "发出去之前，把导出的文件重新打开一遍",
+      "summary": "网页上好好的表格，导出后可能少一列。",
       "sourceId": "src-notion-export",
       "sourceUrl": "https://www.notion.com/help/export-your-content",
       "publishedAt": "2026-11-01",
-      "updatedAt": "2026-11-01",
+      "updatedAt": "2026-12-13",
       "taskIds": [
         "bookmark-kit",
         "interview-proposal"
@@ -4328,15 +4902,14 @@ export const CATALOG: Catalog = {
         "notion",
         "feishu"
       ],
-      "changes": "官方导出说明可用于检查交付格式；只关联原始帮助，不转载正文。",
+      "changes": "Notion 的官方说明列出了能导出的格式。在线页面里的数据库、评论和嵌入内容，导出后不一定都在。",
       "steps": [
-        "导出一份不含敏感信息的副本。",
-        "重新打开并检查标题、表格、链接和附件。",
-        "把丢失内容列入交付检查记录。"
+        "导出一份，换个软件打开。",
+        "看三处：表格列数、链接、图片。",
+        "少了什么，直接在文件里补，再发出去。"
       ],
       "limitations": [
-        "导出权限和格式因工具、内容类型与套餐而异。",
-        "文件被导出不代表另一个工具能无损读取。"
+        "能导出哪些格式，跟你的套餐和权限有关。"
       ],
       "verification": "vendor_claim",
       "status": "published"
@@ -4346,18 +4919,18 @@ export const CATALOG: Catalog = {
     {
       "id": "claim-to-source",
       "slug": "claim-to-source",
-      "title": "把断言绑定到原文",
+      "title": "让每句话都能指回原文",
       "kind": "prompt",
-      "input": "编号原材料与草稿",
-      "output": "断言、原文编号与未确认项",
+      "input": "带编号的材料和一份草稿",
+      "output": "每句话的出处，和找不到出处的句子",
       "permissions": [
-        "只读当前获准材料"
+        "只用你有权使用的材料"
       ],
       "dependencies": [
-        "任一获准 AI 助手；输出须人工复核"
+        "任意一个 AI 助手"
       ],
-      "risk": "模型可能给出不存在的引用编号。",
-      "recovery": "逐条回查；找不到的引用标未验证。",
+      "risk": "它可能标一个不存在的编号。",
+      "recovery": "用方法页里的红笔查一遍，编号对不上会圈出来。",
       "verification": "unverified",
       "sourceIds": [
         "src-claude-files",
@@ -4367,18 +4940,18 @@ export const CATALOG: Catalog = {
     {
       "id": "csv-verified-export",
       "slug": "csv-verified-export",
-      "title": "CSV 导入与导出核对",
+      "title": "表格导入导出不丢数据",
       "kind": "guide",
-      "input": "固定 CSV 与字段类型说明",
-      "output": "导出文件与行数/数值核对记录",
+      "input": "一份 CSV 和各列的类型",
+      "output": "导出的表格，和一张行数、合计对账单",
       "permissions": [
-        "读取副本；写入独立输出路径"
+        "只读副本，结果另存"
       ],
       "dependencies": [
-        "LibreOffice Calc 或经审查的本地脚本"
+        "LibreOffice，或本站自带的 Python 脚本"
       ],
-      "risk": "编码、自动日期识别、公式注入和单位混淆。",
-      "recovery": "保留原文件，用明确类型重新导入；不运行宏。",
+      "risk": "编号丢 0、日期被自动改写、单位混在一起。",
+      "recovery": "留着原件，重新导入时逐列指定类型。",
       "verification": "unverified",
       "sourceIds": [
         "src-libreoffice",

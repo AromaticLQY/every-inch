@@ -460,5 +460,131 @@
     "allowHosts": [
       "www.futurepedia.io"
     ]
+  },
+  {
+    "id": "src-kimi-price",
+    "name": "Kimi 价格页",
+    "type": "official",
+    "tier": 0,
+    "url": "https://www.kimi.com/membership/pricing",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "www.kimi.com"
+    ]
+  },
+  {
+    "id": "src-doubao-price",
+    "name": "澎湃新闻：豆包专业版价格",
+    "type": "vendor",
+    "tier": 4,
+    "url": "https://m.thepaper.cn/newsDetail_forward_33441793",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "媒体转述官方说法；以官网当前显示为准，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "m.thepaper.cn"
+    ]
+  },
+  {
+    "id": "src-deepseek",
+    "name": "DeepSeek 更新日志",
+    "type": "official",
+    "tier": 0,
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "api-docs.deepseek.com"
+    ]
+  },
+  {
+    "id": "src-qianwen",
+    "name": "IT之家：千问深度研究升级",
+    "type": "vendor",
+    "tier": 4,
+    "url": "https://www.ithome.com/0/936/397.htm",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "媒体转述官方说法；以官网当前显示为准，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "www.ithome.com"
+    ]
+  },
+  {
+    "id": "src-workbuddy",
+    "name": "WorkBuddy 价格页",
+    "type": "official",
+    "tier": 0,
+    "url": "https://www.workbuddy.cn/pricing/",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "www.workbuddy.cn"
+    ]
+  },
+  {
+    "id": "src-yuanbao",
+    "name": "元宝下载中心",
+    "type": "official",
+    "tier": 0,
+    "url": "https://yuanbao.tencent.com/download",
+    "language": "zh-CN",
+    "region": "全球公开资料；地区可用性未实测",
+    "ingest": "manual",
+    "cadence": "on_release",
+    "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+    "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-13",
+    "active": true,
+    "allowHosts": [
+      "yuanbao.tencent.com"
+    ]
   }
 ]

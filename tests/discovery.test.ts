@@ -98,7 +98,7 @@ test('section search rejects oversized or meaningless queries without treating t
   }
 });
 
-test('new-use lists include published records only and default to the actual editorial update date', () => {
+test('new-use lists include published records only and are ordered by the date shown on the row', () => {
   const catalog = structuredClone(CATALOG);
   const base = catalog.updates[0];
   catalog.updates = [
@@ -106,7 +106,7 @@ test('new-use lists include published records only and default to the actual edi
     { ...base, id: 'b', title: 'meeting latest', updatedAt: '2025-02-01', publishedAt: '2024-01-01' },
     { ...base, id: 'c', title: 'privatecanary', status: 'draft', updatedAt: '2026-01-01' },
   ];
-  assert.deepEqual(filterUpdates(catalog, readDiscoveryQuery({}, 'update')).items.map(item => item.id), ['b', 'a']);
+  assert.deepEqual(filterUpdates(catalog, readDiscoveryQuery({}, 'update')).items.map(item => item.id), ['a', 'b']);
   assert.equal(filterUpdates(catalog, readDiscoveryQuery({ q: 'privatecanary' }, 'update')).items.length, 0);
 });
 

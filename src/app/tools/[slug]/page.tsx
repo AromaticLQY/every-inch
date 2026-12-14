@@ -1,219 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getCatalog, getProductFacts } from "@/lib/content";
-import {
-  ResearchBadge,
-  ResearchBreadcrumbs,
-  SourceReferences,
-  SourceRegister,
-} from "@/components/research-ui";
-import "@/components/evaluation.css";
+import { SourceReferences } from "@/components/research-ui";
 import { ProductFacts } from "@/components/product-facts";
+import { choicesFor, STRENGTH } from "@/lib/picks";
+import { MethodRows } from "@/components/cards";
+import { MiniBoard } from "@/components/stage";
+import { ToolMark } from "@/components/tool-mark";
+import { isBar } from "@/lib/boards";
+import { monthOf, shortName } from "@/lib/evidence-label";
+import { productOf } from "@/lib/tools";
+import { BOARDS } from "../../../../content/boards";
+import { PICKS } from "../../../../content/picks";
+import "@/components/evaluation.css";
+
 export const dynamic = "force-dynamic";
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata> {
-  const [catalog, {slug}] = await Promise.all([getCatalog(), params]);
-  const item = catalog.products.find(item => (item.slug === slug || item.id === slug));
-  return {title:item?.name ?? "工具详情"};
-}
-export default async function ToolDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
-  const product = catalog.products.find(
-    (item) => item.slug === slug || item.id === slug,
-  );
+  const item = catalog.products.find(entry => entry.slug === slug || entry.id === slug);
+  return { title: item?.name ?? "工具详情", description: item?.summary };
+}
+export default async function ToolDetailPage({ params }: Props) {
+  const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
+  const product = catalog.products.find(item => item.slug === slug || item.id === slug);
   if (!product) notFound();
-  const maintainedFacts=await getProductFacts(product.id);
-  const methods = catalog.methods.filter((item) =>
-    item.productIds.includes(product.id),
-  );
-  const suites = catalog.suites.filter((item) =>
-    item.candidates.some((candidate) => candidate.productId === product.id),
-  );
-  const priceSource = catalog.sources.find(
-    (item) => item.id === product.pricingSourceId,
-  );
-  const sourceIds = [
-    ...product.claims.flatMap((claim) => claim.sourceIds),
-    ...(priceSource ? [priceSource.id] : []),
-    ...(maintainedFacts?.plans.flatMap(plan=>plan.source?[plan.source.id]:[])??[]),
-    ...(maintainedFacts?.models.flatMap(link=>[...(link.source?[link.source.id]:[]),...(link.model?.source?[link.model.source.id]:[])])??[]),
-  ];
-  return (
-    <div className="container research-page">
-      <ResearchBreadcrumbs
-        items={[{ label: "工具库", href: "/tools" }, { label: product.name }]}
-      />
-      <header className="tool-profile-header">
-        <div>
-          <div className="tool-profile-title">
-            <span className="tool-monogram" aria-hidden="true">
-              {product.name.slice(0, 1)}
-            </span>
-            <div>
-              <h1>{product.name}</h1>
-              <p>产品资料 · {product.category}</p>
-            </div>
-          </div>
-          <p className="tool-profile-description">{product.summary}</p>
-          <div className="research-tokens">
-            {product.taskIds.slice(0, 3).map((id) => {
-              const task = catalog.tasks.find((item) => item.id === id);
-              return task ? (
-                <Link
-                  key={id}
-                  href={`/methods?task=${task.id}`}
-                  className="research-token"
-                >
-                  {task.title}
-                </Link>
-              ) : null;
-            })}
-          </div>
-          <div className="research-actions">
-            <a
-              href={product.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button"
-            >
-              打开产品官网
-              <ArrowUpRight size={15} />
-            </a>
-            <a href="#related-methods" className="button secondary">
-              看具体做法
-              <ArrowRight size={15} />
-            </a>
-          </div>
-        </div>
-        <dl className="tool-facts">
-          <div>
-            <dt>价格与套餐</dt>
-            <dd>
-              {maintainedFacts?.plans.length?`${maintainedFacts.plans.length} 项当前版本套餐资料`:"当前版本套餐资料待补充"}
-              <small style={{display:"block",fontSize:12,color:"var(--muted)"}}>
-                {maintainedFacts?`产品资料版本 ${maintainedFacts.productVersionLabel}`:"产品资料版本待确认"}
-              </small>
-              <a className="research-shortcut" href="#maintained-product-facts">核对套餐与模型资料<ArrowRight size={13}/></a>
-            </dd>
-          </div>
-          <div>
-            <dt>语言 / 地区</dt>
-            <dd>
-              {product.languages.join("、")}
-              <br />
-              {product.region}
-            </dd>
-          </div>
-          <div>
-            <dt>使用入口 / 导出</dt>
-            <dd>
-              {product.access.join("、")}
-              <br />
-              {product.exportFormats.join("、") || "导出方式待核对"}
-            </dd>
-          </div>
-          <div>
-            <dt>上手与隐私</dt>
-            <dd>
-              {product.setup}
-              <br />
-              {product.privacy}
-            </dd>
-          </div>
-        </dl>
-      </header>
-      <p className="notice warning">
-        资料收录不等于本站推荐。网页产品、API、套餐和底层模型分别核对；海外环境可访问，也不证明中国大陆能注册、支付或正常使用。
-      </p>
-      <ProductFacts facts={maintainedFacts}/>
-      <section className="evaluation-section">
-        <div className="section-head">
-          <h2>能力主张与核验状态</h2>
-          <a className="research-shortcut" href="#maintained-product-facts">查看当前模型映射<ArrowRight size={13}/></a>
-        </div>
-        <div className="claim-list">
-          {product.claims.map((claim, index) => (
-            <article key={`${index}-${claim.text}`}>
-              <ResearchBadge status={claim.verification} />
-              <p>{claim.text}</p>
-              <SourceReferences
-                ids={claim.sourceIds}
-                sources={catalog.sources}
-              />
-              {claim.note && (
-                <small style={{ display: "block", marginTop: 10 }}>
-                  {claim.note}
-                </small>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="evaluation-section">
-        <div className="section-head">
-          <h2>在具体任务里表现如何</h2>
-        </div>
-        {suites.length ? (
-          <div className="research-related-list">
-            {suites.map((suite) => (
-              <Link key={suite.id} href={`/evaluations/${suite.slug}`}>
-                <span>
-                  {suite.title}
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 12,
-                      color: "var(--muted)",
-                    }}
-                  >
-                    按任务协议查看已公开证据；未实测时不提供评分。
-                  </small>
-                </span>
-                <ArrowRight size={16} />
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-state">
-            <h3>暂无关联的任务评测</h3>
-            <p>可以先阅读官方资料；真实运行和人工复核完成前不生成推荐分数。</p>
-          </div>
-        )}
-      </section>
-      <section className="evaluation-section" id="related-methods">
-        <div className="section-head">
-          <h2>把它用进一件工作</h2>
-        </div>
-        {methods.length ? (
-          <div className="research-related-list">
-            {methods.map((method) => (
-              <Link key={method.id} href={`/methods/${method.slug}`}>
-                {method.title}
-                <ArrowRight size={16} />
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="empty-state">
-            <h3>方法仍在整理</h3>
-            <p>先按任务查看其他可跟做方案。</p>
-            <Link className="button secondary" href="/methods">
-              找方法
-            </Link>
-          </div>
-        )}
-      </section>
-      <section className="evaluation-section">
-        <div className="section-head">
-          <h2>资料出处</h2>
-        </div>
-        <SourceRegister ids={sourceIds} catalog={catalog} />
-      </section>
-    </div>
-  );
+  const facts = await getProductFacts(product.id), priceSource = catalog.sources.find(item => item.id === product.pricingSourceId);
+  const choices = choicesFor(PICKS, product.id), methods = catalog.methods.filter(item => item.productIds.includes(product.id)), suites = catalog.suites.filter(item => item.candidates.some(entry => entry.productId === product.id));
+  const mine = (name: string) => productOf(name) === product.id;
+  const scores = PICKS.flatMap(pick => (BOARDS[pick.slug] ?? []).filter(isBar).filter(board => board.rows.some(row => mine(row.name))).map(board => { const source = pick.evidence.find(item => item.id === board.evidence)!; return { slug: pick.slug, board, source: { name: shortName(source.name), month: monthOf(source.testedAt) } }; }));
+  const charts = (list: typeof scores) => <div className="mini-boards">{list.map(({ slug, board, source }) => <div key={`${slug}-${board.id}`} className="mini-hold" data-scene={slug}><MiniBoard board={board} source={source} focus={board.rows.filter(row => mine(row.name)).map(row => row.name)} /></div>)}</div>;
+  return <div className="container tool-page">
+    <header className="page-top"><nav className="crumbs" aria-label="当前位置"><Link href="/tools">工具库</Link><span aria-current="page">{product.category}</span></nav><h1 className="tool-name"><ToolMark name={product.name} size={56} />{product.name}</h1><p className="page-lead">{product.summary}</p><p className="method-actions"><a className="button" href={product.url} target="_blank" rel="noopener noreferrer">打开官网</a><Link className="button secondary" href={`/versus?a=${product.id}`}>和别的摆一起比</Link></p></header>
+    <section className="part" aria-labelledby="facts-title"><header><h2 id="facts-title">用之前先看</h2></header><dl className="facts">
+      <div><dt>多少钱</dt><dd>{product.pricing}{product.pricingCheckedAt && priceSource ? <span className="source-line"><a href={priceSource.url} target="_blank" rel="noopener noreferrer">{priceSource.name}</a><span>{Number(product.pricingCheckedAt.slice(5, 7))} 月 {Number(product.pricingCheckedAt.slice(8, 10))} 日看的，付款前再看一眼</span></span> : <span className="source-line">我们没查到能公开核对的价格页。</span>}</dd></div>
+      <div><dt>怎么用上</dt><dd>{product.setup}{product.region}。</dd></div>
+      <div><dt>材料安全</dt><dd>{product.privacy}</dd></div>
+      <div><dt>能导出</dt><dd>{product.exportFormats.join("、") || "还没核对"}</dd></div>
+    </dl></section>
+    {choices.length > 0 && <section className="part" aria-labelledby="choices-title"><header><h2 id="choices-title">什么时候选它</h2></header><ul className="rows choice-rows">{choices.map(item => <li key={`${item.slug}-${item.id}`}><Link href={`/picks/${item.slug}?for=${item.id}`}><h3>{item.label}</h3><p>{item.title}</p><span>{STRENGTH[item.strength]}</span></Link></li>)}</ul></section>}
+    {scores.length > 0 && <section className="part" aria-labelledby="scores-title"><header><h2 id="scores-title">别人测它，拿了多少分</h2><p>标亮的就是它。只在同一张图里比高低。</p><Link className="go" href="/evaluations">全部测评数据</Link></header>{charts(scores.slice(0, 6))}{scores.length > 6 && <details className="more-scores"><summary>再看 {scores.length - 6} 张</summary>{charts(scores.slice(6))}</details>}</section>}
+    {methods.length > 0 && <section className="part" id="related-methods" aria-labelledby="methods-title"><header><h2 id="methods-title">拿它做这几件事</h2></header><MethodRows methods={methods} catalog={catalog} /></section>}
+    {suites.length > 0 && <section className="part" aria-labelledby="suites-title"><header><h2 id="suites-title">考考它</h2><p>它还没交过卷，你可以先替它考一场。</p></header><ul className="rows">{suites.map(suite => <li key={suite.id}><Link href={`/evaluations/${suite.slug}`}><h3>{catalog.tasks.find(item => item.id === suite.taskId)?.title ?? suite.title}</h3><span>{suite.cases.length} 道题</span></Link></li>)}</ul></section>}
+    <details className="method-more"><summary>官方说法和维护记录</summary><div>{product.claims.map(item => <p key={item.text}>{item.text} <SourceReferences ids={item.sourceIds} sources={catalog.sources} />{item.note && <small>{item.note}</small>}</p>)}<ProductFacts facts={facts} /></div></details>
+  </div>;
 }

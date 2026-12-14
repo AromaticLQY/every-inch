@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+
 import { getCatalog } from "@/lib/content";
 import { getEvaluationReport } from "@/server/evaluation";
 import { resolveCompareSelection } from "@/lib/compare-selection";
@@ -14,7 +14,7 @@ import {
 import "@/components/evaluation.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "同任务方案对比" };
-const gateText = { pass: "通过", fail: "未通过", unknown: "待确认" };
+const gateText = { pass: "没碰", fail: "碰了", unknown: "还没查" };
 function recordedTotal(
   runs: EvaluationRun[],
   field: "elapsedMs" | "humanMinutes" | "cost",
@@ -45,40 +45,27 @@ export default async function ComparePage({
       <div className="container research-page">
         <ResearchBreadcrumbs
           items={[
-            { label: "场景评测", href: "/evaluations" },
-            { label: "选择对比任务" },
+            { label: "测评数据", href: "/evaluations" },
+            { label: "比两个工具" },
           ]}
         />
         <header className="page-head">
-          <span className="eyebrow">同任务对比</span>
-          <h1>先选一个具体任务</h1>
-          <p>不同任务的协议和权重不同，不能将它们的总分放进同一张榜单。</p>
+          <h1>拿同一套题，比两个工具</h1>
+          <p className="page-lead">题不一样，分数就不能放一起比。先挑一套题。</p>
         </header>
-        <form action="/compare" className="research-filter">
-          <label>
-            评测任务
-            <select name="evaluation" defaultValue="" required>
-              <option value="" disabled>
-                选择一份任务协议
-              </option>
-              {catalog.suites.map((item) => (
-                <option value={item.slug} key={item.id}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" className="button">
-            选择方案
-            <ArrowRight size={15} />
-          </button>
-        </form>
+        <nav className="found-rows" aria-label="挑一套题">
+          {catalog.suites.map(item => {
+            const task = catalog.tasks.find(entry => entry.id === item.taskId);
+            return <Link key={item.id} href={`/compare?evaluation=${item.slug}`}><span><strong>{task?.title ?? item.title}</strong><small>{item.candidates.map(candidate => candidate.label.replace(/ · 默认操作$/, "")).join("、")}</small></span></Link>;
+          })}
+        </nav>
       </div>
     );
   const environment =
     queryText(query.environment) === "fixture" ? "fixture" : "live";
   const detailPath = `/evaluations/${suite.slug}${environment === "fixture" ? "?environment=fixture" : ""}`;
   const report = await getEvaluationReport(suite.id, environment);
+  const taskTitle = catalog.tasks.find(task => task.id === suite.taskId)?.title ?? suite.title;
   const taskMethods=catalog.methods.filter(method=>method.taskId===suite.taskId);
   const { ids, selected, error } = resolveCompareSelection(suite, {
     products: query.products,
@@ -107,32 +94,30 @@ export default async function ComparePage({
     <div className="container research-page">
       <ResearchBreadcrumbs
         items={[
-          { label: "场景评测", href: "/evaluations" },
-          { label: suite.title, href: detailPath },
-          { label: "方案对比" },
+          { label: "测评数据", href: "/evaluations" },
+          { label: taskTitle, href: detailPath },
+          { label: "比一比" },
         ]}
       />
       <header className="compare-context">
         <div>
-          <span className="eyebrow">同一输入 · 同一协议 · 不跨任务排名</span>
-          <h1>{suite.title}</h1>
+          <h1>{taskTitle}，比一比</h1>
           <p>
-            协议 v{suite.version} · {suite.constraints.slice(0, 2).join(" · ")}
+            第 {suite.version} 版题 · {suite.constraints.slice(0, 2).join(" · ")}
           </p>
         </div>
         <Link href={detailPath} className="button secondary">
-          <ArrowLeft size={15} />
-          完整协议
+          看这套题
         </Link>
       </header>
       {environment === "fixture" && (
         <p className="notice warning" role="status">
-          演示样例，非真实产品评测。演示结果不能形成产品推荐或混入真实实测。
+          演示样例，不是真的评测结果。
         </p>
       )}
       <details className="compare-selection-disclosure" open={invalid}>
         <summary>
-          <span><strong>{invalid ? "重新选择对比方案" : `正在比较 ${selected.length} 个方案`}</strong><small>{selected.map(candidate => candidate.label).join(" / ") || "选择后再查看结果"}</small></span>
+          <span><strong>{invalid ? "重新选两个" : `正在比 ${selected.length} 个`}</strong><small>{selected.map(candidate => candidate.label.replace(/ · 默认操作$/, "")).join("、") || "先选两个"}</small></span>
           <span className="compare-selection-edit">更换方案</span>
         </summary>
         <CandidatePicker suite={suite} selected={ids} environment={environment} />
@@ -148,30 +133,30 @@ export default async function ComparePage({
             role="status"
           >
             {selectedComparable
-              ? "仅在已覆盖的共同条件内比较；原始记录与硬门槛见下方。"
+              ? "只比两边都做过的题，原始记录在下面。"
               : stage.description}
           </p>
           <section className="compare-overview" aria-labelledby="compare-overview-title">
-            <div className="section-head"><h2 id="compare-overview-title">先看记录是否充分</h2><p>按所选方案排列，不是排名。</p></div>
+            <div className="section-head"><h2 id="compare-overview-title">先看各考了多少</h2><p>按你选的顺序排，不是名次。</p></div>
             <div className="compare-summary-grid">
               {selected.map(candidate => {
                 const summary = summaryFor(candidate);
                 const score = summary?.totalScore;
                 return <article className="compare-summary-card" key={candidate.id}>
-                  <header><span className={`badge ${summary?.gateStatus === "pass" ? "good" : summary?.gateStatus === "fail" ? "danger" : "neutral"}`}>硬门槛{gateText[summary?.gateStatus ?? "unknown"]}</span><h3>{candidate.label}</h3><p>{candidate.plan}</p></header>
+                  <header><span className={`badge ${summary?.gateStatus === "pass" ? "good" : summary?.gateStatus === "fail" ? "danger" : "neutral"}`}>底线{gateText[summary?.gateStatus ?? "unknown"]}</span><h3>{candidate.label.replace(/ · 默认操作$/, "")}</h3><p>{candidate.plan.startsWith("待运行") ? "用哪个套餐，考的时候再记" : candidate.plan}</p></header>
                   <dl>
-                    <div><dt>本任务总分</dt><dd>{score === null || score === undefined ? "暂不展示" : score.toFixed(1)}</dd></div>
-                    <div><dt>已确认案例</dt><dd>{summary?.validRuns ? `${summary.uniqueCases} 个` : "暂无"}</dd></div>
-                    <div><dt>人工复核</dt><dd>{summary?.reason === "evidence_unavailable" ? "证据待核对" : summary?.reviewStatus === "confirmed" ? "已有确认记录" : summary?.totalRuns ? "待复核" : "尚未开始"}</dd></div>
+                    <div><dt>这套题总分</dt><dd>{score === null || score === undefined ? "还没有" : score.toFixed(1)}</dd></div>
+                    <div><dt>考过几道</dt><dd>{summary?.validRuns ? `${summary.uniqueCases} 道` : "0 道"}</dd></div>
+                    <div><dt>人工复核</dt><dd>{summary?.reason === "evidence_unavailable" ? "证据打不开" : summary?.reviewStatus === "confirmed" ? "核对过了" : summary?.totalRuns ? "等人核对" : "还没开始"}</dd></div>
                   </dl>
-                  <Link className="text-link" href={`${detailPath}#published-runs`}>查看这份任务的记录 <ArrowRight size={14} aria-hidden="true" /></Link>
+                  <Link className="text-link" href={`${detailPath}#published-runs`}>看原始记录</Link>
                 </article>;
               })}
             </div>
           </section>
           <details className="compare-detail-disclosure">
-            <summary><span><strong>逐项核对完整对比</strong><small>版本、条件、评分依据、费用和证据</small></span><span aria-hidden="true"><span className="compare-expand">展开</span><span className="compare-collapse">收起</span></span></summary>
-            <p className="compare-scroll-hint">窄屏可左右滑动表格；使用键盘时，聚焦表格后按左右方向键。</p>
+            <summary><span><strong>一项一项对</strong><small>版本、条件、打分依据、花费</small></span><span aria-hidden="true"><span className="compare-expand">展开</span><span className="compare-collapse">收起</span></span></summary>
+            <p className="compare-scroll-hint">表格可以左右滑。</p>
           <div
             className="research-table-wrap"
             tabIndex={0}
@@ -363,7 +348,6 @@ export default async function ComparePage({
                             rel="noopener noreferrer"
                           >
                             本方案有 {evidence.length} 份公开证据；打开任务清单
-                            <ArrowRight size={14} />
                           </a>
                         ) : (
                           "暂无获准公开的证据"
@@ -379,15 +363,14 @@ export default async function ComparePage({
         </>
       )}
       <section className="evaluation-section">
-        <div className="section-head"><div><h2>接下来，照着做一份小样</h2><p>这些方法对应同一任务。先看步骤和检查点，再记录自己的试用；待测对象没有被判为优胜者。</p></div></div>
-        {taskMethods.length>0?<div className="research-related-list">{taskMethods.map(method=><Link key={method.id} href={methodDetailPath(method.slug,methodsPath({task:suite.taskId}))}><div><strong>{method.title}</strong><p className="muted">{method.output} · 方法 v{method.version}</p></div><span className="text-link">看步骤，再试用 <ArrowRight size={15}/></span></Link>)}</div>:<Link className="button secondary" href={methodsPath({task:suite.taskId})}>查找这个任务的方法 <ArrowRight size={15}/></Link>}
+        <div className="section-head"><div><h2>不等分数，自己先做一遍</h2></div></div>
+        {taskMethods.length>0?<div className="research-related-list">{taskMethods.map(method=><Link key={method.id} href={methodDetailPath(method.slug,methodsPath({task:suite.taskId}))}><div><strong>{method.title}</strong><p className="muted">{method.output}</p></div><span className="text-link">开始做</span></Link>)}</div>:<Link className="button secondary" href={methodsPath({task:suite.taskId})}>找方法</Link>}
       </section>
       <Link
         className="research-shortcut"
         href={`${detailPath}#published-runs`}
       >
-        逐案例查看原始结果
-        <ArrowRight size={15} />
+        一道题一道题看
       </Link>
     </div>
   );

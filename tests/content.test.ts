@@ -16,4 +16,8 @@ test("method may not be called tested without a date",()=>{const c=structuredClo
 test("method missing a mandatory narrative field is rejected",()=>{const c=structuredClone(CATALOG);c.methods[0].why="";assert.throws(()=>validateCatalog(c));});
 test("unprocessed English title cannot enter the published Chinese updates",()=>{const c=structuredClone(CATALOG);c.updates[0].title="Major release";assert.throws(()=>validateCatalog(c),/title must contain Chinese/);});
 test("hash changes after a frozen packet is modified",()=>{const c=structuredClone(CATALOG);const before=catalogHash(c.suites[0]);c.suites[0].cases[0].input+=" changed";assert.notEqual(catalogHash(c.suites[0]),before);});
-test("sources and price facts do not turn reference access into product validation",()=>{for(const p of CATALOG.products){assert.equal(p.pricingCheckedAt,null);assert.match(p.pricing,/未核验/);assert.equal(p.modelRelation,"unknown");}});
+test("sources and price facts do not turn reference access into product validation",()=>{for(const p of CATALOG.products){
+ // 写了“哪天看的”，就必须指得出官网价格页；没看过的必须明说。
+ if(p.pricingCheckedAt){const source=CATALOG.sources.find(item=>item.id===p.pricingSourceId);assert.ok(source?.url.startsWith("https://"),p.id);assert.equal(source!.checkedAt?.slice(0,10),p.pricingCheckedAt.slice(0,10),p.id);assert.doesNotMatch(p.pricing,/未核验/,p.id);}
+ else assert.match(p.pricing,/未核验/,p.id);
+ assert.equal(p.modelRelation,"unknown");}});

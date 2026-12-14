@@ -1,12 +1,14 @@
-# AI 树莓派 · 任务与证据
+# AI 树莓派 · 这件事，该用哪个 AI
 
-这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。五个一级入口为「找方法 / 场景评测 / 发现新用法 / 工具库 / 我的试用」。旧 V22 工程与数据没有被覆盖，新源码独立实现。
+产品定义见 `docs/product-definition.md`。场景结论在 `content/picks/`，分数在 `content/boards.ts`，界面规则见 `docs/design-and-states.md`。场景页是 `/picks/deck`、`/picks/table`、`/picks/copy`、`/picks/research`、`/picks/feeling`。
+
+这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。目录分三组：比一比 AI（五个场景、两个摆一起比、测评数据）；选好以后（照着做、怎么搭配、学会和赚钱）；资料（工具库、最近变化、我的记录）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
 
 当前交付是**可本地持久运行的重构应用**。公开浏览、方法和评测协议、真实账号权限、个人记录、管理编辑、队列、手工评测与证据复核均有实现。云端生产资源尚未接通，Vercel 模式明确只读；不要把它当成已上线的生产数据服务。
 
 ## 干净环境启动
 
-当前优化与逐项验收见 `docs/iteration-20261212.md`；最终测试、HTTP、构建与类型检查记录在 `evidence/optimization-20261212/verification.json`。浏览器视觉仍待验。
+当前优化与逐项验收见 `docs/iteration-20261212.md`；最终测试、HTTP、构建与类型检查记录在 `evidence/optimization-20261212/verification.json`。2026-12-14 已在本机 Edge 里检查五种宽度、深浅色和主要操作，见 `docs/acceptance.md`。
 
 本轮验证环境：Node.js 24.24.0、npm 11.21.3、Linux；CSV 配方另需 Python 3。SQLite 使用 Node 自带模块，不需要另装数据库服务。已修复锁文件缺失版本记录，独立目录 `npm ci` 成功；当前 npm 对一个可选 postinstall 提示未批准，未绕过该策略。新机器安装需要正常 npm registry 访问。必须在本目录运行命令。
 
@@ -17,7 +19,7 @@ npm run db:init
 npm run dev
 ```
 
-打开 http://127.0.0.1:3000 。无任何外部密钥也能浏览，不会自行调用付费模型。Web 和 worker 必须使用相同数据库与证据目录；下列管理脚本会读取 `.env.local`。Node CLI 提示该文件不存在时使用默认本地路径。
+打开 http://localhost:3000 。无任何外部密钥也能浏览，不会自行调用付费模型。Web 和 worker 必须使用相同数据库与证据目录；下列管理脚本会读取 `.env.local`。Node CLI 提示该文件不存在时使用默认本地路径。
 
 需要验证账号和后台时，在自己的终端设置长度至少 12 的本地测试密码，再创建本地账号：
 
@@ -94,7 +96,7 @@ npm run eval:csv
 - 方法模板：`content/methods/_template.md`；结构定义：`src/lib/domain.ts`；首批内容：`content/catalog.ts`。
 - 评测模板：`content/evaluations/_template.md`；55 份原创案例与 11 个任务协议在目录中。案例、输入和协议版本冻结，改内容应新建版本。
 - 信源注册：`content/sources.yaml`；只有许可明确、域名允许的来源可自动抓取。未知事实、套餐和价格保留 unknown/null。
-- 已有数据库通过 `/admin` 的版本编辑维护；修改种子文件不会默默覆盖已有库。新增初始内容先运行 `npm run validate`，裸断言会使构建失败。
+- 已有数据库通过 `/admin` 的版本编辑维护；修改种子文件不会默默覆盖已有库。`content/catalog.ts` 里新增的工具和来源会自动补进已有库，已有的条目不动，要改得去 `/admin`。新增初始内容先运行 `npm run validate`，裸断言会使构建失败。
 - 开源来源导入示例见 `docs/import-source.md`。本轮真实导入一条官方版本元数据、重复导入跳过；只生成待审候选，未直接公开英文标题。
 - DeepSeek 草稿适配器默认关闭，服务端只处理登记信源的文本。配置与调用上限见 `.env.example`、`docs/operations.md`。模型输出必须经过结构、中文标题、任务和引用校验，再由人工审核；不自动发布。
 
@@ -112,4 +114,4 @@ npm run eval:csv
 | `docs/operations.md` | worker、预算、备份恢复、回滚与故障处理 |
 | `docs/acceptance.md`、`requirement-traceability.md` | 实际检查、证据位置、未做与外部阻塞 |
 
-本轮没有购买资源、连接生产数据库、调用付费模型或发布新站。真实 AI 产品效果与人工基线待相应账号/运行条件；视觉截图、键盘交互和 Lighthouse 待可访问的预览环境。本轮没有替换现有测试站；线上内容不能代表此次交付。
+本轮没有购买资源、连接生产数据库、调用付费模型或发布新站。真实 AI 产品效果与人工基线待相应账号/运行条件；视觉和键盘操作已在本机浏览器检查，Lighthouse 没有跑。本轮没有替换现有测试站；线上内容不能代表此次交付。

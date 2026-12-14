@@ -6,7 +6,7 @@ export const SEARCH_TERM_LIMIT = 24;
 export const SEARCH_KINDS = ['task', 'method', 'evaluation', 'product', 'update', 'skill'] as const;
 export type SearchKind = typeof SEARCH_KINDS[number];
 export const SEARCH_KIND_LABELS: Record<SearchKind, string> = {
-  task: '任务', method: '方法', evaluation: '场景评测', product: '工具', update: '新用法', skill: '操作单元',
+  task: '任务', method: '方法', evaluation: '考题', product: '工具', update: '最近变化', skill: '操作单元',
 };
 export interface SearchHit {
   id: string; kind: SearchKind; title: string; summary: string; url: string;
@@ -31,15 +31,15 @@ const TASK_ALIASES: Record<string, readonly string[]> = {
   'study-kit': ['教学', '出题', '练习题', '教案', 'quiz', 'lesson', '学习资料'],
   'study-tutorial': ['培训教程', '操作手册', '操作指南', 'tutorial', 'how to'],
   'bookmark-kit': ['书签', '收藏夹', 'bookmark', '资料归档', '知识库'],
-  'meeting-actions': ['开会', '会后跟进', '待办', '会议记录', '会议录音', 'meeting', 'minutes', 'action items'],
+  'meeting-actions': ['开会', '会议纪要', '行动清单', '会后跟进', '待办', '会议记录', '会议录音', 'meeting', 'minutes', 'action items'],
   'csv-clean': ['Excel', 'spreadsheet', 'duplicates', 'dedup', '表格去重', '重复行', '数据清理', 'csv cleaning'],
   'data-brief': ['数据汇报', 'report', 'weekly report', '周报', '图表解读'],
 };
 const PRODUCT_ALIASES: Record<string, readonly string[]> = {
-  notebooklm: ['notebook lm'], 'adobe-express': ['adobe express'],
+  notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], 'adobe-express': ['adobe express'],
   'python-csv': ['python csv'], libreoffice: ['libre office', 'calc'],
 };
-const STOP_WORDS = new Set(['我', '我们', '你', '帮', '帮我', '请', '请问', '想', '要', '想要', '把', '将', '用', '使用', '的', '了', '来', '做', '做成', '成', '一个', '一份', '一下', '如何', '怎么', '怎样', '可以', '能', '一下子', '变成', '整理', '生成', '处理', '找到', '帮忙', '有没有', 'the', 'a', 'an', 'to', 'for', 'with', 'how', 'please', 'help', 'me', 'i', 'want']);
+const STOP_WORDS = new Set(['转', '我', '我们', '你', '帮', '帮我', '请', '请问', '想', '要', '想要', '把', '将', '用', '使用', '的', '了', '来', '做', '做成', '成', '一个', '一份', '一下', '如何', '怎么', '怎样', '可以', '能', '一下子', '变成', '整理', '生成', '处理', '找到', '帮忙', '有没有', 'the', 'a', 'an', 'to', 'for', 'with', 'how', 'please', 'help', 'me', 'i', 'want']);
 const chineseTerms = [...new Set([...Object.values(TASK_ALIASES).flat(), '会议', '纪要', '负责人', '截止时间', '行动项', '去重', '清洗', '表格', '访谈', '客户', '提案', '商品', '上架', '规格', '资料', '练习', '知识', '答案', '课程', '文案', '汇报', '图表', '输出', '输入', ...STOP_WORDS])].filter(term => /^[\p{Script=Han}]+$/u.test(term)).sort((a, b) => b.length - a.length);
 const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' });
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('en-US').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -134,9 +134,9 @@ export function rankMethods(catalog: Catalog, query: string, candidates: Method[
   const taskMap = new Map(catalog.tasks.map(task => [task.id, task]));
   return ranked(candidates.map(method => methodDocument(catalog, method, taskMap)), parsed);
 }
-export function searchCatalog(catalog: Catalog, query: string, options: { kind?: SearchKind; limit?: number; offset?: number } = {}): SearchResults {
+export function searchCatalog(catalog: Catalog, query: string, options: { kind?: SearchKind; limit?: number; offset?: number; skip?: SearchKind[] } = {}): SearchResults {
   const parsed = parseSearchQuery(query);
-  const all = parsed.issue || !parsed.terms.length ? [] : ranked(documents(catalog), parsed);
+  const all = parsed.issue || !parsed.terms.length ? [] : ranked(documents(catalog).filter(document => !options.skip?.includes(document.kind)), parsed);
   const counts = Object.fromEntries(SEARCH_KINDS.map(kind => [kind, 0])) as Record<SearchKind, number>;
   for (const hit of all) counts[hit.kind]++;
   const hits = options.kind ? all.filter(hit => hit.kind === options.kind) : all;

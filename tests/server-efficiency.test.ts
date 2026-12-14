@@ -2,6 +2,7 @@ import test, { beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
@@ -114,7 +115,7 @@ test('parallel startup rechecks migrations after acquiring the writer lock', asy
     writeFileSync(join(migrationDirectory, '002_second.sql'), "ALTER TABLE startup ADD COLUMN label TEXT DEFAULT 'migrated';");
     const path = join(directory, 'startup.sqlite');
     const initial = new DatabaseSync(path); initial.exec('PRAGMA journal_mode=WAL; CREATE TABLE migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)'); initial.close();
-    const dbModule = resolve('src/server/db.ts');
+    const dbModule = pathToFileURL(resolve('src/server/db.ts')).href;
     const script = `import {db,closeDatabase} from ${JSON.stringify(dbModule)}; process.once('message',()=>{try{const d=db();if(d.prepare('SELECT count(*) n FROM migrations').get().n!==2)throw new Error('missing migration');closeDatabase();console.log(JSON.stringify({ok:true}));}catch(error){console.log(JSON.stringify({ok:false,code:error.code}));}process.disconnect();});process.send({ready:true});`;
     const workers = [writer(script, directory, { ...process.env, RASPBERRY_DB_PATH: path }), writer(script, directory, { ...process.env, RASPBERRY_DB_PATH: path })];
     await Promise.all(workers.map(w => w.ready)); workers.forEach(w => w.start());
@@ -129,7 +130,7 @@ test('failed startup closes the half-open connection and can retry a corrected m
     writeFileSync(join(migrationDirectory, '001_first.sql'), 'CREATE TABLE startup(id INTEGER PRIMARY KEY);');
     const brokenPath = join(migrationDirectory, '002_second.sql');
     writeFileSync(brokenPath, 'ALTER TABLE startup ADD COLUMN label TEXT; THIS IS INVALID SQL;');
-    const script = `import assert from 'node:assert/strict'; import {writeFileSync} from 'node:fs'; import {db,closeDatabase} from ${JSON.stringify(resolve('src/server/db.ts'))}; assert.throws(()=>db()); writeFileSync(${JSON.stringify(brokenPath)},'ALTER TABLE startup ADD COLUMN label TEXT;'); const d=db();assert.equal(d.prepare('SELECT count(*) n FROM migrations').get().n,2);assert.equal(d.prepare('PRAGMA table_info(startup)').all().filter(c=>c.name==='label').length,1);closeDatabase();console.log('recovered');`;
+    const script = `import assert from 'node:assert/strict'; import {writeFileSync} from 'node:fs'; import {db,closeDatabase} from ${JSON.stringify(pathToFileURL(resolve('src/server/db.ts')).href)}; assert.throws(()=>db()); writeFileSync(${JSON.stringify(brokenPath)},'ALTER TABLE startup ADD COLUMN label TEXT;'); const d=db();assert.equal(d.prepare('SELECT count(*) n FROM migrations').get().n,2);assert.equal(d.prepare('PRAGMA table_info(startup)').all().filter(c=>c.name==='label').length,1);closeDatabase();console.log('recovered');`;
     const result = execFileSync(process.execPath, ['--experimental-strip-types', '--input-type=module', '-e', script], { cwd: directory, env: { ...process.env, RASPBERRY_DB_PATH: join(directory, 'state.sqlite') }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     assert.equal(result.trim(), 'recovered');
 });

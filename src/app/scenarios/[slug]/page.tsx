@@ -1,8 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import { getCatalog } from "@/lib/content";
-import { EvaluationTeaser, PageHeading, TaskCard } from "@/components/ui";
-import { MethodCard } from "@/components/method-cards";
-export const dynamic="force-dynamic";
-export default async function ScenarioPage({params}:{params:Promise<{slug:string}>}) {const [{slug},catalog]=await Promise.all([params,getCatalog()]);const scenario=catalog.scenarios.find(s=>s.slug===slug||s.id===slug);if(!scenario)notFound();const tasks=catalog.tasks.filter(t=>t.scenarioId===scenario.id);const taskIds=tasks.map(t=>t.id);const methods=catalog.methods.filter(m=>taskIds.includes(m.taskId));const suites=catalog.suites.filter(s=>taskIds.includes(s.taskId));const products=catalog.products.filter(p=>p.taskIds.some(id=>taskIds.includes(id)));return <div className="container"><nav className="breadcrumbs" aria-label="当前位置"><Link href="/methods">找方法</Link><ChevronRight size={12}/><span>{scenario.title}</span></nav><PageHeading eyebrow="场景中心" title={scenario.title} description={scenario.summary} action={<Link className="button" href={`/methods?scenario=${scenario.id}`}>找到对应方法 <ArrowRight size={16}/></Link>}/><div className="grid-2">{tasks.map((task,i)=><TaskCard key={task.id} task={task} index={i}/>)}</div><section className="section-block"><div className="section-head"><div><span className="eyebrow">先统一任务与条件</span><h2>比较这几个任务</h2></div></div><div className="grid-2">{suites.map(s=><EvaluationTeaser suite={s} key={s.id}/>)}</div></section><section className="section-block"><div className="section-head"><h2>跟着方法做一份小样</h2></div><div className="grid-3">{methods.map(m=><MethodCard key={m.id} method={m} catalog={catalog}/>)}</div></section><section className="section-block panel"><div className="section-head"><h2>相关产品</h2><span className="muted" style={{fontSize:12}}>资料收录不代表推荐</span></div><div className="scenario-related">{products.map(p=><Link key={p.id} href={`/tools/${p.slug}`}>{p.name}</Link>)}</div></section></div>;}
+import { getCatalog, getEvaluation } from "@/lib/content";
+import { MethodRows } from "@/components/cards";
+import { EvaluationRow } from "@/components/discovery-cards";
+
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
+  return { title: catalog.scenarios.find(item => item.slug === slug || item.id === slug)?.title ?? "场景" };
+}
+export default async function ScenarioPage({ params }: Props) {
+  const [{ slug }, catalog] = await Promise.all([params, getCatalog()]);
+  const scenario = catalog.scenarios.find(item => item.slug === slug || item.id === slug);
+  if (!scenario) notFound();
+  const tasks = new Set(catalog.tasks.filter(item => item.scenarioId === scenario.id).map(item => item.id));
+  const methods = catalog.methods.filter(item => tasks.has(item.taskId)), suites = catalog.suites.filter(item => tasks.has(item.taskId));
+  const reports = await Promise.all(suites.map(suite => getEvaluation(suite.id)));
+  return <div className="container list-page">
+    <header className="page-top"><h1>{scenario.title}</h1><p className="page-lead">{scenario.summary}</p><nav className="words" aria-label="别的场景"><Link href="/methods">全部</Link>{catalog.scenarios.map(item => <Link key={item.id} href={`/scenarios/${item.slug}`} aria-current={item.id === scenario.id ? "page" : undefined}>{item.title}</Link>)}</nav></header>
+    <section className="part" aria-labelledby="do-title"><header><h2 id="do-title">照着做</h2></header><MethodRows methods={methods} catalog={catalog} /></section>
+    <section className="part" aria-labelledby="exam-title"><header><h2 id="exam-title">做之前，先考考它</h2></header><ul className="rows">{suites.flatMap((suite, index) => { const report = reports[index]; return report ? [<EvaluationRow key={suite.id} suite={suite} report={report} catalog={catalog} />] : []; })}</ul></section>
+  </div>;
+}

@@ -58,7 +58,7 @@ export function filterUpdates(catalog: Catalog, query: DiscoveryQuery): Discover
   const task = catalog.tasks.find(item => item.id === query.task || item.slug === query.task);
   const eligible = catalog.updates.filter(update => update.status === 'published' &&
     (!query.task || Boolean(task && update.taskIds.includes(task.id))),
-  ).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id));
+  ).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id));
   return rankedItems(catalog, 'update', query.q, eligible);
 }
 export function filterEvaluations(catalog: Catalog, query: DiscoveryQuery): DiscoverySelection<EvaluationSuite> {

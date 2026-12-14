@@ -2,22 +2,25 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getCatalog, getMethodVersion } from "@/lib/content";
 import { MethodDetail } from "@/components/method-detail";
+import { readExam } from "@/lib/exam";
 import { legacyMethodRedirect, safeMethodReturn } from "@/lib/method-paths";
-export const dynamic="force-dynamic";
-type MethodPageProps={params:Promise<{slug:string}>;searchParams:Promise<{version?:string;from?:string}>};
-export async function generateMetadata({params,searchParams}:MethodPageProps):Promise<Metadata> {
- const [{slug},query,catalog]=await Promise.all([params,searchParams,getCatalog()]);
- const current=catalog.methods.find(method=>method.slug===slug||method.id===slug);
- if(!current)return {title:"方法详情"};
- const method=query.version===undefined?current:await getMethodVersion(current.id,Number(query.version));
- return {title:method?.title??"方法详情"};
+
+export const dynamic = "force-dynamic";
+type MethodPageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ version?: string; from?: string; case?: string }> };
+export async function generateMetadata({ params, searchParams }: MethodPageProps): Promise<Metadata> {
+  const [{ slug }, query, catalog] = await Promise.all([params, searchParams, getCatalog()]);
+  const current = catalog.methods.find(method => method.slug === slug || method.id === slug);
+  if (!current) return { title: "方法详情" };
+  const method = query.version === undefined ? current : await getMethodVersion(current.id, Number(query.version));
+  return { title: method?.title ?? "方法详情", description: method?.summary };
 }
-export default async function MethodPage({params,searchParams}:MethodPageProps) {
- const [{slug},query,catalog]=await Promise.all([params,searchParams,getCatalog()]);
- const alias=legacyMethodRedirect(slug,query);
- if(alias)redirect(alias);
- const current=catalog.methods.find(m=>m.slug===slug||m.id===slug);if(!current)notFound();
- const method=query.version===undefined?current:await getMethodVersion(current.id,Number(query.version));
- if(!method)notFound();
- return <MethodDetail method={method} catalog={catalog} currentVersion={current.version} returnTo={safeMethodReturn(query.from)}/>;
+export default async function MethodPage({ params, searchParams }: MethodPageProps) {
+  const [{ slug }, query, catalog] = await Promise.all([params, searchParams, getCatalog()]);
+  const alias = legacyMethodRedirect(slug, query);
+  if (alias) redirect(alias);
+  const current = catalog.methods.find(item => item.slug === slug || item.id === slug);
+  if (!current) notFound();
+  const method = query.version === undefined ? current : await getMethodVersion(current.id, Number(query.version));
+  if (!method) notFound();
+  return <MethodDetail method={method} catalog={catalog} currentVersion={current.version} returnTo={safeMethodReturn(query.from)} exam={readExam(catalog, method.taskId, query.case)} />;
 }

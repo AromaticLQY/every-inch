@@ -9,10 +9,33 @@ import { checkedUrl } from './security.ts';
 export function hash(value: unknown) { return createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex'); }
 export function now() { return new Date().toISOString(); }
 export function audit(actorId: string | null, action: string, type: string, id: string, before: unknown = null, after: unknown = null) { db().prepare('INSERT INTO audit_logs VALUES(?,?,?,?,?,?,?,?,?)').run(randomUUID(), actorId, action, type, id, before === null ? null : JSON.stringify(before), after === null ? null : JSON.stringify(after), randomUUID(), now()); }
+function insertTools(sources: Catalog['sources'], products: Catalog['products']) {
+    const d = db(), time = now();
+    for (const s of sources)
+        d.prepare('INSERT OR IGNORE INTO sources VALUES(?,?,?,?,?)').run(s.id, s.url, JSON.stringify(s), time, time);
+    for (const p of products) {
+        d.prepare('INSERT OR IGNORE INTO products VALUES(?,?,?,?,?,?)').run(p.id, p.slug, p.name, JSON.stringify(p), time, time);
+        d.prepare('INSERT OR IGNORE INTO product_versions VALUES(?,?,?,?,?)').run(`${p.id}-initial`, p.id, 'unverified-catalog-snapshot', JSON.stringify(p), time);
+        d.prepare('INSERT OR IGNORE INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run('product', p.id, 1, 'published', JSON.stringify(p), null, time);
+    }
+}
+/** 已经在用的数据库，只补上后来新增的来源和工具；原有的、编辑改过的一条都不动。 */
+let toppedUp: ReturnType<typeof db> | undefined;
+function addNewTools() {
+    const d = db();
+    if (toppedUp === d || d.isTransaction)
+        return;
+    const known = (table: string) => new Set(d.prepare(`SELECT id FROM ${table}`).all().map(row => String(row.id)));
+    const sourceIds = known('sources'), productIds = known('products');
+    const sources = CATALOG.sources.filter(item => !sourceIds.has(item.id)), products = CATALOG.products.filter(item => !productIds.has(item.id));
+    if (sources.length + products.length > 0)
+        transaction(() => { insertTools(sources, products); seedRelations(CATALOG); });
+    toppedUp = d;
+}
 export function initializeCatalog() {
     const d = db(), time = now();
     if (d.prepare('SELECT id FROM catalog_seed WHERE id=?').get('initial'))
-        return;
+        return addNewTools();
     transaction(() => {
         if (d.prepare('SELECT id FROM catalog_seed WHERE id=?').get('initial'))
             return;
@@ -20,12 +43,7 @@ export function initializeCatalog() {
             d.prepare('INSERT OR IGNORE INTO scenarios VALUES(?,?,?,?,?,?)').run(s.id, s.slug, s.title, JSON.stringify(s), time, time);
         for (const t of CATALOG.tasks)
             d.prepare('INSERT OR IGNORE INTO tasks VALUES(?,?,?,?,?,?,?)').run(t.id, t.slug, t.scenarioId, t.title, JSON.stringify(t), time, time);
-        for (const s of CATALOG.sources)
-            d.prepare('INSERT OR IGNORE INTO sources VALUES(?,?,?,?,?)').run(s.id, s.url, JSON.stringify(s), time, time);
-        for (const p of CATALOG.products) {
-            d.prepare('INSERT OR IGNORE INTO products VALUES(?,?,?,?,?,?)').run(p.id, p.slug, p.name, JSON.stringify(p), time, time);
-            d.prepare('INSERT OR IGNORE INTO product_versions VALUES(?,?,?,?,?)').run(`${p.id}-initial`, p.id, 'unverified-catalog-snapshot', JSON.stringify(p), time);
-        }
+        insertTools(CATALOG.sources, CATALOG.products);
         for (const m of CATALOG.methods) {
             d.prepare('INSERT OR IGNORE INTO methods VALUES(?,?,?,?,?,?,?,?)').run(m.id, m.slug, m.taskId, m.version, 'published', JSON.stringify(m), time, time);
             d.prepare('INSERT OR IGNORE INTO workflow_versions VALUES(?,?,?,?,?)').run(m.id, m.version, JSON.stringify(m), hash(m), time);
@@ -39,7 +57,7 @@ export function initializeCatalog() {
             d.prepare('INSERT OR IGNORE INTO skills VALUES(?,?,?,?,?)').run(s.id, s.slug, JSON.stringify(s), time, time);
         for (const suite of CATALOG.suites)
             insertSuite(suite);
-        for (const [kind, items] of Object.entries({ scenario: CATALOG.scenarios, task: CATALOG.tasks, product: CATALOG.products, method: CATALOG.methods, skill: CATALOG.skills }))
+        for (const [kind, items] of Object.entries({ scenario: CATALOG.scenarios, task: CATALOG.tasks, method: CATALOG.methods, skill: CATALOG.skills }))
             for (const entity of items)
                 d.prepare('INSERT OR IGNORE INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run(kind, entity.id, 'version' in entity ? Number(entity.version) : 1, 'published', JSON.stringify(entity), null, time);
         for (const item of CATALOG.updates) {

@@ -1,0 +1,65 @@
+/*
+ * 一眼看清：左边目录一直在，暖灰的底，白色的面，黑色的按钮。
+ * 颜色只给图表用，一个场景一种（见 data-scene）。没有插图，没有装饰图标。
+ * 文件分工：shell 外壳和字，compare 比一比，pages 其余页面，bench 跟做台，narrow 窄屏。
+ */
+@font-face{font-family:"Raspberry Display";src:url("/fonts/display.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{--side:240px;--gap:clamp(22px,2.6vw,40px);--ease:cubic-bezier(.3,.9,.3,1)}
+[data-scene=deck]{--stage:#2340e8;--on:#fff;--bar:#7489ff;--lit:#ffd43b;--dot:#2f4cf0}
+[data-scene=table]{--stage:#0d6a3a;--on:#fff;--bar:#4f9f76;--lit:#c9f26b;--dot:#15894c}
+[data-scene=copy]{--stage:#ffd84a;--on:#1b1b19;--bar:#e0ad12;--lit:#1b1b19;--dot:#f0bd10}
+[data-scene=research]{--stage:#c9b8ff;--on:#1b1b19;--bar:#9679ec;--lit:#1b1b19;--dot:#9a7ff0}
+[data-scene=feeling]{--stage:#ff9272;--on:#1b1b19;--bar:#d8593a;--lit:#1b1b19;--dot:#f37250}
+
+body{margin:0;min-height:100dvh;padding-left:var(--side);background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+.page{display:flex;flex-direction:column;min-height:100dvh}
+.page>main{flex:1 0 auto;width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,3.3vw,44px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(22px,2vw,27px);line-height:1.4;text-wrap:balance}
+h3{font-size:18px;line-height:1.5}
+h4{font-size:16px;font-weight:650}
+p,dd,li{text-wrap:pretty}
+.container{width:min(1180px,calc(100% - 72px));margin-inline:auto}
+.container.narrow{width:min(720px,calc(100% - 72px));padding-top:48px}
+.go,.text-link,.ref,.source-line a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.go,.text-link{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;font-size:15.5px;font-weight:600;width:max-content;max-width:100%}
+:is(.go,.text-link,.ref,.source-line a):hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+.quiet,.source-line{font-size:14px;line-height:1.7;color:var(--muted)}
+.quiet button{background:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.source-line{display:flex;flex-wrap:wrap;gap:2px 14px}
+.ref{font-size:14px;color:var(--muted)}
+.ref:hover{color:var(--ink)}
+.mark{flex:none;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:26%;background:var(--c);color:#fff;font:700 calc(var(--s)*.54)/1 var(--display);letter-spacing:-.04em;box-shadow:inset 0 0 0 1px #ffffff24}
+.mark[data-long]{font-size:calc(var(--s)*.43)}
+
+/* 目录 */
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--display);font-weight:700;font-size:17px;white-space:nowrap}
+.brand-mark{width:28px;height:28px}
+.brand-mark rect{fill:var(--ink)}
+.brand-mark path{stroke:var(--bg)}
+.side{position:fixed;inset:0 auto 0 0;z-index:60;width:var(--side);display:flex;flex-direction:column;padding:16px 14px 14px;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);scrollbar-width:thin}
+.side-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 12px}
+.side-close,.topbar,.bottombar,.side-shade{display:none}
+.side-search{position:relative;display:flex;align-items:center;margin-bottom:14px}
+.side-search svg{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.side-search input{width:100%;height:40px;padding:0 58px 0 35px;font-size:15px;border-color:var(--line)}
+.side-search input::placeholder{color:var(--muted);opacity:1}
+.side-search kbd{position:absolute;right:11px;font:500 12px/1 var(--sans);color:var(--muted);pointer-events:none}
+.side-search:focus-within kbd{display:none}
+.side ul{list-style:none;margin:0;padding:0}
+.side nav{padding-bottom:20px}
+.side nav h2{margin:20px 10px 6px;font:500 13px/1.6 var(--sans);letter-spacing:0;color:var(--muted)}
+.side nav a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:9px;font-size:15px}
+.side nav a:hover{background:var(--accent-soft)}
+.side nav a[aria-current]{background:color-mix(in srgb,var(--ink) 11%,var(--bg));font-weight:650}
+.side ul.side-scenes{margin:2px 0 8px}
+.side nav .side-scenes a{gap:10px;padding-left:12px;min-height:36px}
+.side-scenes i,.scene-tabs i,.scene-dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--dot)}
+.side-theme{display:flex;align-items:center;gap:9px;margin-top:auto;min-height:44px;padding:0 10px;border-radius:9px;background:none;font-size:14px;color:var(--muted)}
+.side-theme:hover{background:var(--accent-soft);color:var(--ink)}
+.site-footer{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center;width:min(1180px,calc(100% - 72px));margin:88px auto 0;padding:20px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.site-footer p{max-width:44em}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.site-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+.site-footer nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}

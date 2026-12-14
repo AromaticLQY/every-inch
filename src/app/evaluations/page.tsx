@@ -1,32 +1,40 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { getCatalog } from '@/lib/content';
-import { browseEvaluations, readDiscoveryQuery } from '@/lib/discovery';
-import { getEvaluationReport } from '@/server/evaluation';
-import { DiscoveryControls, DiscoveryEmpty, DiscoveryPagination } from '@/components/discovery-controls';
-import { EvaluationSummaryCard } from '@/components/discovery-cards';
-import '@/components/evaluation.css';
+import Link from "next/link";
+import { getCatalog } from "@/lib/content";
+import { browseEvaluations, readDiscoveryQuery } from "@/lib/discovery";
+import { getEvaluationReport } from "@/server/evaluation";
+import { DiscoveryControls, DiscoveryEmpty, DiscoveryPagination } from "@/components/discovery-controls";
+import { EvaluationRow } from "@/components/discovery-cards";
+import { DataWall } from "@/components/data-wall";
+import { isBar } from "@/lib/boards";
+import { monthOf, shortName } from "@/lib/evidence-label";
+import { EVIDENCE_KIND } from "@/lib/picks";
+import { BOARDS } from "../../../content/boards";
+import { PICKS } from "../../../content/picks";
+import "@/components/evaluation.css";
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: '场景评测' };
+export const dynamic = "force-dynamic";
+export const metadata = { title: "测评数据", description: "谁测的、哪天测的、满分多少，全部写明。点一个工具，看它在每张图里排第几。" };
 export default async function EvaluationsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [catalog, raw] = await Promise.all([getCatalog(), searchParams]);
-  const query = readDiscoveryQuery(raw, 'evaluation');
-  const result = browseEvaluations(catalog, query);
+  const query = readDiscoveryQuery(raw, "evaluation"), result = browseEvaluations(catalog, query), browsing = !Object.keys(raw).length;
   // Only the visible page needs evidence summaries. Publication checks still run on every read.
   const reports = await Promise.all(result.items.map(suite => getEvaluationReport(suite.id)));
-  return <div className="container research-page discovery-page">
-    <header className="discovery-page-head">
-      <div><span className="eyebrow">场景评测</span><h1>同一个任务，对照证据选。</h1><p>固定材料与标准，再比较产品和工作流。未测状态始终保留。</p></div>
-      <Link href={query.task ? `/methods?task=${encodeURIComponent(query.task)}` : '/methods'} className="discovery-head-link">先跟着做一次？<strong>找到对应方法 <ArrowRight size={16}/></strong></Link>
-    </header>
-    <DiscoveryControls path="/evaluations" query={query} label="检索场景评测" placeholder="任务、输入材料或参评工具，如：CSV 去重" selectors={[
-      { key: 'scenario', label: '领域', emptyLabel: '全部领域', options: catalog.scenarios.map(scenario => ({ value: scenario.id, label: scenario.title, aliases: [scenario.slug] })) },
-      { key: 'task', label: '任务', emptyLabel: '全部任务', options: catalog.tasks.map(task => ({ value: task.id, label: task.title, aliases: [task.slug] })) },
-    ]}/>
-    <div className="discovery-result-heading"><strong>{result.total} 份任务协议</strong><span>{query.q ? '按关键词相关度' : '按任务整理'} · 未测不显示零分</span></div>
-    {result.invalidPage && <p className="discovery-page-notice" role="status">页码无效，已显示第一页，其他条件保持不变。</p>}
-    {result.items.length ? <div className="discovery-evaluation-grid">{result.items.map((suite, index) => <EvaluationSummaryCard key={suite.id} suite={suite} report={reports[index]} catalog={catalog}/>)}</div> : <DiscoveryEmpty path="/evaluations" query={query} result={result} noun="评测协议" fallback={{ href: query.task ? `/methods?task=${encodeURIComponent(query.task)}` : '/methods', label: '查看已有方法' }}/>}
-    <DiscoveryPagination path="/evaluations" query={query} result={result}/>
+  const label = (pick: typeof PICKS[number], id: string) => { const item = pick.evidence.find(entry => entry.id === id)!; return { name: shortName(item.name), month: monthOf(item.testedAt) }; };
+  const groups = PICKS.map(pick => ({ slug: pick.slug, title: pick.title, boards: (BOARDS[pick.slug] ?? []).filter(isBar).map(board => ({ board, source: label(pick, board.evidence) })) })).filter(group => group.boards.length);
+  const tools = ["豆包", "Kimi", "千问", "DeepSeek", "ChatGPT", "Claude", "Gemini", "WorkBuddy", "WPS AI", "百度文库", "Gamma", "Perplexity"];
+  const sources = [...new Map(PICKS.flatMap(pick => pick.evidence).map(item => [item.url, item])).values()].filter(item => item.kind === "external" || item.kind === "study").sort((x, y) => (y.testedAt ?? "").localeCompare(x.testedAt ?? ""));
+  return <div className="container list-page">
+    <header className="page-top"><h1>{browsing ? "测评数据，全摊开" : "找一套题"}</h1><p className="page-lead">{browsing ? "分数都是别人测的，抄自原文。不同的测评，题目和打分的人都不一样，别跨图比大小。" : "我们还没拿任何一款产品完整考过。没考过就不打分，也不排名。"}</p></header>
+    {browsing && <DataWall groups={groups} tools={tools} />}
+    {browsing && <section className="part" id="sources" aria-labelledby="sources-title"><header><h2 id="sources-title">这些测评，各自要打什么折扣</h2></header><ol className="bibliography">{sources.map(item => <li key={item.url}><p className="bib-kind">{EVIDENCE_KIND[item.kind]}<br />{item.testedAt ?? "没写日期"}</p><div><h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a></h3><p>{item.how}。</p><p>打个折听：{item.limit}。</p></div></li>)}</ol></section>}
+    <section className="part" aria-labelledby="own-title"><header><h2 id="own-title">{browsing ? "信不过别人，就拿题自己考" : "找到的题"}</h2>{browsing && <p>每套题都带材料、标准答案和评分办法。我们还没拿任何一款产品完整考过，所以这里没有我们的排名。</p>}<Link className="go" href="/evaluations/csv-clean">看一套题怎么评分</Link></header><div>
+    <DiscoveryControls path="/evaluations" query={query} label="找一套题" placeholder="会议、去重、ChatGPT…" selectors={[
+      { key: "scenario", label: "场景", emptyLabel: "全部场景", options: catalog.scenarios.map(item => ({ value: item.id, label: item.title, aliases: [item.slug] })) },
+      { key: "task", label: "任务", emptyLabel: "全部任务", options: catalog.tasks.map(item => ({ value: item.id, label: item.title, aliases: [item.slug] })) },
+    ]} />
+    {result.invalidPage && <p className="notice" role="status">页码不对，先给你看第一页。</p>}
+    {result.items.length ? <ul className="rows">{result.items.map((suite, index) => <EvaluationRow key={suite.id} suite={suite} report={reports[index]} catalog={catalog} />)}</ul> : <DiscoveryEmpty path="/evaluations" query={query} result={result} noun="考题" fallback={{ href: query.task ? `/methods?task=${encodeURIComponent(query.task)}` : "/methods", label: "看已有方法" }} />}
+    <DiscoveryPagination path="/evaluations" query={query} result={result} />
+    </div></section>
   </div>;
 }

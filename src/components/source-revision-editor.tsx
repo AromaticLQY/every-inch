@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, FilePenLine, RefreshCw } from 'lucide-react';
+import { FilePenLine, RefreshCw } from "lucide-react";
 import type { Update } from '../lib/domain';
 import type { getSourceRevisionDraft, createSourceRevisionDraft } from '../server/source-revision-drafts';
 import { AccountApiError, accountApi, accountError } from './account-api';
@@ -123,7 +123,7 @@ export function SourceRevisionEditor({ revisionId, readOnly, tasks, products, on
     </header>
     {error && <p className="notice error" role="alert" id={errorId}>{error}</p>}
     {conflict && <p className="notice warning" role="status">原文状态、来源配置或内容已被更新，当前输入仍保留。请先复制需要保留的修改，再重新载入并核对；这次没有覆盖其他人的编辑。</p>}
-    {(saved || context?.adoption) ? <div className="source-revision-saved" role="status"><div><strong>{saved ? '修订草稿已保存' : '这次修订已建立草稿'}</strong><p>前往内容审核，核对原文并采纳来源后再发布。当前公开版本仍按原发布状态保留。</p></div><button type="button" className="button" disabled={busy} onClick={() => void continueEditing()}>继续编辑与审核<ArrowRight size={16} /></button></div> : context && fields ? <form onSubmit={save} aria-describedby={error ? errorId : undefined}>
+    {(saved || context?.adoption) ? <div className="source-revision-saved" role="status"><div><strong>{saved ? '修订草稿已保存' : '这次修订已建立草稿'}</strong><p>前往内容审核，核对原文并采纳来源后再发布。当前公开版本仍按原发布状态保留。</p></div><button type="button" className="button" disabled={busy} onClick={() => void continueEditing()}>继续编辑与审核</button></div> : context && fields ? <form onSubmit={save} aria-describedby={error ? errorId : undefined}>
       <div className="source-revision-basis"><span>来源：{context.source.name}</span><span>当前内容：{context.content ? `版本 ${context.content.version}` : '首次建立草稿'}</span><span>修订状态版本：{context.revision.version}</span></div>
       <p className="notice">{context.content ? '表单预填现有内容，请按这次新原文重新核对。' : '请根据这次原文填写中文标题和可行动的内容。'}本次使用人工核对，不沿用旧原文的 AI 处理结果。</p>
       <fieldset disabled={readOnly || busy || loading || conflict} className="source-revision-fields"><legend className="sr-only">修订内容</legend>
@@ -136,7 +136,7 @@ export function SourceRevisionEditor({ revisionId, readOnly, tasks, products, on
         {!context.isLatest && <label className="source-review-check notice warning"><input type="checkbox" checked={allowOlder} onChange={event => setAllowOlder(event.target.checked)} /><span>这不是最新一次抓取。已核对后续变化，仍选择依据这份原文建立草稿。</span></label>}
         <label className="field">这次修订的处理依据<textarea required minLength={5} maxLength={2000} rows={2} value={reason} onChange={event => { onDirtyChange?.(revisionId, !same(fields, baseline) || Boolean(event.target.value)); setReason(event.target.value); }} placeholder="说明哪些内容需要调整，以及判断依据，至少 5 字" /></label>
         <label className="source-review-check"><input type="checkbox" checked={reviewed} onChange={event => setReviewed(event.target.checked)} /><span>已按这次原文核对标题、变化事实、步骤与限制，旧内容不适用的部分已修正。</span></label>
-        <div className="source-actions"><button type="submit" className="button" disabled={!reviewed || !fields.taskIds.length || reason.trim().length < 5 || (!context.isLatest && !allowOlder)}>{busy ? '正在保存草稿…' : '保存修订草稿'}<ArrowRight size={16} /></button><small>保存后仍需审核，不会自动发布</small></div>
+        <div className="source-actions"><button type="submit" className="button" disabled={!reviewed || !fields.taskIds.length || reason.trim().length < 5 || (!context.isLatest && !allowOlder)}>{busy ? '正在保存草稿…' : '保存修订草稿'}</button><small>保存后仍需审核，不会自动发布</small></div>
       </fieldset>
     </form> : null}
   </section>;

@@ -1,60 +1,58 @@
-"""Measure selected authored text colors. This is not a browser/a11y audit."""
+"""按样式里写的颜色算对比度：文字 4.5:1，图形 3:1。只算声明的颜色，不代替浏览器里的检查。"""
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-css = (ROOT / 'src/app/globals.css').read_text()
-css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-blocks = re.findall(r'([^{}]+)\{([^{}]*)\}', css)
+sys.stdout.reconfigure(encoding='utf-8')
 
-def props(selector):
-    result = {}
-    for selectors, body in blocks:
-        if selector in [x.strip() for x in selectors.split(',')]:
-            result.update(dict((k.strip(), v.strip()) for k, v in re.findall(r'([^;:]+):([^;]+)', body)))
-    return result
 
-def resolve(value, tokens):
-    while value.startswith('var('):
-        value = tokens[value[4:-1]]
-    return value
+def blocks(path):
+    css = re.sub(r'/\*.*?\*/', '', (ROOT / path).read_text(encoding='utf-8'), flags=re.S)
+    return re.findall(r'([^{}]+)\{([^{}]*)\}', css)
+
+
+def tokens(path, selector):
+    for selectors, body in blocks(path):
+        if selectors.strip() == selector and '--' in body:
+            return {k.strip(): v.strip() for k, v in re.findall(r'(--[\w-]+):([^;]+)', body)}
+    raise SystemExit(f'{path} 里没有 {selector}')
+
 
 def luminance(value):
     value = value.lstrip('#')
-    if len(value) == 3:
-        value = ''.join(x*2 for x in value)
-    assert len(value) == 6, f'Expected opaque hex, got {value}'
-    channels = [int(value[i:i+2], 16)/255 for i in (0, 2, 4)]
-    linear = [x/12.92 if x <= .04045 else ((x+.055)/1.055)**2.4 for x in channels]
-    return sum(x*y for x,y in zip(linear, [.2126, .7152, .0722]))
+    value = ''.join(x * 2 for x in value) if len(value) == 3 else value
+    assert len(value) == 6, f'要不透明的十六进制颜色，拿到的是 {value}'
+    linear = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in (int(value[i:i + 2], 16) / 255 for i in (0, 2, 4))]
+    return sum(x * y for x, y in zip(linear, (.2126, .7152, .0722)))
+
 
 rows = []
-def check(label, foreground, background):
-    first, second = sorted([luminance(foreground), luminance(background)])
-    ratio = (second+.05)/(first+.05)
-    rows.append({'label': label, 'foreground': foreground, 'background': background, 'contrast': round(ratio,2), 'normalTextAA': ratio >= 4.5})
 
-for theme in ('light', 'dark'):
-    tokens = props(':root')
-    if theme == 'dark':
-        tokens.update(props('[data-theme=dark]'))
-    for fg, bg in [('ink','bg'),('muted','bg'),('ink','paper'),('muted','paper'),('accent','paper'),('button-ink','accent'),('button-ink','accent-hover')]:
-        check(f'{theme}: {fg} / {bg}', tokens[f'--{fg}'], tokens[f'--{bg}'])
-    for tone in range(4):
-        selector=f'.task-card.task-tone-{tone}'
-        values=props(selector)
-        if theme=='dark':
-            values.update(props('[data-theme=dark] '+selector))
-        check(f'{theme}: task {tone} title',values['color'],values['background'])
-        desc=props(('[data-theme=dark] ' if theme=='dark' else '')+'.task-card-illustrated>p')['color']
-        check(f'{theme}: task {tone} description',desc,values['background'])
-for tone in ('rose','green','blue','sand'):
-    values=props('.outcome-preview')
-    if tone!='rose':values.update(props(f'.outcome-preview.tone-{tone}'))
-    check(f'output: {tone} label',values['--sample-ink'],values['--sample-bg'])
-    check(f'output: {tone} paper',values['--sample-ink'],props('.outcome-paper')['background'])
-check('exhibit: top caption',props('.exhibit-top')['color'],props('.practice-exhibit')['background'])
-report={'scope':'Static authored colors, selected normal text at 4.5:1. Does not evaluate rendered backgrounds, images, focus, zoom, keyboard, or screen readers.', 'checks':rows,'passed':sum(row['normalTextAA'] for row in rows),'total':len(rows)}
-print(json.dumps(report,ensure_ascii=False,indent=2))
-if not all(row['normalTextAA'] for row in rows):raise SystemExit(1)
+
+def check(label, front, back, need=4.5):
+    low, high = sorted((luminance(front), luminance(back)))
+    exact = (high + .05) / (low + .05)
+    rows.append({'label': label, 'front': front, 'back': back, 'contrast': round(exact, 2), 'need': need, 'pass': exact >= need})
+
+
+light = tokens('src/app/globals.css', ':root')
+for theme, values in (('浅色', light), ('深色', {**light, **tokens('src/app/globals.css', '[data-theme=dark]')})):
+    for front, back in [('ink', 'bg'), ('muted', 'bg'), ('ink', 'paper'), ('muted', 'paper'), ('muted', 'soft'), ('button-ink', 'accent'), ('button-ink', 'accent-hover'),
+                        ('green', 'green-soft'), ('amber', 'amber-soft'), ('red', 'red-soft'), ('pen-text', 'paper'), ('ink', 'pen-soft')]:
+        check(f'{theme}：{front} 在 {back} 上', values[f'--{front}'], values[f'--{back}'])
+    check(f'{theme}：焦点框在底色上', values['--focus'], values['--bg'], 3)
+
+for scene in ('deck', 'table', 'copy', 'research', 'feeling'):
+    look = tokens('src/app/styles/shell.css', f'[data-scene={scene}]')
+    check(f'{scene}：图上的文字', look['--on'], look['--stage'])
+    check(f'{scene}：第一名的柱子', look['--lit'], look['--stage'], 3)
+
+tools = (ROOT / 'src/lib/tools.ts').read_text(encoding='utf-8')
+for color in sorted(set(re.findall(r'color: "(#[0-9a-f]{6})"', tools))):
+    check(f'首字方块 {color}', '#ffffff', color)
+
+print(json.dumps({'scope': '样式里写明的颜色。文字 4.5:1，图形和焦点框 3:1。不含照片、缩放、键盘和读屏。', 'passed': sum(row['pass'] for row in rows), 'total': len(rows), 'checks': [row for row in rows if not row['pass']] or '全部通过'}, ensure_ascii=False, indent=1))
+if not all(row['pass'] for row in rows):
+    raise SystemExit(1)

@@ -1,11 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
+
 import type { PublicCatalogSource, PublicProductFacts } from "@/lib/catalog-admin-types";
 import { dateLabel, ResearchBadge } from "./research-ui";
 import "./product-facts.css";
 
 const planStatus={unresolved:"套餐待辨认",identified:"已登记套餐",retired:"已停用资料"};
 const period={unknown:"周期未知",month:"按月",year:"按年",usage:"按用量",one_time:"一次性"};
-function FactSource({source}:{source:PublicCatalogSource|null}) {return source?<a className="research-shortcut" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}<ArrowUpRight size={13}/></a>:<span className="muted">出处未知，待补充</span>;}
+function FactSource({source}:{source:PublicCatalogSource|null}) {return source?<a className="research-shortcut" href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>:<span className="muted">出处未知，待补充</span>;}
 
 export function ProductFacts({facts}:{facts:PublicProductFacts|undefined}) {
  return <section className="evaluation-section" id="maintained-product-facts"><div className="section-head"><h2>当前版本的套餐与模型资料</h2><span className="badge neutral">资料维护 · 非产品实测</span></div><div className="product-facts-context"><span>{facts?`产品资料版本：${facts.productVersionLabel}`:"产品资料版本：待确认"}</span><span>下方更新不会改写历史评测中的版本与套餐快照。</span></div>

@@ -1,20 +1,47 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Form from "next/form";
-import "./methods-search.css";
-import { Filter, Info, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import { getCatalog, getMethods } from "@/lib/content";
-import { MethodCard } from "@/components/method-cards";
-import { EmptyState, PageHeading } from "@/components/ui";
+import { MethodRows } from "@/components/cards";
+import { EmptyState } from "@/components/ui";
 import { methodsPath, normalizeMethodQuery } from "@/lib/method-paths";
 
-type Query=Record<string,string|string[]|undefined>;
-export const dynamic="force-dynamic";
-export default async function MethodsPage({searchParams}:{searchParams:Promise<Query>}) {
- const [catalog,raw]=await Promise.all([getCatalog(),searchParams]);const query=normalizeMethodQuery(raw);
- const filtered=await getMethods({task:query.task,scenario:query.scenario,difficulty:query.difficulty,maxMinutes:query.maxMinutes?Number(query.maxMinutes):undefined,budget:query.budget,language:query.language,privacy:query.privacy,input:query.input,output:query.output,verification:query.verification,q:query.q});
- const task=catalog.tasks.find(t=>t.id===query.task);const selected=Object.entries(query).filter(([,v])=>Boolean(v));
- function remove(key:string){const next={...query};delete next[key];return methodsPath(next);}
- const names:Record<string,string>={verification:"验证状态",scenario:"场景",task:"任务",difficulty:"难度",maxMinutes:"首次尝试",budget:"预算",language:"语言",privacy:"隐私",input:"输入",output:"输出",q:"搜索"};
- const labels:Record<string,string>={beginner:"入门",intermediate:"进阶",free:"免费方案",paid:"包含付费",unknown:"条件待确认","public-only":"仅公开材料",local:"本地处理","zh-CN":"中文",en:"English","15":"15 分钟内","30":"30 分钟内","60":"60 分钟内"};
- return <div className="container"><PageHeading eyebrow="先确定交付物，再选择做法" title={task?task.title:"找方法"} description={task?task.summary:"按任务、手头材料和使用条件，缩小到值得尝试的几种方法。"}/><div className="method-library-layout"><aside className="filter-panel"><h2><Filter size={14}/> 选择条件</h2><Form action="/methods"><div className="field"><label htmlFor="filter-task">这次要完成什么</label><select id="filter-task" name="task" defaultValue={query.task}><option value="">全部任务</option>{catalog.tasks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></div><div className="field"><label htmlFor="filter-scenario">使用场景</label><select id="filter-scenario" name="scenario" defaultValue={query.scenario}><option value="">全部场景</option>{catalog.scenarios.map(s=><option value={s.id} key={s.id}>{s.title}</option>)}</select></div><div className="field"><label htmlFor="filter-difficulty">操作门槛</label><select id="filter-difficulty" name="difficulty" defaultValue={query.difficulty}><option value="">不限</option><option value="beginner">适合入门</option><option value="intermediate">需要一些经验</option></select></div><div className="field"><label htmlFor="filter-duration">首次尝试时间</label><select id="filter-duration" name="maxMinutes" defaultValue={query.maxMinutes}><option value="">不限</option><option value="15">15 分钟内</option><option value="30">30 分钟内</option><option value="60">60 分钟内</option></select></div><div className="field"><label htmlFor="filter-budget">预算</label><select id="filter-budget" name="budget" defaultValue={query.budget}><option value="">不限</option><option value="free">免费方案</option><option value="paid">包含付费</option><option value="unknown">条件待确认</option></select></div><details open={Boolean(query.input||query.output||query.language||query.privacy)}><summary>材料与其他条件 <Filter size={13}/></summary><div className="field"><label htmlFor="filter-input">手头的输入材料</label><input id="filter-input" name="input" defaultValue={query.input} placeholder="例如：会议、CSV"/></div><div className="field"><label htmlFor="filter-output">想得到的交付物</label><input id="filter-output" name="output" defaultValue={query.output} placeholder="例如：表格、清单"/></div><div className="field"><label htmlFor="filter-language">语言</label><select id="filter-language" name="language" defaultValue={query.language}><option value="">不限</option><option value="zh-CN">中文</option><option value="en">English</option></select></div><div className="field"><label htmlFor="filter-privacy">材料隐私</label><select id="filter-privacy" name="privacy" defaultValue={query.privacy}><option value="">不限</option><option value="public-only">仅公开/脱敏材料</option><option value="local">本地处理</option><option value="unknown">需要另行确认</option></select></div></details>{query.q&&<input type="hidden" name="q" value={query.q}/>}{query.verification&&<input type="hidden" name="verification" value={query.verification}/>}<button type="submit" className="button">应用条件</button>{selected.length>0&&<Link className="button ghost" href="/methods">重置全部</Link>}</Form><p className="filter-note">预计耗时用于安排第一次尝试，不是实测效率承诺。标为“待实测”的方法暂不代表推荐。</p></aside><div className="library-results"><Form action="/methods" className="method-query-form"><label htmlFor="method-query">描述任务或输入工具名</label><div><input key={query.q||""} id="method-query" name="q" defaultValue={query.q} placeholder="例如：会议 负责人、Excel去重" maxLength={200}/><button className="button" type="submit">查找方法</button></div>{Object.entries(query).filter(([key])=>key!=="q").map(([key,value])=><input key={key} type="hidden" name={key} value={value}/>)}</Form><div className="filter-count"><strong>{filtered.length} 份方法</strong><span>{query.q?"按关键词相关度排列 · 已选条件不变":"按任务整理 · 不按热度排名"}</span></div>{selected.length>0&&<div className="active-filters" aria-label="已选条件">{selected.map(([k,v])=><Link href={remove(k)} key={k} aria-label={`移除${names[k]||k}条件`}>{names[k]||k}：{catalog.tasks.find(t=>t.id===v)?.title||catalog.scenarios.find(s=>s.id===v)?.title||labels[v]||v}<X size={12}/></Link>)}</div>}<p className="library-policy"><Info size={14}/>先看适合谁、材料和结果样例；具体产品表现请打开对应任务评测。</p>{filtered.length?<div className="grid-2">{filtered.map(m=><MethodCard key={m.id} method={m} catalog={catalog} returnTo={methodsPath(query)}/>)}</div>:<EmptyState title="这些条件还没有对应的方法" description="条件已保留。一次移除一个条件，看看是否有合适的方法。" action={<div className="method-empty-actions">{query.q&&<Link className="button secondary" href={remove("q")}>移除搜索词，保留其他条件</Link>}{selected.filter(([key])=>key!=="q").slice(0,3).map(([key])=><Link key={key} className="button secondary" href={remove(key)}>移除{names[key]||key}限制</Link>)}</div>}/>}</div></div></div>;
+type Query = Record<string, string | string[] | undefined>;
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "照着做" };
+const NAMES: Record<string, string> = { verification: "验证状态", scenario: "场景", task: "任务", difficulty: "难度", maxMinutes: "时间", budget: "预算", language: "语言", privacy: "材料", input: "手上有", output: "想得到", q: "搜索" };
+const LABELS: Record<string, string> = { beginner: "入门", intermediate: "要点经验", free: "免费版能试", paid: "可能要付费", unknown: "还不确定", "public-only": "只用公开材料", local: "在自己电脑上处理", "zh-CN": "中文", en: "英文", "15": "15 分钟内", "20": "20 分钟内", "30": "30 分钟内" };
+
+export default async function MethodsPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const [catalog, raw] = await Promise.all([getCatalog(), searchParams]);
+  const query = normalizeMethodQuery(raw);
+  const methods = await getMethods({ ...query, maxMinutes: query.maxMinutes ? Number(query.maxMinutes) : undefined });
+  const selected = Object.entries(query), here = methodsPath(query), extra = selected.filter(([key]) => !["q", "scenario"].includes(key));
+  const without = (key: string) => { const next = { ...query }; delete next[key]; return methodsPath(next); };
+  const label = (key: string, value: string) => catalog.tasks.find(item => item.id === value)?.title ?? catalog.scenarios.find(item => item.id === value)?.title ?? LABELS[value] ?? (key === "maxMinutes" ? `${value} 分钟内` : value);
+  const select = (key: string, all: string, options: [string, string][]) => <label><span>{NAMES[key]}</span><select name={key} defaultValue={query[key] ?? ""}><option value="">{all}</option>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>;
+  return <div className="container list-page">
+    <header className="page-top"><h1>手上这件事，怎么交给 AI</h1>
+      <Form action="/methods" className="search-bar" role="search"><Search size={20} aria-hidden="true" /><label className="sr-only" htmlFor="method-query">搜方法</label><input key={query.q ?? ""} id="method-query" name="q" defaultValue={query.q} placeholder="会议、去重、商品文案…" maxLength={200} autoComplete="off" />{selected.filter(([key]) => key !== "q").map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}<button className="button" type="submit">找</button></Form>
+    </header>
+    <div className="filter-row">
+      <nav className="words" aria-label="按场景看"><Link href={without("scenario")} aria-current={query.scenario ? undefined : "page"}>全部</Link>{catalog.scenarios.map(item => <Link key={item.id} href={methodsPath({ ...query, scenario: item.id })} aria-current={query.scenario === item.id ? "page" : undefined}>{item.title}</Link>)}</nav>
+      <details className="filter-drawer" open={extra.length > 0}><summary><SlidersHorizontal size={16} aria-hidden="true" />更多条件{extra.length > 0 && <b>{extra.length}</b>}</summary><Form action="/methods">
+        {select("maxMinutes", "多久都行", [["15", "15 分钟内"], ["20", "20 分钟内"], ["30", "30 分钟内"]])}
+        {select("difficulty", "都看看", [["beginner", "入门"], ["intermediate", "要点经验"]])}
+        {select("budget", "都看看", [["free", "免费版能试"], ["paid", "可能要付费"], ["unknown", "还不确定"]])}
+        {select("privacy", "都看看", [["public-only", "只用公开材料"], ["local", "在自己电脑上处理"], ["unknown", "还不确定"]])}
+        <label><span>{NAMES.input}</span><input name="input" defaultValue={query.input} placeholder="例如：会议、CSV" /></label>
+        <label><span>{NAMES.output}</span><input name="output" defaultValue={query.output} placeholder="例如：待办、规格表" /></label>
+        {["q", "scenario", "task", "language", "verification"].filter(key => query[key]).map(key => <input key={key} type="hidden" name={key} value={query[key]} />)}
+        <button type="submit" className="button">按这些找</button>
+      </Form></details>
+    </div>
+    {extra.length + (query.q ? 1 : 0) > 0 && <div className="chips" aria-label="已选条件">{selected.filter(([key]) => key !== "scenario").map(([key, value]) => <Link key={key} href={without(key)} aria-label={`去掉${NAMES[key]}`}>{NAMES[key]}：{label(key, value)}<X size={14} aria-hidden="true" /></Link>)}<Link className="chips-clear" href="/methods">全部清掉</Link></div>}
+    {methods.length ? selected.length ? <MethodRows methods={methods} catalog={catalog} returnTo={here} level="h2" />
+      : catalog.scenarios.map(scenario => { const tasks = new Set(catalog.tasks.filter(item => item.scenarioId === scenario.id).map(item => item.id)), group = methods.filter(item => tasks.has(item.taskId)); return group.length ? <section className="part" key={scenario.id} aria-labelledby={`group-${scenario.id}`}><header><h2 id={`group-${scenario.id}`}>{scenario.title}</h2><p>{scenario.summary}</p></header><MethodRows methods={group} catalog={catalog} /></section> : null; })
+      : <EmptyState title="没有同时符合这些条件的方法" description="去掉一个条件再看看。" action={<div className="empty-actions">{selected.slice(0, 3).map(([key]) => <Link key={key} className="button secondary" href={without(key)}>去掉“{NAMES[key]}”</Link>)}</div>} />}
+    {!selected.length && <div className="page-end"><p>拿不准先做哪件？</p><Link className="go" href="/routes">看三条路线</Link></div>}
+  </div>;
 }

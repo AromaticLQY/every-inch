@@ -1,62 +1,72 @@
-import Link from 'next/link';
-import Form from 'next/form';
-import { BriefcaseBusiness, FlaskConical, Newspaper, NotebookPen, Puzzle, Search, Wrench } from 'lucide-react';
-import { getCatalog } from '@/lib/content';
-import { EmptyState } from '@/components/ui';
-import { SEARCH_KINDS, SEARCH_KIND_LABELS, SEARCH_QUERY_LIMIT, searchCatalog, type SearchKind } from '@/lib/search';
-import './search.css';
+import Link from "next/link";
+import Form from "next/form";
+import { Search } from "lucide-react";
+import { getCatalog } from "@/lib/content";
+import { SEARCH_KINDS, SEARCH_QUERY_LIMIT, searchCatalog, type SearchHit, type SearchKind } from "@/lib/search";
+import { PRACTICE_BY_METHOD } from "../../../content/practice";
+import { ToolMark } from "@/components/tool-mark";
+import { EmptyState } from "@/components/ui";
+import { MethodRows, SceneRows, UpdateRows } from "@/components/cards";
+import { choicesFor, findPicks } from "@/lib/picks";
+import { inline } from "@/lib/tools";
+import { PICKS } from "../../../content/picks";
 
-export const dynamic = 'force-dynamic';
-const icons = { task: BriefcaseBusiness, method: NotebookPen, evaluation: FlaskConical, product: Wrench, update: Newspaper, skill: Puzzle };
-const examples = ['会议 负责人', 'Excel去重', '商品上架', '生成练习题'];
+export const dynamic = "force-dynamic";
+const PAGE = 24;
+const NAMES: Record<SearchKind, string> = { task: "方法", method: "方法", evaluation: "考题", product: "工具", update: "最近变化", skill: "小工序" };
+const EXAMPLES = ["汇报 PPT", "会议 负责人", "Excel 去重", "商品上架", "出练习题"];
 type Query = Record<string, string | string[] | undefined>;
-const single = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] || '' : value || '';
+const single = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }) {
+  const q = single((await searchParams).q).trim().slice(0, 40);
+  return { title: q ? `搜“${q}”` : "搜索", robots: { index: false } };
+}
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Query> }) {
   const [raw, catalog] = await Promise.all([searchParams, getCatalog()]);
-  const originalQuery = single(raw.q).trim();
-  const kind = SEARCH_KINDS.find(value => value === single(raw.kind));
-  const rawOffset = Number(single(raw.offset));
-  const offset = Number.isSafeInteger(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
-  const result = searchCatalog(catalog, originalQuery, { kind, offset, limit: 12 });
-  function path(nextKind?: SearchKind, nextOffset = 0) {
-    const params = new URLSearchParams({ q: result.query });
-    if (nextKind) params.set('kind', nextKind);
-    if (nextOffset) params.set('offset', String(nextOffset));
-    return `/search?${params.toString()}`;
-  }
-  const allCount = Object.values(result.counts).reduce((sum, count) => sum + count, 0);
-  return <div className="container task-search-page">
-    <header className="task-search-header">
-      <span className="eyebrow">从你手头的事开始</span>
-      <h1>想完成什么？</h1>
-      <p>输入任务、材料或工具名字，找到方法与对应证据。</p>
-      <Form action="/search" className="task-search-form">
-        <label className="sr-only" htmlFor="search-q">搜索任务、方法与工具</label>
-        <Search size={21} aria-hidden="true"/>
-        <input key={originalQuery} id="search-q" name="q" defaultValue={originalQuery.slice(0, SEARCH_QUERY_LIMIT)} placeholder="例如：会议 负责人，或 Excel 去重" maxLength={SEARCH_QUERY_LIMIT} required autoComplete="off"/>
-        {kind && <input type="hidden" name="kind" value={kind}/>}
-        <button className="button" type="submit">搜索</button>
+  const query = single(raw.q).trim(), asked = SEARCH_KINDS.find(value => value === single(raw.kind));
+  // 任务和方法一一对应，同一件事只出现一次。
+  const kind = asked === "task" ? "method" : asked;
+  const start = Number(single(raw.offset)), offset = Number.isSafeInteger(start) && start > 0 ? start : 0;
+  const result = searchCatalog(catalog, query, { kind, offset, limit: PAGE, skip: ["task"] });
+  const kinds = SEARCH_KINDS.filter(value => value !== "task" && (result.counts[value] > 0 || value === kind));
+  const picks = !kind && !offset ? findPicks(PICKS, query) : [];
+  // 搜的就是某个工具：直接说什么时候该选它。
+  const named = !kind && !offset && query ? catalog.products.find(item => query.toLowerCase().includes(item.name.toLowerCase())) : undefined, when = named ? choicesFor(PICKS, named.id) : [];
+  const all = Object.values(result.counts).reduce((sum, count) => sum + count, 0);
+  const path = (next?: SearchKind, from = 0) => `/search?${new URLSearchParams({ q: result.query, ...(next && { kind: next }), ...(from && { offset: String(from) }) })}`;
+  const groups = (["method", "evaluation", "update", "skill", "product"] as const).filter(value => result.hits.some(hit => hit.kind === value)).map(value => ({ kind: value, hits: result.hits.filter(hit => hit.kind === value) }));
+  return <div className="container list-page">
+    <header className="page-top">
+      <h1>{query ? `搜“${query.slice(0, 40)}”` : "想做完哪件事？"}</h1>
+      <Form action="/search" className="search-bar" role="search">
+        <Search size={20} aria-hidden="true" />
+        <label className="sr-only" htmlFor="search-q">搜方法、考题和工具</label>
+        <input key={query} id="search-q" type="search" name="q" defaultValue={query.slice(0, SEARCH_QUERY_LIMIT)} placeholder="PPT、会议、商品文案…" maxLength={SEARCH_QUERY_LIMIT} required autoComplete="off" />
+        {kind && <input type="hidden" name="kind" value={kind} />}
+        <button className="button" type="submit">找</button>
       </Form>
-      <div className="task-search-examples"><span>试着搜</span>{examples.map(example => <Link key={example} href={`/search?q=${encodeURIComponent(example)}`}>{example}</Link>)}</div>
+      {query && all > 0 ? <nav className="words" aria-label="只看一类">
+        <Link prefetch={false} href={path()} aria-current={kind ? undefined : "page"}>全部 {all}</Link>
+        {kinds.map(value => <Link key={value} prefetch={false} href={path(value)} aria-current={kind === value ? "page" : undefined}>{NAMES[value]} {result.counts[value]}</Link>)}
+      </nav> : <nav className="words" aria-label="搜索示例">{EXAMPLES.map(example => <Link key={example} prefetch={false} href={`/search?q=${encodeURIComponent(example)}`}>{example}</Link>)}</nav>}
     </header>
-    {originalQuery ? <>
-      <nav className="task-search-kinds" aria-label="搜索内容类型">
-        <Link href={path()} aria-current={!kind ? 'page' : undefined}>全部 <span>{allCount}</span></Link>
-        {SEARCH_KINDS.map(value => <Link key={value} href={path(value)} aria-current={kind === value ? 'page' : undefined}>{SEARCH_KIND_LABELS[value]} <span>{result.counts[value]}</span></Link>)}
-      </nav>
-      {result.issue ? <EmptyState title={result.issue === 'no_keywords' ? '加一个具体的任务或工具名字' : '缩短描述，再试一次'} description={result.issue === 'no_keywords' ? '例如“会议纪要”“商品上架”或“Claude”。' : '请控制在 200 个字符和 24 个关键词以内。超出范围时不会忽略部分关键词继续搜索。'}/> : result.total ? <>
-        <div className="task-search-result-heading"><p><strong>{result.total}</strong> 条{kind ? SEARCH_KIND_LABELS[kind] : '匹配内容'}</p><span>按文字相关度排序 · 不代表产品效果排名</span></div>
-        <div className="task-search-results">
-          {result.hits.map(hit => { const Icon = icons[hit.kind]; return <article className="task-search-result" key={`${hit.kind}:${hit.id}`}>
-            <div className={`task-search-icon kind-${hit.kind}`} aria-hidden="true"><Icon size={22}/></div>
-            <div className="task-search-result-copy"><span className="task-search-kind">{SEARCH_KIND_LABELS[hit.kind]}</span><h2><Link href={hit.url}>{hit.title}</Link></h2><p>{hit.summary}</p><div className="task-search-match" aria-label="匹配依据">{hit.matches.slice(0, 2).map(match => <span key={`${match.field}:${match.term}`}>{match.field}含“{match.term}”</span>)}{hit.matches.length > 2 && <span>另 {hit.matches.length - 2} 个关键词匹配</span>}</div></div>
-            <Link className="task-search-open" href={hit.url} aria-label={`打开${hit.title}`}>查看</Link>
-          </article>; })}
-        </div>
-        {offset >= result.total && <EmptyState title="这一页已经没有结果" action={<Link className="button secondary" href={path(kind)}>回到第一页</Link>}/>}
-        {(offset > 0 || result.nextOffset !== null) && <nav className="task-search-pagination" aria-label="搜索结果分页">{offset > 0 && <Link className="button secondary" href={path(kind, Math.max(0, offset - 12))}>上一页</Link>}<span>第 {Math.floor(offset / 12) + 1} 页</span>{result.nextOffset !== null && <Link className="button secondary" href={path(kind, result.nextOffset)}>下一页</Link>}</nav>}
-      </> : <EmptyState title="还没有同时符合这些关键词的内容" description={kind && allCount ? `其他内容类型中有 ${allCount} 条匹配。你的搜索词已保留。` : '可以删去一个限制词，或从已有任务中寻找。不会用无关内容填充搜索结果。'} action={<Link className="button secondary" href={kind && allCount ? path() : '/methods'}>{kind && allCount ? '查看全部类型' : '浏览已有任务'}</Link>}/>} 
-    </> : <section className="task-search-start"><h2>也可以先选一件事</h2><div>{catalog.scenarios.map(scenario => <Link key={scenario.id} href={`/methods?scenario=${encodeURIComponent(scenario.id)}`}><span>{scenario.title}</span><p>{scenario.summary}</p></Link>)}</div></section>}
+    {named && when.length > 0 && <section className="part"><header><h2>什么时候选{inline(named.name).trimEnd()}</h2><Link className="go" href={`/versus?a=${named.id}`}>和别的摆一起比</Link></header><ul className="rows">{when.map(item => <li key={`${item.slug}-${item.id}`}><Link href={`/picks/${item.slug}?for=${item.id}`}><h3>{item.label}</h3><p>{item.title}</p></Link></li>)}</ul></section>}
+    {picks.length > 0 && <section className="part"><header><h2>该用哪个 AI</h2></header><SceneRows picks={picks} /></section>}
+    {!query ? <section className="part"><header><h2>或者直接挑一件</h2><Link className="go" href="/methods">全部方法</Link></header><MethodRows methods={catalog.methods.slice(0, 4)} catalog={catalog} /></section>
+      : result.issue ? <EmptyState title={result.issue === "no_keywords" ? "写具体一点" : "太长了，缩短一点"} description={result.issue === "no_keywords" ? "比如“会议”“商品上架”，或者工具名。" : "200 个字、24 个词以内。"} />
+      : !result.total ? picks.length ? null : <EmptyState title="没找到" description={kind && all ? `别的类别里有 ${all} 条。` : "换个说法，或者少写一个词。"} action={<Link className="button secondary" href={kind && all ? path() : "/methods"}>{kind && all ? "看全部" : "看所有方法"}</Link>} />
+      : !result.hits.length ? <EmptyState title="这一页没有了" action={<Link className="button secondary" href={path(kind)}>回到第一页</Link>} />
+      : <>{groups.map(group => <section className="part" key={group.kind}><header><h2>{NAMES[group.kind]}</h2></header><Found kind={group.kind} hits={group.hits} catalog={catalog} /></section>)}</>}
+    {(offset > 0 && result.hits.length > 0 || result.nextOffset !== null) && <nav className="discovery-pagination" aria-label="搜索结果分页">{offset > 0 ? <Link className="button secondary" href={path(kind, Math.max(0, offset - PAGE))}>上一页</Link> : <span />}<span>第 {Math.floor(offset / PAGE) + 1} 页</span>{result.nextOffset !== null ? <Link className="button secondary" href={path(kind, result.nextOffset)}>下一页</Link> : <span />}</nav>}
   </div>;
+}
+
+function Found({ kind, hits, catalog }: { kind: SearchKind; hits: SearchHit[]; catalog: Awaited<ReturnType<typeof getCatalog>> }) {
+  if (kind === "method") return <MethodRows methods={hits.flatMap(hit => catalog.methods.find(item => item.id === hit.id) ?? [])} catalog={catalog} />;
+  if (kind === "update") return <UpdateRows updates={hits.flatMap(hit => catalog.updates.find(item => item.id === hit.id) ?? [])} catalog={catalog} />;
+  return <ul className="rows">{hits.map(hit => {
+    const suite = kind === "evaluation" ? catalog.suites.find(item => item.id === hit.id) : undefined;
+    return <li key={hit.id}><Link href={hit.url}><h3>{kind === "product" && <ToolMark name={hit.title} size={26} />}{suite ? PRACTICE_BY_METHOD.get(suite.taskId)?.trap ?? suite.title : hit.title}</h3><p>{suite ? catalog.tasks.find(item => item.id === suite.taskId)?.title : hit.summary}</p>{suite && <span>{suite.cases.length} 道题</span>}</Link></li>;
+  })}</ul>;
 }

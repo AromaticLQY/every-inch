@@ -14,7 +14,7 @@ const config: NextConfig = {
     { source: "/assistant", destination: "/methods", permanent: false },
     { source: "/all", destination: "/discover", permanent: false },
     { source: "/daily", destination: "/discover", permanent: false },
-    { source: "/start", destination: "/methods", permanent: false },
+    { source: "/start", destination: "/routes", permanent: false },
     { source: "/me", destination: "/me/trials", permanent: false },
     { source: "/about", destination: "/methods", permanent: false },
     { source: "/methods/method-material-inbox", destination: "/methods/bookmark-kit", permanent: false },

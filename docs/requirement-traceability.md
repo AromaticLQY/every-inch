@@ -22,7 +22,7 @@
 | 12 架构 | Web/worker/DB/对象存储边界、服务层与三条消息流、可复现启动 | `docs/architecture.md`、`jobs/worker.ts`、`src/server/db.ts` 与队列；持久托管资源未配置 | 页面不直读 DB；任务短请求返回 job；重启/租约恢复不丢任务、不重复发布 | 实现待验 |
 | 13 数据完整性 | 产品/套餐/模型版本、分类、来源、内容版本、工作流、评测、证据、个人、队列、审计；FK/唯一/状态约束 | `db/migrations/001`–`005`、`seed-relations.ts`；`tests/relations.test.ts` 5项通过；生产PG未实现 | 干净迁移+重复迁移；非法引用/版本/状态被拒；备份恢复；原始结果不被汇总覆盖 | 实现待验 |
 | 14 API 合同 | 公共读取、认证个人写、管理接口、202 任务、分页、schema、错误、幂等和版本冲突 | `src/server/api.ts`、`src/app/api/[...path]/route.ts`、`docs/api.md`；来源配置CAS及两进程竞争已验证 | 状态码正确；公开响应无草稿/个人字段；2–4对象同协议比较；错误带 request_id | 实现待验 |
-| 15 视觉可读性 | 统一原创 token、有限层级、正文 15–16px、辅助≥12px、首屏一主动作、真实样例、键盘 | `src/app/globals.css` 与原创组件；目标宽度、键盘与对比度待主线程实页记录 | 360/390/768/1280/1440 实页检查；长词换行；焦点/关闭恢复；颜色含文字含义 | 实现待验 |
+| 15 视觉可读性 | 统一原创 token、有限层级、正文 15–16px、辅助≥12px、首屏一主动作、真实样例、键盘 | `src/app/globals.css` 与原创组件；2026-12-14 已实页检查五种宽度、键盘与对比度，见 `docs/acceptance.md` | 360/390/768/1280/1440 实页检查；长词换行；焦点/关闭恢复；颜色含文字含义 | 实现待验 |
 | 16 页面状态 | 首页、方法、评测、产品、新用法、个人试用；loading/empty/error/partial/stale/permission状态 | 各路由 loading/error、`not-found.tsx`、`src/components` 控制器；完整状态矩阵待验 | 错误保留输入与旧有效数据；无结果保留条件；窄屏对比不挤四列小字 | 实现待验 |
 | 17 管理后台 | 来源健康、候选对照编辑、分类/产品/方法、协议/包/运行、证据/评分复核、发布撤回、复测 | `src/app/admin/page.tsx`、API admin 路由、`entities.ts`、`reviews`；`catalog-admin.ts` 与007补模型/套餐/映射版本服务，14项领域/关系测试通过；表单/API待端到端 | 审核保存原因/操作者；缺证据/硬失败不能一键发布；修改保留前后版本 | 实现待验 |
 | 18 权限安全 | 匿名/用户/编辑/管理员、owner授权、SSRF/XSS/上传隔离、私有证据、密钥/日志/预算 | `auth.ts`、`api.ts`、`security.ts`、`assets.ts`；`tests/backend.test.ts`；生产身份集成未做 | 两真实应用用户互相不可读写；编辑不可提权；内网/跳转/注入/超大文件被拒；日志无敏感原文 | 实现待验 |
@@ -39,7 +39,7 @@
 | --- | --- | --- | --- |
 | M01 | 方法 10 项内容规范及 3–8 步 | `catalog-validation.ts`、`tests/content.test.ts`、`npm run validate`；方法模板和11条内容 | 已验证 |
 | M02 | 关键断言来源绑定或“未验证”；T0–T4 badge 可定位 | `scripts/validate.ts` 正例与裸断言拒绝；来源锚点已实现，浏览器跳转仍待 | 实现待验 |
-| M03 | 15+ 来源，官方文档/releases/开源/教程/策展均覆盖 | `content/sources.yaml` 22条、`docs/content-provenance.md` 与内容测试 | 已验证 |
+| M03 | 15+ 来源，官方文档/releases/开源/教程/策展均覆盖 | `content/sources.yaml` 28条、`docs/content-provenance.md` 与内容测试 | 已验证 |
 | M04 | 原创可复制提示词全文、真实收藏、步骤展开 | UI已实现，真实HTTP收藏/版本试用通过；剪贴板与键盘实页仍待 | 实现待验 |
 | M05 | 至少一条允许的开源来源导入可运行 | `scripts/import-source.ts`；`evidence/open-source-import.json` 真实1条首次导入/重复跳过、8测试通过 | 已验证 |
 | M06 | 旧四张方法作为迁移候选，而不是自动实测 | 四条方法重写、testedAt:null；HTTP旧slug重定向检查 | 已验证 |

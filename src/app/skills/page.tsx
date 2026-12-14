@@ -1,6 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
 import { getCatalog } from "@/lib/content";
-import { Badge, PageHeading, VerificationBadge } from "@/components/ui";
-export const dynamic="force-dynamic";
-export default async function SkillsPage(){const catalog=await getCatalog();const kinds={guide:"操作指南",prompt:"提示词模板",script:"可执行脚本",integration:"外部集成"};return <div className="container"><nav className="breadcrumbs" aria-label="当前位置"><Link href="/methods">找方法</Link><ChevronRight size={12}/><span>可复用操作单元</span></nav><PageHeading eyebrow="SKILLS · 方法里的小步骤" title="把一个子任务做好" description="先看输入输出、权限和失败补救；脚本与集成不会因为被收录就自动运行。"/><div className="skill-grid">{catalog.skills.map(skill=><article className="panel skill-card" id={skill.id} key={skill.id}><div className="metadata"><Badge>{kinds[skill.kind]}</Badge><VerificationBadge value={skill.verification}/></div><h2>{skill.title}</h2><dl><dt>输入</dt><dd>{skill.input}</dd><dt>输出</dt><dd>{skill.output}</dd></dl><details><summary className="text-link">权限与运行条件 <ChevronRight size={14}/></summary><div className="stack" style={{marginTop:15,fontSize:14}}><p>{skill.permissions.join("；")}</p><p>{skill.dependencies.join("；")}</p><p className="muted">{skill.risk}</p><p>失败后：{skill.recovery}</p></div></details><Link className="text-link" href="/methods">在完整方法中使用 <ArrowRight size={14}/></Link></article>)}</div></div>;}
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "小工序" };
+const KINDS = { guide: "操作指南", prompt: "提示词", script: "脚本", integration: "外部集成" };
+const USES: Record<string, [string, string]> = { "claim-to-source": ["cited-brief", "在简报里用"], "csv-verified-export": ["csv-clean", "在清表格时用"] };
+export default async function SkillsPage() {
+  const catalog = await getCatalog();
+  return <div className="container list-page">
+    <header className="page-top"><h1>反复用得上的小工序</h1><p className="page-lead">一次只解决一个小问题，可以插进任何一篇方法里。</p></header>
+    <div>{catalog.skills.map(skill => <section className="part" id={skill.id} key={skill.id}>
+      <header><h2>{skill.title}</h2><p>{KINDS[skill.kind]}</p><Link className="go" href={USES[skill.id] ? `/methods/${USES[skill.id][0]}#steps` : "/methods"}>{USES[skill.id]?.[1] ?? "看所有方法"}</Link></header>
+      <dl className="facts"><div><dt>给它</dt><dd>{skill.input}</dd></div><div><dt>拿到</dt><dd>{skill.output}</dd></div><div><dt>要有</dt><dd>{skill.dependencies.join("；")}</dd></div><div><dt>当心</dt><dd>{skill.risk}</dd></div><div><dt>坏了怎么办</dt><dd>{skill.recovery}</dd></div></dl>
+    </section>)}</div>
+  </div>;
+}
