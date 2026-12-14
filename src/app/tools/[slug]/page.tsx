@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getCatalog, getProductFacts } from "@/lib/content";
 import { SourceReferences } from "@/components/research-ui";
 import { ProductFacts } from "@/components/product-facts";
-import { choicesFor, STRENGTH } from "@/lib/picks";
+import { choicesFor } from "@/lib/picks";
 import { MethodRows } from "@/components/cards";
 import { MiniBoard } from "@/components/stage";
 import { ToolMark } from "@/components/tool-mark";
@@ -39,7 +39,7 @@ export default async function ToolDetailPage({ params }: Props) {
       <div><dt>材料安全</dt><dd>{product.privacy}</dd></div>
       <div><dt>能导出</dt><dd>{product.exportFormats.join("、") || "还没核对"}</dd></div>
     </dl></section>
-    {choices.length > 0 && <section className="part" aria-labelledby="choices-title"><header><h2 id="choices-title">什么时候选它</h2></header><ul className="rows choice-rows">{choices.map(item => <li key={`${item.slug}-${item.id}`}><Link href={`/picks/${item.slug}?for=${item.id}`}><h3>{item.label}</h3><p>{item.title}</p><span>{STRENGTH[item.strength]}</span></Link></li>)}</ul></section>}
+    {choices.length > 0 && <section className="part" aria-labelledby="choices-title"><header><h2 id="choices-title">什么时候选它</h2></header><ul className="rows choice-rows">{choices.map(item => <li key={`${item.slug}-${item.id}`}><Link href={`/picks/${item.slug}?for=${item.id}`}><h3>{item.label}</h3><p>{item.title}</p><span>{item.strength}</span></Link></li>)}</ul></section>}
     {scores.length > 0 && <section className="part" aria-labelledby="scores-title"><header><h2 id="scores-title">别人测它，拿了多少分</h2><p>标亮的就是它。只在同一张图里比高低。</p><Link className="go" href="/evaluations">全部测评数据</Link></header>{charts(scores.slice(0, 6))}{scores.length > 6 && <details className="more-scores"><summary>再看 {scores.length - 6} 张</summary>{charts(scores.slice(6))}</details>}</section>}
     {methods.length > 0 && <section className="part" id="related-methods" aria-labelledby="methods-title"><header><h2 id="methods-title">拿它做这几件事</h2></header><MethodRows methods={methods} catalog={catalog} /></section>}
     {suites.length > 0 && <section className="part" aria-labelledby="suites-title"><header><h2 id="suites-title">考考它</h2><p>它还没交过卷，你可以先替它考一场。</p></header><ul className="rows">{suites.map(suite => <li key={suite.id}><Link href={`/evaluations/${suite.slug}`}><h3>{catalog.tasks.find(item => item.id === suite.taskId)?.title ?? suite.title}</h3><span>{suite.cases.length} 道题</span></Link></li>)}</ul></section>}

@@ -62,9 +62,9 @@ export const RESEARCH: ScenePick = {
     never: [{ text: "别替人查别人的住址、电话和行踪。" }, { text: "别把猜的写成查到的。没查到，就写没查到。" }, { text: "看病、打官司、买股票，只整理资料，不出主意。" }],
   },
   evidence: [
-    { id: "hku", name: "香港大学团队：六款深度研究", url: "https://arxiv.org/abs/2601.22984", testedAt: "2026-01-30", kind: "external", how: "100 道容易出错的题，连它中间怎么查的都一步步检查", limit: "题目是特意挑的难题；快一年前的版本，没测 Kimi 和豆包；预印本" },
-    { id: "penn", name: "宾大研究者：五万个链接打得开吗", url: "https://arxiv.org/abs/2604.03173", testedAt: "2026-04-03", kind: "external", how: "100 道题、53,090 个链接，逐个点开，再去网页存档里查它存在过没有", limit: "都是旧模型，以英文题为主，没测国产的" },
-    { id: "budui", name: "不二小段：三家深度研究同题", url: "https://cloud.tencent.com/developer/article/2652153", testedAt: "2025-06-29", kind: "external", how: "买车、找冷门电影、写报告，各出一道题", limit: "一个人测的，当时 Kimi 还在内测；一年半前的版本" },
+    { id: "hku", name: "香港大学团队：六款深度研究", grade: "open", url: "https://arxiv.org/abs/2601.22984", testedAt: "2026-01-30", kind: "external", how: "100 道容易出错的题，连它中间怎么查的都一步步检查", limit: "题目是特意挑的难题；快一年前的版本，没测 Kimi 和豆包；预印本" },
+    { id: "penn", name: "宾大研究者：五万个链接打得开吗", grade: "open", url: "https://arxiv.org/abs/2604.03173", testedAt: "2026-04-03", kind: "external", how: "100 道题、53,090 个链接，逐个点开，再去网页存档里查它存在过没有", limit: "都是旧模型，以英文题为主，没测国产的" },
+    { id: "budui", name: "不二小段：三家深度研究同题", grade: "solo", url: "https://cloud.tencent.com/developer/article/2652153", testedAt: "2025-06-29", kind: "external", how: "买车、找冷门电影、写报告，各出一道题", limit: "一个人测的，当时 Kimi 还在内测；一年半前的版本" },
     { id: "notebook", name: "Google：Gemini Notebook 帮助", url: "https://support.google.com/gemininotebook/answer/16164461?hl=zh-Hans", testedAt: "2026-12-13", kind: "official", how: "当天打开看的官方说明", limit: "厂商自己的说法，没找到独立测评" },
     { id: "qianwen", name: "IT之家：千问深度研究升级", url: "https://www.ithome.com/0/936/397.htm", testedAt: "2026-04-07", kind: "official", how: "媒体转述千问公众号的公告", limit: "八个月前的公告，现在还免不免费，打开看一眼" },
   ],

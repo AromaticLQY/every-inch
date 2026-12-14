@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { useChosen } from "./chosen";
 import { boardFor, isBar, leaders, ranked, type Board } from "@/lib/boards";
+import type { Check } from "@/lib/cross-check";
 import { monthOf, shortName } from "@/lib/evidence-label";
-import { STRENGTH, type PickCondition, type PickEvidence } from "@/lib/picks";
+import type { PickCondition, PickEvidence } from "@/lib/picks";
 import { inline, productOf } from "@/lib/tools";
 import { Relay, type RelayStep } from "./relay";
 import { Stage } from "./stage";
@@ -13,7 +14,7 @@ import { ToolMark } from "./tool-mark";
 
 export type ExplorerScene = {
   slug: string; title: string; short: string; chooseTitle: string; /** 一打开先选中哪种情况。 */ first: string; conditions: PickCondition[]; boards: Board[];
-  evidence: Pick<PickEvidence, "id" | "name" | "testedAt">[];
+  evidence: Pick<PickEvidence, "id" | "name" | "testedAt" | "grade">[]; /** 每种情况：结论有多硬，盲测里站不站得住。 */ checks: Record<string, { strength: string; blind: Check | null }>;
   /** 首页才用：选完之后能接着做什么。 */
   after?: { steps: RelayStep[]; idea: { title: string; text: string; bad: string; good: string }; offers: { name: string; price: string }[] };
 };
@@ -29,7 +30,7 @@ export function Explorer({ scenes, first, asked, home = false }: { scenes: Explo
   const [slug, setSlug] = useState(start.slug), [picked, setPicked] = useState<Record<string, Pick_>>({ [start.slug]: opening(start, asked) });
   const scene = scenes.find(item => item.slug === slug) ?? scenes[0], now = picked[slug] ?? opening(scene);
   const condition = scene.conditions.find(item => item.id === now.condition) ?? null, board = scene.boards.find(item => item.id === now.board) ?? null;
-  const sourceOf = (id: string) => { const item = scene.evidence.find(entry => entry.id === id); return item ? { name: shortName(item.name), month: monthOf(item.testedAt) } : null; };
+  const sourceOf = (id: string) => { const item = scene.evidence.find(entry => entry.id === id); return item ? { name: shortName(item.name), month: monthOf(item.testedAt), grade: item.grade } : null; };
 
   // 地址跟着选择走，刷新、分享、后退都回得到同一个答案。
   const shared = useChosen();
@@ -45,8 +46,9 @@ export function Explorer({ scenes, first, asked, home = false }: { scenes: Explo
   const pick = condition?.pick ?? null, best = !condition && board && isBar(board) ? leaders(board) : [];
   const name = condition ? condition.pick ?? condition.instead! : best.join("和");
   const rival = board && isBar(board) && !board.jobs ? ranked(board).map(row => row.name).find(item => productOf(item) && productOf(item) !== productOf(pick ?? best[0] ?? "")) : undefined;
-  const lead = pick ?? best[0], duel = lead && productOf(lead) && rival ? `/versus?a=${productOf(lead)}&b=${productOf(rival)}` : null;
+  const lead = pick ?? best[0], duel = lead && productOf(lead) && rival ? `/versus?t=${productOf(lead)},${productOf(rival)}` : null;
   const sources = condition?.evidence.flatMap(id => sourceOf(id) ?? []) ?? [];
+  const check = condition ? scene.checks[condition.id] : null;
   const known = Boolean(pick && productOf(pick)) || Boolean(pick && scene.boards.some(item => isBar(item) ? item.rows.some(row => row.name === pick) : item.cols.includes(pick)));
 
   return <div className="explorer" data-scene={slug}>
@@ -59,8 +61,8 @@ export function Explorer({ scenes, first, asked, home = false }: { scenes: Explo
         <ul aria-labelledby={`cases-${slug}`}>{scene.conditions.map(item => <li key={item.id}><button type="button" aria-pressed={item.id === now.condition} onClick={() => choose(item.id)}><span>{item.label}</span><em>{item.pick ?? item.instead}</em>{item.pick && item.pick !== "手上的聊天 AI" ? <ToolMark name={item.pick} size={22} /> : <i className="mark-blank" aria-hidden="true" />}</button></li>)}</ul>
       </div>
       <div className="answer" aria-live="polite">
-        <div className="answer-name">{known && pick ? <ToolMark name={pick} size={52} /> : best[0] && <ToolMark name={best[0]} size={52} />}<div><h3>{condition ? pick ? `用${/^[A-Z]/i.test(name) ? " " : ""}${name}` : name : name}</h3><p>{condition ? <>{STRENGTH[condition.strength]}{sources.length > 0 && `：${sources.map(item => `${item.name}，${item.month}`).join("；")}`}</> : "这一项最高，没对上哪种具体情况"}</p></div></div>
-        {condition && <dl><div><dt>为什么</dt><dd>{condition.because}</dd></div><div><dt>什么时候别这么选</dt><dd>{condition.unless}</dd></div></dl>}
+        <div className="answer-name">{known && pick ? <ToolMark name={pick} size={52} /> : best[0] && <ToolMark name={best[0]} size={52} />}<div><h3>{condition ? pick ? `${check!.blind?.lines.length && check!.blind.say ? "先试" : "用"}${/^[A-Z]/i.test(name) ? " " : ""}${name}` : name : name}</h3><p>{condition ? <>{check!.strength}{sources.length > 0 && `：${sources.map(item => `${item.name}，${item.month}`).join("；")}`}</> : "这一项最高，没对上哪种具体情况"}</p></div></div>
+        {condition && <dl><div><dt>为什么</dt><dd>{condition.because}</dd></div><div><dt>什么时候别这么选</dt><dd>{condition.unless}</dd></div>{check!.blind && <div><dt>放到盲测里看</dt><dd>{check!.blind.lines.length > 0 && <ul className="blind">{check!.blind.lines.map(line => <li key={line.id} data-top={line.top || undefined}><Link href={home ? `/?test=${line.id}` : "#blind"}>{line.label}</Link><b>{line.text}</b></li>)}</ul>}{check!.blind.say}</dd></div>}</dl>}
         <div className="answer-go"><Link className="button" href={home ? `/picks/${slug}${now.condition ? `?for=${now.condition}` : ""}#use` : "#use"}>照着做一遍</Link>{duel && <Link className="button secondary" href={duel}>和{inline(rival!)}摆一起比</Link>}</div>
       </div>
     </div>

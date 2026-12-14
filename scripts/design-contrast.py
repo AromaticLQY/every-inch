@@ -49,6 +49,14 @@ for scene in ('deck', 'table', 'copy', 'research', 'feeling'):
     check(f'{scene}：图上的文字', look['--on'], look['--stage'])
     check(f'{scene}：第一名的柱子', look['--lit'], look['--stage'], 3)
 
+charts = tokens('src/app/styles/arena.css', ':root')
+for theme, values in (('浅色', {**light, **charts}), ('深色', {**light, **tokens('src/app/globals.css', '[data-theme=dark]'), **charts, **tokens('src/app/styles/arena.css', '[data-theme=dark]')})):
+    for name in ('home', 'away'):
+        check(f'{theme}：图上的 {name} 在白面上', values[f'--{name}'], values['--paper'], 3)
+    check(f'{theme}：热力格 0', values['--ink'], values['--s0'])
+    for step in '1234':
+        check(f'{theme}：热力格 {step}', values[f'--s{step}t'], values[f'--s{step}'])
+
 tools = (ROOT / 'src/lib/tools.ts').read_text(encoding='utf-8')
 for color in sorted(set(re.findall(r'color: "(#[0-9a-f]{6})"', tools))):
     check(f'首字方块 {color}', '#ffffff', color)

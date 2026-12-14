@@ -1,11 +1,14 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCatalog } from "@/lib/content";
-import { duels, isBar, show, type BoardRow, type Duel } from "@/lib/boards";
+import { bestOfEach, dateText, FETCHED, glue, jobCost, joinNames, money, placeText, scale } from "@/lib/arena";
+import { isBar } from "@/lib/boards";
 import { monthOf, shortName } from "@/lib/evidence-label";
 import { choicesFor } from "@/lib/picks";
-import { inline, productOf } from "@/lib/tools";
+import { productOf } from "@/lib/tools";
+import { chosenSides, rounds, sidesFrom, tally, type Round, type Side } from "@/lib/versus";
+import { MiniBoard } from "@/components/stage";
 import { ToolMark } from "@/components/tool-mark";
 import { VersusPicker } from "@/components/versus-picker";
 import { BOARDS } from "../../../content/boards";
@@ -13,43 +16,65 @@ import { PICKS } from "../../../content/picks";
 
 export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
-const single = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
-async function pair(searchParams: Props["searchParams"]) {
-  const [catalog, query] = await Promise.all([getCatalog(), searchParams]);
-  const find = (id: string | undefined) => catalog.products.find(item => item.id === id || item.slug === id);
-  const asked = find(single(query.a)), a = asked ?? find("doubao") ?? catalog.products[0];
-  const other = find(single(query.b)), b = other && other.id !== a.id ? other : catalog.products.find(item => item.id !== a.id && item.id === (a.id === "kimi" ? "doubao" : "kimi")) ?? catalog.products.find(item => item.id !== a.id)!;
-  return { catalog, a, b };
+/** 常被放在一起问的。名字写给人看，地址写给机器看。 */
+const SETS: [string, string][] = [["Kimi、千问、豆包、DeepSeek", "kimi,qianwen,doubao,deepseek"], ["ChatGPT、Claude、Gemini", "chatgpt,claude,gemini"], ["Kimi 和 Claude", "kimi,claude"], ["千问和 ChatGPT", "qianwen,chatgpt"], ["豆包、元宝、文心一言", "doubao,yuanbao,baidu"], ["即梦和可灵", "doubao,kling"]];
+async function load(searchParams: Props["searchParams"]) {
+  const [catalog, query] = await Promise.all([getCatalog(), searchParams]), all = sidesFrom(catalog.products);
+  return { catalog, all, sides: chosenSides(all, query) };
 }
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { a, b } = await pair(searchParams);
-  return { title: `${a.name} 和 ${b.name}，摆一起比`, description: `${a.name} 和 ${b.name} 在同一场测评里各拿了多少分，多少钱，什么时候选哪个。` };
+  const names = joinNames((await load(searchParams)).sides.map(item => item.name));
+  return { title: `${names}，摆一起比`, description: `${names}在十一项真人盲测里各排第几，多少钱，什么时候选哪个。` };
 }
+
+/** 一格成绩：名次、分数，还有它在整条尺子上的位置。 */
+function Score({ round, index, name }: { round: Round; index: number; name: string }) {
+  const { row, best } = round.cells[index], { min, max } = scale(bestOfEach(round.sheet.entries)), at = (value: number) => `${(value - min) / (max - min) * 100}%`;
+  if (!row) return <p className="none">没上榜</p>;
+  return <div className="score" data-best={best || undefined} data-home={row.home || undefined}>
+    <p><b>第 {placeText(row)}</b><span>{Math.round(row.score)} 分 <small>±{Math.round((row.high - row.low) / 2)}</small></span></p>
+    <div className="score-line" aria-hidden="true"><u style={{ left: at(row.low), width: `calc(${at(row.high)} - ${at(row.low)})` } as CSSProperties} /><em style={{ left: at(row.score) }} /></div>
+    <small title={row.model}>{row.product === name ? row.model : `${row.product}：${row.model}`}</small>
+  </div>;
+}
+
 export default async function VersusPage({ searchParams }: Props) {
-  const { catalog, a, b } = await pair(searchParams);
-  const list = duels(PICKS, BOARDS, a.id, b.id), wins = (side: "a" | "b" | null) => list.filter(item => item.better === side).length;
-  const groups = PICKS.flatMap(pick => { const items = list.filter(item => item.slug === pick.slug); return items.length ? [{ pick, items }] : []; });
-  const choices = catalog.products.map(item => ({ id: item.id, name: item.name, boards: Object.values(BOARDS).flat().filter(board => isBar(board) && board.rows.some(row => productOf(row.name) === item.id)).length })).sort((x, y) => y.boards - x.boards || x.name.localeCompare(y.name, "zh-CN"));
-  const source = (item: Duel) => { const found = PICKS.find(pick => pick.slug === item.slug)!.evidence.find(entry => entry.id === item.evidence)!; return `${shortName(found.name)}，${monthOf(found.testedAt)}`; };
-  const tie = wins(null), gap = (name: string) => inline(name).trimStart(), only = list.length === 1 ? list[0].better : undefined, sum = only !== undefined ? `只同场测过 1 项，${only ? `${gap(only === "a" ? a.name : b.name)}更好` : "打平"}。` : `${list.length} 项同场测评：${gap(a.name)}更好的 ${wins("a")} 项，${gap(b.name)}更好的 ${wins("b")} 项${tie ? `，${tie} 项打平` : ""}。`;
-  const which = (row: BoardRow, product: string) => row.sub ?? (row.name === product ? "" : row.name);
-  const bar = (item: Duel, row: BoardRow, lit: boolean) => <div data-lit={lit || undefined}><i style={{ "--h": Math.max(row.value / item.board.max, .015) } as CSSProperties} aria-hidden="true" /><b>{show(row, item.board)}</b></div>;
-  const facts: [string, (product: typeof a) => React.ReactNode][] = [
-    ["做什么用", item => item.summary],
-    ["多少钱", item => <>{item.pricing}{item.pricingCheckedAt && <span className="quiet"><br />{Number(item.pricingCheckedAt.slice(5, 7))} 月 {Number(item.pricingCheckedAt.slice(8, 10))} 日看的</span>}</>],
-    ["怎么用上", item => `${item.setup}${item.region}。`],
-    ["材料安全", item => item.privacy],
-    ["能导出", item => item.exportFormats.join("、") || "还没核对"],
-    ["什么时候选它", item => { const when = choicesFor(PICKS, item.id); return when.length ? <ul>{when.map(entry => <li key={`${entry.slug}-${entry.id}`}><Link href={`/picks/${entry.slug}?for=${entry.id}`}><i className="scene-dot" data-scene={entry.slug} aria-hidden="true" />{entry.label}</Link></li>)}</ul> : "场景结论里还没有选到它。"; }],
+  const { catalog, all, sides } = await load(searchParams), list = rounds(sides), sum = tally(sides, list), leaders = [...sum.sides].sort((a, b) => b.alone - a.alone || b.tied - a.tied);
+  const product = (side: Side) => catalog.products.find(item => item.id === side.product), names = sides.map(item => item.name);
+  const best = (side: Side) => { const rows = list.filter(item => item.sheet.test.medium === "text").map(item => item.cells[sides.indexOf(side)].row).filter(row => row?.price); return rows[0] ?? null; };
+  const text = list.filter(item => item.sheet.test.medium === "text"), media = list.filter(item => item.sheet.test.medium !== "text");
+  const facts: [string, (side: Side) => ReactNode][] = [
+    ["做什么用", side => product(side)?.summary],
+    ["多少钱", side => { const item = product(side); return item && <>{item.pricing}{item.pricingCheckedAt && <span className="quiet"><br />{dateText(item.pricingCheckedAt)}看的</span>}</>; }],
+    ["接口价", side => { const row = best(side); return row ? <>{row.model}：读 100 万 token {money(row.price!.input)}，写 100 万 token {money(row.price!.output)}。一份活约 {money(jobCost(row.price!))}<span className="quiet"><br />{dateText(FETCHED)}取自 models.dev</span></> : "没查到官方报价"; }],
+    ["一次能读多长", side => { const row = best(side); return row ? `约 ${Math.round(row.price!.context / 10000)} 万 token` : "没查到"; }],
+    ["怎么用上", side => { const item = product(side); return item && `${item.setup}${item.region}。`; }],
+    ["材料安全", side => product(side)?.privacy],
+    ["能导出", side => { const item = product(side); return item && (item.exportFormats.join("、") || "还没核对"); }],
+    ["什么时候选它", side => { const when = side.product ? choicesFor(PICKS, side.product) : []; return when.length ? <ul>{when.map(entry => <li key={`${entry.slug}-${entry.id}`}><Link href={`/picks/${entry.slug}?for=${entry.id}`}><i className="scene-dot" data-scene={entry.slug} aria-hidden="true" />{entry.label}</Link></li>)}</ul> : "场景结论里还没有选到它。"; }],
   ];
+  const isSide = (name: string) => sides.some(side => side.product && productOf(name) === side.product);
+  const small = PICKS.flatMap(pick => (BOARDS[pick.slug] ?? []).filter(isBar).filter(board => !board.jobs && new Set(board.rows.filter(row => isSide(row.name)).map(row => productOf(row.name))).size > 1).map(board => { const source = pick.evidence.find(item => item.id === board.evidence)!; return { slug: pick.slug, board, source: { name: shortName(source.name), month: monthOf(source.testedAt), grade: source.grade } }; }));
+  const say = !sum.shared ? "没有哪项盲测同时测过它们" : sum.shared < 3 ? `能比的只有 ${sum.shared} 项，先别下结论` : sum.sides.every(item => item.alone === 0 && item.tied === leaders[0].tied) ? "分不出高下" : leaders[0].alone === leaders[1].alone && leaders[0].tied === leaders[1].tied ? "各有所长，看你做哪件事" : `${glue(leaders[0].side.name, "赢得最多")}`;
+  const rows = (label: string, items: Round[]) => items.length > 0 && <tbody><tr className="sheet-group"><th colSpan={sides.length + 1} scope="colgroup">{label}</th></tr>{items.map(round => <tr key={round.sheet.test.id}><th scope="row"><Link href={`/?test=${round.sheet.test.id}`}>{round.sheet.test.label}</Link><small>{round.sheet.test.asks}</small></th>{sides.map((side, index) => <td key={side.key} data-name={side.name} data-best={round.cells[index].best || undefined}><Score round={round} index={index} name={side.name} /></td>)}</tr>)}</tbody>;
   return <div className="container list-page">
-    <header className="page-top"><h1>两个摆一起比</h1><p className="page-lead">只比它们在同一场测评里的分数。不同测评的分，加不到一起。</p></header>
-    <VersusPicker choices={choices} a={a.id} b={b.id} />
-    {list.length ? <><p className="versus-sum">{sum}</p><p>亮的那边更好，两边都亮是打平。{list.length < 4 ? "分数太少，不够分出高下，多看下面几行。" : "项数多不等于更适合你，先看你要做的那件事。"}</p>
-      <div className="duels">{groups.map(({ pick, items }) => <section key={pick.slug} data-scene={pick.slug}><h2><Link href={`/picks/${pick.slug}`}>{pick.title}</Link></h2><ul>{items.map(item => <li key={item.board.id}>{bar(item, item.a, item.better !== "b")}<p>{item.board.label}{item.board.lower && "，越短越好"}<small>{source(item)}</small>{(which(item.a, a.name) || which(item.b, b.name)) && <small>{[which(item.a, a.name) || a.name, which(item.b, b.name) || b.name].join(" 对 ")}</small>}</p>{bar(item, item.b, item.better !== "a")}</li>)}</ul></section>)}</div></>
-      : <p className="versus-sum">没找到哪场测评同时测过这两个。下面只能比基本资料。</p>}
-    <section className="part" aria-labelledby="sides-title"><header><h2 id="sides-title">分数以外，还要看这些</h2></header><div className="sheet-panel"><table className="sides"><thead><tr><td />{[a, b].map(item => <th scope="col" key={item.id}><ToolMark name={item.name} size={28} /><Link href={`/tools/${item.slug}`}>{item.name}</Link></th>)}</tr></thead>
-      <tbody>{facts.map(([label, value]) => <tr key={label}><th scope="row">{label}</th>{[a, b].map(item => <td key={item.id} data-name={item.name}>{value(item)}</td>)}</tr>)}</tbody></table></div></section>
+    <header className="page-top"><h1>摆一起比</h1><p className="page-lead">最多放四款。先看真人盲测里谁更行，再看价钱和使用条件。</p></header>
+    <VersusPicker choices={all.map(({ key, name, home, tests }) => ({ key, name, home, tests }))} keys={sides.map(item => item.key)} />
+    <nav className="versus-sets" aria-label="常被放在一起比的">{SETS.map(([name, keys]) => <Link key={keys} href={`/versus?t=${keys}`} aria-current={keys === sides.map(item => item.key).join(",") ? "page" : undefined}>{name}</Link>)}</nav>
+
+    <section className="versus-sum" aria-labelledby="sum-title"><h2 id="sum-title">{say}</h2>
+      {sum.shared > 0 && <ul>{sum.sides.map(item => <li key={item.side.key}><ToolMark name={item.side.name} size={26} /><b>{item.side.name}</b><span>{item.alone ? `${item.alone} 项单独最好` : ""}{item.alone && item.tied ? "，" : ""}{item.tied ? `${item.tied} 项并列最好` : ""}{!item.alone && !item.tied ? "没有领先的项目" : ""}</span></li>)}</ul>}
+      {sum.shared > 0 && <p className="quiet">{sum.shared} 项盲测里至少有两家上榜。误差范围碰到一起就算并列。赢的项数多，不等于更适合你，先看你要做的那一行。</p>}
+    </section>
+
+    <div className="sheet-scroll" tabIndex={0} role="group" aria-label={`${names.join("、")}的对比表，窄屏可以左右滑`}><table className="sheet" style={{ "--n": sides.length } as CSSProperties}>
+      <thead><tr><td />{sides.map(side => <th scope="col" key={side.key}><ToolMark name={side.name} size={28} /><span>{side.product ? <Link href={`/tools/${product(side)!.slug}`}>{side.name}</Link> : side.name}{!side.home && <small>国外</small>}</span></th>)}</tr></thead>
+      {rows("文字类的活", text)}{rows("图和视频", media)}
+      <tbody><tr className="sheet-group"><th colSpan={sides.length + 1} scope="colgroup">分数以外</th></tr>{facts.map(([label, value]) => <tr key={label}><th scope="row">{label}</th>{sides.map(side => <td key={side.key} data-name={side.name}>{value(side) ?? <span className="none">工具库里还没收</span>}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p className="arena-source is-plain">名次是和榜上所有公司一起排的，每家只取分最高的型号。数据来自 <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">Arena 公开数据</a>，{dateText(FETCHED)}取的。<Link href="/method">分数怎么来的</Link></p>
+
+    {small.length > 0 && <section className="part" aria-labelledby="small-title"><header><h2 id="small-title">单篇测评里的同场分数</h2><p>题目更贴近具体的事，但多数是一个人打的分，只供参考。</p></header><div className="mini-boards">{small.map(({ slug, board, source }) => <div key={`${slug}-${board.id}`} className="mini-hold" data-scene={slug}><MiniBoard board={board} source={source} focus={board.rows.filter(row => isSide(row.name)).map(row => row.name)} /></div>)}</div></section>}
     <div className="page-end"><p>想拿自己的材料试？</p><Link className="go" href="/compare">拿同一套题比两个</Link></div>
   </div>;
 }

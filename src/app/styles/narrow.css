@@ -3,15 +3,13 @@
  .stage{min-height:540px}
 }
 @media(max-width:1280px){
- .answer{grid-template-columns:minmax(0,1fr) auto}
- .answer dl{grid-column:1/-1;grid-row:2}
- .answer-go{display:flex;flex-wrap:wrap;justify-content:flex-end}
  .clashes article{grid-template-columns:repeat(2,minmax(0,1fr))}
  .clashes h3,.clashes article>p{grid-column:1/-1}
  .mini-boards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1120px){
  .explorer-main{grid-template-columns:minmax(0,1fr)}
+ .stage{border-right:0;border-bottom:1px solid var(--line)}
  .cases ul{grid-template-columns:repeat(2,minmax(0,1fr))}
  .after-grid,.home-end,.moment,.ideas,.routes{grid-template-columns:minmax(0,1fr)}
  .moment-series{max-width:560px}
@@ -45,7 +43,7 @@
  .bottombar :focus-visible{outline-offset:-4px}
  .page{min-height:calc(100dvh - 122px)}
  .page-nav{top:56px}
- .bibliography h3 a,.duels h2 a,.ref{display:inline-block;padding-block:4px}
+ .bibliography h3 a,.ref{display:inline-block;padding-block:4px}
  /* 单独成行的小链接，手指也要点得中 */
  .breadcrumbs a,.research-shortcut,.source-line a,.account-login .text-link,.research-source-refs a{display:inline-block;padding-block:4px}
 }
@@ -56,24 +54,25 @@
  .home-top p,.scene-top p,.page-lead,.lead{font-size:16px}
  .explorer{margin-top:18px}
  .scene-tabs{margin-inline:-18px;padding-inline:18px}
- .scene-tabs button{padding:0 14px;font-size:15px}
+ .scene-tabs button{padding:0 13px;font-size:15px}
  .stage{min-height:0;padding:8px 18px 14px}
  .stage-tabs{flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 8px;padding-inline:18px}
  .stage-tabs button{flex:none}
- .bars-scroll{min-height:268px}
+ .bars-scroll{min-height:268px;padding-left:0}
+ .bars-grid i{margin-left:0}
+ .bars-grid span{display:none}
  .bars{--g:7px}
  .bars p{height:78px;font-size:12.5px}
  .bars p small{font-size:11.5px}
  .bar b{font-size:16px}
  .cells,.cells :is(thead,tbody){display:block;min-width:0}
- .cells tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--on) 26%,transparent)}
+ .cells tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
  .cells thead tr{padding-top:0}
  .cells :is(th,td){padding:0;border:0}
  .cells thead td{display:none}
  .cells tbody th{grid-column:1/-1;padding-bottom:6px}
  .cells tbody td{display:flex;align-items:center;min-height:32px}
- .stage-say{min-height:260px}
- .stage-say h2{font-size:40px}
+ .stage-say{min-height:190px}
  .cases{padding:16px 18px 4px}
  .cases h3{padding:0 0 8px}
  .cases ul{display:none}
@@ -81,7 +80,7 @@
  .cases-select select{width:100%;min-height:50px;font-size:16px;font-weight:600}
  .answer{grid-template-columns:minmax(0,1fr);padding:18px}
  .answer dl{grid-template-columns:minmax(0,1fr);grid-row:auto}
- .answer-go{justify-content:stretch}
+ .answer-go{grid-column:1;grid-row:auto;justify-content:stretch}
  .answer-go .button{flex:1 1 auto}
  .after,.moment,.home-end{margin-top:52px}
  .moment{padding:26px 18px;border-radius:16px}
@@ -97,20 +96,23 @@
  .card-maker{padding:20px 18px}
  .card-pair{grid-template-columns:minmax(0,1fr)}
  .card-view{order:0;position:static;width:100%;max-width:380px}
- .versus-pick{grid-template-columns:minmax(0,1fr);gap:8px}
- .versus-pick>b{justify-self:center}
- .versus-side select{font-size:20px}
- .duels section{padding:14px 18px}
- .duels li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 4px;padding:10px 0}
- .duels li>p{grid-column:1/-1;grid-row:1;text-align:left}
- .duels li i{height:22px;width:calc(var(--h)*(100% - 64px))}
- .duels li b{font-size:15px}
- .sides,.sides :is(tbody,tr,td,th){display:block;width:auto}
- .sides thead{display:none}
- .sides tr{padding:12px 0;border-top:1px solid var(--line)}
- .sides tr:first-child{border-top:0}
- .sides tbody :is(th,td){width:auto;border:0;padding:3px 0}
- .sides td::before{content:attr(data-name) "：";font-weight:650}
+ .versus-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .versus-side{min-height:60px;padding:4px 4px 4px 10px;gap:8px}
+ .versus-side select{font-size:16px}
+ .versus-side .mark{--s:28px!important}
+ .versus-sets{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none;white-space:nowrap}
+ .sheet{min-width:0}
+ .sheet-scroll{overflow:clip}
+ .sheet,.sheet tbody{display:block}
+ .sheet thead{display:none}
+ .sheet tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:14px 18px;border-top:1px solid var(--line)}
+ .sheet :is(th,td){padding:0;border:0}
+ .sheet tr>:first-child{grid-column:1/-1;width:auto;padding-left:0}
+ .sheet tbody tr.sheet-group{padding:0}
+ .sheet .sheet-group th{padding:16px 18px 8px}
+ .sheet td::before{content:attr(data-name);display:block;font-size:13.5px;font-weight:650}
+ .sheet td[data-best]{background:none}
+ .sheet td[data-best] .score b{color:var(--home)}
  .filter-drawer form,.discovery-selectors{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}
  .stack-row{padding:18px}
  .stack-row .relay.is-compact{grid-auto-flow:row;grid-auto-columns:auto}

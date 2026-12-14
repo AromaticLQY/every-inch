@@ -9,7 +9,7 @@ type Item = { href: string; label: string; /** 哪些地址也算在这一项里
 export type SceneLink = { slug: string; title: string };
 const GROUPS: { title?: string; items: Item[] }[] = [
   { items: [{ href: "/", label: "比一比 AI" }] },
-  { items: [{ href: "/versus", label: "两个摆一起比", also: ["/compare"] }, { href: "/evaluations", label: "测评数据" }] },
+  { items: [{ href: "/versus", label: "摆一起比", also: ["/compare"] }, { href: "/evaluations", label: "测评数据" }, { href: "/method", label: "分数怎么来的" }] },
   { title: "选好以后", items: [{ href: "/methods", label: "照着做", also: ["/scenarios", "/skills"] }, { href: "/stacks", label: "怎么搭配" }, { href: "/routes", label: "学会和赚钱" }] },
   { title: "资料", items: [{ href: "/tools", label: "工具库" }, { href: "/discover", label: "最近变化" }, { href: "/me/trials", label: "我的记录", also: ["/me"] }] },
 ];
@@ -52,5 +52,5 @@ export function SiteNav({ scenes }: { scenes: SceneLink[] }) {
 }
 
 export function SiteFooter() {
-  return <footer className="site-footer"><p>分数都来自别人的测评，写明了谁测的、哪天测的。没人测过的，就说没人测过。练习材料都是虚构的。</p><nav aria-label="页脚"><Link href="/evaluations#sources">全部出处</Link><Link href="/skills">小工序</Link><Link href="/me/saved">我的收藏</Link><Link href="/admin">内容维护</Link></nav></footer>;
+  return <footer className="site-footer"><p>排名来自 Arena 公开的真人盲测，单篇测评写明谁测的、哪天测的。没人测过的，就说没人测过。练习材料都是虚构的。</p><nav aria-label="页脚"><Link href="/evaluations#sources">全部出处</Link><Link href="/skills">小工序</Link><Link href="/me/saved">我的收藏</Link><Link href="/admin">内容维护</Link></nav></footer>;
 }

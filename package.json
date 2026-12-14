@@ -8,6 +8,7 @@
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint src tests jobs scripts",
     "test": "node scripts/test.mjs",
+    "data:arena": "python -I scripts/update-arena.py",
     "validate": "node --experimental-strip-types scripts/validate.ts",
     "worker": "node --env-file-if-exists=.env.local --experimental-strip-types jobs/worker.ts",
     "db:init": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/init-db.ts",

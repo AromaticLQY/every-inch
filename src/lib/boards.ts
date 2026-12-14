@@ -1,5 +1,4 @@
 import type { ScenePick } from "./picks.ts";
-import { productOf } from "./tools.ts";
 
 /** 一项测评画成一张图：谁测的、满分多少、每家多少。不同来源的分数从不放进同一张图。 */
 export interface BoardRow { name: string; value: number; /** 原文用词而不是数字时，照写。 */ text?: string; sub?: string; }
@@ -16,19 +15,6 @@ const even = (board: BarBoard, a: number, b: number) => Math.abs(a - b) <= (boar
 export const leaders = (board: BarBoard): string[] => { const best = ranked(board)[0].value; return board.rows.filter(row => even(board, row.value, best)).map(row => row.name); };
 export const boardFor = (boards: Board[], condition: string | null): Board | undefined => boards.find(board => condition !== null && board.on.includes(condition));
 export const show = (row: BoardRow, board: BarBoard) => row.text ?? `${row.value}${board.unit}`;
-
-export interface Duel { slug: string; scene: string; evidence: string; board: BarBoard; a: BoardRow; b: BoardRow; /** 谁更好；一样就是 null。 */ better: "a" | "b" | null; }
-/** 两个工具在哪些测评里碰过面。只算同一张图里都有分的。 */
-export function duels(picks: ScenePick[], boards: Record<string, Board[]>, a: string, b: string): Duel[] {
-  return picks.flatMap(pick => (boards[pick.slug] ?? []).filter(isBar).filter(board => !board.jobs).flatMap(board => {
-    const pairs = (id: string) => board.rows.filter(row => productOf(row.name) === id), left = pairs(a), right = pairs(b);
-    // 同一家有两种模式时，只拿叫法最接近的一对，不重复计数。
-    const mode = (name: string) => name.split(" ")[1] ?? "", one = left.find(row => right.some(other => mode(other.name) === mode(row.name))) ?? left[0], two = one && (right.find(row => mode(row.name) === mode(one.name)) ?? right[0]);
-    if (!one || !two) return [];
-    const better = even(board, one.value, two.value) ? null : (one.value > two.value) === !board.lower ? "a" as const : "b" as const;
-    return [{ slug: pick.slug, scene: pick.title, evidence: board.evidence, board, a: one, b: two, better }];
-  }));
-}
 
 /** 硬伤：引用不存在的依据、指向不存在的情况、分数越界、推荐的工具在图里却没有分。 */
 export function checkBoards(pick: ScenePick, boards: Board[]): string[] {

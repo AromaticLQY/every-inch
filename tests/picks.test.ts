@@ -4,7 +4,7 @@ import { PICKS } from '../content/picks.ts';
 import { CATALOG } from '../content/catalog.ts';
 import { checkPick, choicesFor, findPicks } from '../src/lib/picks.ts';
 import { BOARDS } from '../content/boards.ts';
-import { checkBoards, duels, isBar, leaders, ranked, type BarBoard } from '../src/lib/boards.ts';
+import { checkBoards, isBar, leaders, ranked, type BarBoard } from '../src/lib/boards.ts';
 import { TOOLS } from '../src/lib/tools.ts';
 import { monthOf } from '../src/lib/evidence-label.ts';
 import { imagePrompt, inkOn, SAMPLE_FEELING, seriesPrompt, vagueWords } from '../src/lib/feeling.ts';
@@ -35,13 +35,9 @@ test('图里出现的名字都登记过颜色；推荐的工具也是', () => {
   for (const item of Object.values(BOARDS).flat()) for (const name of isBar(item) ? item.jobs ? [] : item.rows.map(row => row.name) : item.cols) assert.ok(TOOLS[name] || loose.has(name), name);
   for (const pick of PICKS) for (const item of pick.conditions) if (item.pick && item.pick !== '手上的聊天 AI') assert.ok(TOOLS[item.pick], item.pick);
 });
-test('越小越好的图，最矮的排第一；两两对比认得出谁更好', () => {
+test('越小越好的图，最矮的排第一；差距没超过误差就算并列', () => {
   assert.equal(ranked(board('research', 'missed'))[0].name, 'ChatGPT'); assert.deepEqual(leaders(board('research', 'errors')), ['千问']);
-  const list = duels(PICKS, BOARDS, 'chatgpt', 'qianwen'), one = list.find(item => item.board.id === 'missed')!, two = list.find(item => item.board.id === 'admit')!;
-  assert.equal(one.better, 'a'); assert.equal(two.better, 'b'); assert.equal(duels(PICKS, BOARDS, 'doubao', 'kimi').find(item => item.board.id === 'data')!.better, null);
-  assert.equal(duels(PICKS, BOARDS, 'kimi', 'qianwen').find(item => item.board.id === 'model')!.better, null); assert.deepEqual(leaders(board('table', 'model')), ['ChatGPT', 'Claude', 'Gemini']);
-  const links = duels(PICKS, BOARDS, 'claude', 'chatgpt').find(item => item.board.id === 'links')!; assert.deepEqual([links.a.name, links.b.name], ['Claude 联网', 'ChatGPT 联网']);
-  assert.deepEqual(duels(PICKS, BOARDS, 'yuanbao', 'kimi'), []);
+  assert.deepEqual(leaders(board('table', 'model')), ['ChatGPT', 'Claude', 'Gemini']);
 });
 test('图坏了会被查出来：依据不存在、分数越界、图里没有推荐的那个', () => {
   const broken = structuredClone(BOARDS.deck); broken[0].evidence = 'nobody'; (broken[1] as BarBoard).rows[0].value = 9; (broken[4] as BarBoard).rows = (broken[4] as BarBoard).rows.filter(row => row.name !== 'WPS AI');

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./styles/shell.css";
+import "./styles/arena.css";
+import "./styles/ways.css";
 import "./styles/compare.css";
 import "./styles/pages.css";
 import "./styles/bench.css";

@@ -10,6 +10,11 @@
 
 - 25 张对比图（`content/boards.ts`，24 张分数图、1 张“有没有”的表）都抄自场景里已登记的外部测评或说明，2026-12-14 整理。两处是我们算的，图下面写明了：SuperCLUE 数据分析第八名的 16 分，按原文“最高最低差 72 分”倒推；查资料里“加起来再乘 100”的那张。星级和“强、好、一般、弱”按档次画柱子。
 
+- **大样本盲测**（`content/arena.data.ts`，`npm run data:arena` 生成，2026-12-14 取）：来自 Arena（原 LMArena）放在 Hugging Face 的 [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)，许可 CC BY 4.0。我们只留每家最好的四款和总榜前四十，把公司名换成中文产品名，按误差重算名次；分数、误差、票数没动。文字、联网、读文件用的是去掉篇幅和排版影响的子集。“办公任务”来自 `agent_capability`，不是投票。没用 `search_factuality`，因为没找到它的说明。
+- **接口价和上下文长度**：[models.dev](https://models.dev/)，MIT 许可。按型号名对，对不上的留空。
+- **没有用 Artificial Analysis 的数字**：条款不许转载，也不许用来做同类网站。只在 `/method` 放了链接。
+- **赚钱的 13 条路**（`content/ways.ts`）：名单和数字整理自希平 2026-12-13 的[文章](https://x.com/xiping_ai/status/2131948044471935445)，用自己的话重写，数字都是当事人自己晒的，没有核实。没抄年龄、学历、家庭。“难在哪”和“第一步”是我们写的。代充和中转站的条款依据：[OpenAI 服务协议](https://openai.com/policies/services-agreement/)、[Anthropic 条款](https://www.anthropic.com/legal)。
+
 所有方法默认未验证，`testedAt:null`。编辑写出的输入/输出样例只说明期望格式，不代表参评产品已经产生该结果。时间字段是编辑给的试用预算，不是实测耗时。产品价格只有写着核对日期的才核过，其余标“未核验”，不把未知当作免费。
 
 ## 实际检索/打开的一手参考

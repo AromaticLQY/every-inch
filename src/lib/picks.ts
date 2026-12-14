@@ -5,9 +5,16 @@ export type Strength = "two" | "one" | "official" | "guide" | "own";
 export const STRENGTH: Record<Strength, string> = {
   two: "两份测评说法一致", one: "只有一份测评", official: "官方说法，没有测评", guide: "来自教程，没有测评", own: "我们的建议，没有测评",
 };
+/** 一份测评的成色。大样本盲测另算，在 arena.ts 里。 */
+export type Grade = "open" | "closed" | "solo";
+export const GRADE: Record<Grade, { name: string; note: string }> = {
+  open: { name: "公开测评", note: "题目和打分办法都公开，别人能照着再测一遍" },
+  closed: { name: "机构测评", note: "有机构、有流程，题目没公开" },
+  solo: { name: "个人测评", note: "一个人或一家网站自己打的分，只供参考" },
+};
 export type EvidenceKind = "external" | "study" | "official" | "guide";
 export const EVIDENCE_KIND: Record<EvidenceKind, string> = { external: "外部测评", study: "研究", official: "官方或公告", guide: "第三方教程" };
-export interface PickEvidence { id: string; name: string; url: string; /** 测试或发布日期；页面没写就是 null。 */ testedAt: string | null; kind: EvidenceKind; how: string; limit: string; }
+export interface PickEvidence { id: string; name: string; url: string; /** 测试或发布日期；页面没写就是 null。 */ testedAt: string | null; kind: EvidenceKind; /** 测评和研究必须写，官方说法和教程没有。 */ grade?: Grade; how: string; limit: string; }
 export interface PickCondition { id: string; label: string; pick: string | null; instead?: string; because: string; unless: string; strength: Strength; evidence: string[]; }
 export interface PickDrill { question: string; options: { text: string; why: string; right?: boolean }[]; }
 export interface PickStep { title: string; tool: string; why: string; check: string; prompt?: string; }
@@ -30,8 +37,16 @@ export function findPicks(picks: ScenePick[], query: string): ScenePick[] {
   return picks.filter(pick => words.some(word => pick.title.toLowerCase().includes(word) && word.length > 1 || pick.keywords.some(key => word.includes(key) || key.length > 1 && word.length > 1 && key.includes(word))));
 }
 
+/** 把“几份测评”说到底：是公开的、机构的，还是一个人打的分。 */
+export function strengthText(condition: PickCondition, evidence: Pick<PickEvidence, "id" | "kind" | "grade">[]): string {
+  const grades = condition.evidence.flatMap(id => { const item = evidence.find(entry => entry.id === id); return item?.kind === "external" && item.grade ? [item.grade] : []; });
+  if (condition.strength === "one" && grades[0]) return grades[0] === "solo" ? "只有一份个人测评，仅供参考" : `有一份${GRADE[grades[0]].name}`;
+  if (condition.strength === "two") return grades.every(item => item === "solo") ? "两份个人测评说法一致" : STRENGTH.two;
+  return STRENGTH[condition.strength];
+}
+
 /** 工具页要用：哪些场景、哪种情况下会选到它。 */
-export const choicesFor = (picks: ScenePick[], productId: string) => picks.flatMap(pick => pick.conditions.filter(item => item.pick && productOf(item.pick) === productId).map(item => ({ slug: pick.slug, id: item.id, title: pick.title, label: item.label, strength: item.strength })));
+export const choicesFor = (picks: ScenePick[], productId: string) => picks.flatMap(pick => pick.conditions.filter(item => item.pick && productOf(item.pick) === productId).map(item => ({ slug: pick.slug, id: item.id, title: pick.title, label: item.label, strength: strengthText(item, pick.evidence) })));
 
 /** 返回内容里的硬伤：引用了不存在的依据、没写依据却说有测评、题目没有唯一答案。 */
 export function checkPick(pick: ScenePick): string[] {
@@ -50,6 +65,6 @@ export function checkPick(pick: ScenePick): string[] {
   pick.proof?.tiles.forEach(item => known(item.evidence, item.text));
   pick.ideas.forEach(item => item.evidence.forEach(id => known(id, item.title)));
   pick.earn.never.forEach(item => item.evidence && known(item.evidence, item.text));
-  for (const item of pick.evidence) { if (!item.url.startsWith("https://")) issues.push(`${pick.slug}：${item.name} 的链接不是 https`); if (item.testedAt && item.testedAt > pick.checkedAt) issues.push(`${pick.slug}：${item.name} 的日期晚于核对日期`); }
+  for (const item of pick.evidence) { if ((item.kind === "external" || item.kind === "study") !== Boolean(item.grade)) issues.push(`${pick.slug}：${item.name} 的成色没写对`); if (!item.url.startsWith("https://")) issues.push(`${pick.slug}：${item.name} 的链接不是 https`); if (item.testedAt && item.testedAt > pick.checkedAt) issues.push(`${pick.slug}：${item.name} 的日期晚于核对日期`); }
   return issues;
 }
