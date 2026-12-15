@@ -39,7 +39,8 @@ export function bargains<T extends { score: number; cost: number }>(points: T[])
 const startsLatin = (text: string) => /^[A-Za-z0-9]/.test(text), endsLatin = (text: string) => /[A-Za-z0-9]$/.test(text);
 /** 中文和英文挨着时空一格。 */
 export const glue = (...parts: string[]) => parts.filter(Boolean).reduce((text, part) => text + (text && ((endsLatin(text) && /^[一-鿿]/.test(part)) || (/[一-鿿]$/.test(text) && startsLatin(part))) ? " " : "") + part, "");
-export const joinNames = (names: string[]) => names.length < 2 ? names.join("") : glue(names.slice(0, -1).join("、"), "和", names[names.length - 1]);
+/** 名字里自带“和”的（海报和商品图），全用顿号隔开，免得读串。 */
+export const joinNames = (names: string[]) => names.some(name => name.includes("和")) ? names.join("、") : names.length < 2 ? names.join("") : glue(names.slice(0, -1).join("、"), "和", names[names.length - 1]);
 /** 一句结论。分不出高下就直说，不硬挑一个第一。 */
 export function verdict(rows: Placed[]): string {
   const top = [...new Set(rows.filter(row => row.top).map(row => row.product))];

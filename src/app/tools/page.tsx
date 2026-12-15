@@ -2,12 +2,17 @@ import { getCatalog } from "@/lib/content";
 import { browseProducts, readDiscoveryQuery } from "@/lib/discovery";
 import { DiscoveryControls, DiscoveryEmpty, DiscoveryPagination } from "@/components/discovery-controls";
 import { ToolRow } from "@/components/discovery-cards";
+import { MakerRows } from "@/components/profile";
+import { ORG_OF } from "@/lib/arena";
+import { profile } from "@/lib/history";
+import { MAKERS, makersIn } from "@/lib/makers";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "工具库" };
 export default async function ToolsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [catalog, raw] = await Promise.all([getCatalog(), searchParams]);
   const query = readDiscoveryQuery(raw, "product"), result = browseProducts(catalog, query);
+  const plain = !Object.keys(raw).length, shown = result.items.map(item => ORG_OF[item.id]), rest = (plain ? Object.keys(MAKERS).filter(org => !Object.values(ORG_OF).includes(org)) : makersIn(query.q).filter(org => !shown.includes(org))).filter(org => profile(org).length > 0).sort((a, b) => Number(MAKERS[b].home) - Number(MAKERS[a].home));
   const languages = [...new Set(catalog.products.flatMap(item => item.languages))].sort();
   return <div className="container list-page">
     <header className="page-top"><h1>先看免费版够不够用</h1><p className="page-lead">{catalog.products.length} 个工具，按名称排，不排好坏。什么时候选它，写在每一行下面。</p></header>
@@ -16,7 +21,8 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
       { key: "language", label: "语言", emptyLabel: "不限语言", options: languages.map(item => ({ value: item, label: item === "zh-CN" ? "中文" : item === "en" ? "英文" : item })) },
     ]} />
     {result.invalidPage && <p className="notice" role="status">页码不对，先给你看第一页。</p>}
-    {result.items.length ? <ul className="tools">{result.items.map(product => <ToolRow key={product.id} product={product} catalog={catalog} />)}</ul> : <DiscoveryEmpty path="/tools" query={query} result={result} noun="工具" fallback={{ href: query.task ? `/methods?task=${encodeURIComponent(query.task)}` : "/methods", label: "看已有方法" }} />}
+    {result.items.length ? <ul className="tools">{result.items.map(product => <ToolRow key={product.id} product={product} catalog={catalog} />)}</ul> : rest.length > 0 ? null : <DiscoveryEmpty path="/tools" query={query} result={result} noun="工具" fallback={{ href: query.task ? `/methods?task=${encodeURIComponent(query.task)}` : "/methods", label: "看已有方法" }} />}
     <DiscoveryPagination path="/tools" query={query} result={result} />
+    {rest.length > 0 && <section className="part" aria-labelledby="rest-title"><header><h2 id="rest-title">{plain ? "榜上还有这些" : "榜上有它"}</h2><p>{plain ? "有盲测成绩，价钱和使用条件还没核。" : "点进去看它在每项盲测里排第几。"}</p></header><MakerRows orgs={rest} /></section>}
   </div>;
 }

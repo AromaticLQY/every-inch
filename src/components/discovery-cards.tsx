@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Catalog, EvaluationReport, EvaluationSuite, Product } from "@/lib/domain";
 import { choicesFor } from "@/lib/picks";
 import { PICKS } from "../../content/picks";
+import { ORG_OF } from "@/lib/arena";
+import { Strengths } from "./profile";
 import { ToolMark } from "./tool-mark";
 import { PRACTICE_BY_METHOD } from "../../content/practice";
 import { evaluationStage } from "./research-ui";
@@ -14,6 +16,7 @@ export function ToolRow({ product, catalog }: { product: Product; catalog: Catal
     <div><h2><Link href={`/tools/${product.slug}`}>{product.name}</Link></h2><p>{product.category}</p></div>
     <p>{product.summary}</p>
     <div className="tool-price"><p>{product.pricing}</p><p className="quiet">{product.pricingCheckedAt ? <time dateTime={product.pricingCheckedAt}>{Number(product.pricingCheckedAt.slice(5, 7))} 月 {Number(product.pricingCheckedAt.slice(8, 10))} 日看的价格</time> : "没查到能公开核对的价格"}</p></div>
+    {ORG_OF[product.id] && <Strengths org={ORG_OF[product.id]} />}
     {choices.length + methods.length > 0 && <p className="tool-uses">{choices.map(item => <Link key={`${item.slug}-${item.id}`} href={`/picks/${item.slug}?for=${item.id}`}>{item.title}，{item.label}</Link>)}{methods.map(method => <Link key={method.id} href={`/methods/${method.slug}`}>{method.title}</Link>)}</p>}
   </li>;
 }

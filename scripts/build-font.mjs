@@ -15,7 +15,7 @@ const subsetFont = createRequire(join(toolRoot, 'x.js'))('subset-font');
 const { CATALOG } = await import(pathToFileURL(join(process.cwd(), 'content/catalog.ts')).href);
 const { PRACTICES } = await import(pathToFileURL(join(process.cwd(), 'content/practice.ts')).href);
 const files = dir => readdirSync(dir).flatMap(name => { const path = join(dir, name); return statSync(path).isDirectory() ? files(path) : path.endsWith('.tsx') && !/admin|operations|revision/.test(path) ? [path] : []; });
-let text = files('src').map(path => readFileSync(path, 'utf8')).join('') + readFileSync('content/routes.ts', 'utf8') + ['content/picks.ts', 'content/boards.ts', 'content/ways.ts', 'src/lib/tools.ts', 'src/lib/makers.ts', 'src/lib/arena.ts', 'src/lib/arena-tests.ts', ...readdirSync('content/picks').map(name => join('content/picks', name))].map(path => readFileSync(path, 'utf8')).join('');
+let text = files('src').map(path => readFileSync(path, 'utf8')).join('') + readFileSync('content/routes.ts', 'utf8') + ['content/picks.ts', 'content/boards.ts', 'content/ways.ts', 'content/blind.ts', 'src/lib/history.ts', 'src/lib/tools.ts', 'src/lib/makers.ts', 'src/lib/arena.ts', 'src/lib/arena-tests.ts', ...readdirSync('content/picks').map(name => join('content/picks', name))].map(path => readFileSync(path, 'utf8')).join('');
 for (const list of [CATALOG.scenarios, CATALOG.tasks, CATALOG.methods, CATALOG.updates, CATALOG.skills]) for (const item of list) text += item.title;
 for (const product of CATALOG.products) text += product.name + product.category;
 for (const method of CATALOG.methods) text += method.steps.map(step => step.title).join('') + method.stuck.map(item => item.problem).join('');

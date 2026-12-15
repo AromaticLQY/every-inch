@@ -4,7 +4,7 @@
 // 报价来自 models.dev（MIT），是各家官网的接口价，单位是美元每百万 token。
 export type ArenaRow = [model: string, org: string, score: number, low: number, high: number, votes: number];
 export const ARENA: { fetchedAt: string; tests: { id: string; date: string; /** 榜上属于这些公司的一共多少款。 */ total: number; rows: ArenaRow[] }[]; prices: Record<string, { input: number; output: number; context: number }> } = {
-  fetchedAt: "2026-12-14",
+  fetchedAt: "2026-12-15",
   tests: [
     { id: "chinese", date: "2026-11-22", total: 314, rows: [
       ["Gemini 4 Hydrogen (High)", "google", 1600.7, 1568.1, 1633.2, 345],

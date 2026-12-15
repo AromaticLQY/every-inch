@@ -26,5 +26,14 @@ export const MAKERS: Record<string, Maker> = {
   stepfun: { name: "阶跃 AI", company: "阶跃星辰", home: true },
   kling: { name: "可灵", company: "快手", home: true },
 };
+/** 型号名和英文名，搜的时候也认。 */
+const ALSO: Record<string, string[]> = { openai: ["gpt"], google: ["nano banana", "veo"], alibaba: ["qwen", "通义", "通义千问"], bytedance: ["seedream", "seedance", "jimeng"], tencent: ["hunyuan", "混元"], baidu: ["ernie", "文心"], zai: ["glm", "chatglm"], minimax: ["hailuo"], xiaomi: ["mimo"], stepfun: ["阶跃"], kling: ["kling"], bfl: ["black forest labs"], "microsoft-ai": ["微软"] };
+/** 搜的是不是某家的产品。中文看有没有提到，英文要整个词对上；公司名得只搜它，免得“小米手机文案”也算。 */
+export function makersIn(query: string): string[] {
+  const text = query.trim().toLowerCase();
+  if (text.length < 2) return [];
+  const said = (name: string) => /[a-z]/.test(name) ? new RegExp(`(?<![a-z])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`).test(text) : text.includes(name);
+  return Object.entries(MAKERS).filter(([org, maker]) => { const names = [maker.name, maker.image, maker.video, ...(ALSO[org] ?? [])].flatMap(name => name ? [name.toLowerCase()] : []); return maker.company.toLowerCase() === text || names.some(name => said(name) || name.startsWith(text)); }).map(([org]) => org);
+}
 export type Medium = "text" | "image" | "video";
 export const productName = (org: string, medium: Medium): string => { const maker = MAKERS[org]; return maker ? (medium === "text" ? maker.name : maker[medium] ?? maker.name) : org; };

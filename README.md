@@ -1,8 +1,8 @@
 # AI 树莓派 · 这件事，该用哪个 AI
 
-产品定义见 `docs/product-definition.md`。首页的排名是 Arena 公开的真人盲测，数据在 `content/arena.data.ts`，用 `npm run data:arena` 更新；场景结论在 `content/picks/`，单篇测评的分数在 `content/boards.ts`，赚钱的路在 `content/ways.ts`，界面规则见 `docs/design-and-states.md`。场景页是 `/picks/deck`、`/picks/table`、`/picks/copy`、`/picks/research`、`/picks/feeling`。
+产品定义见 `docs/product-definition.md`。首页的排名是 Arena 公开的真人盲测，数据在 `content/arena.data.ts`（往期在 `content/arena.history.ts`），用 `npm run data:arena` 更新；场景结论在 `content/picks/`，单篇测评的分数在 `content/boards.ts`，赚钱的路在 `content/ways.ts`，界面规则见 `docs/design-and-states.md`。场景页是 `/picks/deck`、`/picks/table`、`/picks/copy`、`/picks/research`、`/picks/feeling`。
 
-这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。目录分三组：比一比 AI（五个场景、摆一起比、测评数据、分数怎么来的）；选好以后（照着做、怎么搭配、学会和赚钱）；资料（工具库、最近变化、我的记录）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
+这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。目录分三组：比一比 AI（五个场景、摆一起比、自己测一遍、最近变化、测评数据、分数怎么来的）；选好以后（照着做、怎么搭配、学会和赚钱）；资料（工具库、我的记录）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
 
 当前交付是**可本地持久运行的重构应用**。公开浏览、方法和评测协议、真实账号权限、个人记录、管理编辑、队列、手工评测与证据复核均有实现。云端生产资源尚未接通，Vercel 模式明确只读；不要把它当成已上线的生产数据服务。
 

@@ -32,6 +32,7 @@ export default function MethodPage() {
       <div><dt>点和横线</dt><dd>点是分数，横线是误差范围。票越少，线越长。</dd></div>
       <div><dt>名次 3–8</dt><dd>误差算进去，它最好能排第 3，最差排第 8。两款的横线碰到一起，我们就说分不出高下。</dd></div>
       <div><dt>对第一名 43%</dt><dd>和第一名放在一起盲选，一百次里大约有 43 次选它。50% 就是平手。</dd></div>
+      <div><dt>一年走势</dt><dd>每月取一期，看它和当时最强的别家放在一起，一百次里被选中几次。虚线是 50 次，平手。两期的分数不能直接相减，因为榜单的零点会挪，所以只在同一期里比。</dd></div>
       <div><dt>一份活</dt><dd>读 100 万 token、写 10 万 token，按官网的接口价要多少美元。大约是读十来本书，再写出一本。模型动脑子的过程也按“写”收费，真用起来会更贵。你在手机上聊天，付的是会员费，和这个数不是一回事。</dd></div>
       <div><dt>虚线</dt><dd>划算线。线上的每一款，同样的钱里没有分更高的。</dd></div>
     </dl></section>
@@ -43,14 +44,14 @@ export default function MethodPage() {
       <h3>除了中文问答，其余各国语言混在一起</h3><p>写小红书、写公文这种很中国的活，没有专门的盲测榜。我们用单篇测评补，并标出它有多可信。</p>
       <h3>没上榜，不等于不行</h3><p>WPS AI、Gamma、Midjourney 这样的成品工具不参加这种测试。空格就是空格，不按零分算。</p>
       <h3>快慢我们没有数据</h3><p>专门测速度的是 <a href="https://artificialanalysis.ai/" {...out}>Artificial Analysis</a>。它的数字不许转载，想看就去它那里。</p>
-      <h3>我们自己还没测过任何一款</h3><p>题和评分办法准备好了，<Link href="/evaluations#own">都能看</Link>。真测过之后才会有我们的分。</p>
+      <h3>我们自己还没测过任何一款</h3><p>题和评分办法准备好了，<Link href="/evaluations#own">都能看</Link>。真测过之后才会有我们的分。你可以先<Link href="/blind">拿自己的事盲测一遍</Link>。</p>
     </div></section>
 
     <section className="part" aria-labelledby="tests-title"><header><h2 id="tests-title">{SHEETS.length} 项各考什么</h2></header><div className="sheet-scroll" tabIndex={0} role="group" aria-label="每项盲测的说明"><table className="sheet tests-sheet"><thead><tr><th scope="col">项目</th><th scope="col">考的是什么</th><th scope="col">说明不了什么</th><th scope="col">哪一期</th></tr></thead><tbody>{SHEETS.map(({ test, date, total }) => <tr key={test.id}><th scope="row"><Link href={`/?test=${test.id}`}>{test.label}</Link></th><td data-name="考的是什么">{test.asks}</td><td data-name="说明不了什么">{test.blind}</td><td data-name="哪一期">{dateText(date)}，{total} 款</td></tr>)}</tbody></table></div></section>
 
     <section className="part" aria-labelledby="from-title"><header><h2 id="from-title">数据从哪来，我们改了什么</h2></header><div className="method-list">
       <p>排名来自 Arena（原来叫 LMArena）<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" {...out}>放在 Hugging Face 上的公开数据</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" {...out}>CC BY 4.0</a> 使用，{dateText(FETCHED)}取的。文字、联网和读文件这几项，用的是它去掉了篇幅和排版影响的那一版，答案写得长、排得花不会因此加分。</p>
-      <p>分数、误差和票数一个没动。我们做了三件事：只留每家最好的四款和总榜前四十；把公司名换成你认得的产品名；按误差重新算了名次。</p>
+      <p>分数、误差和票数一个没动。我们做了三件事：只留每家最好的四款和总榜前四十；把公司名换成你认得的产品名；按误差重新算了名次。往期每月取最后一期，每家只留最好的一款。</p>
       <p>接口价和一次能读多长，来自 <a href="https://models.dev/" {...out}>models.dev</a>（MIT 许可）。对不上型号的，写“没查到”。</p>
     </div></section>
   </div>;

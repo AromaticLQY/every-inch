@@ -20,7 +20,7 @@ function Ranking({ rows, sheet, picked, onPick, all }: { rows: Placed[]; sheet: 
       const first = !repeated.has(row.org); repeated.add(row.org);
       return <tr key={row.model} role="row" data-top={row.top || undefined} data-home={row.home || undefined}>
         <td role="cell">{placeText(row)}</td>
-        <th role="rowheader" scope="row"><ToolMark name={row.product} size={26} /><span><b>{row.product}</b><small>{row.model}</small></span></th>
+        <th role="rowheader" scope="row"><ToolMark name={row.product} size={26} /><span><b><Link href={`/tools/${keyOf(row.org)}`}>{row.product}</Link></b><small>{row.model}</small></span></th>
         <td role="cell" className="ranking-plot" style={band}><span aria-hidden="true">{ticks.map(tick => <i key={tick} style={{ left: `${at(tick)}%` }} />)}<u style={{ left: `${at(row.low)}%`, right: `${100 - at(row.high)}%` }} /><em style={{ left: `${at(row.score)}%` }} /></span></td>
         <td role="cell"><b>{Math.round(row.score)}</b><small>±{Math.round((row.high - row.low) / 2)}</small></td>
         <td role="cell">{!vote ? row.votes.toLocaleString("en-US") : row === lead ? "—" : `${chance(row.score, lead.score)}%`}</td>
@@ -81,7 +81,7 @@ function Matrix({ sheets, home, current, onTest }: { sheets: Sheet[]; home: bool
   return <section className="matrix" aria-labelledby="matrix-title">
     <header><h2 id="matrix-title">各家擅长什么</h2><p>格子里是按分数排的名次，颜色最重的，是第一名，还有和它分不出高下的几家。点一列的名字，就按那一项排，上面的图也跟着换。</p></header>
     <div className="matrix-scroll" tabIndex={0} role="group" aria-label="各家名次，可以左右滑"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">产品</th>{ranked.map(({ sheet }) => <th key={sheet.test.id} role="columnheader" scope="col" aria-sort={sheet.test.id === current ? "ascending" : undefined}><button type="button" onClick={() => onTest(sheet.test.id)}>{sheet.test.label}</button></th>)}</tr></thead>
-      <tbody role="rowgroup">{list.map(item => <tr key={item.org} role="row"><th role="rowheader" scope="row"><span><ToolMark name={item.names[0]} size={24} /><b>{item.names.join(" / ")}</b>{!item.isHome && <small>国外</small>}</span></th>{ranked.map(({ sheet, rows }) => { const index = rows.findIndex(entry => entry.org === item.org), row = rows[index]; return <td key={sheet.test.id} role="cell" data-current={sheet.test.id === current || undefined} data-shade={row ? shade(row, index, rows.length) : undefined} title={row ? `${row.model}，${Math.round(row.score)} 分，误差里排第 ${placeText(row)}` : undefined}>{row ? index + 1 : <span><span className="sr-only">没上榜</span></span>}</td>; })}</tr>)}</tbody></table></div>
+      <tbody role="rowgroup">{list.map(item => <tr key={item.org} role="row"><th role="rowheader" scope="row"><span><ToolMark name={item.names[0]} size={24} /><b><Link href={`/tools/${keyOf(item.org)}`}>{item.names.join(" / ")}</Link></b>{!item.isHome && <small>国外</small>}</span></th>{ranked.map(({ sheet, rows }) => { const index = rows.findIndex(entry => entry.org === item.org), row = rows[index]; return <td key={sheet.test.id} role="cell" data-current={sheet.test.id === current || undefined} data-shade={row ? shade(row, index, rows.length) : undefined} title={row ? `${row.model}，${Math.round(row.score)} 分，误差里排第 ${placeText(row)}` : undefined}>{row ? index + 1 : <span><span className="sr-only">没上榜</span></span>}</td>; })}</tr>)}</tbody></table></div>
     <p className="quiet">每家只拿这一项里分最高的型号来比，一共 {Math.max(...ranked.map(item => item.rows.length))} 家。短横线的格子是没上这个榜，不等于做不好。</p>
   </section>;
 }

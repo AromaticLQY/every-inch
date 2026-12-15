@@ -4,6 +4,8 @@ import "./styles/shell.css";
 import "./styles/arena.css";
 import "./styles/ways.css";
 import "./styles/compare.css";
+import "./styles/profile.css";
+import "./styles/blind.css";
 import "./styles/pages.css";
 import "./styles/bench.css";
 import "./styles/narrow.css";

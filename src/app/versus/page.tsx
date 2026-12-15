@@ -68,13 +68,13 @@ export default async function VersusPage({ searchParams }: Props) {
     </section>
 
     <div className="sheet-scroll" tabIndex={0} role="group" aria-label={`${names.join("、")}的对比表，窄屏可以左右滑`}><table className="sheet" style={{ "--n": sides.length } as CSSProperties}>
-      <thead><tr><td />{sides.map(side => <th scope="col" key={side.key}><ToolMark name={side.name} size={28} /><span>{side.product ? <Link href={`/tools/${product(side)!.slug}`}>{side.name}</Link> : side.name}{!side.home && <small>国外</small>}</span></th>)}</tr></thead>
+      <thead><tr><td />{sides.map(side => <th scope="col" key={side.key}><ToolMark name={side.name} size={28} /><span><Link href={`/tools/${side.product ? product(side)!.slug : side.key}`}>{side.name}</Link>{!side.home && <small>国外</small>}</span></th>)}</tr></thead>
       {rows("文字类的活", text)}{rows("图和视频", media)}
       <tbody><tr className="sheet-group"><th colSpan={sides.length + 1} scope="colgroup">分数以外</th></tr>{facts.map(([label, value]) => <tr key={label}><th scope="row">{label}</th>{sides.map(side => <td key={side.key} data-name={side.name}>{value(side) ?? <span className="none">工具库里还没收</span>}</td>)}</tr>)}</tbody>
     </table></div>
     <p className="arena-source is-plain">名次是和榜上所有公司一起排的，每家只取分最高的型号。数据来自 <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">Arena 公开数据</a>，{dateText(FETCHED)}取的。<Link href="/method">分数怎么来的</Link></p>
 
     {small.length > 0 && <section className="part" aria-labelledby="small-title"><header><h2 id="small-title">单篇测评里的同场分数</h2><p>题目更贴近具体的事，但多数是一个人打的分，只供参考。</p></header><div className="mini-boards">{small.map(({ slug, board, source }) => <div key={`${slug}-${board.id}`} className="mini-hold" data-scene={slug}><MiniBoard board={board} source={source} focus={board.rows.filter(row => isSide(row.name)).map(row => row.name)} /></div>)}</div></section>}
-    <div className="page-end"><p>想拿自己的材料试？</p><Link className="go" href="/compare">拿同一套题比两个</Link></div>
+    <div className="page-end"><p>大家的口味不一定是你的。拿手上的事，盖住名字选一次。</p><Link className="go" href={`/blind?t=${sides.slice(0, 2).map(item => item.key).join(",")}`}>自己测一遍</Link></div>
   </div>;
 }

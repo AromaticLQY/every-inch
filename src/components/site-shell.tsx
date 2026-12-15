@@ -9,9 +9,9 @@ type Item = { href: string; label: string; /** 哪些地址也算在这一项里
 export type SceneLink = { slug: string; title: string };
 const GROUPS: { title?: string; items: Item[] }[] = [
   { items: [{ href: "/", label: "比一比 AI" }] },
-  { items: [{ href: "/versus", label: "摆一起比", also: ["/compare"] }, { href: "/evaluations", label: "测评数据" }, { href: "/method", label: "分数怎么来的" }] },
+  { items: [{ href: "/versus", label: "摆一起比", also: ["/compare"] }, { href: "/blind", label: "自己测一遍" }, { href: "/discover", label: "最近变化" }, { href: "/evaluations", label: "测评数据" }, { href: "/method", label: "分数怎么来的" }] },
   { title: "选好以后", items: [{ href: "/methods", label: "照着做", also: ["/scenarios", "/skills"] }, { href: "/stacks", label: "怎么搭配" }, { href: "/routes", label: "学会和赚钱" }] },
-  { title: "资料", items: [{ href: "/tools", label: "工具库" }, { href: "/discover", label: "最近变化" }, { href: "/me/trials", label: "我的记录", also: ["/me"] }] },
+  { title: "资料", items: [{ href: "/tools", label: "工具库" }, { href: "/me/trials", label: "我的记录", also: ["/me"] }] },
 ];
 const isHere = (pathname: string, item: Item) => item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some(root => pathname === root || pathname.startsWith(`${root}/`));
 function subscribeTheme(update: () => void) { window.addEventListener("raspberry:theme", update); window.addEventListener("storage", update); return () => { window.removeEventListener("raspberry:theme", update); window.removeEventListener("storage", update); }; }
