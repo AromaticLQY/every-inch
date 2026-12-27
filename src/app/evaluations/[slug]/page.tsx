@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<s
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, searchParams]);
   const suite = catalog.suites.find(item => item.slug === slug || item.id === slug), task = catalog.tasks.find(item => item.id === suite?.taskId);
-  return { title: suite ? `${task?.title ?? suite.title} · 五道考题${queryText(query.environment) === "fixture" ? "（演示）" : ""}` : "考题" };
+  return { title: suite ? `${task?.title ?? suite.title} · 五道考题${queryText(query.environment) === "fixture" ? "（演示）" : ""}` : "考题", description: suite ? `${suite.cases.length} 道题，看 AI 在“${task?.title ?? suite.title}”这件事上会不会编。题目和标准答案都公开。` : undefined };
 }
 export default async function EvaluationDetailPage({ params, searchParams }: Props) {
   const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, searchParams]);
@@ -28,8 +28,8 @@ export default async function EvaluationDetailPage({ params, searchParams }: Pro
     <header className="page-top"><nav className="crumbs" aria-label="当前位置"><Link href="/evaluations">测评数据</Link><span aria-current="page">{task?.title}</span></nav><h1>{practice?.trap ?? suite.title}</h1><p className="page-lead">{suite.cases.length} 道题，看它在“{task?.title ?? suite.title}”这件事上会不会编。</p>{method && <Link className="go" href={`/methods/${method.slug}`}>先学怎么做</Link>}</header>
     <div>
       {environment === "fixture" && <p className="notice warning" role="status">演示样例，非真实产品评测。下面的记录只用来检查软件流程，不能拿来选产品。<Link className="text-link" href={`/evaluations/${suite.slug}`}>回到真实记录</Link></p>}
-      <section className="part" id="questions" aria-labelledby="questions-title"><header><h2 id="questions-title">拿这 {suite.cases.length} 道题考它</h2><p>先看标准答案，再看它答得对不对。</p></header>
-        {open ? <ol className="questions">{suite.cases.map(item => { const question = examQuestion(item); return <li key={item.id}><h3>{question.title}</h3><pre>{question.input}</pre><details><summary>标准答案</summary><pre>{question.expected}</pre></details>{method && <Link className="go" href={`/methods/${method.slug}?case=${encodeURIComponent(item.id)}#steps`}>拿去考你的 AI</Link>}</li>; })}</ol> : <p className="notice">这套题的材料还没公开，先看评分办法。</p>}
+      <section className="part" id="questions" aria-labelledby="questions-title"><header><h2 id="questions-title">这 {suite.cases.length} 道题</h2><p>题目原样放着，每道都带标准答案。</p></header>
+        {open ? <ol className="questions">{suite.cases.map(item => { const question = examQuestion(item); return <li key={item.id}><h3>{question.title}</h3><pre>{question.input}</pre><details><summary>标准答案</summary><pre>{question.expected}</pre></details></li>; })}</ol> : <p className="notice">这套题的材料还没公开，先看评分办法。</p>}
       </section>
       <section className="part" id="published-runs" aria-labelledby="results-title"><header><h2 id="results-title">哪些工具考过了</h2>{taken && <a className="go" href={`/api/evaluations/${suite.id}/evidence`} target="_blank" rel="noopener noreferrer">公开证据</a>}</header>
         {report.runs.length ? <PublishedRuns report={report} /> : <div className="entrants"><ul>{suite.candidates.map(item => <li key={item.id}><span>{item.label.replace(/ · 默认操作$/, "")}</span><i aria-hidden="true" /><em>{report.candidates.find(entry => entry.candidateId === item.id)?.totalRuns ? "待复核" : "还没考"}</em></li>)}</ul><p>{taken ? stage.description : "一款都还没考。没考过不是零分，也不代表它不行。"}</p></div>}
@@ -38,7 +38,7 @@ export default async function EvaluationDetailPage({ params, searchParams }: Pro
         <h3>共同条件</h3><ProtocolSnapshot suite={suite} />
         <h3>一票否决</h3><ProtocolGates suite={suite} />
         <h3>打分项</h3><ProtocolDimensions suite={suite} />
-        <div id="compare-selection"><h3>并排比两个方案</h3><CandidatePicker suite={suite} environment={environment} /></div>
+        {(taken || environment === "fixture") && <div id="compare-selection"><h3>并排比两个方案</h3><CandidatePicker suite={suite} environment={environment} /></div>}
         <p className="protocol-foot">第 {suite.version} 版，{dateLabel(suite.frozenAt, "还没定稿")} 定稿。题目或规则改了就出新版，旧成绩留在旧版里。<a href={`/api/evaluations/${suite.id}`} download={`${suite.slug}-v${suite.version}.json`} className="text-link">下载完整规则</a></p>
         <p className="protocol-hash">校验码 <code>{report.protocolHash}</code></p>
       </div></details>

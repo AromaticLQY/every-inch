@@ -5,28 +5,21 @@ import { LockKeyhole } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { Method } from "@/lib/domain";
 import type { Practice } from "@/lib/practice";
+import { earlyTexts } from "@/lib/early-text";
 import { countPlaceholders, fillPrompt, numberLines, redpen, type RedpenRule } from "@/lib/redpen";
 import { CopyButton } from "./actions";
 import { RedpenText } from "./redpen-text";
 import { keepTrial } from "./trial-store";
 
-export type Exam = { id: string; title: string; input: string; expected: string };
 type Draft = { values: Record<string, string>; output: string; demo: boolean };
 const TABS = ["放材料", "拿提示词", "红笔检查", "收个尾"];
 const BASIC: RedpenRule[] = [{ type: "numbers" }, { type: "links" }, { type: "quotes" }];
 const VERDICTS = [["good", "拿来就能用"], ["edited", "改改能用"], ["bad", "这次不行"]] as const;
 
-/** 考题常把几段话写在一行里，按编号或句号拆开，红笔才能逐段对。 */
-function examLines(input: string, prefix?: string) {
-  if (!prefix) return input;
-  const split = input.replace(/\s*(?=(?<![A-Za-z0-9])[A-Z]\d{2}(?=[\s:：(（]))/g, "\n").trim();
-  return numberLines(split.includes("\n") ? split : split.replace(/[。；]\s*(?=\S)/g, "$&\n"), prefix);
-}
-
-export function Workbench({ method, practice, tools, exam }: { method: Method; practice: Practice | null; tools: { name: string; url: string }[]; exam?: Exam | null }) {
+export function Workbench({ method, practice, tools }: { method: Method; practice: Practice | null; tools: { name: string; url: string }[] }) {
   const fields = useMemo(() => practice?.fields ?? [{ id: "material", label: "你的材料", hint: "一段一行，去掉真名和联系方式", rows: 9, sample: "" }], [practice]);
   const rules = practice?.rules ?? BASIC;
-  const samples = useMemo(() => Object.fromEntries(fields.map((field, index) => [field.id, !exam ? field.sample : index === fields.length - 1 ? examLines(exam.input, field.prefix) : field.exam ?? "见下面的材料"])), [exam, fields]);
+  const samples = useMemo(() => Object.fromEntries(fields.map(field => [field.id, field.sample])), [fields]);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Record<string, string>>(samples);
   const [output, setOutput] = useState("");
@@ -41,12 +34,14 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
   const [saved, setSaved] = useState<"cloud" | "local" | null>(null);
   const [problem, setProblem] = useState("");
   const bench = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null), loaded = useRef(false), receipt = useRef("");
-  const storageKey = `raspberry:bench:${method.id}:${method.version}:${exam?.id ?? ""}`;
+  const storageKey = `raspberry:bench:${method.id}:${method.version}:`;
 
   // 去 AI 那边再回来，材料和答案还在；只存在这个标签页里，关掉就没了。
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       try { const draft = JSON.parse(sessionStorage.getItem(storageKey) || "null") as Draft | null; if (draft) { setValues(current => ({ ...current, ...draft.values })); setOutput(draft.output); setDemo(draft.demo); setEditing(!draft.output); } } catch {}
+      const early = Object.entries(earlyTexts(bench.current)).map(([id, text]) => [id.replace("bench-", ""), text]);
+      if (early.length) setValues(current => ({ ...current, ...Object.fromEntries(early) }));
       loaded.current = true;
     });
     return () => cancelAnimationFrame(frame);
@@ -83,7 +78,7 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
     receipt.current ||= crypto.randomUUID();
     try {
       const result = [`结论：${VERDICTS.find(([id]) => id === verdict)?.[1]}`, output.trim() && !demo ? `红笔：对不上 ${report.counts.wrong} 处，要再看 ${report.counts.check} 处` : "", note.trim() ? `记一笔：${note.trim()}` : ""].filter(Boolean).join("\n");
-      setSaved(await keepTrial(method, { status: verdict === "bad" ? "unsuccessful" : "completed", minutes: spent, result, conditions: exam ? `考题：${exam.title}` : isSample ? "用的是练手材料" : "用的是自己的材料", steps: Object.fromEntries(method.steps.map(item => [item.id, true])) }, receipt.current));
+      setSaved(await keepTrial(method, { status: verdict === "bad" ? "unsuccessful" : "completed", minutes: spent, result, conditions: isSample ? "用的是练手材料" : "用的是自己的材料", steps: Object.fromEntries(method.steps.map(item => [item.id, true])) }, receipt.current));
     } catch (error) { setProblem(error instanceof Error ? error.message : "没存上，内容还在，再点一次试试。"); }
     finally { setSaving(false); }
   }
@@ -92,10 +87,10 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
     <ol className="bench-tabs" aria-label="四步">{TABS.map((label, index) => <li key={label}><button type="button" onClick={() => go(index)} aria-current={step === index ? "step" : undefined} className={index < step ? "is-done" : undefined}>{label}</button></li>)}</ol>
     <div className="bench-body">
       <div className="bench-main">
-        <h3 ref={heading} tabIndex={-1}>{exam && step === 0 ? `考题：${exam.title}` : guide?.title ?? TABS[step]}</h3>
+        <h3 ref={heading} tabIndex={-1}>{guide?.title ?? TABS[step]}</h3>
 
         {step === 0 && <>
-          <div className="bench-switch" role="group" aria-label="用哪份材料"><button type="button" aria-pressed={isSample} onClick={() => { setValues(samples); clearOutput(); }}>{exam ? "用这道题" : "先用练手材料"}</button><button type="button" aria-pressed={!isSample} onClick={() => { if (isSample) startOwn(); }}>换成我的</button></div>
+          <div className="bench-switch" role="group" aria-label="用哪份材料"><button type="button" aria-pressed={isSample} onClick={() => { setValues(samples); clearOutput(); }}>先用练手材料</button><button type="button" aria-pressed={!isSample} onClick={() => { if (isSample) startOwn(); }}>换成我的</button></div>
           <div className="bench-fields">{fields.map(field => <div className="bench-field" key={field.id}>
             <div className="bench-field-head"><label htmlFor={`bench-${field.id}`}>{field.label}</label>{field.prefix && <button type="button" className="mini" onClick={() => setValues(current => ({ ...current, [field.id]: numberLines(current[field.id] ?? "", field.prefix!) }))}>补上编号</button>}</div>
             <textarea id={`bench-${field.id}`} rows={field.rows} value={values[field.id] ?? ""} placeholder={field.hint} spellCheck={false} maxLength={40000} onChange={event => { const text = event.target.value; setValues(current => ({ ...current, [field.id]: text })); }} />
@@ -106,7 +101,7 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
 
         {step === 1 && <>
           <pre className="bench-prompt" tabIndex={0} aria-label="拼好的提示词">{prompt}</pre>
-          <div className="bench-actions"><CopyButton text={prompt} label="复制整段" />{tools.map(tool => <a key={tool.name} className="button secondary" href={tool.url} target="_blank" rel="noopener noreferrer">打开 {tool.name}</a>)}</div>
+          <div className="bench-actions"><CopyButton text={prompt} label="复制整段" />{tools.map(tool => <a key={tool.name} className="button secondary" href={tool.url} target="_blank" rel="noopener noreferrer">打开{/^[A-Za-z]/.test(tool.name) ? " " : ""}{tool.name}</a>)}</div>
           <div className="bench-next"><button type="button" className="button ghost" onClick={() => go(0)}>改材料</button><button type="button" className="button" onClick={() => go(2)}>拿到回答了</button></div>
         </>}
 
@@ -114,7 +109,7 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
           {editing || !output.trim() ? <>
             <label className="sr-only" htmlFor="bench-output">AI 的回答</label>
             <textarea id="bench-output" className="bench-answer" rows={11} value={output} placeholder="把 AI 的回答整段贴进来" spellCheck={false} maxLength={60000} onChange={event => { setOutput(event.target.value); setDemo(false); }} />
-            <div className="bench-actions"><button type="button" className="button" disabled={!output.trim()} onClick={() => setEditing(false)}>用红笔查一遍</button>{practice && !exam && <button type="button" className="button secondary" onClick={loadDemo}>还没有？拿一份写错的试试</button>}</div>
+            <div className="bench-actions"><button type="button" className="button" disabled={!output.trim()} onClick={() => setEditing(false)}>用红笔查一遍</button>{practice && <button type="button" className="button secondary" onClick={loadDemo}>还没有？拿一份写错的试试</button>}</div>
           </> : <>
             {demo && <p className="bench-demo">演示：这份是我们故意写错的，不是哪个产品的回答。</p>}
             <div className="bench-verdict" role="status"><strong className={report.counts.wrong ? "is-wrong" : report.counts.check ? "is-check" : report.passed.length ? "is-ok" : "is-none"}>{report.counts.wrong ? `${report.counts.wrong} 处对不上` : report.counts.check ? "先看这几处" : report.passed.length ? "没找到对不上的" : "没有能对的东西"}</strong>{report.counts.check > 0 && <span>{report.counts.check} 处要你看一眼</span>}<button type="button" className="mini" onClick={() => setEditing(true)}>改文字</button><button type="button" className="mini" onClick={clearOutput}>换一份</button></div>
@@ -124,8 +119,7 @@ export function Workbench({ method, practice, tools, exam }: { method: Method; p
             </div>
             {report.ledger.length > 0 && <div className="bench-ledger"><table><caption>对账单</caption><thead><tr><th scope="col">核对项</th><th scope="col">应该是</th><th scope="col">它给的</th><th scope="col">对不对</th></tr></thead><tbody>{report.ledger.map(row => <tr key={row.label}><th scope="row">{row.label}</th><td>{row.before}</td><td>{row.after}</td><td className={row.ok ? "ok" : "bad"}>{row.ok ? "对" : "不对"}</td></tr>)}</tbody></table></div>}
             {toFix.length > 0 && <div className="bench-actions"><CopyButton key={feedback} text={feedback} label="复制修改意见，发回给 AI" /></div>}
-            {exam && <details className="bench-key"><summary>看标准答案</summary><pre>{exam.expected}</pre></details>}
-            {practice && <fieldset className="bench-human"><legend>机器查不出，得你来看</legend>{(exam ? method.checks : practice.human).map(item => <label key={item}><input type="checkbox" checked={Boolean(ticked[item])} onChange={event => setTicked(current => ({ ...current, [item]: event.target.checked }))} /><span>{item}</span></label>)}</fieldset>}
+            {practice && <fieldset className="bench-human"><legend>机器查不出，得你来看</legend>{practice.human.map(item => <label key={item}><input type="checkbox" checked={Boolean(ticked[item])} onChange={event => setTicked(current => ({ ...current, [item]: event.target.checked }))} /><span>{item}</span></label>)}</fieldset>}
             <p className="bench-limit">红笔只会找“和材料对不上”的地方。没圈出来，不等于写对了。</p>
           </>}
           <div className="bench-next"><button type="button" className="button ghost" onClick={() => go(1)}>回到提示词</button><button type="button" className="button" disabled={!output.trim()} onClick={() => go(3)}>查完了</button></div>

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HISTORY } from '../content/arena.history.ts';
 import { PICKS } from '../content/picks.ts';
-import { place, SHEETS, type Entry } from '../src/lib/arena.ts';
+import { keyOf, place, SHEETS, standing, type Entry } from '../src/lib/arena.ts';
 import { verdicts } from '../src/lib/cross-check.ts';
-import { changes, compareIssues, gapLine, gaps, issuesOf, monthAgo, profile, profileLine, share, worth } from '../src/lib/history.ts';
+import { changes, compareIssues, gapLine, gaps, issuesOf, monthAgo, profile, profileLine, rivalsOf, share, worth } from '../src/lib/history.ts';
 import { MAKERS, makersIn } from '../src/lib/makers.ts';
 
 const entry = (org: string, score: number, error = 5, home = false): Entry => ({ model: `${org}-${score}`, org, product: org, company: org, home, score, low: score - error, high: score + error, votes: 1 });
@@ -60,5 +60,14 @@ test('真实数据算出来的话读得通', () => {
 test('推荐站不站得住：现在和一个月前都算，三种加起来一条不少', () => {
   const list = verdicts(PICKS), picked = PICKS.flatMap(pick => pick.conditions).filter(item => item.pick && item.pick !== '手上的聊天 AI');
   assert.equal(list.length, picked.length);
-  for (const item of list) { if (item.now === 'behind') assert.match(item.check.say!, /底子更好的是/); if (item.now === 'holds') assert.equal(item.check.say, null); if (item.now === 'behind') assert.ok(item.check.ahead.every(org => MAKERS[org])); }
+  for (const item of list) { if (item.now === 'behind') assert.match(item.check.say!, /底子更好的是/); if (item.now === 'holds') assert.equal(item.check.say, null); }
+});
+test('建议摆一起比的，至少有一项盲测两家都上了', () => {
+  assert.equal(rivalsOf('kling').length, 2); assert.ok(!rivalsOf('kling').some(item => item.name === '豆包'), '做视频比的是即梦，不是豆包');
+  const tests = (org: string, only?: string) => profile(org, only).map(item => item.sheet.test.id);
+  const all = [...Object.keys(MAKERS).map(org => ({ org, only: undefined as string | undefined })), { org: 'bytedance', only: '即梦' }, { org: 'minimax', only: '海螺' }];
+  for (const { org, only } of all) for (const rival of rivalsOf(org, only)) {
+    const other = standing(keyOf(rival.org, rival.name)) ?? { org: rival.org }, mine = tests(org, only);
+    assert.ok(tests(other.org, other.only).some(id => mine.includes(id)), `${only ?? org} 和 ${rival.name}`);
+  }
 });

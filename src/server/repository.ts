@@ -19,7 +19,24 @@ function insertTools(sources: Catalog['sources'], products: Catalog['products'])
         d.prepare('INSERT OR IGNORE INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run('product', p.id, 1, 'published', JSON.stringify(p), null, time);
     }
 }
-/** 已经在用的数据库，只补上后来新增的来源和工具；原有的、编辑改过的一条都不动。 */
+/** 编辑没碰过的工具，才跟着目录走：每一版都是目录写进去的，现在的内容也和最后一版一个字不差。 */
+function outdatedTools(): Catalog['products'] {
+    const d = db();
+    return CATALOG.products.filter(item => {
+        const row = d.prepare('SELECT body FROM products WHERE id=?').get(item.id), versions = d.prepare("SELECT body,actor_id FROM entity_revisions WHERE kind='product' AND entity_id=? ORDER BY version DESC").all(item.id);
+        return row && versions.length > 0 && versions.every(entry => entry.actor_id === null) && row.body === versions[0].body && row.body !== JSON.stringify(item);
+    });
+}
+function refreshTools(products: Catalog['products']) {
+    const d = db(), time = now();
+    for (const p of products) {
+        const body = JSON.stringify(p), version = Number(d.prepare("SELECT MAX(version) version FROM entity_revisions WHERE kind='product' AND entity_id=?").get(p.id)!.version) + 1;
+        d.prepare('UPDATE products SET slug=?,name=?,body=?,updated_at=? WHERE id=?').run(p.slug, p.name, body, time, p.id);
+        d.prepare('INSERT INTO product_versions VALUES(?,?,?,?,?)').run(`${p.id}-v${version}`, p.id, String(version), body, time);
+        d.prepare('INSERT INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run('product', p.id, version, 'published', body, null, time);
+    }
+}
+/** 已经在用的数据库，补上后来新增的来源和工具，没人改过的工具换成目录里的新说法；编辑改过的一条都不动。 */
 let toppedUp: ReturnType<typeof db> | undefined;
 function addNewTools() {
     const d = db();
@@ -28,8 +45,9 @@ function addNewTools() {
     const known = (table: string) => new Set(d.prepare(`SELECT id FROM ${table}`).all().map(row => String(row.id)));
     const sourceIds = known('sources'), productIds = known('products');
     const sources = CATALOG.sources.filter(item => !sourceIds.has(item.id)), products = CATALOG.products.filter(item => !productIds.has(item.id));
-    if (sources.length + products.length > 0)
-        transaction(() => { insertTools(sources, products); seedRelations(CATALOG); });
+    const outdated = outdatedTools();
+    if (sources.length + products.length + outdated.length > 0)
+        transaction(() => { insertTools(sources, products); refreshTools(outdated); seedRelations(CATALOG); });
     toppedUp = d;
 }
 export function initializeCatalog() {

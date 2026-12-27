@@ -44,7 +44,7 @@ for theme, values in (('浅色', light), ('深色', {**light, **tokens('src/app/
         check(f'{theme}：{front} 在 {back} 上', values[f'--{front}'], values[f'--{back}'])
     check(f'{theme}：焦点框在底色上', values['--focus'], values['--bg'], 3)
 
-for scene in ('deck', 'table', 'copy', 'research', 'feeling'):
+for scene in ('deck', 'table', 'copy', 'research', 'feeling', 'code', 'poster', 'video', 'meeting', 'contract', 'translate', 'resume', 'homework'):
     look = tokens('src/app/styles/shell.css', f'[data-scene={scene}]')
     check(f'{scene}：图上的文字', look['--on'], look['--stage'])
     check(f'{scene}：第一名的柱子', look['--lit'], look['--stage'], 3)

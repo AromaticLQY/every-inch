@@ -20,7 +20,7 @@ export function GapWall({ gaps }: { gaps: Gap[] }) {
 
 const KIND: Record<Move["kind"], string> = { first: "榜首有变", home: "国内榜首有变", up: "往上走", new: "新上榜", down: "往下掉" };
 /** 一条变化：谁，从哪到哪。 */
-function MoveRow({ move }: { move: Move }) { return <li data-kind={move.kind}><ToolMark name={move.product} size={26} /><div><b><Link href={`/tools/${keyOf(move.org)}`}>{move.product}</Link></b> {move.text}<small>{move.model}</small></div><span>{KIND[move.kind]}</span></li>; }
+function MoveRow({ move }: { move: Move }) { return <li data-kind={move.kind}><ToolMark name={move.product} size={26} /><div><b><Link href={`/tools/${keyOf(move.org, move.product)}`}>{move.product}</Link></b> {move.text}<small>{move.model}</small></div><span>{KIND[move.kind]}</span></li>; }
 export function ChangeList({ changes, scenes }: { changes: Change[]; scenes: { slug: string; title: string }[] }) {
   const moved = changes.filter(item => item.moves.length), still = changes.filter(item => !item.moves.length);
   return <>

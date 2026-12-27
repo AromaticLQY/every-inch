@@ -35,8 +35,8 @@ const TASK_ALIASES: Record<string, readonly string[]> = {
   'csv-clean': ['Excel', 'spreadsheet', 'duplicates', 'dedup', '表格去重', '重复行', '数据清理', 'csv cleaning'],
   'data-brief': ['数据汇报', 'report', 'weekly report', '周报', '图表解读'],
 };
-const PRODUCT_ALIASES: Record<string, readonly string[]> = {
-  notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], 'adobe-express': ['adobe express'],
+export const PRODUCT_ALIASES: Record<string, readonly string[]> = {
+  notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], kling: ['kling', '快手可灵', '做视频', '文生视频'], jimeng: ['jimeng', 'seedream', 'seedance', '画图', '做视频'], hailuo: ['hailuo', '海螺视频', '做视频'], minimax: ['minimax code'], zai: ['智谱', 'chatglm', 'glm'], baidu: ['文心', '文心助手', 'ernie'], stepfun: ['阶跃', '跃问', 'stepfun'], wenku: ['文库', '百度文库ai'], 'wps-ai': ['wps', 'wps ai', '金山办公'], gamma: ['gamma app'], midjourney: ['mj', '画图'], 'adobe-express': ['adobe express'],
   'python-csv': ['python csv'], libreoffice: ['libre office', 'calc'],
 };
 const STOP_WORDS = new Set(['转', '我', '我们', '你', '帮', '帮我', '请', '请问', '想', '要', '想要', '把', '将', '用', '使用', '的', '了', '来', '做', '做成', '成', '一个', '一份', '一下', '如何', '怎么', '怎样', '可以', '能', '一下子', '变成', '整理', '生成', '处理', '找到', '帮忙', '有没有', 'the', 'a', 'an', 'to', 'for', 'with', 'how', 'please', 'help', 'me', 'i', 'want']);

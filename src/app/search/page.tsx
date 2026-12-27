@@ -9,10 +9,12 @@ import { EmptyState } from "@/components/ui";
 import { MethodRows, SceneRows, UpdateRows } from "@/components/cards";
 import { choicesFor, findPicks } from "@/lib/picks";
 import { inline } from "@/lib/tools";
-import { ORG_OF } from "@/lib/arena";
+import { standing } from "@/lib/arena";
 import { profile } from "@/lib/history";
 import { makersIn } from "@/lib/makers";
 import { MakerRows } from "@/components/profile";
+import { find, FIND_NAME } from "@/lib/find";
+import { findIndex } from "@/lib/find-index";
 import { PICKS } from "../../../content/picks";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +40,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   // 搜的就是某个工具：直接说什么时候该选它。
   const named = !kind && !offset && query ? catalog.products.find(item => query.toLowerCase().includes(item.name.toLowerCase())) : undefined, when = named ? choicesFor(PICKS, named.id) : [];
   // 榜上有、这次搜索没带出来的那几家。
-  const listed = result.hits.filter(hit => hit.kind === "product").map(hit => ORG_OF[hit.id]), makers = !kind && !offset ? makersIn(query).filter(org => !listed.includes(org) && profile(org).length > 0) : [];
+  const listed = result.hits.filter(hit => hit.kind === "product").map(hit => standing(hit.id)?.org), makers = !kind && !offset ? makersIn(query).filter(org => !listed.includes(org) && profile(org).length > 0) : [];
+  // 型号、盲测、说明文章不在目录库里，用即时搜索那一套找。
+  const direct = !kind && !offset && query ? find(findIndex(catalog), query).filter(item => ["pair", "page", "model", "test", "note", "word"].includes(item.k)).slice(0, 8) : [];
   const all = Object.values(result.counts).reduce((sum, count) => sum + count, 0);
   const path = (next?: SearchKind, from = 0) => `/search?${new URLSearchParams({ q: result.query, ...(next && { kind: next }), ...(from && { offset: String(from) }) })}`;
   const groups = (["method", "evaluation", "update", "skill", "product"] as const).filter(value => result.hits.some(hit => hit.kind === value)).map(value => ({ kind: value, hits: result.hits.filter(hit => hit.kind === value) }));
@@ -58,11 +62,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </nav> : <nav className="words" aria-label="搜索示例">{EXAMPLES.map(example => <Link key={example} prefetch={false} href={`/search?q=${encodeURIComponent(example)}`}>{example}</Link>)}</nav>}
     </header>
     {named && when.length > 0 && <section className="part"><header><h2>什么时候选{inline(named.name).trimEnd()}</h2><Link className="go" href={`/versus?a=${named.id}`}>和别的摆一起比</Link></header><ul className="rows">{when.map(item => <li key={`${item.slug}-${item.id}`}><Link href={`/picks/${item.slug}?for=${item.id}`}><h3>{item.label}</h3><p>{item.title}</p></Link></li>)}</ul></section>}
+    {direct.length > 0 && <section className="part"><header><h2>直接去</h2></header><ul className="rows">{direct.map(item => <li key={item.u}><Link href={item.u}><h3>{item.m && <ToolMark name={item.m} size={26} />}{item.t}</h3><p>{item.s}</p><span>{FIND_NAME[item.k]}</span></Link></li>)}</ul></section>}
     {makers.length > 0 && <section className="part"><header><h2>榜上有它</h2><p>点进去看它在每项盲测里排第几。</p></header><MakerRows orgs={makers} /></section>}
     {picks.length > 0 && <section className="part"><header><h2>该用哪个 AI</h2></header><SceneRows picks={picks} /></section>}
     {!query ? <section className="part"><header><h2>或者直接挑一件</h2><Link className="go" href="/methods">全部方法</Link></header><MethodRows methods={catalog.methods.slice(0, 4)} catalog={catalog} /></section>
       : result.issue ? <EmptyState title={result.issue === "no_keywords" ? "写具体一点" : "太长了，缩短一点"} description={result.issue === "no_keywords" ? "比如“会议”“商品上架”，或者工具名。" : "200 个字、24 个词以内。"} />
-      : !result.total ? picks.length || makers.length ? null : <EmptyState title="没找到" description={kind && all ? `别的类别里有 ${all} 条。` : "换个说法，或者少写一个词。"} action={<Link className="button secondary" href={kind && all ? path() : "/methods"}>{kind && all ? "看全部" : "看所有方法"}</Link>} />
+      : !result.total ? picks.length || makers.length || direct.length ? null : <EmptyState title="没找到" description={kind && all ? `别的类别里有 ${all} 条。` : "换个说法，或者少写一个词。"} action={<Link className="button secondary" href={kind && all ? path() : "/methods"}>{kind && all ? "看全部" : "看所有方法"}</Link>} />
       : !result.hits.length ? <EmptyState title="这一页没有了" action={<Link className="button secondary" href={path(kind)}>回到第一页</Link>} />
       : <>{groups.map(group => <section className="part" key={group.kind}><header><h2>{NAMES[group.kind]}</h2></header><Found kind={group.kind} hits={group.hits} catalog={catalog} /></section>)}</>}
     {(offset > 0 && result.hits.length > 0 || result.nextOffset !== null) && <nav className="discovery-pagination" aria-label="搜索结果分页">{offset > 0 ? <Link className="button secondary" href={path(kind, Math.max(0, offset - PAGE))}>上一页</Link> : <span />}<span>第 {Math.floor(offset / PAGE) + 1} 页</span>{result.nextOffset !== null ? <Link className="button secondary" href={path(kind, result.nextOffset)}>下一页</Link> : <span />}</nav>}

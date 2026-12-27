@@ -1,4 +1,5 @@
-"""把公开榜单和官方报价取回来，写成 content/arena.data.ts。
+"""把公开榜单和官方报价取回来，写成 content/arena.data.ts（最常用的十一项）和 content/arena-more.data.ts（其余）。
+完整的榜另存一份在 .data/boards.json，给 update-models.py 拼型号库用，不进仓库。
 
 用法：npm run data:arena
 榜单：LMArena 官方数据集（CC BY 4.0，要署名，也要写明我们改过什么）。
@@ -6,7 +7,8 @@
 只读公开接口，不登录，不需要密钥。取不全就报错退出，不会写一半。
 用 Python 是因为它会自动走系统代理，Node 22 的 fetch 不会。
 """
-import datetime, json, re, sys, time, urllib.parse, urllib.request
+import datetime, json, os, re, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROWS, DATASET, PRICES = 'https://datasets-server.huggingface.co/filter', 'lmarena-ai/leaderboard-dataset', 'https://models.dev/api.json'
@@ -43,12 +45,16 @@ makers = re.findall(r'^  "?([a-z0-9-]+)"?: \{ name:', open('src/lib/makers.ts', 
 tests = re.findall(r'\{ id: "(\w+)".*?config: "(\w+)", category: "(\w+)", medium: "(\w+)"', open('src/lib/arena-tests.ts', encoding='utf-8').read())
 if len(makers) < 20 or len(tests) < 8:
     raise SystemExit('没读出公司或榜单的清单，先看看两个 ts 文件的写法是不是变了')
-catalog, prices, missing, output = read(PRICES), {}, [], []
+core = len(re.findall(r'config: "', open('src/lib/arena-tests.ts', encoding='utf-8').read().split('MORE_TESTS: ArenaTest[]')[0]))
+catalog, prices, missing, output, full = read(PRICES), {}, [], [], {}
+with ThreadPoolExecutor(5) as pool:  # 一项项取要四五分钟，同时取五项
+    boards = dict(zip([test[0] for test in tests], pool.map(lambda test: board(test[1], test[2]), tests)))
 for id_, config, category, medium in tests:
-    rows = [row for row in board(config, category) if row['organization'] in makers]
+    rows = [row for row in boards[id_] if row['organization'] in makers]
     dates = {str(row['leaderboard_publish_date'])[:10] for row in rows}
     if len(rows) < 5 or len(dates) != 1:
         raise SystemExit(f'{id_}：{len(rows)} 行，日期 {dates}，不对劲，先不写')
+    full[id_] = {'date': min(dates), 'rows': [[row['model_name'], row['organization'], row.get('rating') or row.get('index_score'), row.get('rating_lower') or row.get('index_score_ci_lower'), row.get('rating_upper') or row.get('index_score_ci_upper'), int(row.get('vote_count') or row.get('session_count'))] for row in rows]}
     count, kept = {}, []
     for index, row in enumerate(rows):  # 每家留最好的四款，再加总榜前四十
         count[row['organization']] = count.get(row['organization'], 0) + 1
@@ -66,21 +72,34 @@ for id_, config, category, medium in tests:
     print(id_, output[-1][1], f'{len(rows)} 款，留下 {len(kept)}')
 
 js = lambda value: json.dumps(value, ensure_ascii=False)
-body = '\n'.join(f'    {{ id: {js(id_)}, date: {js(date)}, total: {total}, rows: [\n' + '\n'.join(f'      {js(row)},' for row in rows) + '\n    ] },' for id_, date, total, rows in output)
+def lines(part):
+    return '\n'.join(f'    {{ id: {js(id_)}, date: {js(date)}, total: {total}, rows: [\n' + '\n'.join(f'      {js(row)},' for row in rows) + '\n    ] },' for id_, date, total, rows in part)
+
+
 cost = '\n'.join(f'    {js(name)}: {js(price)},' for name, price in sorted(prices.items()))
-open('content/arena.data.ts', 'w', encoding='utf-8', newline='\n').write(f'''// 由 npm run data:arena 生成，别手改。
+HEAD = '''// 由 npm run data:arena 生成，别手改。
 // 榜单来自 LMArena 的公开数据集（CC BY 4.0，https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset），
 // 只挑了用得上的项目和公司，分数四舍五入到一位小数，别的没有改。
-// 报价来自 models.dev（MIT），是各家官网的接口价，单位是美元每百万 token。
+'''
+open('content/arena.data.ts', 'w', encoding='utf-8', newline='\n').write(f'''{HEAD}// 报价来自 models.dev（MIT），是各家官网的接口价，单位是美元每百万 token。
 export type ArenaRow = [model: string, org: string, score: number, low: number, high: number, votes: number];
-export const ARENA: {{ fetchedAt: string; tests: {{ id: string; date: string; /** 榜上属于这些公司的一共多少款。 */ total: number; rows: ArenaRow[] }}[]; prices: Record<string, {{ input: number; output: number; context: number }}> }} = {{
+export interface ArenaPart {{ id: string; date: string; /** 榜上属于这些公司的一共多少款。 */ total: number; rows: ArenaRow[] }}
+export const ARENA: {{ fetchedAt: string; tests: ArenaPart[]; prices: Record<string, {{ input: number; output: number; context: number }}> }} = {{
   fetchedAt: {js(datetime.date.today().isoformat())},
   tests: [
-{body}
+{lines(output[:core])}
   ],
   prices: {{
 {cost}
   }},
 }};
 ''')
+open('content/arena-more.data.ts', 'w', encoding='utf-8', newline='\n').write(f'''{HEAD}import type {{ ArenaPart }} from "./arena.data.ts";
+export const ARENA_MORE: ArenaPart[] = [
+{lines(output[core:])}
+];
+''')
+os.makedirs('.data', exist_ok=True)
+json.dump(full, open('.data/boards.json', 'w', encoding='utf-8'), ensure_ascii=False)
+print('常用', core, '项，其余', len(output) - core, '项')
 print('有报价', len(prices), '款；没对上：', '、'.join(missing))

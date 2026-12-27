@@ -5,7 +5,7 @@ import { useTransition } from "react";
 
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const [pending, startTransition] = useTransition();
-  return <div className="container empty-state"><section className="panel">
+  return <div className="container empty-state"><section>
     <h1>这一页没打开</h1>
     <p>可能是网络，也可能是我们的问题。再试一次。</p>
     <div className="account-actions">

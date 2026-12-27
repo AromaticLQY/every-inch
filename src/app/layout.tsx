@@ -1,25 +1,40 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./styles/shell.css";
 import "./styles/arena.css";
 import "./styles/ways.css";
 import "./styles/compare.css";
 import "./styles/profile.css";
-import "./styles/blind.css";
 import "./styles/pages.css";
 import "./styles/bench.css";
+import "./styles/palette.css";
 import "./styles/narrow.css";
 import { ConnectionStatus } from "@/components/connection-status";
-import { SiteFooter, SiteNav } from "@/components/site-shell";
-import { PICKS } from "../../content/picks";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-shell";
+import { EARLY_SCRIPT } from "@/lib/early-text";
+import { NAME, PITCH, readSite, shareCard, TAGLINE } from "@/lib/site";
+import { PICK_GROUPS, PICKS } from "../../content/picks";
 
-export const metadata: Metadata = { title: { default: "树莓派 · 这件事，用哪个 AI", template: "%s · 树莓派" }, description: "说出你要做的事，看几个 AI 谁更合适、怎么搭配、怎么做。每个分数都写着谁测的、哪天测的。" };
+// 标题字跟着构建走：文件名带指纹，浏览器可以一直存着，换了字库也不会用到旧的。
+/** 不抢先下载：两百 KB 的字库会把正文挤到后面，慢手机上要多等一秒。标题先用系统黑体，到了再换。 */
+const display = localFont({ src: "./fonts/display.woff2", weight: "400 900", display: "swap", preload: false, variable: "--font-display", adjustFontFallback: false });
+const { url } = readSite();
+export const metadata: Metadata = {
+  title: { default: `${NAME} · ${TAGLINE}`, template: `%s · ${NAME}` }, description: PITCH, applicationName: NAME,
+  // 没填网址就不写这几样：写错了域名，比不写还糟。
+  ...(url ? { metadataBase: new URL(url), alternates: { canonical: "./", types: { "application/atom+xml": [{ url: "/feed.xml", title: `${NAME} · 最近变化` }] } } } : {}),
+  openGraph: shareCard(),
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, email: false, address: false },
+};
 // 在画第一帧之前定好深浅色，深色用户刷新时不会先闪一下白屏。
-const THEME = `try{if(localStorage.getItem("raspberry:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
+const THEME = `try{if(localStorage.getItem("raspberry:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{};${EARLY_SCRIPT}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="zh-CN" data-theme="light" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head><body>
+  return <html lang="zh-CN" className={display.variable} data-theme="light" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head><body>
     <a className="skip-link" href="#main">跳到主要内容</a>
-    <SiteNav scenes={PICKS.map(({ slug, title }) => ({ slug, title }))} />
+    <SiteNav scenes={PICK_GROUPS.flatMap(group => group.slugs).map(slug => ({ slug, title: PICKS.find(item => item.slug === slug)!.short }))} />
     <div className="page"><ConnectionStatus /><main id="main">{children}</main><SiteFooter /></div>
   </body></html>;
 }

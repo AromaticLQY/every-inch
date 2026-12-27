@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { getCatalog } from "@/lib/content";
 import { getEvaluationReport } from "@/server/evaluation";
@@ -13,7 +14,7 @@ import {
 } from "@/components/research-ui";
 import "@/components/evaluation.css";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "同任务方案对比" };
+export const metadata = { title: "同任务方案对比", robots: { index: false } };
 const gateText = { pass: "没碰", fail: "碰了", unknown: "还没查" };
 function recordedTotal(
   runs: EvaluationRun[],
@@ -40,31 +41,14 @@ export default async function ComparePage({
   const suite = catalog.suites.find(
     (item) => item.slug === suiteKey || item.id === suiteKey,
   );
-  if (!suite)
-    return (
-      <div className="container research-page">
-        <ResearchBreadcrumbs
-          items={[
-            { label: "测评数据", href: "/evaluations" },
-            { label: "比两个工具" },
-          ]}
-        />
-        <header className="page-head">
-          <h1>拿同一套题，比两个工具</h1>
-          <p className="page-lead">题不一样，分数就不能放一起比。先挑一套题。</p>
-        </header>
-        <nav className="found-rows" aria-label="挑一套题">
-          {catalog.suites.map(item => {
-            const task = catalog.tasks.find(entry => entry.id === item.taskId);
-            return <Link key={item.id} href={`/compare?evaluation=${item.slug}`}><span><strong>{task?.title ?? item.title}</strong><small>{item.candidates.map(candidate => candidate.label.replace(/ · 默认操作$/, "")).join("、")}</small></span></Link>;
-          })}
-        </nav>
-      </div>
-    );
+  // 没挑题，就去真正能比的那一页。
+  if (!suite) redirect("/versus");
   const environment =
     queryText(query.environment) === "fixture" ? "fixture" : "live";
   const detailPath = `/evaluations/${suite.slug}${environment === "fixture" ? "?environment=fixture" : ""}`;
   const report = await getEvaluationReport(suite.id, environment);
+  // 一款都没考过，没有东西可比，回到那套题。
+  if (environment === "live" && !report.candidates.some(item => item.totalRuns > 0)) redirect(detailPath);
   const taskTitle = catalog.tasks.find(task => task.id === suite.taskId)?.title ?? suite.title;
   const taskMethods=catalog.methods.filter(method=>method.taskId===suite.taskId);
   const { ids, selected, error } = resolveCompareSelection(suite, {

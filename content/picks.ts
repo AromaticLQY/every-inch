@@ -1,7 +1,15 @@
 import type { ScenePick } from "../src/lib/picks.ts";
+import { CODE } from "./picks/code.ts";
+import { CONTRACT } from "./picks/contract.ts";
 import { COPY } from "./picks/copy.ts";
+import { HOMEWORK } from "./picks/homework.ts";
+import { MEETING } from "./picks/meeting.ts";
+import { POSTER } from "./picks/poster.ts";
 import { RESEARCH } from "./picks/research.ts";
+import { RESUME } from "./picks/resume.ts";
 import { TABLE } from "./picks/table.ts";
+import { TRANSLATE } from "./picks/translate.ts";
+import { VIDEO } from "./picks/video.ts";
 
 /**
  * 场景结论：这件事该用哪个 AI、配什么、怎么做、怎么换成钱。
@@ -70,9 +78,7 @@ export const PICKS: ScenePick[] = [
     ],
     next: ["data-brief", "cited-brief", "interview-proposal"],
   },
-  TABLE,
-  COPY,
-  RESEARCH,
+  COPY, TABLE, RESEARCH, CODE, POSTER, VIDEO, MEETING, CONTRACT, TRANSLATE, RESUME, HOMEWORK,
   {
     slug: "feeling", line: "feeling", want: "我想", title: "把一种感觉做成作品", short: "做作品", ask: "把一种感觉做成作品，用哪个 AI？",
     lead: "你的审美、爱好、某个忘不掉的瞬间，先变成看得见的东西，再找到会为它停下来的人。",
@@ -139,4 +145,12 @@ export const PICKS: ScenePick[] = [
     ],
     next: ["channel-copy", "interview-proposal", "bookmark-kit"],
   },
+];
+
+/** 场景多了，按“在做什么”分成四堆。首页、目录和 /picks 都用这个顺序。 */
+export const PICK_GROUPS: { title: string; slugs: string[] }[] = [
+  { title: "写和讲", slugs: ["deck", "copy", "resume", "translate"] },
+  { title: "读和查", slugs: ["research", "table", "contract", "meeting"] },
+  { title: "画和拍", slugs: ["poster", "video", "feeling"] },
+  { title: "做和学", slugs: ["code", "homework"] },
 ];

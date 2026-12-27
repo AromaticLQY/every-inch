@@ -42,4 +42,21 @@ export const BOARDS: Record<string, Board[]> = {
       { label: "照着一张图的风格画", cells: ["能", "能", "能"] }, { label: "反复用同一个人或东西", cells: ["建“主体”", null, null] }, { label: "记住你的颜色和字体", cells: [null, "存成风格", null] }, { label: "取几张图共同的味道", cells: [null, null, "情绪板"] },
     ] },
   ],
+  code: [
+    { kind: "bar", id: "holes", label: "漏洞", say: "AI 写的代码，防得住哪种漏洞", evidence: "veracode", on: ["public"], max: 100, unit: "%", jobs: true, note: "没带漏洞的占多少，越高越好。做测试的公司卖的就是查漏洞的工具，打个折听。", rows: [{ name: "数据库被人改", value: 83 }, { name: "最好的一款", value: 68 }, { name: "所有模型平均", value: 56 }, { name: "网页被塞脚本", value: 15 }] },
+  ],
+  video: [
+    { kind: "bar", id: "sound", label: "画面加声音", say: "画面和声音放在一起，Seedance 最好", evidence: "hkuv", on: ["talk"], max: 5, unit: " 分", note: "收的是四月以前的版本，Sora 2 Pro 已经下架。海螺当时不出声音，没进这一项。", rows: [{ name: "即梦", value: 3.86, sub: "Seedance 2.0 Pro" }, { name: "Gemini", value: 3.51, sub: "Veo 3.1" }, { name: "Vidu", value: 3.49, sub: "Q3 Pro" }, { name: "Sora", value: 3.35, sub: "2 Pro" }, { name: "可灵", value: 3.28, sub: "3.0" }, { name: "通义万相", value: 2.95, sub: "2.6" }] },
+    { kind: "bar", id: "picture", label: "只看画面", say: "只看画面，还是 Seedance 领先", evidence: "hkuv", on: [], max: 5, unit: " 分", note: "十二款里挑了大家听过的八款。收的是四月以前的版本。", rows: [{ name: "即梦", value: 3.84, sub: "Seedance 2.0 Pro" }, { name: "Gemini", value: 3.47, sub: "Veo 3.1" }, { name: "Vidu", value: 3.44, sub: "Q3 Pro" }, { name: "Sora", value: 3.27, sub: "2 Pro" }, { name: "可灵", value: 3.27, sub: "3.0" }, { name: "通义万相", value: 3.22, sub: "2.6" }, { name: "海螺", value: 2.95, sub: "2.3" }, { name: "智谱", value: 2.92, sub: "CogVideoX-3" }] },
+    { kind: "bar", id: "guided", label: "带一张图", say: "给一张图再出视频，差距拉开了", evidence: "hkuv", on: [], max: 5, unit: " 分", note: "和“只看画面”是同一份报告、同一把尺子。多数模型带上图反而低了。", rows: [{ name: "即梦", value: 3.79, sub: "Seedance 2.0 Pro" }, { name: "Vidu", value: 3.49, sub: "Q3 Pro" }, { name: "Gemini", value: 3.41, sub: "Veo 3.1" }, { name: "Sora", value: 3.17, sub: "2 Pro" }, { name: "可灵", value: 2.91, sub: "3.0" }, { name: "通义万相", value: 2.75, sub: "2.6" }, { name: "智谱", value: 2.7, sub: "CogVideoX-3" }, { name: "海螺", value: 2.62, sub: "2.3" }] },
+  ],
+  contract: [
+    { kind: "bar", id: "planted", label: "找错", say: "合同里埋的错，各找出多少", evidence: "scrub", on: ["final"], max: 100, unit: "%", note: "英文合同，九类错误取平均。每家只列找得最多的那款；千问测的是开放版。", rows: [{ name: "ChatGPT", value: 75, sub: "GPT-5.5" }, { name: "Gemini", value: 74.4, sub: "3.1 Pro" }, { name: "Claude", value: 68.6, sub: "Sonnet 4.6" }, { name: "千问", value: 43.8, sub: "3.5 开放版" }] },
+  ],
+  meeting: [
+    { kind: "bar", id: "notes", label: "理待办", say: "同一段会议记录，千问和 Kimi 理得最好", evidence: "aibang", on: ["todo"], max: 5, unit: " 星", rows: [{ name: "千问", value: 5 }, { name: "Kimi", value: 5 }, { name: "豆包", value: 3 }, { name: "DeepSeek", value: 3 }] },
+  ],
+  translate: [
+    { kind: "bar", id: "zh", label: "英文翻中文", say: "英文翻中文，请人来打分", evidence: "wmt", on: ["best", "home", "gist"], max: 100, unit: " 分", note: "挑了大家用得到的六个。千问参赛的是 27b 小模型，不是它最强的那款。", rows: [{ name: "Gemini", value: 79.3, sub: "3.1 Pro" }, { name: "DeepSeek", value: 75.3, sub: "V4 Pro" }, { name: "ChatGPT", value: 73.3, sub: "GPT-5.5" }, { name: "谷歌翻译", value: 69.2 }, { name: "Mistral", value: 67.6, sub: "Medium 3.5" }, { name: "千问", value: 63.8, sub: "3.6 27b" }] },
+  ],
 };

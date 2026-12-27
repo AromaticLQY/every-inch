@@ -1,5 +1,5 @@
 import { HISTORY } from "../../content/arena.history.ts";
-import { bestOfEach, better, chance, glue, jobCost, joinNames, place, placeText, SHEETS, type Entry, type Placed, type Sheet } from "./arena.ts";
+import { bestOfEach, better, chance, glue, jobCost, joinNames, keyOf, owns, place, placeText, SHEETS, type Entry, type Placed, type Sheet } from "./arena.ts";
 import { MAKERS, productName } from "./makers.ts";
 
 /** 一期榜单，每家只留分最高的一款。分数的零点每期会挪，所以只在同一期里比，不拿两期的分数直接相减。 */
@@ -74,9 +74,9 @@ export const changes = (sheets = SHEETS): Change[] => sheets.flatMap(sheet => { 
 
 /** 一家公司在每一项里的成绩，按强到弱排。 */
 export interface Result { sheet: Sheet; row: Placed; rows: Placed[]; /** 只和国内的比排第几，国外的没有。 */ home: string | null; trail: Point[]; share: number | null; }
-export function profile(org: string, sheets = SHEETS): Result[] {
+export function profile(org: string, only?: string, sheets = SHEETS): Result[] {
   return sheets.flatMap(sheet => {
-    const rows = place(bestOfEach(sheet.entries)), row = rows.find(item => item.org === org);
+    const rows = place(bestOfEach(sheet.entries)), row = rows.find(item => owns(item, org, only));
     if (!row) return [];
     const mates = place(rows.filter(item => item.home));
     return [{ sheet, row, rows, home: row.home ? placeText(mates.find(item => item.org === org)!) : null, trail: trail(org, sheet), share: sheet.test.how === "vote" ? share(org, rows) : null }];
@@ -87,7 +87,7 @@ export function profileLine(results: Result[], tests = SHEETS.length): string {
   const name = (list: Result[]) => joinNames(list.slice(0, 3).map(item => item.sheet.test.label)), top = results.filter(item => item.row.top), late = results.filter(item => !item.row.top && item.row.from > item.rows.length / 2);
   if (results.length && late.length === results.length) return `${tests} 项盲测里上了 ${results.length} 项：${joinNames(results.map(item => item.sheet.test.label))}，${results.length > 1 ? "都" : ""}排在后半截。`;
   const homeTop = results.filter(item => item.home && !item.row.top && !late.includes(item) && /^1(–|$)/.test(item.home));
-  const strong = top.length ? `${name(top)}${top.length > 3 ? `等 ${top.length} 项` : ""}在第一梯队` : homeTop.length ? `${name(homeTop)}${homeTop.length > 3 ? `等 ${homeTop.length} 项` : ""}在国内第一梯队` : `最靠前的是${name(results.slice(0, 1))}`;
+  const strong = top.length ? `${name(top)}${top.length > 3 ? `等 ${top.length} 项` : ""}在第一梯队` : homeTop.length ? `${name(homeTop)}${homeTop.length > 3 ? `等 ${homeTop.length} 项` : ""}在国内第一梯队` : `最靠前的是${name([results.find(item => !late.includes(item)) ?? results[0]])}`;
   return `${tests} 项盲测里上了 ${results.length} 项。${strong}${late.length ? `，${name([...late].reverse())}排在后半截` : ""}。`;
 }
 
@@ -98,4 +98,15 @@ export function worth(results: Result[]): Worth | null {
   if (!found) return null;
   const cost = jobCost(found.row.price!), priced = found.rows.filter(row => row.price).map(row => ({ row, cost: jobCost(row.price!) }));
   return { sheet: found.sheet, row: found.row, cost, rank: 1 + priced.filter(item => item.cost < cost).length, of: priced.length, cheaper: priced.filter(item => item.row.org !== found.row.org && item.cost <= cost * .8 && better(found.row, item.row) !== "a").sort((a, b) => a.cost - b.cost).slice(0, 3) };
+}
+/** 和它水平挨着的两家，最值得放一起比。挨着的不够两家，就补分数离它最近的。对上的是即梦的成绩，就说即梦，不说豆包。 */
+export function rivalsOf(org: string, only?: string): { org: string; name: string }[] {
+  const near = new Map<string, { org: string; name: string; times: number; gap: number }>();
+  for (const result of profile(org, only)) for (const row of result.rows) {
+    if (row.org === org || row.home !== result.row.home) continue;
+    const gap = Math.max(0, row.low - result.row.high, result.row.low - row.high);
+    const name = only || !owns(row, row.org) ? row.product : MAKERS[row.org].name, key = keyOf(row.org, row.product);
+    near.set(key, { org: row.org, name: near.get(key)?.name ?? name, times: (near.get(key)?.times ?? 0) + (gap ? 0 : 1), gap: Math.min(near.get(key)?.gap ?? Infinity, gap) });
+  }
+  return [...near.values()].sort((a, b) => b.times - a.times || a.gap - b.gap).slice(0, 2).map(({ org: company, name }) => ({ org: company, name }));
 }

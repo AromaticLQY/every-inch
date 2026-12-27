@@ -1,0 +1,20 @@
+/* 按事情选：一件事一张卡，先看见答案，再决定点哪张。 */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:11px;background:var(--paper);box-shadow:0 0 0 1px var(--line);font-size:15px;font-weight:600}
+.jump a:hover{background:var(--accent-soft)}
+.jump span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}
+.picks>li{display:flex;flex-direction:column;padding:20px 22px 12px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.picks h3{font-size:20px}
+.picks h3 a{display:flex;align-items:center;gap:10px;min-height:32px}
+.picks h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.picks>li>p{margin-top:6px;font-size:15px;line-height:1.7;color:var(--muted)}
+.picks li ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.picks li li+li{border-top:1px solid var(--line)}
+.picks li li a{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(5.2em,auto);align-items:center;gap:8px;min-height:46px;font-size:15px}
+.picks li li a:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.picks li li b{font-weight:650;white-space:nowrap}
+.picks>li>.picks-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px;margin-top:auto;padding-top:4px;font-size:14px}
+.picks-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* 宽屏上组名放左边，右边两张一排，四件事正好两行 */
+@media(min-width:1200px){.picks-part{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px}.picks-part>header{position:sticky;top:28px;align-self:start}.picks-part .picks{grid-template-columns:1fr 1fr;margin-top:0}}

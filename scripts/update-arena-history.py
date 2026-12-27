@@ -5,12 +5,14 @@
 每期每家公司只留分最高的一款。只读公开接口，不需要密钥。
 """
 import calendar, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROWS, DATASET, TARGET, MONTHS, PAGES = 'https://datasets-server.huggingface.co/filter', 'lmarena-ai/leaderboard-dataset', 'content/arena.history.ts', 12, 3
+ROWS, DATASET, TARGET, EMPTY, MONTHS, PAGES = 'https://datasets-server.huggingface.co/filter', 'lmarena-ai/leaderboard-dataset', 'content/arena.history.ts', '.data/arena-empty.json', 12, 3
 
 
-def read(where, order, length, offset=0):
+def read(config, where, order, length, offset=0):
     url = f"{ROWS}?{urllib.parse.urlencode({'dataset': DATASET, 'config': config, 'split': 'full', 'where': where, 'orderby': order, 'offset': offset, 'length': length})}"
     for turn in range(9):
         try:
@@ -43,15 +45,20 @@ export const HISTORY: Record<string, {{ date: string; rows: HistoryRow[] }}[]> =
 makers = re.findall(r'^  "?([a-z0-9-]+)"?: \{ name:', open('src/lib/makers.ts', encoding='utf-8').read(), re.M)
 tests = re.findall(r'\{ id: "(\w+)".*?config: "(\w+)", category: "(\w+)"', open('src/lib/arena-tests.ts', encoding='utf-8').read())
 now = dict(re.findall(r'\{ id: "(\w+)", date: "(\d{4}-\d\d-\d\d)"', open('content/arena.data.ts', encoding='utf-8').read()))
-if len(makers) < 20 or len(tests) < 8 or set(now) != {item[0] for item in tests}:
+tests = [item for item in tests if item[0] in now]  # 只给最常用的几项存往期
+if len(makers) < 20 or len(tests) < 8 or len(tests) != len(now):
     raise SystemExit('没读出公司、榜单或当期日期，先跑 update-arena.py')
 saved = {}
 if os.path.exists(TARGET):
     text = open(TARGET, encoding='utf-8').read()
     saved = json.loads(text[text.index('= {') + 2:text.rindex('}') + 1])
 
-output = {}
-for id_, config, category in tests:
+empty = set(json.load(open(EMPTY, encoding='utf-8'))) if os.path.exists(EMPTY) else set()  # 过去的月份没有就是没有，不重问
+output, lock = {}, Lock()
+
+
+def fill(test):
+    id_, config, category = test
     latest, kept = now[id_], {item['date']: item for item in saved.get(id_, [])}
     year, month, result = int(latest[:4]), int(latest[5:7]), []
     for _ in range(MONTHS):
@@ -61,14 +68,17 @@ for id_, config, category in tests:
         if have:
             result.append(have)
             continue
+        if f'{id_} {first[:7]}' in empty:
+            continue
         scope, score = f"\"category\"='{category}' AND \"leaderboard_publish_date\">='{first}' AND \"leaderboard_publish_date\"<='{last}'", 'index_score' if config == 'agent_capability' else 'rating'
-        found = read(scope, '"leaderboard_publish_date" DESC', 1)['rows']
+        found = read(config, scope, '"leaderboard_publish_date" DESC', 1)['rows']
         if not found:
             print(id_, first[:7], '没有')
+            empty.add(f'{id_} {first[:7]}')
             continue
         date, best = str(found[0]['row']['leaderboard_publish_date'])[:10], {}
         for page in range(PAGES):
-            rows = [item['row'] for item in read(f"\"category\"='{category}' AND \"leaderboard_publish_date\"='{date}'", f'"{score}" DESC', 100, page * 100)['rows']]
+            rows = [item['row'] for item in read(config, f"\"category\"='{category}' AND \"leaderboard_publish_date\"='{date}'", f'"{score}" DESC', 100, page * 100)['rows']]
             for row in rows:
                 org = row['organization']
                 if org in makers and org not in best:
@@ -79,11 +89,19 @@ for id_, config, category in tests:
             time.sleep(.4)
         if len(best) < 4:
             print(id_, date, f'只认出 {len(best)} 家，跳过')
+            empty.add(f'{id_} {first[:7]}')
             continue
         result.append({'date': date, 'rows': list(best.values())})
         print(id_, date, f'{len(best)} 家', flush=True)
         time.sleep(.4)
-    output[id_] = sorted(result, key=lambda item: item['date'])
-    write({**saved, **output})  # 取完一项就存，中途断了下次接着来
+    with lock:  # 取完一项就存，中途断了下次接着来
+        output[id_] = sorted(result, key=lambda item: item['date'])
+        write({**saved, **output})
+        json.dump(sorted(empty), open(EMPTY, 'w', encoding='utf-8'))
+
+
+with ThreadPoolExecutor(4) as pool:
+    list(pool.map(fill, tests))
+output = {test[0]: output[test[0]] for test in tests}
 write(output)
 print('写好了：', '，'.join(f'{id_} {len(items)} 期' for id_, items in output.items()))

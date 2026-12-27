@@ -39,7 +39,7 @@
 | --- | --- | --- | --- |
 | M01 | 方法 10 项内容规范及 3–8 步 | `catalog-validation.ts`、`tests/content.test.ts`、`npm run validate`；方法模板和11条内容 | 已验证 |
 | M02 | 关键断言来源绑定或“未验证”；T0–T4 badge 可定位 | `scripts/validate.ts` 正例与裸断言拒绝；来源锚点已实现，浏览器跳转仍待 | 实现待验 |
-| M03 | 15+ 来源，官方文档/releases/开源/教程/策展均覆盖 | `content/sources.yaml` 28条、`docs/content-provenance.md` 与内容测试 | 已验证 |
+| M03 | 15+ 来源，官方文档/releases/开源/教程/策展均覆盖 | `content/sources.yaml` 99条、`docs/content-provenance.md` 与内容测试 | 已验证 |
 | M04 | 原创可复制提示词全文、真实收藏、步骤展开 | UI已实现，真实HTTP收藏/版本试用通过；剪贴板与键盘实页仍待 | 实现待验 |
 | M05 | 至少一条允许的开源来源导入可运行 | `scripts/import-source.ts`；`evidence/open-source-import.json` 真实1条首次导入/重复跳过、8测试通过 | 已验证 |
 | M06 | 旧四张方法作为迁移候选，而不是自动实测 | 四条方法重写、testedAt:null；HTTP旧slug重定向检查 | 已验证 |

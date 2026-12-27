@@ -1,5 +1,5 @@
 /** 考题的展示层：只去掉每题重复的套话，不改动冻结的题目本身。 */
-import type { Catalog, EvaluationCase, EvaluationSuite } from "./domain.ts";
+import type { EvaluationCase, EvaluationSuite } from "./domain.ts";
 
 const csvText = (expected: string) => {
   try {
@@ -15,8 +15,3 @@ export function examQuestion(item: EvaluationCase): ExamQuestion {
   return { id: item.id, title: item.title.replace(/^原创测试包\s*·\s*/, ""), input: item.input.replace(/^原创合成材料，非真实用户数据。\n/, "").trim(), expected: csvText(expected) ?? expected };
 }
 export const examOpen = (suite: EvaluationSuite) => suite.materialsVisibility !== "private";
-export function readExam(catalog: Catalog, taskId: string, caseId?: string | string[]): ExamQuestion | null {
-  if (typeof caseId !== "string") return null;
-  const suite = catalog.suites.find(item => item.taskId === taskId), found = suite?.cases.find(item => item.id === caseId);
-  return suite && found && examOpen(suite) ? examQuestion(found) : null;
-}

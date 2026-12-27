@@ -120,3 +120,13 @@ test('browsing cannot mutate source objects, private evaluation inputs, or catal
   browseUpdates(catalog, readDiscoveryQuery({}, 'update'));
   assert.equal(JSON.stringify(catalog), before);
 });
+
+test('工具库能按能不能商用来筛，没读到协议的两边都不算', () => {
+  const ids = (use: string) => filterProducts(CATALOG, readDiscoveryQuery({ use }, 'product')).items.map(item => item.id);
+  const ok = ids('ok'), no = ids('no');
+  assert.ok(ok.includes('kimi') && ok.includes('napkin') && !ok.includes('doubao'));
+  assert.ok(no.includes('doubao') && no.includes('wenku') && !no.includes('kimi'));
+  for (const id of ['gamma', 'minimax', 'zai', 'wps-ai']) assert.ok(!ok.includes(id) && !no.includes(id), id);
+  assert.deepEqual(ids('别的'), []);
+  assert.equal(discoveryPath('/tools', readDiscoveryQuery({ use: 'ok', page: '2' }, 'product')), '/tools?use=ok');
+});

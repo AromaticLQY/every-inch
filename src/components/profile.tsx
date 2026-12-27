@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { dateText, jobCost, keyOf, money, placeText, round2, scale } from "@/lib/arena";
+import { dateText, jobCost, joinNames, keyOf, money, PART_OF, placeText, round2, scale } from "@/lib/arena";
 import { profile, profileLine, worth, type Point, type Result } from "@/lib/history";
 import { MAKERS } from "@/lib/makers";
 import { inline } from "@/lib/tools";
@@ -32,14 +32,15 @@ const trend = (points: Point[]) => { const known = points.filter(point => point.
 const monthText = (date: string) => `${date.slice(0, 4)} 年 ${Number(date.slice(5, 7))} 月`;
 
 /** 工具页的成绩单：十一项里行在哪、一年里是涨是跌、贵不贵。 */
-export function Profile({ org, name }: { org: string; name: string }) {
-  const results = profile(org), home = results.some(item => item.home), price = worth(results), newest = results.map(item => item.sheet.date).sort().at(-1);
+export function Profile({ org, name, only }: { org: string; name: string; only?: string }) {
+  const results = profile(org, only), home = results.some(item => item.home), price = worth(results), newest = results.map(item => item.sheet.date).sort().at(-1);
+  const parts = only ? [] : Object.entries(PART_OF).filter(([, part]) => part.org === org).map(([key, part]) => ({ key, name: part.name, tests: profile(org, part.name).map(item => item.sheet.test.label) }));
   if (!results.length) return null;
   return <section className="part" id="profile" aria-labelledby="profile-title">
-    <header><h2 id="profile-title">放到盲测里，它行在哪</h2><p>{profileLine(results)}</p></header>
+    <header><h2 id="profile-title">放到盲测里，它行在哪</h2><p>{profileLine(results)}{parts.map(part => <span key={part.key}>{joinNames(part.tests)}的成绩，记在<Link className="ref" href={`/tools/${part.key}`}>{part.name}</Link>名下。</span>)}</p></header>
     <div className="profile" data-home={home || undefined}><table role="table">
       <caption className="sr-only">{name}在每项盲测里的名次、位置和一年走势</caption>
-      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">项目</th><th role="columnheader" scope="col">名次</th><th role="columnheader" scope="col">和别家比，站在哪</th><th role="columnheader" scope="col">一年走势</th><th role="columnheader" scope="col">盲选被选中</th></tr></thead>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">项目</th><th role="columnheader" scope="col">名次</th><th role="columnheader" scope="col">和别家比</th><th role="columnheader" scope="col">一年走势</th><th role="columnheader" scope="col">盲选被选中</th></tr></thead>
       <tbody role="rowgroup">{results.map(result => { const change = trend(result.trail); return <tr key={result.sheet.test.id} role="row" data-top={result.row.top || undefined}>
         <th role="rowheader" scope="row"><Link href={`/?test=${result.sheet.test.id}`}>{result.sheet.test.label}</Link><small>{result.row.product === name ? result.row.model : `${result.row.product}：${result.row.model}`}</small></th>
         <td role="cell" className="profile-place"><b>第 {placeText(result.row)}</b><small>{result.rows.length} 家{result.home && `，国内第 ${result.home}`}</small></td>
@@ -63,18 +64,12 @@ export function scenesOf(org: string, picks: { slug: string; title: string }[]):
   return picks.flatMap(pick => { const found = (list.length ? list : results.slice(0, 1)).filter(item => item.sheet.test.scenes.includes(pick.slug)); return found.length ? [{ slug: pick.slug, title: pick.title, why: found.slice(0, 3).map(item => `${item.sheet.test.label} ${placeOf(item)}`).join("，") }] : []; });
 }
 /** 一行小字：它在哪几项最靠前。给工具库的列表用。 */
-export function Strengths({ org }: { org: string }) {
-  const every = profile(org), front = bestAt(every), list = (front.length ? front : every).slice(0, front.length ? 4 : 1);
+export function Strengths({ org, only }: { org: string; only?: string }) {
+  const every = profile(org, only), front = bestAt(every), list = (front.length ? front : every).slice(0, front.length ? 4 : 1);
   if (!list.length) return null;
   return <p className="strengths"><span>{front.length ? "盲测里靠前的" : `上了 ${every.length} 项，最靠前的`}</span>{list.map(item => <Link key={item.sheet.test.id} href={`/?test=${item.sheet.test.id}`} data-top={item.row.top || undefined}>{item.sheet.test.label}<b>{placeOf(item)}</b></Link>)}</p>;
 }
 /** 榜上的几家，一行一个。画图、做视频另有名字的，一起写出来。 */
 export function MakerRows({ orgs }: { orgs: string[] }) {
   return <ul className="rest-tools">{orgs.map(org => { const maker = MAKERS[org], also = [...new Set([maker.image, maker.video])].filter(name => name && name !== maker.name); return <li key={org}><ToolMark name={maker.name} size={34} /><div><h3><Link href={`/tools/${keyOf(org)}`}>{maker.name}</Link>{(also.length > 0 || !maker.home) && <small>{[...also, ...(maker.home ? [] : ["国外"])].join("，")}</small>}</h3><Strengths org={org} /></div></li>; })}</ul>;
-}
-/** 和它水平挨着的，最值得放一起比。 */
-export function rivalsOf(org: string): string[] {
-  const score = new Map<string, number>();
-  for (const result of profile(org)) for (const row of result.rows) if (row.org !== org && row.high >= result.row.low && row.low <= result.row.high && row.home === result.row.home) score.set(row.org, (score.get(row.org) ?? 0) + 1);
-  return [...score].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([key]) => key);
 }

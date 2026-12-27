@@ -5,7 +5,7 @@ import { discoveryPath, type DiscoveryPage, type DiscoveryQuery } from '@/lib/di
 import { SEARCH_QUERY_LIMIT } from '@/lib/search';
 
 export type DiscoverySelector = {
-  key: 'task' | 'scenario' | 'language'; label: string; emptyLabel: string;
+  key: 'task' | 'scenario' | 'language' | 'use'; label: string; emptyLabel: string;
   options: { value: string; label: string; aliases?: string[] }[];
 };
 function optionFor(selector: DiscoverySelector, value: string) {
@@ -21,7 +21,7 @@ export function DiscoveryControls({ path, query, selectors, placeholder, label }
   ];
   return <section className="discovery-controls" aria-label={label}>
     <Form action={path} role="search" aria-label={label}>
-      <div key={`${query.q}|${query.task}|${query.scenario}|${query.language}|${query.page}`}>
+      <div key={`${query.q}|${query.task}|${query.scenario}|${query.language}|${query.use}|${query.page}`}>
         <div className="discovery-search-row">
           <label className="discovery-search-field">
             <span className="sr-only">{label}</span><Search size={19} aria-hidden="true"/>

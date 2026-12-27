@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ANGLES, FEELING_KEY, imagePrompt, inkOn, lines, readFeeling, SAMPLE_FEELING, seriesPrompt, vagueWords, type Feeling } from "@/lib/feeling";
+import { earlyTexts } from "@/lib/early-text";
+import { useEarly } from "./early";
 import { SceneArt } from "./scene-art";
 import { PromptSlip } from "./prompt-slip";
 
@@ -13,9 +15,14 @@ export function FeelingCard() {
   useEffect(() => { const saved = readFeeling(); loaded.current = true; if (saved) queueMicrotask(() => setFeeling(saved)); }, []);
   useEffect(() => { if (!loaded.current || feeling === SAMPLE_FEELING) return; try { localStorage.setItem(FEELING_KEY, JSON.stringify(feeling)); } catch { /* 存不下就只留在这一页 */ } }, [feeling]);
   const set = (patch: Partial<Feeling>) => setFeeling(current => ({ ...current, ...patch }));
+  const maker = useEarly<HTMLDivElement>(area => {
+    const wrote = earlyTexts(area), avoid = area.querySelector<HTMLInputElement>("#feeling-avoid")!.value, patch: Partial<Feeling> = avoid === feeling.avoid ? {} : { avoid };
+    for (const key of ["moment", "details", "places"] as const) if (wrote[`feeling-${key}`] !== undefined) patch[key] = wrote[`feeling-${key}`];
+    if (Object.keys(patch).length) queueMicrotask(() => set(patch));
+  });
   const reset = () => { try { localStorage.removeItem(FEELING_KEY); } catch { /* 没有存储也能重来 */ } setFeeling(SAMPLE_FEELING); };
   const vague = vagueWords(feeling), places = lines(feeling.places).slice(0, 3), style = { color: inkOn(feeling.colors[0]), background: feeling.colors[0] }, prompt = tab === "image" ? imagePrompt(feeling) : seriesPrompt(feeling);
-  return <div className="card-maker" id="card">
+  return <div className="card-maker" id="card" ref={maker}>
     <div className="card-pair"><div className="card-view">
       <figure className="poster" style={style}><SceneArt angle={feeling.angle} place={0} colors={feeling.colors} /><figcaption>{feeling.moment || "写下那一刻"}</figcaption></figure>
       <p>换三个地方，还认得出是你吗？</p>

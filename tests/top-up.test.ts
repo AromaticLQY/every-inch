@@ -11,6 +11,16 @@ const folder = mkdtempSync(join(tmpdir(), 'raspberry-topup-')), previous = proce
 before(() => { closeDatabase(); process.env.RASPBERRY_DB_PATH = join(folder, 'old.sqlite'); initializeCatalog(); });
 after(() => { closeDatabase(); rmSync(folder, { recursive: true, force: true }); if (previous === undefined) delete process.env.RASPBERRY_DB_PATH; else process.env.RASPBERRY_DB_PATH = previous; });
 
+test('目录里的说法更新了：没人改过的跟着换，编辑动过的不动', () => {
+  const d = db(), old = (id: string) => JSON.stringify({ ...CATALOG.products.find(item => item.id === id)!, pricing: '旧的价钱' });
+  for (const id of ['doubao', 'deepseek']) { d.prepare('UPDATE products SET body=? WHERE id=?').run(old(id), id); d.prepare("UPDATE entity_revisions SET body=? WHERE kind='product' AND entity_id=?").run(old(id), id); }
+  closeDatabase();
+  const catalog = readCatalog(), now = (id: string) => catalog.products.find(item => item.id === id)!.pricing, real = (id: string) => CATALOG.products.find(item => item.id === id)!.pricing;
+  assert.equal(now('doubao'), real('doubao')); assert.equal(now('deepseek'), real('deepseek'));
+  assert.deepEqual(db().prepare("SELECT version FROM entity_revisions WHERE kind='product' AND entity_id='doubao' ORDER BY version").all().map(row => row.version), [1, 2]);
+  closeDatabase(); readCatalog();
+  assert.equal(db().prepare("SELECT COUNT(*) n FROM entity_revisions WHERE kind='product' AND entity_id='doubao'").get()!.n, 2);
+});
 test('旧数据库会补上新加的工具，编辑改过的内容不动', () => {
   const d = db(), kimi = JSON.parse(String(d.prepare('SELECT body FROM products WHERE id=?').get('kimi')!.body));
   d.exec('PRAGMA foreign_keys=OFF');

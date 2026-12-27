@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { shareCard } from "@/lib/site";
 import { getCatalog } from "@/lib/content";
-import { SHEETS } from "@/lib/arena";
+import { sheetOf } from "@/lib/arena";
+import { withBlind } from "@/lib/blind";
+import { sheetsFor } from "@/lib/cross-check";
 import { EVIDENCE_KIND, type PickEvidence } from "@/lib/picks";
 import { monthOf, shortName } from "@/lib/evidence-label";
 import { ArenaBoard } from "@/components/arena-board";
+import { LINKS } from "@/lib/all-boards";
 import { MethodRows } from "@/components/cards";
 import { ChosenProvider } from "@/components/chosen";
 import { Drills } from "@/components/drill";
@@ -16,9 +20,13 @@ import { Explorer } from "@/components/explorer";
 import { PromptSlip } from "@/components/prompt-slip";
 import { Relay } from "@/components/relay";
 import { GradeTag } from "@/components/stage";
+import { ToolMark } from "@/components/tool-mark";
+import { LEVEL_NAME, ossFor } from "@/lib/oss";
+import { sortByRights } from "@/lib/rights";
 import { firstOf, toScene } from "@/lib/scenes";
 import { KITS } from "../../../../content/kits";
 import { PICKS } from "../../../../content/picks";
+import "@/app/styles/oss.css";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -26,31 +34,33 @@ const find = (slug: string) => PICKS.find(item => item.slug === slug);
 const NAV: [string, string][] = [["choose", "用哪个"], ["blind", "看盲测"], ["use", "照着做"], ["learn", "学几招"], ["earn", "拿它接活"], ["evidence", "看出处"]];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pick = find((await params).slug);
-  return pick ? { title: pick.ask, description: pick.lead } : { title: "没找到", robots: { index: false } };
+  return pick ? { title: pick.ask, description: pick.lead, openGraph: shareCard(pick.slug) } : { title: "没找到", robots: { index: false } };
 }
 export default async function PickPage({ params, searchParams }: Props) {
-  const pick = find((await params).slug);
-  if (!pick) notFound();
+  const raw = find((await params).slug);
+  if (!raw) notFound();
+  const pick = withBlind(raw), sheets = sheetsFor(raw.slug), counted = raw.conditions.some(item => item.blind);
   const catalog = await getCatalog(), wanted = (await searchParams).for;
   const asked = pick.conditions.find(item => item.id === wanted)?.id, chosen = (pick.conditions.find(item => item.id === asked) ?? firstOf(pick)).pick;
   const source = (id: string) => pick.evidence.find(item => item.id === id) as PickEvidence;
   const Ref = ({ id }: { id: string }) => <a className="ref" href={`#evidence-${id}`}>{shortName(source(id).name)}，{monthOf(source(id).testedAt)}</a>;
-  const next = pick.next.flatMap(id => catalog.methods.find(item => item.id === id) ?? []), tested = pick.evidence.filter(item => item.kind === "external").length;
-  const kit = KITS[pick.slug], blind = SHEETS.filter(sheet => sheet.test.scenes.includes(pick.slug)).map(sheet => sheet.test.id), prompts = pick.steps.flatMap((step, index) => step.prompt ? [`【第 ${index + 1} 步：${step.title}】\n\n${step.prompt}`] : []);
+  const next = pick.next.flatMap(id => catalog.methods.find(item => item.id === id) ?? []), tested = raw.evidence.filter(item => item.kind === "external").length;
+  const rights = sortByRights(pick.conditions.map(item => item.pick), catalog.products);
+  const kit = KITS[pick.slug], own = ossFor(pick.slug), blind = sheets.map(sheet => sheet.test.id), prompts = pick.steps.flatMap((step, index) => step.prompt ? [`【第 ${index + 1} 步：${step.title}】\n\n${step.prompt}`] : []);
   return <ChosenProvider key={asked ?? ""} first={chosen}><div className="container scene" data-scene={pick.slug}>
     <header className="scene-top"><h1>{pick.ask}</h1><p>{pick.lead}</p>
       <p className="scene-date">{Number(pick.checkedAt.slice(5, 7))} 月 {Number(pick.checkedAt.slice(8))} 日核对过。用到 {blind.length} 项真人盲测{tested > 0 && `、${tested} 份单篇测评`}。我们自己还没测。</p></header>
     <PageNav items={NAV} />
 
     <section id="choose" aria-label={pick.chooseTitle}>
-      <Explorer scenes={[toScene(pick)]} asked={asked} />
+      <h2 className="sr-only">用哪个</h2><Explorer scenes={[toScene(raw, catalog.products)]} asked={asked} />
       {pick.clashes && <div className="clashes"><h2>{pick.clashTitle}</h2>{pick.clashes.map(item => <article key={item.about}><h3>{item.about}</h3>{(["a", "b"] as const).map(side => <blockquote key={side} data-good={item.good === side}><p>{item[side].text}</p><Ref id={item[side].evidence} /></blockquote>)}<p>{item.advice}</p></article>)}</div>}
       {pick.proof && <div className="proof"><h2>{pick.proof.title}</h2><dl>{pick.proof.tiles.map(item => <div key={item.big}><dt>{item.big}</dt><dd><strong>{item.text}</strong><span>{item.detail}</span><Ref id={item.evidence} /></dd></div>)}</dl><p>{pick.proof.verdict}</p></div>}
     </section>
 
     <section id="blind" className="part" aria-labelledby="blind-title">
-      <header><h2 id="blind-title">放到大样本盲测里看</h2><p>上面按你的情况选，多半靠单篇测评。这里看底子：几千上万人匿名挑出来的名次。</p></header>
-      <ArenaBoard ids={blind} home={pick.slug !== "feeling"} />
+      <header><h2 id="blind-title">放到大样本盲测里看</h2><p>{counted ? "上面标着“大样本盲测”的几条，名次就出自这里。换一项看，领先的可能就换人了。" : "上面按你的情况选，多半靠单篇测评。这里看底子：几千上万人匿名挑出来的名次。"}</p></header>
+      <ArenaBoard links={LINKS} ids={blind} extras={sheets.filter(sheet => !sheetOf(sheet.test.id))} home={pick.slug !== "feeling"} />
     </section>
 
     <section id="use" className="part" aria-labelledby="use-title">
@@ -74,6 +84,7 @@ export default async function PickPage({ params, searchParams }: Props) {
       <header><h2 id="earn-title">{pick.earn.title}</h2><p>{pick.earn.who}</p></header>
       <ul className="offers">{pick.earn.offers.map(item => <li key={item.name}><h3>{item.name}</h3><p>{item.gives}</p><span>{item.price}</span></li>)}</ul>
       <div className="earn-how"><div><h3>第一单怎么开始</h3><ol>{pick.earn.first.map(item => <li key={item}>{item}</li>)}</ol></div><div><h3>这些别答应，也别做</h3><ul>{pick.earn.never.map(item => <li key={item.text}>{item.text}{item.evidence && <Ref id={item.evidence} />}</li>)}</ul></div></div>
+      {rights.length > 0 && <div className="rights-sort"><h3>交给客户之前，先看协议</h3><p>上面推荐过的工具，生成的内容能不能拿去卖，各家写得不一样。协议会改，接单前再点进去看一眼。</p><dl>{rights.map(group => <div key={group.label} data-ok={group.ok || undefined}><dt>{group.label}</dt><dd>{group.items.map(item => <Link key={item.name} href={item.href}><ToolMark name={item.name} size={22} />{item.name}</Link>)}</dd></div>)}</dl></div>}
       <p className="quiet">这是做法上的建议。我们没有收入数据，也不保证你能接到单。</p>
     </section>
 
@@ -81,6 +92,8 @@ export default async function PickPage({ params, searchParams }: Props) {
       <header><h2 id="evidence-title">这些话是谁说的</h2><p>每一份都写了要打折听的地方。</p></header>
       <ol className="bibliography">{pick.evidence.map(item => <li key={item.id} id={`evidence-${item.id}`}><p className="bib-kind">{item.grade ? <GradeTag grade={item.grade} /> : EVIDENCE_KIND[item.kind]}<br />{item.testedAt ?? "没写日期"}</p><div><h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a></h3><p>{item.how}。</p><p>打个折听：{item.limit}。</p></div></li>)}</ol>
     </section>
+
+    {own.length > 0 && <section className="part" aria-labelledby="own-title"><header><h2 id="own-title">想装在自己电脑上</h2><Link className="go" href="/open-source">全部开源工具</Link><p>软件不要钱。要不要显卡、材料会不会传出去，点进去都写着。</p></header><ul className="oss-short">{own.map(item => <li key={item.id}><Link href={`/open-source#${item.id}`}><ToolMark name={item.name} size={32} /><b>{item.name}</b><span>{item.does}</span><small>{LEVEL_NAME[item.level]}</small></Link></li>)}</ul></section>}
 
     <section className="part" aria-labelledby="next-title"><header><h2 id="next-title">顺手能做的</h2><Link className="go" href="/methods">全部方法</Link></header><MethodRows methods={next} catalog={catalog} /></section>
   </div></ChosenProvider>;

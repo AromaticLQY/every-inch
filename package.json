@@ -2,6 +2,7 @@
   "name": "ai-raspberry-rebuild",
   "version": "1.0.0",
   "private": true,
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3000",
     "build": "npm run validate && next build",
@@ -9,6 +10,8 @@
     "lint": "eslint src tests jobs scripts",
     "test": "node scripts/test.mjs",
     "data:arena": "python -I scripts/update-arena.py && python -I scripts/update-arena-history.py",
+    "data:models": "python -I scripts/update-models.py",
+    "data:oss": "python -I scripts/update-oss.py",
     "validate": "node --experimental-strip-types scripts/validate.ts",
     "worker": "node --env-file-if-exists=.env.local --experimental-strip-types jobs/worker.ts",
     "db:init": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/init-db.ts",
@@ -16,6 +19,7 @@
     "backup": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/backup.ts",
     "restore": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/restore.ts",
     "eval:csv": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/run-local-csv.ts",
+    "release:check": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/release-check.ts",
     "smoke:http": "node --experimental-strip-types scripts/http-smoke.ts"
   },
   "dependencies": {

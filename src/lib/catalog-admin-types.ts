@@ -24,7 +24,6 @@ export interface CatalogModelLink {
 export interface CatalogProductModels {
   productVersionId: string; version: number; links: CatalogModelLink[];
 }
-export type CatalogLinks = CatalogProductModels;
 export interface CatalogAdminData {
   products: { id: string; name: string; versions: { id: string; version: string; createdAt: string }[] }[];
   sources: { id: string; name: string; url: string; allowHosts: string[] }[];

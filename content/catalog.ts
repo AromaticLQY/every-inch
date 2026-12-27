@@ -235,21 +235,28 @@ export const CATALOG: Catalog = {
       "id": "chatgpt",
       "slug": "chatgpt",
       "name": "ChatGPT",
-      "summary": "通用 AI 助手。写作、读文件、做表格都能上手，不知道用哪个就先用它。",
+      "summary": "通用 AI 助手。写作、读文件、做表格都能上手。",
       "url": "https://chatgpt.com/",
       "category": "AI 助手",
       "languages": [
         "zh-CN",
         "en"
       ],
-      "region": "大陆能不能直接注册和付款，本站没有试过",
+      "region": "官方的支持地区名单里没有中国大陆和香港，在名单外登录，账号可能被停",
+      "regionSourceId": "src-openai-regions",
       "access": [
         "browser"
       ],
       "pricing": "有免费版：日常文字聊天不限次，传文件、画图有次数限制。付费分 Go、Plus、Pro 三档，价格按所在地区显示。",
       "pricingSourceId": "src-price-chatgpt",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "免费版、Plus 和 Pro 的对话默认会拿去训练模型。在设置的 Data controls 里，关掉 Improve the model for everyone 就不用了。",
+      "commercial": "yours",
+      "rights": "协议说生成的内容归你，没找到限制商用的条款。",
+      "policySourceIds": [
+        "src-openai-terms",
+        "src-openai-data"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
@@ -290,14 +297,20 @@ export const CATALOG: Catalog = {
         "zh-CN",
         "en"
       ],
-      "region": "大陆能不能直接注册和付款，本站没有试过",
+      "region": "官方的支持地区名单里没有中国大陆和香港，总部设在那里的公司也不能用",
+      "regionSourceId": "src-claude-regions",
       "access": [
         "browser"
       ],
       "pricing": "有免费版，用量按 5 小时和每周限制。Pro 按月付 22 美元（查看时含 10% 税），按年更低。",
       "pricingSourceId": "src-price-claude",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "对话可能拿去训练模型，在账号设置里能退出。退出以后，你提交的反馈和被安全审查标出来的对话，还是可能用到。",
+      "commercial": "yours",
+      "rights": "协议说生成的内容归你，没找到限制商用的条款。官方给的试用资格只能自己用。",
+      "policySourceIds": [
+        "src-claude-terms"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
@@ -345,7 +358,13 @@ export const CATALOG: Catalog = {
       "pricing": "有免费版。Plus 月付 19 美元，按年付每月 15 美元，国内看到的可能是人民币价。",
       "pricingSourceId": "src-kimi-price",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "去掉身份信息后，对话会拿去优化模型。不愿意的话，要联系客服提出来。",
+      "commercial": "yours",
+      "rights": "协议说输入和输出的权利都归你，没找到限制商用的条款。",
+      "policySourceIds": [
+        "src-kimi-terms",
+        "src-kimi-privacy"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本，别的格式还没核对"
@@ -384,14 +403,21 @@ export const CATALOG: Catalog = {
         "zh-CN",
         "en"
       ],
-      "region": "大陆能不能直接注册和付款，本站没有试过",
+      "region": "官方名单里，中国大陆只支持企业版（Workspace），香港可以用",
+      "regionSourceId": "src-gemini-regions",
       "access": [
         "browser"
       ],
-      "pricing": "套餐未核验：套餐页需要登录才能看。",
-      "pricingSourceId": "src-gemini-files",
-      "pricingCheckedAt": null,
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "有免费版。美国区标价：Plus 每月 4.99 美元，Pro 19.99 美元，Ultra 99.99 美元起。学生另有优惠。",
+      "pricingSourceId": "src-google-plans",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "对话可能拿去训练模型，有一部分会有人看，别写机密。在 Gemini 的历史记录设置（Gemini History）里能关。",
+      "commercial": "yours",
+      "rights": "谷歌说，生成的原创内容它不主张所有权。条款里没找到限制商用的地方。",
+      "policySourceIds": [
+        "src-google-terms",
+        "src-gemini-privacy"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本",
@@ -436,10 +462,16 @@ export const CATALOG: Catalog = {
       "access": [
         "browser"
       ],
-      "pricing": "套餐未核验，以官网当前显示为准。",
-      "pricingSourceId": "src-notebooklm",
-      "pricingCheckedAt": null,
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "用谷歌账号登录就能免费用，能建 100 个笔记本，每个放 50 份资料。想要更多，要买 Google AI 套餐，美国区每月 4.99 美元起。",
+      "pricingSourceId": "src-notebook-plans",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "官方说，除非你主动提交反馈，上传的资料和提问不会拿去训练。提交反馈时，整段对话可能有人看。",
+      "commercial": "yours",
+      "rights": "谷歌说，生成的原创内容它不主张所有权。条款里没找到限制商用的地方。",
+      "policySourceIds": [
+        "src-notebook-plans",
+        "src-google-terms"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "文本（待核验）"
@@ -450,6 +482,14 @@ export const CATALOG: Catalog = {
           "text": "围绕给定来源开展研究与学习的候选产品；名称以当前官方入口为准。",
           "sourceIds": [
             "src-notebooklm"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "Google AI 套餐在美国区每月 4.99 美元起。",
+          "sourceIds": [
+            "src-google-plans"
           ],
           "verification": "vendor_claim",
           "note": "官方说明，本站还没有单独测过。"
@@ -479,7 +519,13 @@ export const CATALOG: Catalog = {
       "pricing": "免费版支持 100 人以内。商业标准版每人每月 50 元，按年付。",
       "pricingSourceId": "src-price-feishu",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "隐私政策里没提到拿内容训练模型。你给 AI 的回答点赞或点踩，那段对话会被收去改进功能。",
+      "commercial": "no",
+      "rights": "AI 输出的内容不该拿去商用，条款只说了 AI 写的部分。",
+      "policySourceIds": [
+        "src-feishu-terms",
+        "src-feishu-privacy"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "CSV",
@@ -521,7 +567,13 @@ export const CATALOG: Catalog = {
       "pricing": "个人有免费版，AI 只能试用。Plus、Business 按人按月付费，价格按地区显示。",
       "pricingSourceId": "src-price-notion",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "官方说，默认不拿你的内容训练模型，合作的模型公司也不许。",
+      "commercial": "yours",
+      "rights": "Notion 不主张你内容的所有权，AI 写的也算你的。个人条款只管个人使用，公司用要走公司套餐的协议。",
+      "policySourceIds": [
+        "src-notion-terms",
+        "src-notion-ai"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "HTML",
@@ -562,7 +614,12 @@ export const CATALOG: Catalog = {
       "pricing": "有免费版，含 5GB 空间和有限的 AI 额度。高级版按人按月付费，价格按地区显示。",
       "pricingSourceId": "src-price-canva",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "能不能拿你的内容改进 AI，在隐私设置里自己选。",
+      "commercial": "yes",
+      "rights": "协议说 AI 生成的内容归你，合法的用途都可以。里面用到的素材库照片和元素，按素材自己的授权来。",
+      "policySourceIds": [
+        "src-canva-ai-terms"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "图片",
@@ -603,7 +660,12 @@ export const CATALOG: Catalog = {
       "pricing": "有免费版，含基础编辑和 5GB 空间，不用绑卡。Premium 按月付费，每月 250 点 AI 额度，价格按地区显示。",
       "pricingSourceId": "src-price-adobe-express",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "官方说，不拿用户的个人内容训练 Firefly。",
+      "commercial": "yes",
+      "rights": "官方说，用 Firefly 生成的都行，测试版功能也算，除非产品里写了不行。",
+      "policySourceIds": [
+        "src-adobe-firefly"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "图片（待核验）"
@@ -642,7 +704,12 @@ export const CATALOG: Catalog = {
       "pricing": "自己部署免费。官方云版免费存 50 条，Pro 每月 4 美元，可存 5 万条。",
       "pricingSourceId": "src-price-karakeep",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "官方云版说，你的内容只用来提供服务，不卖，也不拿去投广告。自动打标签会交给外面的 AI 处理。自己部署的，内容在自己机器上。",
+      "commercial": "yours",
+      "rights": "存进去的内容还是你的。别人的文章，版权还是别人的。",
+      "policySourceIds": [
+        "src-karakeep-terms"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "链接",
@@ -681,7 +748,12 @@ export const CATALOG: Catalog = {
       "pricing": "免费版每周 500 点额度，可导出 PNG 和 PDF，图上带水印。导出 PPT、SVG 要 Plus，每人每月 9 美元（年付价）。",
       "pricingSourceId": "src-price-napkin",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "官方说不拿你的图训练模型。你选了哪张图会匿名收集，用来改进模型，账号设置里能关。",
+      "commercial": "yes",
+      "rights": "协议里写明，做宣传、做汇报、转卖都行。图里的图标和插画不能单独抠出来用。",
+      "policySourceIds": [
+        "src-napkin-terms"
+      ],
       "setup": "注册账号后在网页或客户端使用。",
       "exportFormats": [
         "PNG",
@@ -719,10 +791,15 @@ export const CATALOG: Catalog = {
       "access": [
         "local"
       ],
-      "pricing": "套餐未核验。官网提供免费下载。",
-      "pricingSourceId": "src-libreoffice",
-      "pricingCheckedAt": null,
+      "pricing": "免费，官网直接下载。",
+      "pricingSourceId": "src-libreoffice-about",
+      "pricingCheckedAt": "2026-12-15",
       "privacy": "文件留在自己电脑上，不上传。",
+      "commercial": "yes",
+      "rights": "官方说，公司里也能免费用，不用付授权费。",
+      "policySourceIds": [
+        "src-libreoffice-faq"
+      ],
       "setup": "下载安装即可，不用注册。",
       "exportFormats": [
         "CSV",
@@ -761,10 +838,15 @@ export const CATALOG: Catalog = {
       "access": [
         "local"
       ],
-      "pricing": "套餐未核验。脚本随本站源码提供，需要自己装 Python。",
-      "pricingSourceId": "src-python-csv",
-      "pricingCheckedAt": null,
+      "pricing": "免费。脚本随本站源码提供，需要自己装 Python，Python 也免费。",
+      "pricingSourceId": "src-python-about",
+      "pricingCheckedAt": "2026-12-15",
       "privacy": "文件留在自己电脑上，不上传。",
+      "commercial": "yes",
+      "rights": "Python 官方说，商用也免费。",
+      "policySourceIds": [
+        "src-python-about"
+      ],
       "setup": "需要装 Python，会用命令行。",
       "exportFormats": [
         "CSV",
@@ -796,16 +878,22 @@ export const CATALOG: Catalog = {
       "languages": [
         "zh-CN"
       ],
-      "region": "中国大陆产品；官网在我们的网络里打不开，价格看的是报道",
+      "region": "中国大陆产品；人在国外时，官网要先登录才让用",
       "access": [
         "browser",
         "desktop",
         "mobile"
       ],
-      "pricing": "基础功能免费。标准套餐连续包月 68 元，多出来的是办公任务和专家模式的额度。",
-      "pricingSourceId": "src-doubao-price",
-      "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "基础版免费。连续包月：标准 68 元，加强 200 元，专业 500 元。按年付：标准 688 元，加强 2048 元，专业 5088 元。",
+      "pricingSourceId": "src-doubao-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "个人版的对话可能拿去训练模型，在“设置 → 隐私与权限 → 帮助模型改进效果”里能关掉。",
+      "commercial": "no",
+      "rights": "有一条说，生成的内容不能用于商业用途；另一条又说，公司不主张这些内容的所有权。拿去做生意前先问清楚。",
+      "policySourceIds": [
+        "src-doubao-privacy",
+        "src-doubao-terms"
+      ],
       "setup": "注册账号后在网页、手机或电脑版使用。",
       "exportFormats": [
         "还没核对"
@@ -819,6 +907,22 @@ export const CATALOG: Catalog = {
           ],
           "verification": "vendor_claim",
           "note": "媒体转述的官方说法，本站还没有单独测过。"
+        },
+        {
+          "text": "协议写着，不得把输出的内容用于商业用途。",
+          "sourceIds": [
+            "src-doubao-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "个人版可以关掉“帮助模型改进效果”，关了就不拿对话训练。",
+          "sourceIds": [
+            "src-doubao-privacy"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -844,10 +948,15 @@ export const CATALOG: Catalog = {
         "browser",
         "mobile"
       ],
-      "pricing": "套餐未核验：没找到网页版的价格页。开发者接口按用量收费。",
-      "pricingSourceId": "src-deepseek",
-      "pricingCheckedAt": null,
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "免费。应用商店页没有付费项目，官方介绍写的也是免费。开发者接口另外按用量收费。",
+      "pricingSourceId": "src-deepseek-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "对话可能拿去训练模型，在“设置 → 数据管理 → 数据用于优化体验”里能关掉。",
+      "commercial": "yours",
+      "rights": "协议说生成的内容归你，自己用、做研究、做衍生产品都可以。",
+      "policySourceIds": [
+        "src-deepseek-terms"
+      ],
       "setup": "注册账号后在网页或手机使用。",
       "exportFormats": [
         "文本，别的格式还没核对"
@@ -858,6 +967,14 @@ export const CATALOG: Catalog = {
           "text": "官方更新日志说，网页版和手机版能联网搜索、读文件、读链接。",
           "sourceIds": [
             "src-deepseek"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "关掉“数据用于优化体验”以后，输入和输出不再用来训练模型。",
+          "sourceIds": [
+            "src-deepseek-terms"
           ],
           "verification": "vendor_claim",
           "note": "官方说明，本站还没有单独测过。"
@@ -884,12 +1001,19 @@ export const CATALOG: Catalog = {
       "region": "中国大陆产品",
       "access": [
         "browser",
+        "desktop",
         "mobile"
       ],
-      "pricing": "四月公告说，深度研究向所有人免费。其他功能的价格没核到。",
-      "pricingSourceId": "src-qianwen",
-      "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "下载免费，深度研究也免费。会员“千问 Go”连续包月 19、49、128 元三档。画图做视频的创作会员另算，应用商店里每月标 48 元和 58 元两种。",
+      "pricingSourceId": "src-qianwen-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "去掉身份信息后，会随机抽少量对话改进模型，不愿意可以联系他们。语音和视频通话的数据，在“设置 → 权限管理”里能关。",
+      "commercial": "yours",
+      "rights": "协议说生成的内容归你，没找到限制商用的条款。",
+      "policySourceIds": [
+        "src-qianwen-privacy",
+        "src-qianwen-terms"
+      ],
       "setup": "打开网页就能问，登录后能存下对话。",
       "exportFormats": [
         "Word",
@@ -904,6 +1028,22 @@ export const CATALOG: Catalog = {
           ],
           "verification": "vendor_claim",
           "note": "媒体转述的官方说法，本站还没有单独测过。"
+        },
+        {
+          "text": "协议说，输出内容的权利归用户。",
+          "sourceIds": [
+            "src-qianwen-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "隐私政策说，可能随机抽取少部分去标识的输入，用来评测和优化模型。",
+          "sourceIds": [
+            "src-qianwen-privacy"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
         }
       ],
       "taskIds": [
@@ -932,7 +1072,13 @@ export const CATALOG: Catalog = {
       "pricing": "体验版限时免费，每月 500 积分。标准版月付 99 元，连续包月 70 元。",
       "pricingSourceId": "src-workbuddy",
       "pricingCheckedAt": "2026-12-13",
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "privacy": "去掉身份信息后，输入和输出会拿去优化模型，在“设置 → 系统设置 → 体验优化计划”里能关掉。",
+      "commercial": "no",
+      "rights": "生成的内容归你，可软件只许“为非商业目的”使用。公司要用，先看企业版的协议。",
+      "policySourceIds": [
+        "src-workbuddy-terms",
+        "src-workbuddy-privacy"
+      ],
       "setup": "下载电脑版，登录后选一个文件夹给它。",
       "exportFormats": [
         "文档、表格、PPT"
@@ -959,7 +1105,7 @@ export const CATALOG: Catalog = {
       "id": "yuanbao",
       "slug": "yuanbao",
       "name": "元宝",
-      "summary": "腾讯出的聊天助手。我们没找到把它和别家放在一起的测评，先收着。",
+      "summary": "腾讯出的聊天助手，网页、电脑和手机都能用。",
       "url": "https://yuanbao.tencent.com/",
       "category": "AI 助手",
       "languages": [
@@ -971,10 +1117,15 @@ export const CATALOG: Catalog = {
         "desktop",
         "mobile"
       ],
-      "pricing": "套餐未核验：没找到它的价格页，以打开时看到的为准。",
-      "pricingSourceId": "src-yuanbao",
-      "pricingCheckedAt": null,
-      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "pricing": "下载免费，应用商店页没有付费项目。网页版没找到写价格的地方。",
+      "pricingSourceId": "src-yuanbao-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "内容可能拿去训练模型，在“设置 → 体验优化计划”里能关掉。",
+      "commercial": "yours",
+      "rights": "协议说上传的和生成的内容都归你，没找到限制商用的条款。",
+      "policySourceIds": [
+        "src-yuanbao-terms"
+      ],
       "setup": "打开网页，或在下载中心装电脑版和手机版。",
       "exportFormats": [
         "文本，别的格式还没核对"
@@ -995,6 +1146,542 @@ export const CATALOG: Catalog = {
         "meeting-actions",
         "study-tutorial"
       ]
+    },
+    {
+      "id": "kling",
+      "slug": "kling",
+      "name": "可灵",
+      "summary": "快手出的。一句话或一张图就能做视频，也能画图。",
+      "url": "https://klingai.com/app",
+      "category": "画图和视频",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "连续包月：黄金 58 元（每月 660 灵感值），铂金 234 元（3000），钻石 586 元（8000），首月有折扣。不开会员，每月登录能领一次免费灵感值。",
+      "pricingSourceId": "src-kling-price",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "隐私政策说，去掉身份信息后的素材和作品可能拿去优化模型，发邮件可以撤回。人脸照片、没公开的产品图先别传。",
+      "commercial": "paid",
+      "rights": "水印也要会员才能去。没开会员的作品要留着水印，协议写明不该商用。",
+      "policySourceIds": [
+        "src-kling-privacy",
+        "src-kling-terms"
+      ],
+      "setup": "登录网页或手机应用就能用。在苹果手机里开会员更贵，黄金是 66 元。",
+      "exportFormats": [
+        "图片",
+        "视频"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "1080p 和 4K 视频要开会员才能做。",
+          "sourceIds": [
+            "src-kling-price"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "协议和会员页都写着，会员才能去水印、拿去商用。",
+          "sourceIds": [
+            "src-kling-price",
+            "src-kling-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": []
+    },
+    {
+      "id": "jimeng",
+      "slug": "jimeng",
+      "name": "即梦",
+      "summary": "字节出的。画图、做视频、做短剧都在一个网页里，每天登录送积分。",
+      "url": "https://jimeng.jianying.com/ai-tool/home",
+      "category": "画图和视频",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "连续包月：基础 69 元（每月 725 积分），标准 199 元（2210 积分），高级 998 元（12320 积分），首月有折扣。只买一个月：79、239、649 元，649 元那档是 6160 积分。",
+      "pricingSourceId": "src-jimeng-price",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "协议说，输入和生成的内容可能拿去优化模型，不愿意可以发邮件退出。人脸照片、没公开的产品图先别传。",
+      "commercial": "yours",
+      "rights": "协议说生成的内容归你，没找到明说能不能商用的条款。你在即梦里公开发布的作品，平台也能拿去宣传。",
+      "policySourceIds": [
+        "src-jimeng-terms"
+      ],
+      "setup": "要用手机号注册，网页和手机都能用。",
+      "exportFormats": [
+        "图片",
+        "视频"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "去品牌水印、对口型、补帧和超清，都要开会员。",
+          "sourceIds": [
+            "src-jimeng-price"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "协议说，生成内容的权利归用户。",
+          "sourceIds": [
+            "src-jimeng-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": []
+    },
+    {
+      "id": "hailuo",
+      "slug": "hailuo",
+      "name": "海螺",
+      "summary": "MiniMax 出的做视频工具，也能画图。",
+      "url": "https://hailuoai.com/",
+      "category": "画图和视频",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "连续包月：基础 65 元（每月 1000 贝壳），标准 245 元（4500 贝壳），大师 578 元（10500 贝壳），尊享 1399 元（27000 贝壳）。不开会员只有一次性的试用额度。",
+      "pricingSourceId": "src-hailuo-price",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "隐私政策说，去掉身份信息后的内容可能拿去训练模型，可以联系他们撤回。人脸照片、没公开的产品图先别传。",
+      "commercial": "no",
+      "rights": "生成的内容归你，可平台给的是“非商业”的使用许可，商用前先问清楚。平台能长期免费用你的内容，包括拿去宣传。",
+      "policySourceIds": [
+        "src-hailuo-privacy",
+        "src-hailuo-terms"
+      ],
+      "setup": "登录网页或手机应用就能用。",
+      "exportFormats": [
+        "图片",
+        "视频"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "1000 贝壳最多能做 84 秒 2K 视频。",
+          "sourceIds": [
+            "src-hailuo-price"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "协议说，生成内容的权利归用户，平台可以长期免费使用。",
+          "sourceIds": [
+            "src-hailuo-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": []
+    },
+    {
+      "id": "minimax",
+      "slug": "minimax",
+      "name": "MiniMax",
+      "summary": "能自己分好几步干活的助手，写报告、做 PPT、做网页都行。手机应用现在叫 MiniMax Code。",
+      "url": "https://www.minimaxi.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品；价格看的是应用商店",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "下载免费。连续包月四档：Go 49 元，Explore 119 元，Build 469 元，Scale 1299 元。",
+      "pricingSourceId": "src-minimax-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "commercial": "unread",
+      "rights": "用户协议那一页在我们的网络里打不开，没读到。拿去商用前，自己看一眼。",
+      "setup": "下载手机或电脑版，登录后用。",
+      "exportFormats": [
+        "PPT、网页，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "任务在电脑上跑，手机上能看进度、补要求。",
+          "sourceIds": [
+            "src-minimax-store"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "cited-brief",
+        "data-brief",
+        "product-compare"
+      ]
+    },
+    {
+      "id": "zai",
+      "slug": "zai",
+      "name": "智谱清言",
+      "summary": "智谱出的聊天助手，能查资料、读文件、画图和生成视频。",
+      "url": "https://chatglm.cn/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品；官网在我们的网络里打不开，价格看的是应用商店",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "下载免费。应用商店的标价是连续包月 79 元、连续包年 859 元，SVIP 连续包月 229 元。同一页的介绍文字写的却是包月 19 元，两处对不上，以付款页为准。",
+      "pricingSourceId": "src-zai-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "commercial": "unread",
+      "rights": "官网在我们的网络里打不开，协议没读到。拿去商用前，自己看一眼。",
+      "setup": "注册账号后在网页或手机使用。",
+      "exportFormats": [
+        "文本，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "能联网搜索，能读文件，能写代码并运行，也能出图表。",
+          "sourceIds": [
+            "src-zai-store"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "cited-brief",
+        "channel-copy",
+        "study-tutorial"
+      ]
+    },
+    {
+      "id": "stepfun",
+      "slug": "stepfun",
+      "name": "阶跃 AI",
+      "summary": "阶跃星辰出的聊天助手，网页和手机都能用。",
+      "url": "https://chat.stepfun.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "下载免费。应用商店标着入门 39 元、进阶 199 元、专业 499 元，另有 9.9 元的一周卡。前三档没写管多久，付款前看清楚。",
+      "pricingSourceId": "src-stepfun-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "对话可能拿去训练模型。在“设置 → 关于阶跃 AI → 用户体验计划”里能关掉；用临时会话聊的，不会被拿去训练。",
+      "commercial": "no",
+      "rights": "生成的内容归你，可条款又说不该用于商业用途。拿去做生意前先问清楚。",
+      "policySourceIds": [
+        "src-stepfun-privacy",
+        "src-stepfun-terms"
+      ],
+      "setup": "注册账号后在网页或手机使用。",
+      "exportFormats": [
+        "文本，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "临时会话不保存历史，也不用来训练模型。",
+          "sourceIds": [
+            "src-stepfun-privacy"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "协议写着，输出的内容不应用于商业用途。",
+          "sourceIds": [
+            "src-stepfun-terms"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "cited-brief",
+        "channel-copy",
+        "study-tutorial"
+      ]
+    },
+    {
+      "id": "baidu",
+      "slug": "baidu",
+      "name": "文心一言",
+      "summary": "百度出的聊天助手，官网现在叫“文心助手”。打开网页就能问。",
+      "url": "https://wenxin.baidu.com/",
+      "category": "AI 助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "下载免费，应用商店里没有会员，只卖 1 元到 500 元的“能量值”。能量值花在哪些功能上，页面没写。",
+      "pricingSourceId": "src-baidu-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "规则说，没经你同意，不会拿“记忆簿”里的内容训练模型。用户协议又说，你的输入和输出，百度可以存储、展示和编辑。",
+      "commercial": "no",
+      "rights": "给你的只是“非商业的”使用权，还写明不许以商业化目的使用。拿去做生意前先问清楚。",
+      "policySourceIds": [
+        "src-baidu-privacy",
+        "src-baidu-terms"
+      ],
+      "setup": "打开网页就能问，登录后能同步历史对话。",
+      "exportFormats": [
+        "文本，别的格式还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "没经用户许可，不把记忆簿里的内容用来训练大模型。",
+          "sourceIds": [
+            "src-baidu-privacy"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "channel-copy",
+        "cited-brief",
+        "study-tutorial"
+      ]
+    },
+    {
+      "id": "wenku",
+      "slug": "wenku",
+      "name": "百度文库",
+      "summary": "百度的文档库。能一句话出 PPT、写长文，也能下载现成的文档。",
+      "url": "https://wenku.baidu.com/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "单月 39 元，连续包季每季 48 元，全年 138 元。7 天体验卡 2 元，到期自动按每月 30 元续费，不想续记得关。",
+      "pricingSourceId": "src-wenku-price",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "commercial": "no",
+      "rights": "除非文库另有约定，AI 生成的文字、图片和 PPT 模板都不许商用，也不许转给别人用。拿它给客户交稿前，先问清楚。",
+      "policySourceIds": [
+        "src-wenku-terms"
+      ],
+      "setup": "打开网页，登录后用。",
+      "exportFormats": [
+        "PPT、Word，导出效果还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "1000 点大约能做 25 份 PPT，或者 167 篇文档。",
+          "sourceIds": [
+            "src-wenku-price"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "study-tutorial",
+        "cited-brief"
+      ]
+    },
+    {
+      "id": "wps-ai",
+      "slug": "wps-ai",
+      "name": "WPS AI",
+      "summary": "装在 WPS 里的 AI，能排版、写公式、读文档，改的就是手上那份文件。",
+      "url": "https://www.wps.cn/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "WPS 本身免费。AI 排版和 AI 阅读问答（每 31 天 1000 次）列在大会员里，一年 268 元。超级会员一年 138 元，价格页上没列 AI 功能。",
+      "pricingSourceId": "src-wps-price",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "先用公开或去掉真名的材料，上传前看一眼它的数据使用条款。",
+      "commercial": "unclear",
+      "rights": "大会员带“个人商用授权”，超级会员没有。这个授权管不管 AI 写的内容，页面没说。",
+      "policySourceIds": [
+        "src-wps-price"
+      ],
+      "setup": "装好 WPS，登录后在文档里打开 WPS AI。",
+      "exportFormats": [
+        "Word、Excel、PPT、PDF"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "大会员里有 AI 排版，还有每 31 天 1000 次的 AI 阅读问答。",
+          "sourceIds": [
+            "src-wps-price",
+            "src-wps-home"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "csv-clean",
+        "data-brief",
+        "meeting-actions"
+      ]
+    },
+    {
+      "id": "gamma",
+      "slug": "gamma",
+      "name": "Gamma",
+      "summary": "把笔记或一句话变成 PPT、文档和社交图文。",
+      "url": "https://gamma.app/",
+      "category": "视觉设计",
+      "languages": [
+        "en"
+      ],
+      "region": "大陆能不能直接注册和付款，本站没有试过",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "免费版一次给 400 点，用完不再补。Plus 在美国区应用商店标的是每月 12 美元、全年约 108 美元，每月给 1500 点。更高档的价格页要过人机验证，我们没看到。",
+      "pricingSourceId": "src-gamma-store",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "个人版默认会拿你的内容训练它的 AI，在设置的 Data Controls 里能关掉。团队版和企业版默认不用。",
+      "commercial": "unread",
+      "rights": "用户协议那一页要过人机验证，我们没读到。拿去商用前，自己看一眼。",
+      "policySourceIds": [
+        "src-gamma-training"
+      ],
+      "setup": "打开官网注册账号后使用。",
+      "exportFormats": [
+        "PPTX",
+        "PDF",
+        "PNG",
+        "Google Slides"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "免费版导出的 PDF 和 PPT 带 Gamma 的标记，付费后新导出的才没有。",
+          "sourceIds": [
+            "src-gamma-export"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "免费版的点数用完不会再补。",
+          "sourceIds": [
+            "src-gamma-credits"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "interview-proposal",
+        "channel-copy"
+      ]
+    },
+    {
+      "id": "midjourney",
+      "slug": "midjourney",
+      "name": "Midjourney",
+      "summary": "国外的画图工具，也能把图变成短视频。",
+      "url": "https://www.midjourney.com/",
+      "category": "画图和视频",
+      "languages": [
+        "en"
+      ],
+      "region": "大陆能不能直接注册和付款，本站没有试过",
+      "access": [
+        "browser"
+      ],
+      "pricing": "没有免费版。每月 10、30、60、120 美元四档，按年付便宜两成。10 美元那档每月约 200 分钟快速出图，30 美元起慢速出图不限量。",
+      "pricingSourceId": "src-midjourney-plans",
+      "pricingCheckedAt": "2026-12-15",
+      "privacy": "作品默认公开，别人可能在官网看到。想藏起来，得买 60 或 120 美元的档。没公开的产品图先别传。",
+      "commercial": "paid",
+      "rights": "订过的人基本都可以。公司一年收入超过 100 万美元的，要买 60 或 120 美元的档。",
+      "policySourceIds": [
+        "src-midjourney-private",
+        "src-midjourney-plans"
+      ],
+      "setup": "打开官网注册并付费后使用。",
+      "exportFormats": [
+        "图片",
+        "视频"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "网页版没有免费试用。",
+          "sourceIds": [
+            "src-midjourney-trial"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        },
+        {
+          "text": "隐藏作品的功能只在 60 美元和 120 美元两档里有。",
+          "sourceIds": [
+            "src-midjourney-private"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": []
     }
   ],
   "methods": [
@@ -3172,6 +3859,1308 @@ export const CATALOG: Catalog = {
       "active": true,
       "allowHosts": [
         "yuanbao.tencent.com"
+      ]
+    },
+    {
+      "id": "src-kling-price",
+      "name": "可灵会员页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://klingai.com/app/membership/membership-plan",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "klingai.com"
+      ]
+    },
+    {
+      "id": "src-kling-terms",
+      "name": "可灵用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://ppg.viviv.com/doodle/oarzodFE.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "ppg.viviv.com"
+      ]
+    },
+    {
+      "id": "src-kling-privacy",
+      "name": "可灵隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://ppg.viviv.com/doodle/IzeNXAwZ.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "ppg.viviv.com"
+      ]
+    },
+    {
+      "id": "src-jimeng-price",
+      "name": "即梦会员页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://jimeng.jianying.com/ai-tool/home",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "jimeng.jianying.com"
+      ]
+    },
+    {
+      "id": "src-jimeng-terms",
+      "name": "即梦用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/17620dba-f821-4a18-85f9-b8b11f73304a.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "lf9-cdn-tos.draftstatic.com"
+      ]
+    },
+    {
+      "id": "src-hailuo-price",
+      "name": "海螺会员页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://hailuoai.com/subscribe",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "hailuoai.com"
+      ]
+    },
+    {
+      "id": "src-hailuo-terms",
+      "name": "海螺用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://hailuoai.com/video/doc/zh/user-agreement.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "hailuoai.com"
+      ]
+    },
+    {
+      "id": "src-hailuo-privacy",
+      "name": "海螺隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://hailuoai.com/video/doc/zh/privacy-policy.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "hailuoai.com"
+      ]
+    },
+    {
+      "id": "src-minimax-store",
+      "name": "MiniMax 在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6446482834",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-zai-store",
+      "name": "智谱清言在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6450893458",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-stepfun-store",
+      "name": "阶跃 AI 在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6502382318",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-stepfun-terms",
+      "name": "阶跃 AI 用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://chat.stepfun.com/legal/terms",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "chat.stepfun.com"
+      ]
+    },
+    {
+      "id": "src-stepfun-privacy",
+      "name": "阶跃 AI 隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://chat.stepfun.com/legal/privacy",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "chat.stepfun.com"
+      ]
+    },
+    {
+      "id": "src-baidu-store",
+      "name": "文心在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6446882473",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-baidu-privacy",
+      "name": "文心个人信息保护规则",
+      "type": "official",
+      "tier": 0,
+      "url": "https://yiyanapp.baidu.com/app/protectionrule/ios",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "yiyanapp.baidu.com"
+      ]
+    },
+    {
+      "id": "src-wenku-price",
+      "name": "百度文库开通会员的页面",
+      "type": "official",
+      "tier": 0,
+      "url": "https://wenku.baidu.com/",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "wenku.baidu.com"
+      ]
+    },
+    {
+      "id": "src-wps-price",
+      "name": "WPS 会员价格对比",
+      "type": "official",
+      "tier": 0,
+      "url": "https://vip.wps.cn/privilege_page",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "vip.wps.cn"
+      ]
+    },
+    {
+      "id": "src-wps-home",
+      "name": "WPS 会员官网",
+      "type": "official",
+      "tier": 0,
+      "url": "https://vip.wps.cn/home",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "vip.wps.cn"
+      ]
+    },
+    {
+      "id": "src-gamma-store",
+      "name": "Gamma 在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/us/app/id6768404578",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-gamma-credits",
+      "name": "Gamma 帮助中心：点数怎么算",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "help.gamma.app"
+      ]
+    },
+    {
+      "id": "src-gamma-export",
+      "name": "Gamma 帮助中心：怎么导出",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "help.gamma.app"
+      ]
+    },
+    {
+      "id": "src-midjourney-plans",
+      "name": "Midjourney 套餐对比",
+      "type": "official",
+      "tier": 0,
+      "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "docs.midjourney.com"
+      ]
+    },
+    {
+      "id": "src-midjourney-private",
+      "name": "Midjourney 帮助中心：作品公开还是隐藏",
+      "type": "official",
+      "tier": 0,
+      "url": "https://docs.midjourney.com/hc/en-us/articles/28014645615373-Keeping-Your-Creations-Private",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "docs.midjourney.com"
+      ]
+    },
+    {
+      "id": "src-midjourney-trial",
+      "name": "Midjourney 帮助中心：免费试用",
+      "type": "official",
+      "tier": 0,
+      "url": "https://docs.midjourney.com/hc/en-us/articles/27870399340173-Free-Trials",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "docs.midjourney.com"
+      ]
+    },
+    {
+      "id": "src-doubao-store",
+      "name": "豆包在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6459478672",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-doubao-terms",
+      "name": "豆包用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.doubao.com/legal/terms",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.doubao.com"
+      ]
+    },
+    {
+      "id": "src-doubao-privacy",
+      "name": "豆包隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.doubao.com/legal/privacy",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.doubao.com"
+      ]
+    },
+    {
+      "id": "src-qianwen-store",
+      "name": "千问在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6466733523",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-qianwen-terms",
+      "name": "千问用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20231011201348415/20231011201348415.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "terms.alicdn.com"
+      ]
+    },
+    {
+      "id": "src-qianwen-privacy",
+      "name": "千问隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20231011201849846/20231011201849846.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "terms.alicdn.com"
+      ]
+    },
+    {
+      "id": "src-deepseek-store",
+      "name": "DeepSeek 在苹果应用商店的介绍",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6737597349",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-deepseek-terms",
+      "name": "DeepSeek 用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "cdn.deepseek.com"
+      ]
+    },
+    {
+      "id": "src-yuanbao-store",
+      "name": "元宝在苹果应用商店的介绍",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id6480446430",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-google-plans",
+      "name": "Google AI 套餐页",
+      "type": "official",
+      "tier": 0,
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "one.google.com"
+      ]
+    },
+    {
+      "id": "src-notebook-plans",
+      "name": "Gemini Notebook 帮助中心：各档套餐",
+      "type": "official",
+      "tier": 0,
+      "url": "https://support.google.com/gemininotebook/answer/16213268",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "support.google.com"
+      ]
+    },
+    {
+      "id": "src-libreoffice-about",
+      "name": "LibreOffice 官网介绍",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.libreoffice.org/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.libreoffice.org"
+      ]
+    },
+    {
+      "id": "src-python-about",
+      "name": "Python 官网介绍",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.python.org/about/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.python.org"
+      ]
+    },
+    {
+      "id": "src-openai-terms",
+      "name": "OpenAI 使用条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://openai.com/policies/row-terms-of-use/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "openai.com"
+      ]
+    },
+    {
+      "id": "src-openai-data",
+      "name": "OpenAI 帮助中心：数据怎么管",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "help.openai.com"
+      ]
+    },
+    {
+      "id": "src-openai-regions",
+      "name": "OpenAI 帮助中心：支持哪些地区",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "help.openai.com"
+      ]
+    },
+    {
+      "id": "src-claude-terms",
+      "name": "Anthropic 个人用户条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.anthropic.com/legal/consumer-terms",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.anthropic.com"
+      ]
+    },
+    {
+      "id": "src-claude-regions",
+      "name": "Anthropic 支持地区政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.anthropic.com/legal/supported-regions",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.anthropic.com"
+      ]
+    },
+    {
+      "id": "src-google-terms",
+      "name": "谷歌服务条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://policies.google.com/terms",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "policies.google.com"
+      ]
+    },
+    {
+      "id": "src-gemini-privacy",
+      "name": "Gemini 隐私说明",
+      "type": "official",
+      "tier": 0,
+      "url": "https://support.google.com/gemini/answer/13594961",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "support.google.com"
+      ]
+    },
+    {
+      "id": "src-gemini-regions",
+      "name": "Gemini 网页版支持哪些地区",
+      "type": "official",
+      "tier": 0,
+      "url": "https://support.google.com/gemini/answer/13575153",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "support.google.com"
+      ]
+    },
+    {
+      "id": "src-kimi-terms",
+      "name": "Kimi 用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.kimi.com/user/agreement/modelUse?version=v2",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.kimi.com"
+      ]
+    },
+    {
+      "id": "src-kimi-privacy",
+      "name": "Kimi 隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.kimi.com"
+      ]
+    },
+    {
+      "id": "src-yuanbao-terms",
+      "name": "元宝用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://rule.tencent.com/rule/202403110001",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "rule.tencent.com"
+      ]
+    },
+    {
+      "id": "src-workbuddy-terms",
+      "name": "WorkBuddy 许可及服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://rule.tencent.com/rule/202603180001",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "rule.tencent.com"
+      ]
+    },
+    {
+      "id": "src-workbuddy-privacy",
+      "name": "WorkBuddy 隐私保护指引",
+      "type": "official",
+      "tier": 0,
+      "url": "https://privacy.qq.com/document/preview/771d9a58551449e9a7e7445ebfe04966",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "privacy.qq.com"
+      ]
+    },
+    {
+      "id": "src-baidu-terms",
+      "name": "文心助手用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://aisearch.cdn.bcebos.com/homepage/privacy/newest-term.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "aisearch.cdn.bcebos.com"
+      ]
+    },
+    {
+      "id": "src-wenku-terms",
+      "name": "百度文库协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://edu-wenku.bdimg.com/v1/pc/protocols/pc-user-2025-1756439825082.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "edu-wenku.bdimg.com"
+      ]
+    },
+    {
+      "id": "src-feishu-terms",
+      "name": "飞书用户服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.feishu.cn/terms",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.feishu.cn"
+      ]
+    },
+    {
+      "id": "src-feishu-privacy",
+      "name": "飞书隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.feishu.cn/privacy",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.feishu.cn"
+      ]
+    },
+    {
+      "id": "src-notion-terms",
+      "name": "Notion 个人使用条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://notion.notion.site/Personal-Use-Terms-of-Service-00e4e5d0f2b9411cbee6493f15779500",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "notion.notion.site"
+      ]
+    },
+    {
+      "id": "src-notion-ai",
+      "name": "Notion AI 数据与安全说明",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.notion.com/help/notion-ai-security-practices",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.notion.com"
+      ]
+    },
+    {
+      "id": "src-canva-ai-terms",
+      "name": "Canva AI 产品条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.canva.com/policies/ai-product-terms/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.canva.com"
+      ]
+    },
+    {
+      "id": "src-adobe-firefly",
+      "name": "Adobe Firefly 常见问题",
+      "type": "official",
+      "tier": 0,
+      "url": "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "helpx.adobe.com"
+      ]
+    },
+    {
+      "id": "src-karakeep-terms",
+      "name": "Karakeep 云版条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://karakeep.com/terms/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "karakeep.com"
+      ]
+    },
+    {
+      "id": "src-napkin-terms",
+      "name": "Napkin 使用条款",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.napkin.ai/terms-conditions/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.napkin.ai"
+      ]
+    },
+    {
+      "id": "src-libreoffice-faq",
+      "name": "LibreOffice 常见问题",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.libreoffice.org/faq/",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "www.libreoffice.org"
+      ]
+    },
+    {
+      "id": "src-gamma-training",
+      "name": "Gamma 帮助中心：会不会拿内容训练 AI",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.gamma.app/en/articles/12281928-does-gamma-use-my-content-to-train-its-ai-features",
+      "language": "en",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-15",
+      "active": true,
+      "allowHosts": [
+        "help.gamma.app"
       ]
     }
   ],

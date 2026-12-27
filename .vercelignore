@@ -1,0 +1,20 @@
+# 上传到托管平台时不带这些。前两段和 .gitignore 重复是故意的：平台先看哪一份说不准，两边都写死。
+.data/
+.env*
+*.key
+*.pem
+*.sqlite*
+
+node_modules/
+.next/
+*.tsbuildinfo
+
+# 只在本机用，构建和运行都不需要。
+.claude/
+docs/
+evidence/
+tests/
+scripts/lab/
+*.md
+MASTER_PROMPT.txt
+SOURCE_MANIFEST.json

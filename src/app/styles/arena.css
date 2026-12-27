@@ -1,10 +1,15 @@
 /* 比一比的主图：一把尺子量所有产品。蓝色是国内直接能用的，橙色是国外的，全站都是这个意思。 */
 :root{--home:#2340e8;--away:#d05a1e;--s0:#f1f0ec;--s1:#dde2fb;--s2:#b4c0f8;--s3:#4c65ea;--s4:#2340e8;--s1t:#1b1b19;--s2t:#1b1b19;--s3t:#fff;--s4t:#fff}
-[data-theme=dark]{--home:#7d92ff;--away:#e07a3f;--s0:#282824;--s1:#2c3157;--s2:#3b4690;--s3:#7d92ff;--s4:#b9c5ff;--s1t:#f1efe9;--s2t:#f1efe9;--s3t:#171715;--s4t:#171715}
+@media screen{[data-theme=dark]{--home:#7d92ff;--away:#e07a3f;--s0:#282824;--s1:#2c3157;--s2:#3b4690;--s3:#7d92ff;--s4:#b9c5ff;--s1t:#f1efe9;--s2t:#f1efe9;--s3t:#171715;--s4t:#171715}}
 .arena{margin-top:26px}
 .arena-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 28px}
 .arena-tests{display:flex;flex-wrap:wrap;gap:4px 24px}
 .arena-tests>div{display:flex;flex-wrap:wrap}
+.arena-tests:has(.arena-groups){display:contents}
+.arena-tests>.arena-groups{flex-basis:100%;gap:0 22px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.arena-tests .arena-groups button{margin-bottom:-1px;padding:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted)}
+.arena-tests .arena-groups button:hover{background:none;color:var(--ink)}
+.arena-tests .arena-groups button[aria-pressed=true]{border-color:var(--ink);background:none;color:var(--ink)}
 .arena-tests button{min-height:44px;padding:0 13px;border-radius:11px;background:none;font-size:15.5px;white-space:nowrap}
 .arena-tests button:hover{background:var(--accent-soft)}
 .arena-tests button[aria-pressed=true]{background:var(--accent);color:var(--button-ink);font-weight:650}
@@ -13,10 +18,13 @@
 .arena-filter button{min-height:38px;padding:0 13px;border-radius:9px;background:none;font-size:14.5px;white-space:nowrap;color:var(--muted)}
 .arena-filter button:hover{color:var(--ink)}
 .arena-filter button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.arena-panel[data-loading] :is(.arena-say,.arena-body){opacity:.45;transition:opacity .2s .12s}
 .arena-panel{margin-top:14px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:clip}
-.arena-say{padding:26px 28px 4px}
+.arena-say{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 20px;padding:26px 28px 4px}
+.arena-lead{display:flex;gap:6px}
+.arena-lead .mark{border-radius:13px}
 .arena-say h2{font-size:clamp(24px,2.4vw,32px);line-height:1.3;letter-spacing:-.025em}
-.arena-say p{margin-top:6px;max-width:52em;color:var(--muted)}
+.arena-say p{grid-column:1/-1;margin-top:10px;max-width:56em;color:var(--muted)}
 .arena-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,344px);gap:0 26px;align-items:start;padding:14px 28px 6px}
 .arena-body[data-wide]{grid-template-columns:minmax(0,1fr)}
 .arena-rank{min-width:0}
@@ -25,13 +33,18 @@
 .ranking :is(th,td){padding:0;text-align:left;font-weight:400;vertical-align:middle}
 .ranking thead th{height:40px;font-size:13px;color:var(--muted);white-space:nowrap}
 .ranking tbody tr{border-top:1px solid var(--line)}
-.ranking tbody tr:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.ranking tbody tr:is(:hover,[data-over]){background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.ranking tbody tr[data-over] .ranking-plot em{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--c)}
 .ranking tbody tr>*{height:48px}
 .ranking tr>:nth-child(1){width:44px;color:var(--muted);white-space:nowrap}
 .ranking tr>:nth-child(2){width:176px}
 .ranking tbody th{display:flex;align-items:center;gap:10px;min-width:0}
 .ranking tbody th>span{min-width:0;display:grid;line-height:1.3}
 .ranking tbody th b{font-weight:600}
+/* 两个链接叠着放，各占 24px 高，手指才点得准 */
+.ranking tbody th :is(b,small) a{display:inline-block;min-width:24px;line-height:24px}
+.ranking tbody th small a{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.ranking tbody th small a:hover{text-decoration:underline;text-underline-offset:3px}
 .ranking tbody th small{overflow:hidden;font-size:12.5px;color:var(--muted);white-space:nowrap;text-overflow:ellipsis}
 .ranking tr>:nth-child(n+4):not(:last-child){width:58px;padding-left:8px;text-align:right;white-space:nowrap}
 .ranking td small{margin-left:4px;font-size:12.5px;color:var(--muted)}
@@ -58,13 +71,15 @@
 .value-plot{position:relative;margin-top:8px}
 .value svg{display:block;width:100%;height:auto;overflow:visible}
 .value text{font:500 12px/1 var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}
-.value .name{fill:var(--ink);font-weight:600;font-size:12.5px}
+.value .name{fill:var(--ink);font-weight:600;font-size:13px}
 .value .grid{stroke:var(--line)}
 .value .axis{stroke:color-mix(in srgb,var(--ink) 45%,transparent)}
 .value .bargain{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 4;stroke-linecap:round}
 .value circle{fill:var(--away);stroke:var(--paper);stroke-width:2}
 .value [data-home] circle{fill:var(--home)}
 .value .point .hit{fill:transparent;stroke:none}
+.value .point{transition:opacity .18s}
+.value svg:has([data-over]) .point:not([data-over]){opacity:.28}
 .value-tip{position:absolute;z-index:2;display:grid;transform:translate(14px,-50%);min-width:max-content;padding:9px 13px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;pointer-events:none}
 .value-tip[data-flip]{transform:translate(calc(-100% - 14px),-50%)}
 .value .quiet{font-size:13px}
@@ -76,7 +91,7 @@
 .arena-key [data-home]::before{background:var(--home)}
 .arena-key [data-band]::before{width:18px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .arena-source{padding:8px 28px 22px;font-size:14px;line-height:1.75;color:var(--muted);max-width:74em}
-.arena-source a,.page-lead a,.method-list a,.text-inline{text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.arena-source a,.page-lead a,.method-list a,.facts dd a:not(.ref),.text-inline{text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 :is(.arena-source,.page-lead,.method-list) a:hover,.text-inline:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
 .arena-pick{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:12px 28px;border-top:1px solid var(--line);background:var(--paper)}
 .arena-pick p{margin-right:auto;font-weight:600}
@@ -84,13 +99,14 @@
 .matrix{margin-top:64px}
 .matrix header p{max-width:46em;color:var(--muted)}
 .matrix-scroll{position:relative;margin-top:16px;overflow-x:auto;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
-.matrix table{width:100%;min-width:1010px;border-collapse:separate;border-spacing:3px;padding:8px 14px 14px;font-variant-numeric:tabular-nums}
+.matrix table{width:100%;min-width:1010px;table-layout:fixed;border-collapse:separate;border-spacing:3px;padding:8px 14px 14px;font-variant-numeric:tabular-nums}
 .matrix :is(th,td){padding:0;font-weight:400;text-align:center}
 .matrix thead th:first-child{text-align:left;font-size:13px;color:var(--muted);padding-left:4px}
-.matrix thead button{width:100%;min-height:48px;padding:4px 2px;border-radius:8px;background:none;font-size:13.5px;line-height:1.3;color:var(--muted)}
+.matrix thead button{width:100%;min-height:48px;padding:4px 2px;border-radius:8px;background:none;font-size:13.5px;line-height:1.3;color:var(--muted);text-wrap:balance}
 .matrix thead button:hover{background:var(--soft);color:var(--ink)}
 .matrix thead [aria-sort] button{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px var(--ink);border-radius:0}
-.matrix tbody th{width:190px;text-align:left;background:var(--paper);position:sticky;left:0;z-index:1}
+.matrix thead th:first-child{width:194px}
+.matrix tbody th{text-align:left;background:var(--paper);position:sticky;left:0;z-index:1}
 .matrix tbody th>span{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 8px 0 4px;line-height:1.3}
 .matrix tbody th b{font-size:15px;font-weight:600}
 .matrix tbody th small{font-size:12.5px;color:var(--muted);white-space:nowrap}
@@ -100,7 +116,10 @@
 .matrix td[data-shade="2"]{background:var(--s2);color:var(--s2t)}
 .matrix td[data-shade="3"]{background:var(--s3);color:var(--s3t);font-weight:600}
 .matrix td[data-shade="4"]{background:var(--s4);color:var(--s4t);font-weight:700}
-.matrix td>span{display:block;width:14px;margin:auto;border-top:2px solid var(--line)}
+.matrix td>span{display:block;width:5px;height:5px;margin:auto;border-radius:50%;background:var(--line)}
+.matrix .matrix-gap{width:10px}
+.matrix tbody tr:hover th>span{background:color-mix(in srgb,var(--soft) 70%,var(--paper));border-radius:8px}
+.matrix tbody tr:hover td[data-shade]{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 60%,transparent)}
 .matrix>.quiet{margin-top:12px}
 
 /* 照着做：四句话、角色表 */
@@ -112,9 +131,10 @@
 .use-title{margin-top:40px;font-size:20px}
 .use-lead{margin-bottom:12px;max-width:46em;color:var(--muted)}
 .combo{margin-top:0}
-.combo .sheet{min-width:720px;table-layout:auto}
+.combo .sheet{min-width:520px;table-layout:auto}
 .combo .sheet thead th{font:500 13.5px/1.4 var(--sans);color:var(--muted);padding-block:14px 10px}
-.combo .sheet tr>:first-child{width:250px}
+.combo .sheet tr>:first-child{width:31%}
+.combo .sheet tr>:last-child:not([colspan]){width:19%}
 .combo .sheet tbody th{font-weight:600}
 .combo .sheet td a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .combo-names{display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -140,15 +160,21 @@
 .gap-dots i[data-on]{background:var(--home)}
 
 @media(max-width:1120px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.kit>div:nth-child(3){border-left:0}.kit>div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:1180px){.arena-body{grid-template-columns:minmax(0,1fr)}.value{max-width:520px;padding-top:26px}}
+@media(max-width:1180px){.arena-body{grid-template-columns:minmax(0,1fr)}.value{max-width:460px;padding-top:26px}}
 @media(max-width:700px){
   .arena-bar{display:block}
-  .arena-tests{flex-wrap:nowrap;gap:0;margin:0 -18px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
-  .arena-tests>div{flex-wrap:nowrap}
-  .arena-tests>div+div{margin-left:14px}
-  .arena-filter{margin-top:8px}
-  .arena-filter button{min-height:40px;padding:0 11px}
-  .arena-say{padding:20px 18px 2px}
+  .arena-tests,.arena-tests:has(.arena-groups){display:block;margin:0 -18px}
+  .arena-tests>div{flex-wrap:nowrap;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+  .arena-tests>.arena-groups{gap:20px;margin-bottom:6px}
+  .arena-tests .arena-groups button{flex:none;margin-bottom:0}
+  .arena-tests>div:not(.arena-groups) button{flex:none}
+  /* 两组开关挤在一排；实在放不下就左右滑。 */
+  .arena-filter{flex-wrap:nowrap;gap:6px;margin:8px -18px 0;padding:1px 18px;overflow-x:auto;scrollbar-width:none}
+  .arena-filter>div{flex:none;flex-wrap:nowrap}
+  .arena-filter button{flex:none;min-height:40px;padding:0 9px;font-size:14px;white-space:nowrap}
+  .arena-say{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 18px 2px}
+  .arena-say p{margin-top:0}
+  .arena-lead .mark{--s:38px!important}
   .arena-body{padding:10px 18px 4px}
   .arena-key,.arena-source{padding-inline:18px}
   .arena-pick{padding:10px 18px;bottom:calc(62px + env(safe-area-inset-bottom))}
@@ -167,13 +193,14 @@
   .ranking tbody td:nth-child(n+5):not(:last-child){display:none}
   .ranking-pick{width:40px}
   .matrix{margin-top:48px}
-  .matrix tbody th{width:132px}
+  .matrix thead th:first-child{width:132px}
   .matrix tbody th small{display:none}
   .matrix tbody th b{font-size:14px}
   .kit{grid-template-columns:minmax(0,1fr)}
   .kit>div{padding:14px 18px}
   .kit>div+div{border-left:0;border-top:1px solid var(--line)}
   .combo .sheet{min-width:0}
+  .combo .sheet tr>:first-child,.combo .sheet tr>:last-child:not([colspan]){width:auto}
   .combo .sheet td::before{margin-bottom:4px;font-size:13px;font-weight:400;color:var(--muted)}
   .combo .sheet td:last-child{grid-column:1/-1}
   .grades>li{grid-template-columns:minmax(0,1fr)}

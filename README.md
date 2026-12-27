@@ -1,10 +1,12 @@
 # AI 树莓派 · 这件事，该用哪个 AI
 
-产品定义见 `docs/product-definition.md`。首页的排名是 Arena 公开的真人盲测，数据在 `content/arena.data.ts`（往期在 `content/arena.history.ts`），用 `npm run data:arena` 更新；场景结论在 `content/picks/`，单篇测评的分数在 `content/boards.ts`，赚钱的路在 `content/ways.ts`，界面规则见 `docs/design-and-states.md`。场景页是 `/picks/deck`、`/picks/table`、`/picks/copy`、`/picks/research`、`/picks/feeling`。
+产品定义见 `docs/product-definition.md`。首页的排名是 Arena 公开的真人盲测，数据在 `content/arena.data.ts`（往期在 `content/arena.history.ts`），用 `npm run data:arena` 更新；场景结论在 `content/picks/`，单篇测评的分数在 `content/boards.ts`，赚钱的路在 `content/ways.ts`，界面规则见 `docs/design-and-states.md`。十三件事的总览在 `/picks`，每件一页，比如 `/picks/deck`。开源工具在 `/open-source`，我们写的话在 `content/oss.ts`，收藏数和版本在 `content/oss.data.ts`，用 `npm run data:oss` 更新（查 GitHub 公开接口，不登录，约半分钟）。
 
-这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。目录分三组：比一比 AI（五个场景、摆一起比、自己测一遍、最近变化、测评数据、分数怎么来的）；选好以后（照着做、怎么搭配、学会和赚钱）；资料（工具库、我的记录）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
+这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。目录分三组：比一比 AI（十三件事、帮我挑、型号库、摆一起比、测评数据、最近变化）；选好以后（照着做、怎么搭配、开源工具、学会和赚钱）；弄明白（看懂 AI、分数怎么来的、工具库、我的记录）。型号库的数据在 `content/models.data.ts`，用 `npm run data:models` 更新；“看懂 AI”的结论在 `src/lib/notes.ts` 里现算。Ctrl K 打开即时搜索。整份数据从 `/data/*.csv` 和 `/data/models.json` 下载，订阅地址是 `/feed.xml`（`src/lib/exports.ts`、`src/lib/feed.ts`）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
 
 当前交付是**可本地持久运行的重构应用**。公开浏览、方法和评测协议、真实账号权限、个人记录、管理编辑、队列、手工评测与证据复核均有实现。云端生产资源尚未接通，Vercel 模式明确只读；不要把它当成已上线的生产数据服务。
+
+准备上线先看 `docs/release.md`，再跑 `npm run release:check`：它会说清楚还差什么。V1.0 按只读公开站开，不开账号和后台。
 
 ## 干净环境启动
 
@@ -96,7 +98,7 @@ npm run eval:csv
 - 方法模板：`content/methods/_template.md`；结构定义：`src/lib/domain.ts`；首批内容：`content/catalog.ts`。
 - 评测模板：`content/evaluations/_template.md`；55 份原创案例与 11 个任务协议在目录中。案例、输入和协议版本冻结，改内容应新建版本。
 - 信源注册：`content/sources.yaml`；只有许可明确、域名允许的来源可自动抓取。未知事实、套餐和价格保留 unknown/null。
-- 已有数据库通过 `/admin` 的版本编辑维护；修改种子文件不会默默覆盖已有库。`content/catalog.ts` 里新增的工具和来源会自动补进已有库，已有的条目不动，要改得去 `/admin`。新增初始内容先运行 `npm run validate`，裸断言会使构建失败。
+- 已有数据库通过 `/admin` 的版本编辑维护；修改种子文件不会默默覆盖已有库。`content/catalog.ts` 里新增的工具和来源会自动补进已有库。已有的工具，没有人在 `/admin` 改过的会换成目录里的新内容，并留下一个新版本；有人改过的一条不动。新增初始内容先运行 `npm run validate`，裸断言会使构建失败。
 - 开源来源导入示例见 `docs/import-source.md`。本轮真实导入一条官方版本元数据、重复导入跳过；只生成待审候选，未直接公开英文标题。
 - DeepSeek 草稿适配器默认关闭，服务端只处理登记信源的文本。配置与调用上限见 `.env.example`、`docs/operations.md`。模型输出必须经过结构、中文标题、任务和引用校验，再由人工审核；不自动发布。
 

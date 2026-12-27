@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "小工序" };
+export const metadata = { title: "小工序", description: "一次只解决一个小问题的现成做法：让每句话指回原文，表格导入导出不丢数据。" };
 const KINDS = { guide: "操作指南", prompt: "提示词", script: "脚本", integration: "外部集成" };
 const USES: Record<string, [string, string]> = { "claim-to-source": ["cited-brief", "在简报里用"], "csv-verified-export": ["csv-clean", "在清表格时用"] };
 export default async function SkillsPage() {

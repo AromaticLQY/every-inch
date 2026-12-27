@@ -18,7 +18,7 @@ function Bars({ board, pick, order }: { board: BarBoard; pick: string | null; or
   const rank = ranked(board).map(row => row.name), top = leaders(board), lit = pick && board.rows.some(row => row.name === pick) ? [pick] : top;
   const parts = board.max % 4 === 0 ? 4 : board.max % 5 === 0 ? 5 : 2; // 刻度要落在整数上
   const rows = [...board.rows].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
-  return <div className="bars-scroll" tabIndex={rows.length > 5 ? 0 : undefined} role={rows.length > 5 ? "group" : undefined} aria-label={rows.length > 5 ? "分数图，可以左右滑" : undefined}>
+  return <div className="bars-scroll" data-tall={rows.some(row => (row.sub?.length ?? 0) > 11) || undefined} tabIndex={rows.length > 5 ? 0 : undefined} role={rows.length > 5 ? "group" : undefined} aria-label={rows.length > 5 ? "分数图，可以左右滑" : undefined}>
     <div className="bars-grid" aria-hidden="true">{Array.from({ length: parts + 1 }, (_, index) => <i key={index}><span>{trim(board.max * (1 - index / parts))}</span></i>)}</div>
     <ul className="bars" style={{ "--n": rows.length } as CSSProperties}>{rows.map(row => <li key={row.name} data-lit={lit.includes(row.name) || undefined} data-away={isAway(row.name) || undefined} style={{ "--x": rank.indexOf(row.name), "--h": Math.max(row.value / board.max, .012) } as CSSProperties}>
       <div className="bar"><b>{row.text ?? row.value}{!row.text && board.unit && <small>{board.unit.trim()}</small>}</b><i /></div>
@@ -26,7 +26,7 @@ function Bars({ board, pick, order }: { board: BarBoard; pick: string | null; or
     </li>)}</ul></div>;
 }
 function Grid({ board, pick }: { board: GridBoard; pick: string | null }) {
-  return <div className="cells-scroll"><table className="cells" role="table"><caption className="sr-only">{board.say}</caption><thead role="rowgroup"><tr role="row"><td role="cell" />{board.cols.map(name => <th key={name} role="columnheader" scope="col" data-lit={name === pick || undefined}><ToolMark name={name} size={34} />{name}</th>)}</tr></thead>
+  return <div className="cells-scroll" tabIndex={0} role="group" aria-label="对照表，可以左右滑"><table className="cells" role="table"><caption className="sr-only">{board.say}</caption><thead role="rowgroup"><tr role="row"><td role="cell" />{board.cols.map(name => <th key={name} role="columnheader" scope="col" data-lit={name === pick || undefined}><ToolMark name={name} size={34} />{name}</th>)}</tr></thead>
     <tbody role="rowgroup">{board.rows.map(row => <tr key={row.label} role="row"><th role="rowheader" scope="row">{row.label}</th>{row.cells.map((cell, index) => <td key={board.cols[index]} role="cell" data-lit={board.cols[index] === pick || undefined}>{cell ? <b>{cell}</b> : <span><span className="sr-only">没查到</span></span>}</td>)}</tr>)}</tbody></table></div>;
 }
 

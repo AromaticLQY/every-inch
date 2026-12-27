@@ -31,7 +31,7 @@ export default async function RoutesPage() {
   return <div className="container list-page">
     <header className="page-top"><h1>先学会，再拿它挣钱</h1><p className="page-lead">{WAYS.length} 条路，先看怎么收钱、难在哪，再挑一条试一周。</p></header>
 
-    <section aria-label={`${WAYS.length} 条用 AI 挣钱的路`}><WaysBoard />
+    <section aria-label={`${WAYS.length} 条用 AI 挣钱的路`}><h2 className="sr-only">十三条路，怎么收钱</h2><WaysBoard />
       <div className="ways-warn"><p><b>看数之前先记住：赚到的人才会晒。</b>同一条路上没赚到的，这张图里一个都看不见。数字是本人自己说的，没人核实。</p><p className="quiet">名单和数字整理自{WAYS_SOURCE.author} {dateText(WAYS_SOURCE.date)}的文章<a href={WAYS_SOURCE.url} target="_blank" rel="noopener noreferrer">《{WAYS_SOURCE.title}》</a>，难处和第一步是我们写的。几个月的数按月平均，美元按 {USD} 元粗算。</p></div></section>
 
     <section className="part dig" aria-labelledby="dig-title"><header><h2 id="dig-title">别只看他赚多少，往前翻到第一笔</h2><p>挑一条路，选两三个人，把帖子翻到最早。只找三件事。</p></header>

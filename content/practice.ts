@@ -21,7 +21,7 @@ export const PRACTICES: Practice[] = [
     methodId: "cited-brief",
     trap: "没出处的数字，它照样写进结论",
     fields: [
-      { id: "question", label: "这份简报要回答什么", hint: "一句话，越具体越好", rows: 2, exam: "这些材料能说明什么，还不能说明什么？", sample: "要不要把客服记录的整理工作交给 AI 先试一轮？" },
+      { id: "question", label: "这份简报要回答什么", hint: "一句话，越具体越好", rows: 2, sample: "要不要把客服记录的整理工作交给 AI 先试一轮？" },
       { id: "sources", label: "资料摘录", hint: "一行一条，带上链接和日期；有权使用的才放", rows: 8, prefix: "S", sample: "S01 内部试点记录（2026-10-12）：抽了 20 份公开样例，人工复核后 17 份可用，3 份漏了关键信息。\nS02 工具帮助页（2026-09-30）https://example.com/help/export ：支持导出为表格，单次最多 50 份。\nS03 同事访谈（2026-10-15）：“省的是打字时间，核对一点没少。”\nS04 论坛帖子，未注明作者：整体效率提升 50%。" },
     ],
     rules: [{ type: "refs", prefix: "S", requirePerItem: true, coverage: true }, { type: "numbers", derive: ["math"] }, { type: "links" }, { type: "quotes" }, { type: "sections", sections: [{ label: "还没弄清的", any: ["待确认", "还不清楚", "没弄清", "缺口"] }] }],
@@ -65,7 +65,7 @@ export const PRACTICES: Practice[] = [
     methodId: "study-kit",
     trap: "讲得很顺，答案却是错的",
     fields: [
-      { id: "reader", label: "讲给谁听", hint: "基础、场合、要不要术语", rows: 2, exam: "第一次接触这部分内容的人", sample: "第一次接触统计的新同事，不用公式，看完要能自己判断用哪个" },
+      { id: "reader", label: "讲给谁听", hint: "基础、场合、要不要术语", rows: 2, sample: "第一次接触统计的新同事，不用公式，看完要能自己判断用哪个" },
       { id: "material", label: "学习材料", hint: "自己写的，或者允许使用的短文", rows: 6, prefix: "P", sample: "P01 平均数：把所有数加起来，再除以个数。\nP02 中位数：从小到大排好，取最中间那个。\nP03 一组数：2, 3, 3, 4, 28\nP04 有特别大或特别小的数时，平均数会被拉偏，中位数不太会。" },
     ],
     rules: [{ type: "refs", prefix: "P", coverage: true }, { type: "numbers", derive: ["math"] }, { type: "sections", sections: [{ label: "练习", any: ["练习", "题"] }, { label: "答案", any: ["答案"] }] }],
@@ -76,7 +76,7 @@ export const PRACTICES: Practice[] = [
     methodId: "study-tutorial",
     trap: "少写一步，新手就停在那里",
     fields: [
-      { id: "reader", label: "谁来照着做、手边有什么", hint: "有没有权限、能不能联网", rows: 2, exam: "第一次做的人，条件见材料", sample: "新来的实习生，公司电脑没有管理员权限，全程不联网" },
+      { id: "reader", label: "谁来照着做、手边有什么", hint: "有没有权限、能不能联网", rows: 2, sample: "新来的实习生，公司电脑没有管理员权限，全程不联网" },
       { id: "notes", label: "原始操作说明", hint: "老手随手写的就行，一步一行", rows: 6, prefix: "P", sample: "P01 先复制一份文件夹，原件别动\nP02 资料按 01 到 03 重新命名\nP03 索引表里填编号、文件名、相对路径\nP04 逐个点开检查\nP05 链接打不开，多半是填了绝对路径，改成相对路径" },
     ],
     rules: [{ type: "refs", prefix: "P", requirePerItem: true, coverage: true }, { type: "numbers" }, { type: "links" }, { type: "words", words: ["管理员身份", "sudo", "注册账号", "登录官网", "下载安装", "联网"], reason: "照着做的人没有这个条件，走到这一步就断了。" }, { type: "sections", sections: [{ label: "检查点", any: ["检查", "确认"] }, { label: "出错怎么办", any: ["打不开", "出错", "补救", "如果"] }] }],
@@ -87,7 +87,7 @@ export const PRACTICES: Practice[] = [
     methodId: "bookmark-kit",
     trap: "只看到标题，它也能给你写摘要",
     fields: [
-      { id: "question", label: "这包材料拿来干什么", hint: "没有用途，收藏就只是收藏", rows: 2, exam: "整理会议交接的做法", sample: "下周要定一份会议交接模板，想看别人怎么写" },
+      { id: "question", label: "这包材料拿来干什么", hint: "没有用途，收藏就只是收藏", rows: 2, sample: "下周要定一份会议交接模板，想看别人怎么写" },
       { id: "links", label: "收藏的链接和摘录", hint: "一行一条：链接 + 你读到的内容；没读就写“没读”", rows: 7, prefix: "S", sample: "S01 https://example.com/handover ：交接记录写清下一步、谁来做、依据在哪。\nS02 https://example.com/minutes ：标题《高效会议 10 条》，正文没读。\nS03 https://example.com/coffee ：手冲咖啡测评。\nS04 https://example.com/weekly ：建议每周汇总一次，不用每天写。\nS05 https://example.com/daily ：小团队更适合每天记三行。" },
     ],
     rules: [{ type: "refs", prefix: "S", requirePerItem: true, coverage: true }, { type: "links" }, { type: "numbers" }, { type: "quotes" }],
@@ -108,7 +108,7 @@ export const PRACTICES: Practice[] = [
     methodId: "csv-clean",
     trap: "编号前面的 0，不知不觉就没了",
     fields: [
-      { id: "rules", label: "去重规则", hint: "什么算重复、空白怎么办", rows: 2, exam: "整行完全相同才算重复；空白保留，不填 0；编号按文本处理", sample: "整行完全相同才算重复；空白保留，不填 0；编号按文本处理" },
+      { id: "rules", label: "去重规则", hint: "什么算重复、空白怎么办", rows: 2, sample: "整行完全相同才算重复；空白保留，不填 0；编号按文本处理" },
       { id: "csv", label: "原始表格（CSV）", hint: "带表头；从 Excel 另存为 CSV 再粘贴", rows: 8, sample: "编号,金额,币种\n001,10.50,CNY\n001,10.50,CNY\n002,20.00,CNY\n003,,CNY\n004,15.00,EUR\n005,-5.00,CNY" },
     ],
     rules: [{ type: "csv", field: "csv" }],
@@ -119,7 +119,7 @@ export const PRACTICES: Practice[] = [
     methodId: "data-brief",
     trap: "两件事前后脚发生，它就说是因果",
     fields: [
-      { id: "question", label: "老板想知道什么", hint: "一句话", rows: 2, exam: "这段时间是变好了还是变差了？", sample: "这两周咨询多了，生意是不是变好了？" },
+      { id: "question", label: "老板想知道什么", hint: "一句话", rows: 2, sample: "这两周咨询多了，生意是不是变好了？" },
       { id: "data", label: "核对过的数据", hint: "写清时间段和口径；一行一条", rows: 6, prefix: "D", sample: "D01 上期：7 天，咨询 100，成交 20\nD02 本期：7 天，咨询 120，成交 18\nD03 本期第 3 天改过一次广告图\nD04 两期统计口径相同，渠道相同" },
     ],
     rules: [{ type: "refs", prefix: "D", requirePerItem: true, coverage: true }, { type: "numbers", derive: ["math"] }, { type: "words", words: ["导致", "证明", "说明广告", "必然", "显著"], reason: "这是在下因果结论，数据只告诉你先后。改成“可能”，并写清怎么验证。" }, { type: "sections", sections: [{ label: "还不能下结论的", any: ["不能", "待确认", "还要看", "可能"] }] }],

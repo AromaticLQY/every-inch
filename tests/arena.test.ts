@@ -5,7 +5,7 @@ import { KITS } from '../content/kits.ts';
 import { PICKS } from '../content/picks.ts';
 import { monthly, WAYS } from '../content/ways.ts';
 import { CATALOG } from '../content/catalog.ts';
-import { bargains, bestOfEach, better, chance, homeLine, jobCost, joinNames, money, ORG_BY_NAME, ORG_OF, place, placeText, scale, SHEETS, sheetOf, verdict, type Entry } from '../src/lib/arena.ts';
+import { bargains, bestOfEach, better, chance, homeLine, jobCost, joinNames, money, keyOf, ORG_BY_NAME, ORG_OF, PART_OF, place, placeText, scale, SHEETS, sheetOf, steal, verdict, type Entry } from '../src/lib/arena.ts';
 import { TESTS } from '../src/lib/arena-tests.ts';
 import { crossCheck } from '../src/lib/cross-check.ts';
 import { MAKERS } from '../src/lib/makers.ts';
@@ -42,6 +42,12 @@ test('分差换成一百次里选中几次', () => {
 test('划算线：同样的钱没有更好的，同样的分没有更便宜的', () => {
   const points = [{ score: 10, cost: 1 }, { score: 9, cost: 2 }, { score: 15, cost: 3 }, { score: 15, cost: 4 }];
   assert.deepEqual(bargains(points).map(item => item.cost), [1, 3]);
+  // 差得太多、便宜得不够、第一名没有报价，都不能说“只低一点又便宜得多”
+  const near = { score: 1450, cost: 2 }, far = { score: 1300, cost: .1 }, lead = { score: 1500, cost: 12 };
+  assert.deepEqual(steal([lead, near, far], lead), { ...near, less: 50, times: 6 });
+  assert.equal(steal([lead, far], lead), null);
+  assert.equal(steal([lead, { score: 1490, cost: 5 }], lead), null);
+  assert.equal(steal([near, far], { score: 1500, cost: null }), null);
   assert.equal(jobCost({ input: 3, output: 15 }), 4.5); assert.deepEqual([0.2, 4.5, 6, 12.4].map(money), ['$0.20', '$4.5', '$6', '$12']);
 });
 test('刻度取整，所有误差线都落在里面', () => {
@@ -68,6 +74,15 @@ test('摆一起比：认得新旧两种地址，重复和认不出的丢掉，�
   assert.deepEqual(keys({ t: 'kimi,qianwen,doubao' }), ['kimi', 'qianwen', 'doubao']); assert.deepEqual(keys({ a: 'kimi', b: 'qianwen' }), ['kimi', 'qianwen']);
   assert.deepEqual(keys({ t: 'moonshot,kimi,alibaba,nobody' }), ['kimi', 'qianwen']); assert.equal(keys({ t: 'kimi,qianwen,doubao,chatgpt,claude' }).length, 4);
   assert.ok(keys({}).length >= 2); assert.equal(keys({ t: 'kimi' }).length, 2); assert.equal(new Set(all.map(item => item.key)).size, all.length);
+});
+test('即梦和海螺自己有页，成绩只算用这个名字上榜的那几项', () => {
+  for (const id of [...Object.keys(ORG_OF), ...Object.keys(PART_OF)]) assert.ok(CATALOG.products.some(item => item.id === id), id);
+  assert.equal(keyOf('bytedance', '即梦'), 'jimeng'); assert.equal(keyOf('bytedance', '豆包'), 'doubao'); assert.equal(keyOf('minimax', '海螺'), 'hailuo'); assert.equal(keyOf('kling'), 'kling');
+  const all = sidesFrom(CATALOG.products), [jimeng, hailuo] = ['jimeng', 'hailuo'].map(key => all.find(item => item.key === key)!);
+  for (const side of [jimeng, hailuo]) { const list = rounds([side, all.find(item => item.key === 'kling')!]).filter(item => item.cells[0].row); assert.equal(list.length, side.tests); assert.ok(list.length > 0, side.key); for (const item of list) { assert.notEqual(item.sheet.test.medium, 'text'); assert.equal(item.cells[0].row!.product, side.name); } }
+  const doubao = all.find(item => item.key === 'doubao')!;
+  assert.ok(rounds([doubao, jimeng]).every(item => item.cells.filter(cell => cell.row).length === 1), '豆包和即梦不能拿同一条成绩当并列');
+  for (const key of ['gamma', 'midjourney', 'notion']) assert.equal(all.find(item => item.key === key)!.home, false, key);
 });
 test('摆一起比：每项至少一家最好，并列的不算单独赢', () => {
   const sides = chosenSides(sidesFrom(CATALOG.products), { t: 'kimi,qianwen,chatgpt' }), list = rounds(sides), sum = tally(sides, list);

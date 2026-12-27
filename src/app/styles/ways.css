@@ -22,15 +22,15 @@
 .ways li svg{color:var(--muted);transition:rotate .2s}
 .ways li[data-open] svg{rotate:180deg}
 .way-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;padding:8px 24px 28px}
-.way-detail h4{margin:16px 0 3px;font-size:13.5px;font-weight:500;color:var(--muted)}
-.way-detail>div>h4:first-child,.way-first h4,.way-stop h4{margin-top:0}
+.way-detail h3{font-family:inherit;letter-spacing:0;margin:16px 0 3px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.way-detail>div>h3:first-child,.way-first h3,.way-stop h3{margin-top:0}
 .way-detail>div:nth-child(2) li{padding:5px 0;font-size:15px;line-height:1.6}
 .way-detail>div:nth-child(2) li+li{border-top:1px solid var(--line)}
 .way-detail .source-line{font-size:15px;color:var(--ink)}
 .way-first{padding:14px 18px 10px;border-radius:12px;background:var(--soft)}
-.way-first h4{color:var(--ink);font-weight:650}
+.way-first h3{color:var(--ink);font-weight:650}
 .way-stop{padding:16px 18px;border-radius:12px;background:var(--amber-soft)}
-.way-stop h4{color:var(--amber);font-weight:650}
+.way-stop h3{color:var(--amber);font-weight:650}
 .way-people li{padding:4px 0;line-height:1.5}
 .way-people a{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .way-people span{display:block;font-size:14px;color:var(--muted)}

@@ -1,19 +1,20 @@
 /** Public catalogue browsing: hard filters first, shared ranking second, pagination last. */
 import type { Catalog, EvaluationSuite, Product, Update } from './domain.ts';
+import { USABLE } from './rights.ts';
 import { parseSearchQuery, rankCatalog, type SearchQuery } from './search.ts';
 
 export type DiscoveryKind = 'product' | 'update' | 'evaluation';
-export type DiscoveryQuery = { q: string; task: string; scenario: string; language: string; page: string };
+export type DiscoveryQuery = { q: string; task: string; scenario: string; language: string; /** 能不能拿去商用：ok 或 no。 */ use: string; page: string };
 export const DISCOVERY_PAGE_SIZE = 12;
 export const DISCOVERY_PATHS = { product: '/tools', update: '/discover', evaluation: '/evaluations' } as const;
 const fields: Record<DiscoveryKind, (keyof DiscoveryQuery)[]> = {
-  product: ['q', 'task', 'language', 'page'],
+  product: ['q', 'task', 'language', 'use', 'page'],
   update: ['q', 'task', 'page'],
   evaluation: ['q', 'task', 'scenario', 'page'],
 };
 const single = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] || '' : value || '').trim();
 export function readDiscoveryQuery(raw: Record<string, string | string[] | undefined>, kind: DiscoveryKind): DiscoveryQuery {
-  const query: DiscoveryQuery = { q: '', task: '', scenario: '', language: '', page: '' };
+  const query: DiscoveryQuery = { q: '', task: '', scenario: '', language: '', use: '', page: '' };
   for (const key of fields[kind]) query[key] = single(raw[key]);
   return query;
 }
@@ -50,7 +51,8 @@ export function filterProducts(catalog: Catalog, query: DiscoveryQuery): Discove
   const task = catalog.tasks.find(item => item.id === query.task || item.slug === query.task);
   const eligible = catalog.products.filter(product =>
     (!query.task || Boolean(task && product.taskIds.includes(task.id))) &&
-    (!query.language || product.languages.includes(query.language)),
+    (!query.language || product.languages.includes(query.language)) &&
+    (!query.use || (query.use === 'ok' ? USABLE.includes(product.commercial ?? 'unread') : query.use === 'no' && product.commercial === 'no')),
   ).sort((a, b) => a.name.localeCompare(b.name, 'zh-CN') || a.id.localeCompare(b.id));
   return rankedItems(catalog, 'product', query.q, eligible);
 }

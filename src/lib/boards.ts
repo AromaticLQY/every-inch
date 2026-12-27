@@ -3,7 +3,7 @@ import type { ScenePick } from "./picks.ts";
 /** 一项测评画成一张图：谁测的、满分多少、每家多少。不同来源的分数从不放进同一张图。 */
 export interface BoardRow { name: string; value: number; /** 原文用词而不是数字时，照写。 */ text?: string; sub?: string; }
 interface BoardBase { id: string; /** 切换按钮上的字，三个字以内最好。 */ label: string; /** 这张图在说什么，一句话。 */ say: string; evidence: string; /** 选中哪些情况时，自动换到这张。 */ on: string[]; note?: string; }
-export interface BarBoard extends BoardBase { kind: "bar"; max: number; unit: string; /** 数字越小越好。 */ lower?: boolean; /** 原文写的误差。差距没超过它，就当打平。 */ margin?: number; /** 比的是几种活，不是几个工具。 */ jobs?: boolean; rows: BoardRow[]; }
+export interface BarBoard extends BoardBase { kind: "bar"; max: number; unit: string; /** 数字越小越好。 */ lower?: boolean; /** 原文写的误差。差距没超过它，就当打平。 */ margin?: number; /** 比的是几种活，不是几个工具。 */ jobs?: boolean; /** 盲测按误差算出来的第一梯队，不看分数差。 */ top?: string[]; rows: BoardRow[]; }
 /** 没有分数的场景只比“有没有”。空着就是没查到，不等于没有。 */
 export interface GridBoard extends BoardBase { kind: "grid"; cols: string[]; rows: { label: string; cells: (string | null)[] }[]; }
 export type Board = BarBoard | GridBoard;
@@ -12,7 +12,7 @@ export const isBar = (board: Board): board is BarBoard => board.kind === "bar";
 /** 名次从好到坏。分数一样的按原来的先后。 */
 export const ranked = (board: BarBoard): BoardRow[] => [...board.rows].sort((a, b) => board.lower ? a.value - b.value : b.value - a.value);
 const even = (board: BarBoard, a: number, b: number) => Math.abs(a - b) <= (board.margin ?? 0);
-export const leaders = (board: BarBoard): string[] => { const best = ranked(board)[0].value; return board.rows.filter(row => even(board, row.value, best)).map(row => row.name); };
+export const leaders = (board: BarBoard): string[] => { if (board.top) return board.top; const best = ranked(board)[0].value; return board.rows.filter(row => even(board, row.value, best)).map(row => row.name); };
 export const boardFor = (boards: Board[], condition: string | null): Board | undefined => boards.find(board => condition !== null && board.on.includes(condition));
 export const show = (row: BoardRow, board: BarBoard) => row.text ?? `${row.value}${board.unit}`;
 

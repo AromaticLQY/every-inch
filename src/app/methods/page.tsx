@@ -3,13 +3,13 @@ import Link from "next/link";
 import Form from "next/form";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { getCatalog, getMethods } from "@/lib/content";
-import { MethodRows } from "@/components/cards";
+import { MethodWall } from "@/components/cards";
 import { EmptyState } from "@/components/ui";
 import { methodsPath, normalizeMethodQuery } from "@/lib/method-paths";
 
 type Query = Record<string, string | string[] | undefined>;
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "照着做" };
+export const metadata: Metadata = { title: "照着做", description: "会议记录变待办、表格去重、写带出处的简报……每件事都有练手材料、提示词和检查办法，十几分钟走完一遍。" };
 const NAMES: Record<string, string> = { verification: "验证状态", scenario: "场景", task: "任务", difficulty: "难度", maxMinutes: "时间", budget: "预算", language: "语言", privacy: "材料", input: "手上有", output: "想得到", q: "搜索" };
 const LABELS: Record<string, string> = { beginner: "入门", intermediate: "要点经验", free: "免费版能试", paid: "可能要付费", unknown: "还不确定", "public-only": "只用公开材料", local: "在自己电脑上处理", "zh-CN": "中文", en: "英文", "15": "15 分钟内", "20": "20 分钟内", "30": "30 分钟内" };
 
@@ -39,9 +39,7 @@ export default async function MethodsPage({ searchParams }: { searchParams: Prom
       </Form></details>
     </div>
     {extra.length + (query.q ? 1 : 0) > 0 && <div className="chips" aria-label="已选条件">{selected.filter(([key]) => key !== "scenario").map(([key, value]) => <Link key={key} href={without(key)} aria-label={`去掉${NAMES[key]}`}>{NAMES[key]}：{label(key, value)}<X size={14} aria-hidden="true" /></Link>)}<Link className="chips-clear" href="/methods">全部清掉</Link></div>}
-    {methods.length ? selected.length ? <MethodRows methods={methods} catalog={catalog} returnTo={here} level="h2" />
-      : catalog.scenarios.map(scenario => { const tasks = new Set(catalog.tasks.filter(item => item.scenarioId === scenario.id).map(item => item.id)), group = methods.filter(item => tasks.has(item.taskId)); return group.length ? <section className="part" key={scenario.id} aria-labelledby={`group-${scenario.id}`}><header><h2 id={`group-${scenario.id}`}>{scenario.title}</h2><p>{scenario.summary}</p></header><MethodRows methods={group} catalog={catalog} /></section> : null; })
+    {methods.length ? <MethodWall methods={methods} catalog={catalog} returnTo={selected.length ? here : undefined} end={!selected.length} />
       : <EmptyState title="没有同时符合这些条件的方法" description="去掉一个条件再看看。" action={<div className="empty-actions">{selected.slice(0, 3).map(([key]) => <Link key={key} className="button secondary" href={without(key)}>去掉“{NAMES[key]}”</Link>)}</div>} />}
-    {!selected.length && <div className="page-end"><p>拿不准先做哪件？</p><Link className="go" href="/routes">看三条路线</Link></div>}
   </div>;
 }

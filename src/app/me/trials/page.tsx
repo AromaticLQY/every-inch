@@ -1,6 +1,8 @@
 import { getCatalog } from "@/lib/content";
 import { PersonalArea } from "@/components/personal-area";
 import Link from "next/link";
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "我的试用", robots: { index: false } };
 export default async function TrialsPage({ searchParams }: { searchParams: Promise<{ method?: string; version?: string }> }) {
   const [catalog, query] = await Promise.all([getCatalog(), searchParams]);
   const version = query.version && /^\d+$/.test(query.version) ? Number(query.version) : undefined;

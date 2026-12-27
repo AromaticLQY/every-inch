@@ -1,0 +1,23 @@
+import type { MetadataRoute } from "next";
+import { FETCHED } from "@/lib/arena";
+import { getCatalog } from "@/lib/content";
+import { ALL } from "@/lib/models";
+import { notes } from "@/lib/notes";
+import { readSite } from "@/lib/site";
+import { PICKS } from "../../content/picks";
+
+export const dynamic = "force-dynamic";
+
+/** 只列有正文的页。没填网址就给一张空表，不写错域名。 */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { url } = readSite();
+  if (!url) return [];
+  const catalog = await getCatalog();
+  const paths = ["/", "/picks", "/choose", "/models", "/versus", "/discover", "/evaluations", "/learn", "/method", "/methods", "/stacks", "/routes", "/tools", "/open-source", "/skills", "/about",
+    ...notes().map(item => `/learn/${item.id}`), ...ALL.map(item => `/models/${item.slug}`),
+    ...PICKS.map(item => `/picks/${item.slug}`), ...catalog.scenarios.map(item => `/scenarios/${item.slug}`), ...catalog.methods.map(item => `/methods/${item.slug}`),
+    ...catalog.suites.map(item => `/evaluations/${item.slug}`), ...catalog.products.map(item => `/tools/${item.slug}`), ...catalog.updates.map(item => `/discover/${item.slug}`)];
+  // 只有跟着榜单走的几页，知道哪天变过。
+  const dated = new Set(["/", "/picks", "/choose", "/models", "/versus", "/discover", "/evaluations", "/learn"]);
+  return paths.map(path => ({ url: `${url}${path === "/" ? "" : path}`, ...(dated.has(path) ? { lastModified: FETCHED } : {}) }));
+}

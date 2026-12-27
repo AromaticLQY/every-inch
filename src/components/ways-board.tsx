@@ -14,12 +14,12 @@ const Out = ({ href, children }: { href: string; children: React.ReactNode }) =>
 function Detail({ way }: { way: Way }) {
   const numbers = [...way.shown.map(item => `${item.who}：${item.raw}`), ...way.also];
   return <div className="way-detail">
-    <div><h4>卖什么</h4><p>{way.sells}</p><h4>难在哪</h4><p>{way.hard}</p></div>
-    <div><h4>他们晒出来的数</h4><ul>{numbers.map(item => <li key={item}>{item}</li>)}</ul></div>
-    <div>{way.stop ? <div className="way-stop"><h4>先看条款</h4><p>{way.stop.text}</p><p className="source-line">{way.stop.links.map(item => <Out key={item.href} href={item.href}>{item.label}</Out>)}</p></div> : <>
-      {way.first && <div className="way-first"><h4>这周就能试的第一步</h4><p>{way.first.text}</p>{way.first.href && <Link className="go" href={way.first.href}>{way.first.link}</Link>}</div>}
-      <h4>用哪个 AI</h4><p className="source-line">{way.ai.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</p>
-      <h4>往前翻谁的帖子</h4><ul className="way-people">{way.people.map(item => <li key={item.handle}><Out href={`https://x.com/${item.handle}`}>{item.name}</Out><span>{item.why}</span></li>)}</ul></>}</div>
+    <div><h3>卖什么</h3><p>{way.sells}</p><h3>难在哪</h3><p>{way.hard}</p></div>
+    <div><h3>他们晒出来的数</h3><ul>{numbers.map(item => <li key={item}>{item}</li>)}</ul></div>
+    <div>{way.stop ? <div className="way-stop"><h3>先看条款</h3><p>{way.stop.text}</p><p className="source-line">{way.stop.links.map(item => <Out key={item.href} href={item.href}>{item.label}</Out>)}</p></div> : <>
+      {way.first && <div className="way-first"><h3>这周就能试的第一步</h3><p>{way.first.text}</p>{way.first.href && <Link className="go" href={way.first.href}>{way.first.link}</Link>}</div>}
+      <h3>用哪个 AI</h3><p className="source-line">{way.ai.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</p>
+      <h3>往前翻谁的帖子</h3><ul className="way-people">{way.people.map(item => <li key={item.handle}><Out href={`https://x.com/${item.handle}`}>{item.name}</Out><span>{item.why}</span></li>)}</ul></>}</div>
   </div>;
 }
 
