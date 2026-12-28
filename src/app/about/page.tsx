@@ -10,7 +10,7 @@ const REVISED = "2026 年 12 月 18 日";
 export default function AboutPage() {
   const { contact, operator } = readSite(), accounts = !previewMode();
   return <div className="container list-page">
-    <header className="page-top"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>
+    <header className="page-top" data-tone="ink"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>
 
     <section className="part" aria-labelledby="ties-title"><header><h2 id="ties-title">和提到的公司有没有关系</h2></header><dl className="facts">
       <div><dt>广告和推广</dt><dd>页面里没有广告，连到各家官网的链接也不带推广码。谁排在前面，只看测评。</dd></div>
@@ -30,7 +30,7 @@ export default function AboutPage() {
       {accounts
         ? <div><dt>账号</dt><dd>不登录也能用全部内容。登录以后，我们存你的邮箱、加密过的密码、收藏和试用记录，并用一个 Cookie 记住你登录了。别人看不到这些记录，你可以<Link href="/me/trials">随时导出或删除</Link>。</dd></div>
         : <div><dt>账号</dt><dd>没有账号，不用注册，也不会问你的名字和手机号。</dd></div>}
-      <div><dt>收藏和记录</dt><dd>{accounts ? "没登录的时候，" : ""}收藏、试用记录、感觉卡和深浅色，都只存在你自己的浏览器里，我们看不到。收藏和试用记录可以在<Link href="/me/trials">我的记录</Link>里导出、删除，清掉浏览器数据就全没了。</dd></div>
+      <div><dt>收藏和记录</dt><dd>{accounts ? "没登录的时候，" : ""}收藏、试用记录、每件事做到哪一步、感觉卡和深浅色，都只存在你自己的浏览器里，我们看不到。收藏、试用记录和做到哪一步，可以在<Link href="/me/trials">我的记录</Link>里导出、删除，清掉浏览器数据就全没了。</dd></div>
       <div><dt>你贴进来的材料</dt><dd>“跟着做一遍”里贴的材料和回答，只在你打开的这个标签页里处理，不会上传。关掉标签页就没了。</dd></div>
       <div><dt>统计和追踪</dt><dd>没装统计工具，也没有别家的脚本。</dd></div>
       <div><dt>服务器日志</dt><dd>和别的网站一样，放网站的服务器会记下访问时间、IP、浏览器型号和打开的网址，用来排错和挡攻击。搜索的词会出现在网址里，所以别搜人名和电话。</dd></div>

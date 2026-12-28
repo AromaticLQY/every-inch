@@ -4,7 +4,7 @@ export const CONTRACT: ScenePick = {
   slug: "contract", line: "work", want: "我要", title: "看懂一份合同", short: "看合同", ask: "看合同、读长文件，用哪个 AI？",
   lead: "它能把每一条翻成大白话，也会漏掉要紧的那一条。签字之前，自己把关键处读一遍。",
   chooseTitle: "你手上是什么情况？", checkedAt: "2026-12-27",
-  keywords: ["合同", "协议", "条款", "法律", "租房", "租约", "劳动合同", "长文件", "读文件", "扫描件", "律师"],
+  keywords: ["合同", "协议", "条款", "法律文件", "租房", "租约", "劳动合同", "长文件", "读文件", "扫描件", "律师"],
   conditions: [
     { id: "plain", label: "想弄懂每一条在说什么", pick: "Kimi", because: "问法律和政策这一类，国内有好几款分不出高下，它是其中之一。让它一条一条翻成大白话。", unless: "想知道这份合同打官司会不会赢。那要问律师。", strength: "blind", evidence: [], blind: { test: "law", pool: "home" } },
     { id: "long", label: "文件很长，能用国外的", pick: "ChatGPT", because: "上传文件再提问这一项，国内外放在一起比，它在第一梯队。", unless: "文件不能传到境外。换国内的，拆成几段分别问。", strength: "blind", evidence: [], blind: { test: "document", pool: "all" } },
@@ -12,7 +12,7 @@ export const CONTRACT: ScenePick = {
     { id: "final", label: "签之前，查一遍前后矛盾", pick: "ChatGPT", because: "研究者在合同里埋了错，看谁找得出来。它找得最多，也只找到四分之三。", unless: "用不了海外产品。那次测的千问开放版只找到四成多，查出来的要自己再过一遍。", strength: "one", evidence: ["scrub"] },
     { id: "court", label: "要拿它的话去打官司", pick: null, instead: "每个案号都自己查一遍", because: "北京通州法院遇到过：代理人交上来的案例是 AI 编的，那个案号其实是另一件借钱的案子。", unless: "只是想知道该准备哪些材料，再去问律师。", strength: "official", evidence: ["court"] },
     { id: "talk", label: "想跟对方谈，改一条", pick: "手上的聊天 AI", because: "让它写出三种说法：客气的、直接的、退一步的。话由你来说，用哪款都行。", unless: "金额很大，或者对方请了律师。你也该请一位。", strength: "own", evidence: [] },
-    { id: "secret", label: "里面有机密和身份证号", pick: null, instead: "先把名字和数字抹掉", because: "条款讲的是什么意思，用不着知道你是谁、赔多少钱。换成甲方、乙方、某数额再贴。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
+    { id: "secret", local: true, label: "里面有机密和身份证号", pick: null, instead: "先把名字和数字抹掉", because: "条款讲的是什么意思，用不着知道你是谁、赔多少钱。换成甲方、乙方、某数额再贴。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
   ],
   proof: {
     title: "它说“没问题”，就真的没问题吗？", tiles: [

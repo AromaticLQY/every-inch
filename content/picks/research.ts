@@ -4,7 +4,7 @@ export const RESEARCH: ScenePick = {
   slug: "research", line: "work", want: "我要", title: "把一件事查明白", short: "查资料", ask: "查资料、做调研，用哪个 AI？",
   lead: "它查得快，编起来也像真的。先说你最在意什么。",
   chooseTitle: "你最在意什么？", checkedAt: "2026-12-13",
-  keywords: ["调研", "查资料", "研究", "搜索", "资料", "出处", "引用", "论文", "行业报告", "竞品", "选型", "notebooklm", "perplexity"],
+  keywords: ["调研", "查资料", "研究", "搜索", "资料", "出处", "引用", "论文", "行业报告", "竞品", "选型", "notebooklm", "perplexity", "文献", "文献综述"],
   conditions: [
     { id: "fake", label: "最怕它编", pick: "千问", because: "香港大学的团队检查了六款深度研究。把六类错误加在一起，它最少，ChatGPT 只差一点。", unless: "这件事一定有答案。有答案的题它一道没答对，常说查不到。", strength: "one", evidence: ["hku"] },
     { id: "strict", label: "条件一条都不能漏", pick: "ChatGPT", because: "同一份测评里，它最守得住你给的条件，漏掉约 4%。别家漏 11% 到 29%。", unless: "它说得特别肯定的那几句。没有依据的话，它也说得像真的。", strength: "one", evidence: ["hku"] },

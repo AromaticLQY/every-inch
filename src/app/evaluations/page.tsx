@@ -34,7 +34,7 @@ export default async function EvaluationsPage({ searchParams }: { searchParams: 
   const sources = [...new Map(PICKS.flatMap(pick => pick.evidence).map(item => [item.url, item])).values()].filter(item => item.kind === "external" || item.kind === "study").sort((x, y) => (y.testedAt ?? "").localeCompare(x.testedAt ?? ""));
   const paper = (item: typeof sources[number]) => <li key={item.url}><p className="bib-kind">{item.grade ? <GradeTag grade={item.grade} /> : EVIDENCE_KIND[item.kind]}<br />{item.testedAt ?? "没写日期"}</p><div><h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a></h3><p>{item.how}。</p><p>打个折听：{item.limit}。</p></div></li>;
   return <div className="container list-page">
-    <header className="page-top"><h1>{browsing ? "测评数据，全摊开" : "找一套题"}</h1><p className="page-lead">{browsing ? "上面是真人盲测，看谁底子好。下面是单篇测评，题目更贴近具体的事，可信程度各不相同。" : "我们还没拿任何一款产品完整考过。没考过就不打分，也不排名。"}{browsing && <a className="text-inline" href="#files">整份下载</a>}</p></header>
+    <header className="page-top" data-tone="tape"><h1>{browsing ? "测评数据，全摊开" : "找一套题"}</h1><p className="page-lead">{browsing ? "上面是真人盲测，看谁底子好。下面是单篇测评，题目更贴近具体的事，可信程度各不相同。" : "我们还没拿任何一款产品完整考过。没考过就不打分，也不排名。"}{browsing && <a className="text-inline" href="#files">整份下载</a>}</p></header>
     <DataAge />
     {browsing && <ArenaBoard all remember links={LINKS} extra={extraSheet(one(raw.test))} first={one(raw.test)} home={one(raw.who) === "home"} />}
     {browsing && <section className="part" aria-labelledby="small-title"><header><h2 id="small-title">单篇测评</h2><p>题目和打分的人都不一样，别跨图比大小。<Link className="text-inline" href="/method#grades">个人、机构、公开，差在哪</Link></p></header><DataWall groups={groups} tools={tools} /></section>}

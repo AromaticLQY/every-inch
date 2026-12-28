@@ -125,7 +125,7 @@ export function Workbench({ method, practice, tools }: { method: Method; practic
           <div className="bench-next"><button type="button" className="button ghost" onClick={() => go(1)}>回到提示词</button><button type="button" className="button" disabled={!output.trim()} onClick={() => go(3)}>查完了</button></div>
         </>}
 
-        {step === 3 && (saved ? <div className="bench-saved" role="status"><h4>记下了</h4><p>{saved === "cloud" ? "存在你的账号里。" : "存在这个浏览器里，换电脑就看不到了。"}</p><div className="bench-actions"><Link className="button" href="/me/trials">看我的试用</Link><Link className="button secondary" href="/methods">再做一件</Link></div></div> : <>
+        {step === 3 && (saved ? <div className="bench-saved" role="status"><h4>记下了</h4><p>{saved === "cloud" ? "存在你的账号里。" : "存在这个浏览器里，换电脑就看不到了。"}</p><div className="bench-actions"><Link className="button" href="/me/trials">看我的记录</Link><Link className="button secondary" href="/methods">再做一件</Link></div></div> : <>
           <div className="bench-verdicts" role="radiogroup" aria-label="这次的结果能用吗">{VERDICTS.map(([id, label]) => <button key={id} type="button" role="radio" aria-checked={verdict === id} onClick={() => setVerdict(id)}>{label}</button>)}</div>
           <div className="bench-note"><div><label htmlFor="bench-minutes">用了几分钟</label><input id="bench-minutes" inputMode="numeric" value={minutes} onChange={event => setMinutes(event.target.value)} placeholder="不记得就空着" /></div><div><label htmlFor="bench-note">下次要注意什么</label><textarea id="bench-note" rows={3} maxLength={2000} value={note} onChange={event => setNote(event.target.value)} placeholder="例如：没说负责人时，它还是会编一个" /></div></div>
           {problem && <p className="notice error" role="alert">{problem}</p>}

@@ -5,7 +5,7 @@
 export type ArenaRow = [model: string, org: string, score: number, low: number, high: number, votes: number];
 export interface ArenaPart { id: string; date: string; /** 榜上属于这些公司的一共多少款。 */ total: number; rows: ArenaRow[] }
 export const ARENA: { fetchedAt: string; tests: ArenaPart[]; prices: Record<string, { input: number; output: number; context: number }> } = {
-  fetchedAt: "2026-12-27",
+  fetchedAt: "2026-12-28",
   tests: [
     { id: "chinese", date: "2026-12-24", total: 321, rows: [
       ["Gemini 4 Argon (High)", "google", 1587.8, 1576.2, 1599.4, 3495],
@@ -808,11 +808,11 @@ export const ARENA: { fetchedAt: string; tests: ArenaPart[]; prices: Record<stri
     "Qwen4-35B-A3B": {"input": 0.06, "output": 0.36, "context": 1000000},
     "Qwen4-Max (xHigh)": {"input": 1.413, "output": 4.24, "context": 1000000},
     "Seed-2.2-turbo": {"input": 0.44765, "output": 2.23823, "context": 1048576},
-    "Seed2.1 Pro Preview": {"input": 0.8906, "output": 4.45301, "context": 262144},
+    "Seed2.1 Pro Preview": {"input": 0.8983, "output": 4.49149, "context": 1048576},
     "Sonar Pro (High)": {"input": 3, "output": 15, "context": 200000},
     "Sonar Reasoning Pro (High)": {"input": 2, "output": 8, "context": 128000},
-    "Step 5 Preview": {"input": 1.04613, "output": 2.98895, "context": 1000000},
-    "Step 5 Preview (High)": {"input": 1.04613, "output": 2.98895, "context": 1000000},
+    "Step 5 Preview": {"input": 1.05043, "output": 3.00124, "context": 1000000},
+    "Step 5 Preview (High)": {"input": 1.05043, "output": 3.00124, "context": 1000000},
     "Step-3.5-Flash": {"input": 0.10461, "output": 0.31384, "context": 256000},
   },
 };

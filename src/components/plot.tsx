@@ -14,9 +14,9 @@ export function Plot({ models, x, y, pins, onPin, hint = "点一下，选进对�
   // 名字只给划算线上的和选中的写。右边、左边、上面、下面挨个试，挑压住的点最少的；实在没地方就不写，鼠标移上去都看得到。
   const taken: { left: number; up: number; wide: number }[] = [], named = new Map<string, Side>();
   for (const dot of [...dots].filter(entry => best.has(entry.item.slug) || pins.includes(entry.item.slug)).sort((a, b) => Number(pins.includes(b.item.slug)) - Number(pins.includes(a.item.slug)) || b.up - a.up)) {
-    const wide = dot.item.name.length * (narrow ? 2.15 : .74) + .6, gap = narrow ? 3.6 : 1.2;
+    const wide = dot.item.name.length * (narrow ? 2.7 : .74) + .6, gap = narrow ? 3.6 : 1.2;
     const spots = ([["right", dot.left + gap, dot.up], ["top", dot.left - wide / 2, dot.up + 4.6], ["left", dot.left - wide - gap, dot.up], ["bottom", dot.left - wide / 2, dot.up - 4.6]] as [Side, number, number][]).filter(([, left, up]) => left > 0 && left + wide < 101 && up > 2 && !taken.some(other => Math.abs(other.up - up) < 4.4 && left < other.left + other.wide && left + wide > other.left))
-      .map(([side, left, up], order) => ({ side, left, up, hits: dots.filter(other => other !== dot && Math.abs(other.up - up) < 2.8 && other.left > left - .6 && other.left < left + wide + .6).length + order * .1 })).sort((a, b) => a.hits - b.hits);
+      .map(([side, left, up], order) => ({ side, left, up, hits: dots.filter(other => other !== dot && Math.abs(other.up - up) < (narrow ? 3.4 : 2.8) && other.left > left - .6 && other.left < left + wide + .6).length + order * .1 })).sort((a, b) => a.hits - b.hits);
     if (!spots.length) continue;
     taken.push({ left: spots[0].left, up: spots[0].up, wide }); named.set(dot.item.slug, spots[0].side);
   }
@@ -37,6 +37,6 @@ export function Plot({ models, x, y, pins, onPin, hint = "点一下，选进对�
       {shown && <div className="plot-tip" data-flip={shown.left > 60 || undefined} data-low={shown.up > 70 || undefined} style={{ left: `${shown.left}%`, bottom: `${shown.up}%` }}><b>{shown.item.name}</b><span>{shown.item.product}，{show("released", valueOf(shown.item, "released"))} 发布</span><dl>{[my, mx].map(metric => <div key={metric.id}><dt>{metric.label}</dt><dd>{show(metric.id, valueOf(shown.item, metric.id))}</dd></div>)}</dl><small>{hint}</small></div>}
     </div>
     <p className="plot-x">{mx.label}{mx.log ? "，往右翻着倍涨" : ""}{mx.better === "low" && !mx.log ? "，越低越好" : ""}</p>
-    <figcaption><span data-home="">国内直接能用</span><span>国外的</span><span data-line="">{x === "cost" ? `虚线连着最划算的 ${line.length} 款，想更好就得多花钱` : x === "released" ? `虚线连着一次次刷新纪录的 ${line.length} 款` : `虚线上的 ${line.length} 款，没有被谁两项都比下去`}</span></figcaption>
+    <figcaption><span data-home="">国内直接能用</span><span>国外的</span><span data-line="">{x === "cost" ? `黄线连着最划算的 ${line.length} 款，想更好就得多花钱` : x === "released" ? `黄线连着一次次刷新纪录的 ${line.length} 款` : `黄线上的 ${line.length} 款，没有被谁两项都比下去`}</span></figcaption>
   </figure>;
 }

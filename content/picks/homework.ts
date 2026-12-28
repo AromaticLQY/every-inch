@@ -4,7 +4,7 @@ export const HOMEWORK: ScenePick = {
   slug: "homework", line: "work", want: "我要", title: "陪孩子学习", short: "陪孩子学", ask: "辅导孩子功课，用哪个 AI？",
   lead: "它会讲题。讲得太快、直接给答案，孩子反而学不会。",
   chooseTitle: "你遇到的是哪一种？", checkedAt: "2026-12-27",
-  keywords: ["孩子", "作业", "辅导", "数学题", "小学", "初中", "高中", "错题", "家长", "拍照搜题", "作文批改", "功课"],
+  keywords: ["孩子", "作业", "辅导", "数学题", "小学", "初中", "高中", "错题", "家长", "拍照搜题", "作文批改", "功课", "奥数", "英语作文", "练习题", "背单词"],
   conditions: [
     { id: "photo", label: "拍一道题，让它讲怎么做", pick: "千问", because: "拍照问作业这一项，国内有好几款分不出高下，它是其中之一。", unless: "题里的图很复杂。先把图里的条件用字打出来，再让它讲。", strength: "blind", evidence: [], blind: { test: "homework", pool: "home" } },
     { id: "maths", label: "初高中的数学大题", pick: "智谱清言", because: "数学这一项，国内好几款都在第一梯队，它是其中之一。", unless: "它算出来的和书后答案不一样。以书为准，让它找自己错在哪一步。", strength: "blind", evidence: [], blind: { test: "maths", pool: "home" } },

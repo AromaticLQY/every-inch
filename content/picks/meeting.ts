@@ -10,7 +10,7 @@ export const MEETING: ScenePick = {
     { id: "long", label: "开了两三个小时", pick: "Kimi", because: "贴很长一段材料再提问，这一项国内有几款分不出高下，它是其中之一。", unless: "超过它一次能读的长度。按议题切开，一段一段来。", strength: "blind", evidence: [], blind: { test: "long", pool: "home" } },
     { id: "audio", label: "只有录音，还没转成字", pick: null, instead: "先用通义听悟或飞书妙记转", because: "两家的官网都写着能转文字、整理要点和待办，听悟还写着能分出发言人。没找到靠得住的横向测评，先各拿五分钟试。", unless: "公司规定录音不能上传。看“录音不能传出去”那一条。", strength: "official", evidence: ["tingwu", "miaoji"] },
     { id: "crowd", label: "好几个人抢着说话", pick: null, instead: "谁说的，自己对一遍", because: "有研究让几款大模型听最多二十个人的会，“谁在什么时候说了什么”这一项，错的常常比对的还多。", unless: "每人一个麦克风，或者线上会议分开录。那就准得多。", strength: "one", evidence: ["msasr"] },
-    { id: "local", label: "录音不能传出去", pick: null, instead: "在自己电脑上用 FunASR 转", because: "这是阿里开源的转写工具，装在自己电脑上就能跑，录音不出门。说明里写着支持分开不同的说话人。", unless: "没装过命令行的东西。找同事帮忙装一次，以后就是一行命令。", strength: "official", evidence: ["funasr"] },
+    { id: "local", local: true, label: "录音不能传出去", pick: null, instead: "在自己电脑上用 FunASR 转", because: "这是阿里开源的转写工具，装在自己电脑上就能跑，录音不出门。说明里写着支持分开不同的说话人。", unless: "没装过命令行的东西。找同事帮忙装一次，以后就是一行命令。", strength: "official", evidence: ["funasr"] },
     { id: "absent", label: "要发给没来开会的人", pick: null, instead: "先让说话的人看一眼", because: "有人拿 114 场会做测试，三款 GPT 写的纪要，准确度平均最高的也只有 0.58，满分是 1。漏得不多，错得不少。", unless: "只是自己留个底。", strength: "one", evidence: ["cisco"] },
     { id: "small", label: "三五个人，二十分钟", pick: "手上的聊天 AI", because: "散会前花一分钟，口头把定下来的事说一遍，录下这一分钟就够了。", unless: "事后要追责任、要留档。那就老老实实全录。", strength: "own", evidence: [] },
   ],

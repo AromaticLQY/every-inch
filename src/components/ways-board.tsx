@@ -2,7 +2,8 @@
 
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { onHash } from "@/lib/hash";
 import { round2 } from "@/lib/arena";
 import { KIND, monthly, SKILL, WAYS, type Kind, type Skill, type Way } from "../../content/ways";
 
@@ -26,6 +27,7 @@ function Detail({ way }: { way: Way }) {
 /** 十三条路放在一把尺子上：怎么收钱、别人晒过多少。点开一条看难处和第一步。 */
 export function WaysBoard() {
   const [kind, setKind] = useState<Kind | null>(null), [skill, setSkill] = useState<Skill | null>(null), [open, setOpen] = useState<string | null>("site");
+  useEffect(() => onHash(id => { const way = WAYS.find(item => `way-${item.id}` === id); if (way) { setOpen(way.id); document.getElementById(id)?.parentElement?.scrollIntoView({ block: "start" }); } }), []);
   const list = WAYS.filter(item => (!kind || item.kind === kind) && (!skill || item.skills.includes(skill)));
   return <div className="ways">
     <div className="arena-bar">

@@ -18,7 +18,7 @@ export const EVIDENCE_KIND: Record<EvidenceKind, string> = { external: "外部�
 export interface PickEvidence { id: string; name: string; url: string; /** 测试或发布日期；页面没写就是 null。 */ testedAt: string | null; kind: EvidenceKind; /** 测评和研究必须写，官方说法和教程没有。 */ grade?: Grade; how: string; limit: string; }
 /** 靠盲测撑着的推荐：哪一项，在国内的里面比还是全放一起比。 */
 export interface BlindProof { test: string; pool: "home" | "all"; }
-export interface PickCondition { id: string; label: string; pick: string | null; instead?: string; because: string; unless: string; strength: Strength; evidence: string[]; blind?: BlindProof; }
+export interface PickCondition { id: string; label: string; pick: string | null; instead?: string; because: string; unless: string; strength: Strength; evidence: string[]; blind?: BlindProof; /** 材料不想传出去的情况，装一款在自己电脑上也是一条路。 */ local?: true; }
 export interface PickDrill { question: string; options: { text: string; why: string; right?: boolean }[]; }
 export interface PickStep { title: string; tool: string; why: string; check: string; prompt?: string; }
 export interface ScenePick {

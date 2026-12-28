@@ -36,7 +36,7 @@ const TASK_ALIASES: Record<string, readonly string[]> = {
   'data-brief': ['数据汇报', 'report', 'weekly report', '周报', '图表解读'],
 };
 export const PRODUCT_ALIASES: Record<string, readonly string[]> = {
-  notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], kling: ['kling', '快手可灵', '做视频', '文生视频'], jimeng: ['jimeng', 'seedream', 'seedance', '画图', '做视频'], hailuo: ['hailuo', '海螺视频', '做视频'], minimax: ['minimax code'], zai: ['智谱', 'chatglm', 'glm'], baidu: ['文心', '文心助手', 'ernie'], stepfun: ['阶跃', '跃问', 'stepfun'], wenku: ['文库', '百度文库ai'], 'wps-ai': ['wps', 'wps ai', '金山办公'], gamma: ['gamma app'], midjourney: ['mj', '画图'], 'adobe-express': ['adobe express'],
+  chatgpt: ['gpt', 'openai'], claude: ['anthropic', '克劳德'], gemini: ['google', '谷歌'], notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], kling: ['kling', '快手可灵', '做视频', '文生视频'], jimeng: ['jimeng', 'seedream', 'seedance', '画图', '做视频'], hailuo: ['hailuo', '海螺视频', '做视频'], minimax: ['minimax code'], zai: ['智谱', 'chatglm', 'glm'], baidu: ['文心', '文心助手', 'ernie'], stepfun: ['阶跃', '跃问', 'stepfun'], wenku: ['文库', '百度文库ai'], 'wps-ai': ['wps', 'wps ai', '金山办公'], gamma: ['gamma app'], midjourney: ['mj', '画图'], 'adobe-express': ['adobe express'],
   'python-csv': ['python csv'], libreoffice: ['libre office', 'calc'],
 };
 const STOP_WORDS = new Set(['转', '我', '我们', '你', '帮', '帮我', '请', '请问', '想', '要', '想要', '把', '将', '用', '使用', '的', '了', '来', '做', '做成', '成', '一个', '一份', '一下', '如何', '怎么', '怎样', '可以', '能', '一下子', '变成', '整理', '生成', '处理', '找到', '帮忙', '有没有', 'the', 'a', 'an', 'to', 'for', 'with', 'how', 'please', 'help', 'me', 'i', 'want']);
@@ -88,7 +88,7 @@ function documents(catalog: Catalog): Document[] {
     ...catalog.suites.map(suite => ({ id: suite.id, kind: 'evaluation' as const, title: suite.title, summary: suite.summary, url: `/evaluations/${encodeURIComponent(suite.slug)}`, fields: [field('标题', suite.title, 18), ...taskFields(taskMap.get(suite.taskId)), field('评测说明', suite.summary, 3), field('参评对象', suite.candidates.map(candidate => candidate.label), 10)] })),
     ...catalog.products.map(product => ({ id: product.id, kind: 'product' as const, title: product.name, summary: product.summary, url: `/tools/${encodeURIComponent(product.slug)}`, fields: [field('名称', product.name, 20), field('名称别名', PRODUCT_ALIASES[product.id], 12), field('分类', product.category, 6), field('产品说明', product.summary, 3), ...product.taskIds.flatMap(id => taskFields(taskMap.get(id)))] })),
     ...catalog.updates.filter(update => update.status === 'published').map(update => ({ id: update.id, kind: 'update' as const, title: update.title, summary: update.summary, url: `/discover/${encodeURIComponent(update.slug)}`, fields: [field('标题', update.title, 18), field('变化说明', update.summary, 3), ...update.taskIds.flatMap(id => taskFields(taskMap.get(id)))] })),
-    ...catalog.skills.map(skill => ({ id: skill.id, kind: 'skill' as const, title: skill.title, summary: skill.output, url: `/skills#${encodeURIComponent(skill.id)}`, fields: [field('标题', skill.title, 18), field('输入材料', skill.input, 7), field('交付物', skill.output, 8)] })),
+    ...catalog.skills.map(skill => ({ id: skill.id, kind: 'skill' as const, title: skill.title, summary: skill.output, url: `/prompts#${encodeURIComponent(skill.id)}`, fields: [field('标题', skill.title, 18), field('输入材料', skill.input, 7), field('交付物', skill.output, 8)] })),
   ];
 }
 function contains(text: string, term: string): boolean {

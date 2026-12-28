@@ -1,8 +1,8 @@
 /* 学会和赚钱：十三条路，一把尺子 */
 .ways{margin-top:26px}
-.ways-panel{margin-top:14px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px var(--line);overflow:clip}
-.ways-head,.ways li>button{display:grid;grid-template-columns:200px 220px minmax(0,1fr) 20px;gap:0 24px;align-items:center;width:100%;padding:0 24px;text-align:left}
-.ways-head{height:44px;font-size:13px;color:var(--muted)}
+.ways-panel{margin-top:14px;background:var(--paper);overflow:clip}
+.ways-head,.ways li>button{display:grid;grid-template-columns:200px 220px minmax(0,1fr) 20px;gap:0 24px;align-items:center;width:100%;padding:0 0;text-align:left}
+.ways-head{height:44px;font-size:14.5px;color:var(--muted)}
 .ways-axis{position:relative;height:18px;margin:0 14px}
 .ways-axis i{position:absolute;transform:translateX(-50%);font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ways ul{list-style:none;margin:0;padding:0}
@@ -12,29 +12,29 @@
 .ways li>button:focus-visible{outline-offset:-4px}
 .way-name{display:grid;line-height:1.4}
 .way-name b{font:650 17px/1.4 var(--display)}
-.way-name small{font-size:13px;color:var(--muted)}
-.way-charge{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.way-name small{font-size:14.5px;color:var(--muted)}
+.way-charge{font-size:16px;line-height:1.5;color:var(--muted)}
 .way-plot{position:relative;align-self:stretch;margin:0 14px;display:flex;align-items:center}
 .way-plot>i{position:absolute;inset:0 auto 0 0;border-left:1px solid var(--line)}
-.way-plot small{position:relative;padding-left:12px;font-size:13px;color:var(--muted)}
+.way-plot small{position:relative;padding-left:12px;font-size:14.5px;color:var(--muted)}
 .way-plot em{position:absolute;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);box-shadow:0 0 0 1.5px var(--paper)}
 .way-plot em[data-kept]{background:var(--ink)}
 .ways li svg{color:var(--muted);transition:rotate .2s}
 .ways li[data-open] svg{rotate:180deg}
-.way-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;padding:8px 24px 28px}
-.way-detail h3{font-family:inherit;letter-spacing:0;margin:16px 0 3px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.way-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;padding:8px 0 28px}
+.way-detail h3{font-family:inherit;letter-spacing:0;margin:16px 0 3px;font-size:15px;font-weight:500;color:var(--muted)}
 .way-detail>div>h3:first-child,.way-first h3,.way-stop h3{margin-top:0}
-.way-detail>div:nth-child(2) li{padding:5px 0;font-size:15px;line-height:1.6}
+.way-detail>div:nth-child(2) li{padding:5px 0;font-size:16.5px;line-height:1.6}
 .way-detail>div:nth-child(2) li+li{border-top:1px solid var(--line)}
-.way-detail .source-line{font-size:15px;color:var(--ink)}
-.way-first{padding:14px 18px 10px;border-radius:12px;background:var(--soft)}
+.way-detail .source-line{font-size:16.5px;color:var(--ink)}
+.way-first{padding:14px 18px 10px;background:var(--soft)}
 .way-first h3{color:var(--ink);font-weight:650}
-.way-stop{padding:16px 18px;border-radius:12px;background:var(--amber-soft)}
+.way-stop{padding:16px 18px;background:var(--amber-soft)}
 .way-stop h3{color:var(--amber);font-weight:650}
 .way-people li{padding:4px 0;line-height:1.5}
 .way-people a{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
-.way-people span{display:block;font-size:14px;color:var(--muted)}
-.ways-none{padding:30px 24px 34px;color:var(--muted)}
+.way-people span{display:block;font-size:15.5px;color:var(--muted)}
+.ways-none{padding:30px 0 34px;color:var(--muted)}
 .arena-key.is-ways{padding:12px 0 0}
 .arena-key [data-hollow]::before,.arena-key [data-kept]::before{background:none;border:2px solid var(--ink)}
 .arena-key [data-kept]::before{background:var(--ink)}
@@ -44,7 +44,7 @@
 .dig-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px var(--gap);align-items:start}
 .dig ol{margin:0;padding:0;list-style:none;counter-reset:dig}
 .dig ol li{position:relative;padding:0 0 22px 44px;counter-increment:dig}
-.dig ol li::before{content:counter(dig);position:absolute;left:0;top:1px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px/1 var(--display)}
+.dig ol li::before{content:counter(dig);position:absolute;left:0;top:1px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15.5px/1 var(--display)}
 .dig ol p{color:var(--muted)}
 @media(max-width:1120px){
  .ways-head,.ways li>button{grid-template-columns:170px minmax(0,1fr) 20px}
@@ -55,9 +55,9 @@
 }
 @media(max-width:700px){
  .ways .arena-filter>div{flex-wrap:wrap}
- .ways-head{grid-template-columns:minmax(0,1fr);padding:0 18px;height:34px}
+ .ways-head{grid-template-columns:minmax(0,1fr);padding:0 0;height:34px}
  .ways-head>span:first-child{display:none}
- .ways li>button{grid-template-columns:minmax(0,1fr) 20px;padding:12px 18px 8px}
+ .ways li>button{grid-template-columns:minmax(0,1fr) 20px;padding:12px 0 8px}
  .way-plot{grid-column:1/-1;grid-row:2;height:30px;margin-top:6px}
- .way-detail{grid-template-columns:minmax(0,1fr);padding:4px 18px 22px;gap:18px}
+ .way-detail{grid-template-columns:minmax(0,1fr);padding:4px 0 22px;gap:18px}
 }

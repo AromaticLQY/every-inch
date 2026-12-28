@@ -13,6 +13,8 @@ export type StageSource = { name: string; month: string; grade?: Grade };
 export function GradeTag({ grade }: { grade: Grade }) { return <Link className="grade" data-grade={grade} href="/method#grades" title={GRADE[grade].note}>{GRADE[grade].name}</Link>; }
 
 const trim = (value: number) => String(Math.round(value * 10) / 10);
+/** 名字刚说过一遍，型号里就不重复：“DeepSeek-V4.1-Flash”写成“V4.1-Flash”。 */
+const bare = (name: string, sub: string) => sub.toLowerCase().startsWith(name.toLowerCase()) && sub.length > name.length + 1 ? sub.slice(name.length).replace(/^[\s-]+/, "") : sub;
 /** 柱子按名次从左排到右。换一个标准，它们自己挪位置、变高矮，顺序在页面结构里不动，动画才接得上。 */
 function Bars({ board, pick, order }: { board: BarBoard; pick: string | null; order: string[] }) {
   const rank = ranked(board).map(row => row.name), top = leaders(board), lit = pick && board.rows.some(row => row.name === pick) ? [pick] : top;
@@ -22,7 +24,7 @@ function Bars({ board, pick, order }: { board: BarBoard; pick: string | null; or
     <div className="bars-grid" aria-hidden="true">{Array.from({ length: parts + 1 }, (_, index) => <i key={index}><span>{trim(board.max * (1 - index / parts))}</span></i>)}</div>
     <ul className="bars" style={{ "--n": rows.length } as CSSProperties}>{rows.map(row => <li key={row.name} data-lit={lit.includes(row.name) || undefined} data-away={isAway(row.name) || undefined} style={{ "--x": rank.indexOf(row.name), "--h": Math.max(row.value / board.max, .012) } as CSSProperties}>
       <div className="bar"><b>{row.text ?? row.value}{!row.text && board.unit && <small>{board.unit.trim()}</small>}</b><i /></div>
-      <p>{!board.jobs && <ToolMark name={row.name} size={26} />}<span>{row.name}</span>{row.sub && <small>{row.sub}</small>}</p>
+      <p>{!board.jobs && <ToolMark name={row.name} size={26} />}<span>{row.name}</span>{row.sub && <small>{bare(row.name, row.sub)}</small>}</p>
     </li>)}</ul></div>;
 }
 function Grid({ board, pick }: { board: GridBoard; pick: string | null }) {

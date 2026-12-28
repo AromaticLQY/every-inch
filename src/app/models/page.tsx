@@ -15,7 +15,7 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
   const metric = (key: string, fallback: MetricId) => metricOf(one(key)) ? one(key) as MetricId : fallback, test = testOf(one("test"))?.medium === "text" ? one("test") : "chat", y = metric("y", "eci"), x = metric("x", "cost");
   const start: Look = { x: x === y ? (y === "cost" ? "eci" : "cost") : x, y, sort: metric("sort", "eci"), down: one("up") !== "1", test, q: one("q"), org: ALL.some(item => item.org === one("org")) ? one("org") : "", home: one("home") === "1", open: one("open") === "1", see: one("see") === "1", long: one("long") === "1", pins: [...new Set(one("pin").split(","))].filter(slug => ALL.some(item => item.slug === slug)).slice(0, 4) };
   return <div className="container list-page">
-    <header className="page-top"><h1>型号库</h1><p className="page-lead">同一个 ChatGPT 里，换个型号，水平和价钱能差十倍。这里把 {ALL.length} 款放进一张表，考试分、真人盲测、编造率、价钱一起看。</p></header>
+    <header className="page-top" data-tone="tape"><h1>型号库</h1><p className="page-lead">同一个 ChatGPT 里，换个型号，水平和价钱能差十倍。这里把 {ALL.length} 款放进一张表，考试分、真人盲测、编造率、价钱一起看。</p></header>
     <DataAge />
     <ModelBoard models={ALL} start={start} first={test === "chat" ? undefined : boardFile(test)!.models} />
     <section className="part" id="metrics" aria-labelledby="metrics-title"><header><h2 id="metrics-title">这几项各看什么，不能说明什么</h2><p>没有哪个数能单独说明“好”。挑你在乎的两项一起看。</p></header>

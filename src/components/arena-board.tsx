@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
 import { bargains, bestOfEach, chance, dateText, glue, homeLine, jobCost, joinNames, keyOf, money, place, placeText, round2, scale, SHEETS, sheetOf, steal, toSheet, verdict, type Placed, type Sheet } from "@/lib/arena";
 import { TEST_GROUPS, testOf } from "@/lib/arena-tests";
 import { hanzi } from "@/lib/words";
 import { fetchBoard, useBoard } from "./board-file";
 import { useEarly } from "./early";
+import { useFlip } from "./flip";
+import { Tape } from "./tape";
 import { ToolMark } from "./tool-mark";
 
 const DATASET = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset";
@@ -16,13 +18,14 @@ const context = (tokens: number) => tokens >= 1_000_000 ? `${Math.round(tokens /
 /** 分数图：一个点是分数，横线是误差范围。灰底那一段，是和第一名分不出高下的范围。 */
 function Ranking({ rows, sheet, links, picked, onPick, over, onOver }: { rows: Placed[]; sheet: Sheet; links: Record<string, string>; picked: string[]; onPick: (org: string) => void; over: string | null; onOver: (model: string | null) => void }) {
   const { min, max, ticks } = scale(rows), at = (value: number) => (value - min) / (max - min) * 100, lead = rows[0], vote = sheet.test.how === "vote", priced = sheet.test.medium === "text";
-  const band = { "--from": `${at(lead.low)}%`, "--to": `${100 - at(lead.high)}%` } as CSSProperties, repeated = new Set<string>();
-  return <table className="ranking" role="table" data-priced={priced || undefined}>
+  const band = { "--from": `${at(lead.low)}%`, "--to": `${100 - at(lead.high)}%` } as CSSProperties, repeated = new Set<string>(), table = useRef<HTMLTableElement>(null), single = new Set(rows.map(row => row.org)).size === rows.length;
+  useFlip(table, `${sheet.test.id}${rows.length}${rows[0].model}`);
+  return <table ref={table} className="ranking" role="table" data-priced={priced || undefined}>
     <caption className="sr-only">{sheet.test.label}：名次、分数、误差{vote ? "、和第一名对上时被选中的机会" : ""}{priced ? "、接口价" : ""}</caption>
     <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">名次</th><th role="columnheader" scope="col">产品和型号</th><th role="columnheader" scope="col" className="ranking-axis"><span className="sr-only">分数和误差范围</span><span aria-hidden="true">{ticks.map(tick => <i key={tick} style={{ left: `${at(tick)}%` }}>{tick}</i>)}</span></th><th role="columnheader" scope="col">分数</th><th role="columnheader" scope="col">{vote ? "对第一名" : "用过几次"}</th>{priced && <th role="columnheader" scope="col">一份活</th>}<th role="columnheader" scope="col"><span className="sr-only">摆一起比</span></th></tr></thead>
     <tbody role="rowgroup">{rows.map(row => {
       const first = !repeated.has(row.org); repeated.add(row.org);
-      return <tr key={row.model} role="row" data-top={row.top || undefined} data-home={row.home || undefined} data-over={row.model === over || undefined} onMouseEnter={() => onOver(row.model)} onMouseLeave={() => onOver(null)}>
+      return <tr key={single ? row.org : row.model} data-flip={single ? row.org : row.model} role="row" data-top={row.top || undefined} data-home={row.home || undefined} data-over={row.model === over || undefined} onMouseEnter={() => onOver(row.model)} onMouseLeave={() => onOver(null)}>
         <td role="cell">{placeText(row)}</td>
         <th role="rowheader" scope="row"><ToolMark name={row.product} size={26} /><span><b><Link href={`/tools/${keyOf(row.org, row.product)}`}>{row.product}</Link></b><small>{links[row.model] ? <Link href={`/models/${links[row.model]}`}>{row.model}</Link> : row.model}</small></span></th>
         <td role="cell" className="ranking-plot" style={band}><span aria-hidden="true">{ticks.map(tick => <i key={tick} style={{ left: `${at(tick)}%` }} />)}<u style={{ left: `${at(row.low)}%`, right: `${100 - at(row.high)}%` }} /><em style={{ left: `${at(row.score)}%` }} /></span></td>
@@ -115,20 +118,24 @@ export function ArenaBoard({ ids, first, extra, extras = [], links = {}, home: s
   const ready = (which: string) => { if (!here(which)) fetchBoard(which); };
   const tests = (list: string[], label: string) => <div role="group" aria-label={label}>{list.map(which => <button key={which} type="button" aria-pressed={which === id} onPointerEnter={() => ready(which)} onFocus={() => ready(which)} onClick={() => change({ id: which })}>{testOf(which)!.label}</button>)}</div>;
   const front = rows.filter(row => row.top).map(row => row.org), names = picked.map(org => [...sheet.entries, ...SHEETS.flatMap(item => item.entries)].find(item => item.org === org)!.product), lead = rows[0], second = rows.find(row => !front.includes(row.org)), vote = sheet.test.how === "vote";
+  const follow = useEffectEvent((which: string) => { if (which === id) return; if (!here(which)) fetchBoard(which); setId(which); setMore(false); setOver(null); });
+  // 首页上面换了件事，这里跟着换到那件事对应的一项。
+  useEffect(() => { if (!remember) return; const listen = (event: Event) => follow((event as CustomEvent<string>).detail); addEventListener("raspberry:test", listen); return () => removeEventListener("raspberry:test", listen); }, [remember]);
   return <div className="arena" ref={board}>
-    <div className="arena-bar">
-      <div className="arena-tests">{!ids && <div className="arena-groups" role="group" aria-label="哪一类事">{TEST_GROUPS.map(item => <button key={item.title} type="button" aria-pressed={item === group} onPointerEnter={() => ready(item.ids[0])} onClick={() => item !== group && change({ id: item.ids[0] })}>{item.title}</button>)}</div>}{tests(ids ? sheets.map(item => item.test.id) : group.ids, ids ? "看哪一项" : group.title)}</div>
-      <div className="arena-filter"><div role="group" aria-label="谁能用"><button type="button" aria-pressed={!home} onClick={() => change({ home: false })}>全部</button><button type="button" aria-pressed={home} onClick={() => change({ home: true })}>国内直接能用</button></div><div role="group" aria-label="看几款"><button type="button" aria-pressed={!all} onClick={() => change({ all: false })}>每家最好的</button><button type="button" aria-pressed={all} onClick={() => change({ all: true })}>全部型号</button></div></div>
-    </div>
     <div className="arena-panel" data-loading={!fresh && file !== "fail" || undefined}>
-      <div className="arena-say" aria-live="polite"><div className="arena-lead" aria-hidden="true">{[...new Set(rows.filter(row => row.top).map(row => row.product))].slice(0, 4).map(name => <ToolMark key={name} name={name} size={46} />)}</div><h2>{sheet.test.doing}，{verdict(rows)}</h2>{file === "fail" && <p className="notice warning" role="status">{testOf(id)!.label}这一项没取到，网络好了再点一次。下面还是“{sheet.test.label}”。</p>}<p>{home ? second ? `${glue("第一梯队之后是", second.product)}，比第一名低 ${Math.round(lead.score - second.score)} 分。` : "" : homeLine(sheet)}{sheet.test.asks}。</p></div>
+      <div className="arena-say" aria-live="polite"><h2>{sheet.test.doing}，<br />{verdict(rows)}</h2>{file === "fail" && <p className="notice warning" role="status">{testOf(id)!.label}这一项没取到，网络好了再点一次。下面还是“{sheet.test.label}”。</p>}<p>{home ? second ? `${glue("第一梯队之后是", second.product)}，比第一名低 ${Math.round(lead.score - second.score)} 分。` : "" : homeLine(sheet)}{sheet.test.asks}。</p></div>
+      <div className="arena-bar">
+        <div className="arena-tests">{!ids && <div className="arena-groups" role="group" aria-label="哪一类事">{TEST_GROUPS.map(item => <button key={item.title} type="button" aria-pressed={item === group} onPointerEnter={() => ready(item.ids[0])} onClick={() => item !== group && change({ id: item.ids[0] })}>{item.title}</button>)}</div>}{tests(ids ? sheets.map(item => item.test.id) : group.ids, ids ? "看哪一项" : group.title)}</div>
+        <div className="arena-filter"><div role="group" aria-label="谁能用"><button type="button" aria-pressed={!home} onClick={() => change({ home: false })}>全部</button><button type="button" aria-pressed={home} onClick={() => change({ home: true })}>国内直接能用</button></div><div role="group" aria-label="看几款"><button type="button" aria-pressed={!all} onClick={() => change({ all: false })}>每家最好的</button><button type="button" aria-pressed={all} onClick={() => change({ all: true })}>全部型号</button></div></div>
+      </div>
+      <Tape rows={all ? place(bestOfEach(pool)) : rows} sheet={sheet} over={over} onOver={setOver} />
       <div className="arena-body" data-wide={sheet.test.medium !== "text" || undefined}>
         <div className="arena-rank"><Ranking rows={shown} sheet={sheet} links={links} picked={picked} onPick={toggle} over={over} onOver={setOver} />
           {rows.length > short && <button className="go" type="button" onClick={() => setMore(!more)}>{more ? "收起" : `再看 ${rows.length - short} 款`}</button>}
         </div>
         {sheet.test.medium === "text" && <Value rows={rows} all={all} over={over} onOver={setOver} />}
       </div>
-      <div className="arena-key"><span data-home="">国内直接能用</span><span>国外的</span><span data-band="">落在这一段里，就和第一名分不出高下</span><b>名次写成 3–8，是说算上误差，第 3 到第 8 都有可能。</b></div>
+      <div className="arena-key"><span data-home="">国内直接能用</span><span>国外的</span><span data-band="">尺子上压着黑边的这段，落进去就和第一名分不出高下</span><b>名次写成 3–8，是说算上误差，第 3 到第 8 都有可能。</b></div>
       <p className="arena-source">来自 <a href={DATASET} target="_blank" rel="noopener noreferrer">Arena 公开数据</a>，{dateText(sheet.date)}这一期，榜上 {sheet.total} 款。{vote ? "同一道题，两份匿名答案，真人挑更好的那份。" : "这一项不是投票，看的是真人让它干活时，事办成了没有、要不要反复纠正。"}{sheet.test.blind}。<Link href="/method">分数怎么来的</Link></p>
       {picked.length > 0 && <div className="arena-pick" role="status"><p>{picked.length < 2 ? `选了${glue("", names[0])}，再选一个就能摆一起比。` : `选了${glue("", joinNames(names))}。`}</p><button type="button" className="go" onClick={() => setPicked([])}>清空</button>{picked.length > 1 && <Link className="button" href={`/versus?t=${picked.map((org, index) => keyOf(org, names[index])).join(",")}`}>摆一起比</Link>}</div>}
     </div>

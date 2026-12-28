@@ -25,7 +25,7 @@ export default async function EvaluationDetailPage({ params, searchParams }: Pro
   const task = catalog.tasks.find(item => item.id === suite.taskId), method = catalog.methods.find(item => item.taskId === suite.taskId), practice = PRACTICE_BY_METHOD.get(suite.taskId);
   const open = examOpen(suite), taken = report.candidates.some(item => item.totalRuns > 0);
   return <div className="container exam-page">
-    <header className="page-top"><nav className="crumbs" aria-label="当前位置"><Link href="/evaluations">测评数据</Link><span aria-current="page">{task?.title}</span></nav><h1>{practice?.trap ?? suite.title}</h1><p className="page-lead">{suite.cases.length} 道题，看它在“{task?.title ?? suite.title}”这件事上会不会编。</p>{method && <Link className="go" href={`/methods/${method.slug}`}>先学怎么做</Link>}</header>
+    <header className="page-top" data-tone="tape"><nav className="crumbs" aria-label="当前位置"><Link href="/evaluations">测评数据</Link><span aria-current="page">{task?.title}</span></nav><h1>{practice?.trap ?? suite.title}</h1><p className="page-lead">{suite.cases.length} 道题，看它在“{task?.title ?? suite.title}”这件事上会不会编。</p>{method && <Link className="go" href={`/methods/${method.slug}`}>先学怎么做</Link>}</header>
     <div>
       {environment === "fixture" && <p className="notice warning" role="status">演示样例，非真实产品评测。下面的记录只用来检查软件流程，不能拿来选产品。<Link className="text-link" href={`/evaluations/${suite.slug}`}>回到真实记录</Link></p>}
       <section className="part" id="questions" aria-labelledby="questions-title"><header><h2 id="questions-title">这 {suite.cases.length} 道题</h2><p>题目原样放着，每道都带标准答案。</p></header>

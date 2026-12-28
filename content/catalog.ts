@@ -5162,6 +5162,69 @@ export const CATALOG: Catalog = {
       "allowHosts": [
         "help.gamma.app"
       ]
+    },
+    {
+      "id": "src-news-claude-56",
+      "name": "Claude Opus 5.6 和 Sonnet 5.6 发布说明",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.anthropic.com/news/claude-sonnet-5-6",
+      "language": "en",
+      "region": "功能随访问地区和套餐变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录变化要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方发布页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.anthropic.com"
+      ]
+    },
+    {
+      "id": "src-news-kimi-k32-flash",
+      "name": "Kimi K3.2 Flash 发布说明",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "language": "en",
+      "region": "功能随访问地区和套餐变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录变化要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方发布页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.kimi.com"
+      ]
+    },
+    {
+      "id": "src-chatgpt-releases",
+      "name": "ChatGPT 更新记录",
+      "type": "official",
+      "tier": 0,
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "language": "en",
+      "region": "功能随访问地区和套餐变化",
+      "ingest": "manual",
+      "cadence": "manual",
+      "licenseNote": "只记录变化要点和链接，不转载原文。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方发布页，由编辑打开页面核对。",
+      "refreshPolicy": "超过 90 天重新核对。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "help.openai.com"
+      ]
     }
   ],
   "suites": [
@@ -6760,6 +6823,115 @@ export const CATALOG: Catalog = {
     }
   ],
   "updates": [
+    {
+      "id": "claude-free-sonnet-56",
+      "slug": "claude-free-sonnet-56",
+      "title": "Claude 免费版默认换成了 Sonnet 5.6",
+      "summary": "不用付钱，打开就是新的。更强的 Opus 5.6 还是要会员。",
+      "sourceId": "src-news-claude-56",
+      "sourceUrl": "https://www.anthropic.com/news/claude-sonnet-5-6",
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-28",
+      "taskIds": [
+        "cited-brief",
+        "channel-copy"
+      ],
+      "productIds": [
+        "claude"
+      ],
+      "changes": "12 月 21 日同时出了 Opus 5.6 和 Sonnet 5.6。官方说明写着，Sonnet 5.6 是免费版的新默认，Opus 5.6 给各档付费会员。假期里部分付费会员的用量临时翻倍，到 1 月 3 日为止。",
+      "steps": [
+        "新开一个对话，看一眼输入框旁边的型号是不是 Sonnet 5.6。",
+        "拿你上周用旧款做过的一件事，原样再问一遍。",
+        "两份答案并排看，好得不明显就不用改习惯。"
+      ],
+      "limitations": [
+        "综合考试上，它比上一代高的那几分还在误差里。",
+        "免费版每天能用多少，说明里没写。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
+      "id": "kimi-k32-flash",
+      "slug": "kimi-k32-flash",
+      "title": "Kimi 上了 K3.2 Flash，网页和手机都能选",
+      "summary": "做网页的盲测里，它已经排到国内第一，公布的接口价也比 K3 低得多。",
+      "sourceId": "src-news-kimi-k32-flash",
+      "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-28",
+      "taskIds": [
+        "study-tutorial"
+      ],
+      "productIds": [
+        "kimi"
+      ],
+      "changes": "12 月 22 日起，Kimi 的网页、手机应用、Kimi Work 和 Kimi Code 都能用。开发者要的接口还没开，官方先公布了价钱：读 100 万 token 0.30 美元，写 100 万 token 1.20 美元。",
+      "steps": [
+        "在 Kimi 里切到 K3.2 Flash，让它做一个能点的小网页。",
+        "同一句话再给 K3 做一次，比比哪个少改几遍。"
+      ],
+      "limitations": [
+        "免费用户能用多少次，说明里没写。",
+        "几十套考试合起来的分还没出，现在只有盲测。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
+      "id": "chatgpt-free-voice",
+      "slug": "chatgpt-free-voice",
+      "title": "ChatGPT 免费版的语音通话换了新的",
+      "summary": "练口语、边走边问可以用免费的。开视频、共享屏幕还是要会员。",
+      "sourceId": "src-chatgpt-releases",
+      "sourceUrl": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-28",
+      "taskIds": [
+        "study-kit"
+      ],
+      "productIds": [
+        "chatgpt"
+      ],
+      "changes": "12 月 18 日的更新记录写着，免费版和 Go 能用新的语音 Live 1.2，只限说话，还多了 15 种声音。视频和共享屏幕只给 Plus 和 Pro，要在手机应用里用。",
+      "steps": [
+        "打开语音，先说清你要练什么、每次说多久。",
+        "让它每句都先纠正一处，再接着往下聊。"
+      ],
+      "limitations": [
+        "官方的支持地区里没有中国大陆和香港。",
+        "每天能聊多久，更新记录里没写。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
+    {
+      "id": "deepseek-v41-flash-1214",
+      "slug": "deepseek-v41-flash-1214",
+      "title": "DeepSeek 换了新版，网页、手机、接口一起换",
+      "summary": "你不用做什么，打开就是新的，接口价没动。",
+      "sourceId": "src-deepseek",
+      "sourceUrl": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-28",
+      "taskIds": [
+        "channel-copy",
+        "csv-clean"
+      ],
+      "productIds": [
+        "deepseek"
+      ],
+      "changes": "12 月 14 日上线 DeepSeek-V4.1-Flash-1214，网页、手机应用和接口同时更新。接口的调用方法和价钱都没变。25 日接口的搜索又加了搜图片。",
+      "steps": [
+        "存着固定提示词的，挑最常用的一条重跑一遍，看格式有没有变。"
+      ],
+      "limitations": [
+        "上了榜的两项里，做网页排国内第 4 到 5，办公任务排国内第 3 到 6，都不是最靠前的。"
+      ],
+      "verification": "vendor_claim",
+      "status": "published"
+    },
     {
       "id": "notion-notetaker",
       "slug": "notion-notetaker",

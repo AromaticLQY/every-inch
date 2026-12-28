@@ -20,7 +20,7 @@ export default async function ScenarioPage({ params }: Props) {
   const methods = catalog.methods.filter(item => tasks.has(item.taskId)), suites = catalog.suites.filter(item => tasks.has(item.taskId));
   const reports = await Promise.all(suites.map(suite => getEvaluation(suite.id)));
   return <div className="container list-page">
-    <header className="page-top"><h1>{scenario.title}</h1><p className="page-lead">{scenario.summary}</p><nav className="words" aria-label="别的场景"><Link href="/methods">全部</Link>{catalog.scenarios.map(item => <Link key={item.id} href={`/scenarios/${item.slug}`} aria-current={item.id === scenario.id ? "page" : undefined}>{item.title}</Link>)}</nav></header>
+    <header className="page-top" data-tone="ink"><h1>{scenario.title}</h1><p className="page-lead">{scenario.summary}</p><nav className="words" aria-label="别的场景"><Link href="/methods">全部</Link>{catalog.scenarios.map(item => <Link key={item.id} href={`/scenarios/${item.slug}`} aria-current={item.id === scenario.id ? "page" : undefined}>{item.title}</Link>)}</nav></header>
     <section className="part" aria-labelledby="do-title"><header><h2 id="do-title">照着做</h2></header><MethodRows methods={methods} catalog={catalog} /></section>
     <section className="part" aria-labelledby="exam-title"><header><h2 id="exam-title">这类事，我们会这样考 AI</h2></header><ul className="rows">{suites.flatMap((suite, index) => { const report = reports[index]; return report ? [<EvaluationRow key={suite.id} suite={suite} report={report} catalog={catalog} />] : []; })}</ul></section>
   </div>;

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "executedAt": "2026-12-26T19:31:04.772Z",
+  "executedAt": "2026-12-27T17:45:37.119Z",
   "checks": [
     "production server starts with real migrations and local persistent SQLite",
     "HTTP200 /",
@@ -48,7 +48,10 @@
     "HTTP200 /tools/chatgpt",
     "HTTP200 /scenarios/marketing",
     "HTTP200 /stacks/meeting-actions",
-    "HTTP200 /skills",
+    "HTTP200 /prompts",
+    "HTTP200 /prompts?q=%E5%90%88%E5%90%8C&use=check",
+    "HTTP200 /local",
+    "HTTP200 /local?pc=card&gb=24",
     "HTTP200 /search?q=%E4%BC%9A%E8%AE%AE%20%E8%B4%9F%E8%B4%A3%E4%BA%BA",
     "HTTP200 /me/saved",
     "HTTP200 /discover",
@@ -61,9 +64,9 @@
     "HTTP200 /sitemap.xml",
     "HTTP200 /manifest.webmanifest",
     "download /data/blind-tests.csv: attachment, 2279 rows",
-    "download /data/models.csv: attachment, 146 rows",
+    "download /data/models.csv: attachment, 145 rows",
     "download /data/open-source.csv: attachment, 29 rows",
-    "download /data/models.json: attachment, 146 rows",
+    "download /data/models.json: attachment, 145 rows",
     "Atom feed is served with entries; unknown download names return 404",
     "HTTP404 /lab: testing stays out of the product",
     "HTTP404 /api/lab: testing stays out of the product",
@@ -75,7 +78,7 @@
     "legacy redirect /assistant -> /methods",
     "legacy redirect /methods/method-material-inbox -> /methods/bookmark-kit",
     "legacy redirect /methods/method-project-questions -> /methods/interview-proposal",
-    "unknown method renders not-found + noindex (HTTP200; Next streaming semantics)",
+    "unknown method renders not-found + noindex (HTTP404)",
     "unknown method API returns actual HTTP404",
     "anonymous private endpoint denied",
     "unchanged public API revalidates with 304: 57282 body bytes -> 0 (headers excluded)",
@@ -107,268 +110,283 @@
     "authenticated personal export and deletion",
     "read-only site: no admin page, login goes to local records, writes refused",
     "privacy wording follows the mode; contact, operator and filing number appear only when set",
-    "sitemap: all 245 addresses open and may be indexed"
+    "sitemap: all 249 addresses open and may be indexed"
   ],
   "pageMeasurements": [
     {
       "path": "/",
-      "milliseconds": 447.59,
-      "htmlBytes": 176563
+      "milliseconds": 1371.67,
+      "htmlBytes": 117271
     },
     {
       "path": "/routes",
-      "milliseconds": 40.59,
-      "htmlBytes": 80526
+      "milliseconds": 130.63,
+      "htmlBytes": 78992
     },
     {
       "path": "/versus?t=kimi,qianwen,doubao,chatgpt",
-      "milliseconds": 63.15,
-      "htmlBytes": 266355
+      "milliseconds": 254.15,
+      "htmlBytes": 263106
     },
     {
       "path": "/versus?a=kimi&b=qianwen",
-      "milliseconds": 43.05,
-      "htmlBytes": 165496
+      "milliseconds": 121.43,
+      "htmlBytes": 178646
     },
     {
       "path": "/?test=image&who=home",
-      "milliseconds": 25.65,
-      "htmlBytes": 150127
+      "milliseconds": 72.68,
+      "htmlBytes": 89179
     },
     {
       "path": "/method",
-      "milliseconds": 14.97,
-      "htmlBytes": 88423
+      "milliseconds": 42.24,
+      "htmlBytes": 84187
     },
     {
       "path": "/models",
-      "milliseconds": 48.7,
-      "htmlBytes": 176356
+      "milliseconds": 132.63,
+      "htmlBytes": 171874
     },
     {
       "path": "/models/kimi-k3",
-      "milliseconds": 21.47,
-      "htmlBytes": 85316
+      "milliseconds": 37.52,
+      "htmlBytes": 81078
     },
     {
       "path": "/models?pin=kimi-k3,gpt-6-sol",
-      "milliseconds": 29.03,
-      "htmlBytes": 181465
+      "milliseconds": 101.69,
+      "htmlBytes": 176993
     },
     {
       "path": "/choose",
-      "milliseconds": 34.3,
-      "htmlBytes": 97661
+      "milliseconds": 116.22,
+      "htmlBytes": 93010
     },
     {
       "path": "/choose?for=law,long,orders&home=1",
-      "milliseconds": 21.35,
-      "htmlBytes": 98149
+      "milliseconds": 141.64,
+      "htmlBytes": 93522
     },
     {
       "path": "/learn",
-      "milliseconds": 11.43,
-      "htmlBytes": 54612
+      "milliseconds": 55.53,
+      "htmlBytes": 50385
     },
     {
       "path": "/learn/gap",
-      "milliseconds": 10.16,
-      "htmlBytes": 42999
+      "milliseconds": 49.13,
+      "htmlBytes": 38721
     },
     {
       "path": "/learn/cost",
-      "milliseconds": 6.84,
-      "htmlBytes": 48873
+      "milliseconds": 20.36,
+      "htmlBytes": 44641
     },
     {
       "path": "/tools/kling",
-      "milliseconds": 42.2,
-      "htmlBytes": 58385
+      "milliseconds": 118.39,
+      "htmlBytes": 53816
     },
     {
       "path": "/tools/kimi",
-      "milliseconds": 29.87,
-      "htmlBytes": 117844
+      "milliseconds": 84.66,
+      "htmlBytes": 113689
     },
     {
       "path": "/stacks",
-      "milliseconds": 8.85,
-      "htmlBytes": 50185
+      "milliseconds": 24.66,
+      "htmlBytes": 48699
     },
     {
       "path": "/evaluations",
-      "milliseconds": 57.23,
-      "htmlBytes": 180770
+      "milliseconds": 165.59,
+      "htmlBytes": 183689
     },
     {
       "path": "/picks/deck",
-      "milliseconds": 32.43,
-      "htmlBytes": 110190
+      "milliseconds": 106.95,
+      "htmlBytes": 111487
     },
     {
       "path": "/picks/table",
-      "milliseconds": 19.5,
-      "htmlBytes": 110321
+      "milliseconds": 60.38,
+      "htmlBytes": 111787
     },
     {
       "path": "/picks/copy",
-      "milliseconds": 21.99,
-      "htmlBytes": 111036
+      "milliseconds": 59.47,
+      "htmlBytes": 112431
     },
     {
       "path": "/picks/research",
-      "milliseconds": 16.96,
-      "htmlBytes": 100564
+      "milliseconds": 53.44,
+      "htmlBytes": 100187
     },
     {
       "path": "/picks/feeling",
-      "milliseconds": 24.24,
-      "htmlBytes": 114553
+      "milliseconds": 71.62,
+      "htmlBytes": 116901
     },
     {
       "path": "/picks",
-      "milliseconds": 9.39,
-      "htmlBytes": 59472
+      "milliseconds": 22.52,
+      "htmlBytes": 57743
     },
     {
       "path": "/picks/code",
-      "milliseconds": 25.32,
-      "htmlBytes": 143661
+      "milliseconds": 64.15,
+      "htmlBytes": 145201
     },
     {
       "path": "/picks/poster",
-      "milliseconds": 19.51,
-      "htmlBytes": 105131
+      "milliseconds": 51.24,
+      "htmlBytes": 105545
     },
     {
       "path": "/picks/video",
-      "milliseconds": 17.99,
-      "htmlBytes": 112681
+      "milliseconds": 62.54,
+      "htmlBytes": 113302
     },
     {
       "path": "/picks/meeting",
-      "milliseconds": 22.26,
-      "htmlBytes": 145517
+      "milliseconds": 62.49,
+      "htmlBytes": 147279
     },
     {
       "path": "/picks/contract",
-      "milliseconds": 20.54,
-      "htmlBytes": 159410
+      "milliseconds": 54.61,
+      "htmlBytes": 159468
     },
     {
       "path": "/picks/translate",
-      "milliseconds": 18.44,
-      "htmlBytes": 98259
+      "milliseconds": 47.17,
+      "htmlBytes": 99645
     },
     {
       "path": "/picks/resume",
-      "milliseconds": 23.35,
-      "htmlBytes": 127552
+      "milliseconds": 54.36,
+      "htmlBytes": 129038
     },
     {
       "path": "/picks/homework",
-      "milliseconds": 20.23,
-      "htmlBytes": 154780
+      "milliseconds": 60.76,
+      "htmlBytes": 156149
     },
     {
       "path": "/open-source",
-      "milliseconds": 16.62,
-      "htmlBytes": 116740
+      "milliseconds": 68.34,
+      "htmlBytes": 112541
     },
     {
       "path": "/open-source?level=docker&data=stay",
-      "milliseconds": 8.37,
-      "htmlBytes": 27362
+      "milliseconds": 27.01,
+      "htmlBytes": 24398
     },
     {
       "path": "/tools/doubao",
-      "milliseconds": 23.72,
-      "htmlBytes": 93018
+      "milliseconds": 67.42,
+      "htmlBytes": 88677
     },
     {
       "path": "/methods",
-      "milliseconds": 24.72,
-      "htmlBytes": 64446
+      "milliseconds": 72.9,
+      "htmlBytes": 64501
     },
     {
       "path": "/methods/meeting-actions",
-      "milliseconds": 31.35,
-      "htmlBytes": 59488
+      "milliseconds": 90.13,
+      "htmlBytes": 55024
     },
     {
       "path": "/evaluations",
-      "milliseconds": 30.4,
-      "htmlBytes": 180770
+      "milliseconds": 85.12,
+      "htmlBytes": 183689
     },
     {
       "path": "/evaluations/meeting-actions",
-      "milliseconds": 19.07,
-      "htmlBytes": 40920
+      "milliseconds": 66.45,
+      "htmlBytes": 36215
     },
     {
       "path": "/compare?evaluation=meeting-actions&environment=fixture&products=meeting-actions-chatgpt,meeting-actions-claude",
-      "milliseconds": 26.25,
-      "htmlBytes": 46009
+      "milliseconds": 57.12,
+      "htmlBytes": 41271
     },
     {
       "path": "/about",
-      "milliseconds": 12.19,
-      "htmlBytes": 27776
+      "milliseconds": 29.39,
+      "htmlBytes": 24681
     },
     {
       "path": "/tools",
-      "milliseconds": 30.3,
-      "htmlBytes": 121718
+      "milliseconds": 97.64,
+      "htmlBytes": 72206
     },
     {
       "path": "/tools/chatgpt",
-      "milliseconds": 24.73,
-      "htmlBytes": 139439
+      "milliseconds": 78.73,
+      "htmlBytes": 135228
     },
     {
       "path": "/scenarios/marketing",
-      "milliseconds": 23.64,
-      "htmlBytes": 27405
+      "milliseconds": 59.23,
+      "htmlBytes": 24300
     },
     {
       "path": "/stacks/meeting-actions",
-      "milliseconds": 18.75,
-      "htmlBytes": 59194
+      "milliseconds": 48.59,
+      "htmlBytes": 54710
     },
     {
-      "path": "/skills",
-      "milliseconds": 12.28,
-      "htmlBytes": 23994
+      "path": "/prompts",
+      "milliseconds": 63,
+      "htmlBytes": 88116
+    },
+    {
+      "path": "/prompts?q=%E5%90%88%E5%90%8C&use=check",
+      "milliseconds": 33.31,
+      "htmlBytes": 51117
+    },
+    {
+      "path": "/local",
+      "milliseconds": 44.87,
+      "htmlBytes": 52543
+    },
+    {
+      "path": "/local?pc=card&gb=24",
+      "milliseconds": 31.79,
+      "htmlBytes": 52802
     },
     {
       "path": "/search?q=%E4%BC%9A%E8%AE%AE%20%E8%B4%9F%E8%B4%A3%E4%BA%BA",
-      "milliseconds": 36.27,
-      "htmlBytes": 38608
+      "milliseconds": 118.86,
+      "htmlBytes": 36179
     },
     {
       "path": "/me/saved",
-      "milliseconds": 20.91,
-      "htmlBytes": 82830
+      "milliseconds": 52.34,
+      "htmlBytes": 81123
     },
     {
       "path": "/discover",
-      "milliseconds": 34.92,
-      "htmlBytes": 114030
+      "milliseconds": 114.4,
+      "htmlBytes": 136060
     },
     {
       "path": "/me/trials",
-      "milliseconds": 14.25,
-      "htmlBytes": 82942
+      "milliseconds": 41.06,
+      "htmlBytes": 80512
     },
     {
       "path": "/admin",
-      "milliseconds": 25.24,
-      "htmlBytes": 20820
+      "milliseconds": 60.83,
+      "htmlBytes": 17617
     },
     {
       "path": "/methods?language=zh-CN",
-      "milliseconds": 15.67,
-      "htmlBytes": 66434
+      "milliseconds": 51.5,
+      "htmlBytes": 66372
     }
   ],
   "measurementScope": "Single production Node process on loopback; includes full HTML transfer, excludes browser rendering/assets/hydration; one observation per page, not a performance score",

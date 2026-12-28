@@ -4,7 +4,7 @@ export const TABLE: ScenePick = {
   slug: "table", line: "work", want: "我要", title: "从表格里看出结论", short: "看表格", ask: "做表格、看数据，用哪个 AI？",
   lead: "它写公式不错，算数会错，透视表别指望。先说你手上是什么活。",
   chooseTitle: "你手上是什么活？", checkedAt: "2026-12-13",
-  keywords: ["表格", "excel", "数据", "公式", "透视表", "报表", "csv", "统计", "图表", "流水", "workbuddy"],
+  keywords: ["表格", "excel", "数据", "公式", "透视表", "报表", "csv", "统计", "图表", "流水", "workbuddy", "数据分析"],
   conditions: [
     { id: "several", label: "手上有好几张表", pick: "Kimi Work", because: "八款国产办公工具一起测，看数据这一项它第一，88 分。垫底的那款只有 16 分。", unless: "还要顺手写成文档。同一份测评里，做文档最好的是豆包工作。", strength: "one", evidence: ["superclue"] },
     { id: "report", label: "还要写成一份报告", pick: "豆包工作", because: "同一份测评里它总分第一，做文档也第一。看数据排第三，81.5 分。", unless: "计算很绕。先让 Kimi Work 算，再交给它写。", strength: "one", evidence: ["superclue"] },
@@ -13,7 +13,7 @@ export const TABLE: ScenePick = {
     { id: "pivot", label: "要做数据透视表", pick: null, instead: "自己动手拖", because: "微软的研究人员试了六个模型，做透视表最好的只拿到 10 分，写公式能到 65 分。满分都是 100。", unless: "你不会拖。让它一步步教你点哪里，别让它替你做。", strength: "one", evidence: ["wtm"] },
     { id: "model", label: "要搭财务模型", pick: "ChatGPT", because: "有个榜单专测这件事，12 月 12 日更新，它的新模型排第一，78 分。Claude 只差不到 1 分。", unless: "要直接拿去做决定。第一名也有两成多没做对，得有懂行的人查。两款都是海外产品。", strength: "one", evidence: ["vals"] },
     { id: "monthly", label: "每个月都要做一遍", pick: null, instead: "让它写个小脚本", because: "做一次用聊天，重复做用脚本。同一张表、同一段代码，每次结果都一样。", unless: "表头每个月都在变。先把表头定下来。", strength: "own", evidence: [] },
-    { id: "private", label: "里面有客户电话和工资", pick: null, instead: "先删掉那几列", because: "算合计、看趋势，用不上名字和电话。换成编号再给它。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
+    { id: "private", local: true, label: "里面有客户电话和工资", pick: null, instead: "先删掉那几列", because: "算合计、看趋势，用不上名字和电话。换成编号再给它。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
   ],
   proof: {
     title: "表格里，哪些活能放心给它？", tiles: [

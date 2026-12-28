@@ -3,6 +3,7 @@ import type { Catalog, Method, Update } from "@/lib/domain";
 import type { ScenePick } from "@/lib/picks";
 import { methodDetailPath } from "@/lib/method-paths";
 import { methodPick } from "@/lib/method-picks";
+import { Chip } from "./block";
 import { SamplePaper } from "./sample-paper";
 import { ToolMark } from "./tool-mark";
 
@@ -14,14 +15,15 @@ export function MethodRows({ methods, catalog, returnTo, level = "h3" }: { metho
     return <li key={method.id}><Link href={methodDetailPath(method.slug, returnTo)}><Title>{method.title}</Title><div><p>{method.summary}</p>{pick && <p className="row-try">先试{pick.home.slice(0, 2).map(row => <b key={row.org}><ToolMark name={row.product} size={18} />{row.product}</b>)}</p>}</div><span>{task?.minutes ?? 20} 分钟</span></Link></li>;
   })}</ul>;
 }
-/** 方法墙：先看做完长什么样，再决定做不做。 */
+/** 十几件事排成大字清单。宽屏上划到哪条，右边就亮出做完的样子。 */
 export function MethodWall({ methods, catalog, returnTo, end = false }: { methods: Method[]; catalog: Catalog; returnTo?: string; /** 最后一格放“学会和赚钱”。 */ end?: boolean }) {
   return <ul className="wall">{methods.map(method => {
     const task = catalog.tasks.find(item => item.id === method.taskId), scenario = catalog.scenarios.find(item => item.id === task?.scenarioId), pick = methodPick(method.id, catalog.products);
     return <li key={method.id}><Link href={methodDetailPath(method.slug, returnTo)}>
-      <div className="wall-paper" aria-hidden="true"><SamplePaper text={method.sample.output} most={9} /></div>
-      <h2>{method.title}</h2><p>{method.summary}</p>
-      <p className="wall-foot">{pick && <span><span className="sr-only">先试</span>{pick.home.slice(0, 2).map(row => <b key={row.org}><ToolMark name={row.product} size={20} />{row.product}</b>)}</span>}<small>{scenario?.title}，{task?.minutes ?? 20} 分钟</small></p>
+      <span className="wall-time"><b>{task?.minutes ?? 20}</b> 分钟</span>
+      <div><h2>{method.title}</h2><p>{method.summary}</p>
+        <p className="wall-foot">{pick && <span>先试{pick.home.slice(0, 2).map(row => <b key={row.org}><ToolMark name={row.product} size={22} />{row.product}</b>)}</span>}<small>{scenario?.title}</small></p></div>
+      <div className="wall-paper" aria-hidden="true"><small>做完长这样</small><SamplePaper text={method.sample.output} most={11} /></div>
     </Link></li>;
   })}{end && <li className="wall-end"><Link href="/routes"><h2>做熟了，能拿它挣钱吗</h2><p>每条路怎么收钱、难在哪，都写在“学会和赚钱”里。</p></Link></li>}</ul>;
 }
@@ -29,7 +31,7 @@ export function MethodWall({ methods, catalog, returnTo, end = false }: { method
 export function SceneRows({ picks, level = "h3" }: { picks: ScenePick[]; level?: "h2" | "h3" }) {
   const Title = level;
   return <ul className="rows scene-rows">{picks.map(pick => <li key={pick.slug}><Link href={`/picks/${pick.slug}`}>
-    <Title><i className="scene-dot" data-scene={pick.slug} aria-hidden="true" />{pick.title}</Title>
+    <Title><Chip scene={pick.slug} size={22} />{pick.title}</Title>
     <p>{pick.conditions.filter(item => item.pick).slice(0, 4).map(item => <span key={item.id}>{item.label}<b><ToolMark name={item.pick!} size={18} />{item.pick}</b></span>)}</p>
   </Link></li>)}</ul>;
 }

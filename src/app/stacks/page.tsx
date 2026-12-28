@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Chip } from "@/components/block";
 import { Relay } from "@/components/relay";
 import { PICKS } from "../../../content/picks";
 
 export const metadata: Metadata = { title: "怎么搭配", description: "一件事拆成几步，哪步交给哪个 AI，什么时候一个就够。" };
 export default function StacksPage() {
   return <div className="container list-page">
-    <header className="page-top"><h1>一件事，几个 AI 怎么分工</h1><p className="page-lead">多数时候一个就够。要交给别人看的，再换手：写的和挑错的别用同一个，最后一步留给自己。</p></header>
+    <header className="page-top" data-tone="ink"><h1>一件事，几个 AI 怎么分工</h1><p className="page-lead">多数时候一个就够。要交给别人看的，再换手：写的和挑错的别用同一个，最后一步留给自己。</p></header>
     <div className="stacks">{PICKS.map(pick => <section key={pick.slug} id={pick.slug} className="stack-row" data-scene={pick.slug} aria-labelledby={`${pick.slug}-title`}>
-      <header><i className="scene-dot" aria-hidden="true" /><h2 id={`${pick.slug}-title`}>{pick.title}</h2><Link className="go" href={`/picks/${pick.slug}#use`}>看每步的提示词</Link></header>
+      <header><Chip scene={pick.slug} size={30} /><h2 id={`${pick.slug}-title`}>{pick.title}</h2><Link className="go" href={`/picks/${pick.slug}#use`}>看每步的提示词</Link></header>
       <p>{pick.enough.text}</p>
       <Relay compact steps={pick.steps.map(({ title, tool }) => ({ title, tool }))} />
     </section>)}</div>

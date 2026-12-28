@@ -18,7 +18,7 @@ export default async function ChoosePage({ searchParams }: { searchParams: Promi
   const start: Needs = { tasks, star: tasks.includes(one("star")) ? one("star") : null, way: one("way") === "api" ? "api" : "app", home: one("home") === "1", free: one("free") === "1", sell: one("sell") === "1", open: one("open") === "1", long: one("long") === "1", cap: CAPS.some(([value]) => value === cap) ? cap : 0 };
   const facts = Object.fromEntries(Object.keys(MAKERS).flatMap(org => [...new Set((["text", "image", "video"] as Medium[]).map(medium => productName(org, medium)))].map((name): [string, Fact] => { const product = catalog.products.find(item => item.id === productOf(name)); return [name, { key: product?.slug ?? org, free: isFree(product?.pricing ?? null), commercial: product?.commercial ?? null, pricing: product?.pricing ?? null }]; })));
   return <div className="container list-page">
-    <header className="page-top"><h1>帮我挑一个</h1><p className="page-lead">选要它做什么、有什么条件。答案从公开成绩里算出来，为什么是它、为什么不是别的，都写在旁边。</p></header>
+    <header className="page-top" data-tone="tape"><h1>帮我挑一个</h1><p className="page-lead">选要它做什么、有什么条件。答案从公开成绩里算出来，为什么是它、为什么不是别的，都写在旁边。</p></header>
     <DataAge />
     <Chooser start={start} files={Object.fromEntries(tasks.map(id => [id, boardFile(id)!]))} facts={facts} models={ALL.map(({ slug, name, org, open, context, cost }) => ({ slug, name, org, open, context, cost }))} />
     <section className="part" aria-labelledby="how-title"><header><h2 id="how-title">这个答案怎么算的</h2></header>

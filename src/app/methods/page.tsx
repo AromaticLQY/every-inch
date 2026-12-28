@@ -22,7 +22,7 @@ export default async function MethodsPage({ searchParams }: { searchParams: Prom
   const label = (key: string, value: string) => catalog.tasks.find(item => item.id === value)?.title ?? catalog.scenarios.find(item => item.id === value)?.title ?? LABELS[value] ?? (key === "maxMinutes" ? `${value} 分钟内` : value);
   const select = (key: string, all: string, options: [string, string][]) => <label><span>{NAMES[key]}</span><select name={key} defaultValue={query[key] ?? ""}><option value="">{all}</option>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>;
   return <div className="container list-page">
-    <header className="page-top"><h1>手上这件事，怎么交给 AI</h1>
+    <header className="page-top" data-tone="ink"><h1>手上这件事，怎么交给 AI</h1>
       <Form action="/methods" className="search-bar" role="search"><Search size={20} aria-hidden="true" /><label className="sr-only" htmlFor="method-query">搜方法</label><input key={query.q ?? ""} id="method-query" name="q" defaultValue={query.q} placeholder="会议、去重、商品文案…" maxLength={200} autoComplete="off" />{selected.filter(([key]) => key !== "q").map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}<button className="button" type="submit">找</button></Form>
     </header>
     <div className="filter-row">

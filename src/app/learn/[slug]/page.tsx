@@ -19,9 +19,7 @@ export default async function NotePage({ params }: Props) {
   const slug = (await params).slug, all = notes(), index = all.findIndex(item => item.id === slug), note = all[index]; if (!note) notFound();
   const body = bodyOf(note.id), words = wordsOf(note.id), next = [1, 2, 3].map(step => all[(index + step) % all.length]);
   return <article className="container list-page note">
-    <nav className="breadcrumbs" aria-label="现在在哪"><Link href="/learn">看懂 AI</Link><span aria-hidden="true">/</span><span>{note.group}</span></nav>
-    <header className="page-top"><h1>{note.title}</h1></header>
-    <p className="model-say">{note.answer}</p>
+    <header className="page-top" data-tone="lilac"><nav className="crumbs" aria-label="现在在哪"><Link href="/learn">看懂 AI</Link><span aria-current="page">{note.group}</span></nav><h1>{note.title}</h1><p className="page-lead">{note.answer}</p></header>
     {words.length > 0 && <p className="note-words"><span>这篇用到的词</span>{words.map(item => <Term key={item.id} id={item.id} />)}</p>}
     <section className="lab-panel" aria-labelledby="picture-title"><header><h2 id="picture-title">{body.picture}</h2>{body.hint}</header>{body.chart}</section>
     {body.extra && <div className="note-extra">{body.extra}</div>}

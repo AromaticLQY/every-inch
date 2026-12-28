@@ -4,7 +4,7 @@ export const CODE: ScenePick = {
   slug: "code", line: "work", want: "我要", title: "做一个网页或小工具", short: "做网页", ask: "不会写代码，想做个网页或小工具，用哪个 AI？",
   lead: "一句话就能做出能点的网页。做得出来不难，能放心给别人用才难。",
   chooseTitle: "你是哪种情况？", checkedAt: "2026-12-27",
-  keywords: ["网页", "小工具", "写代码", "代码", "编程", "程序", "小程序", "网站", "脚本", "报错", "vibe coding", "claude code", "cursor"],
+  keywords: ["网页", "小工具", "写代码", "代码", "编程", "程序", "小程序", "网站", "脚本", "报错", "vibe coding", "claude code", "cursor", "app", "做游戏"],
   conditions: [
     { id: "first", label: "没写过代码，做个能点的网页", pick: "Kimi", because: "同一句话让各家做一个网页，真人挑更好的那个。只看国内直接能用的，它在第一梯队。", unless: "要登录、要存别人的资料。那要有懂行的人一起做。", strength: "blind", evidence: [], blind: { test: "webdev", pool: "home" } },
     { id: "away", label: "能用国外的，想做得最好", pick: "ChatGPT", because: "还是做网页这一项，国内外放在一起比，它在第一梯队。", unless: "用不了海外产品。国内那几款做个小工具也够用。", strength: "blind", evidence: [], blind: { test: "webdev", pool: "all" } },

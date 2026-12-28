@@ -1,0 +1,38 @@
+# 推上来就查一遍：类型、代码规范、内容、测试、能不能打包、每一页打不打得开。
+name: 检查
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ["npx tsc --noEmit", "npm run lint", "npm run validate", "npm test"]
+    name: ${{ matrix.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx next typegen
+        if: contains(matrix.run, 'tsc')
+      - run: ${{ matrix.run }}
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: 打包，再逐页打开
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run smoke:http

@@ -34,3 +34,14 @@ test('旧数据库会补上新加的工具，编辑改过的内容不动', () =>
   assert.equal(catalog.products.find(item => item.id === 'kimi')!.summary, '编辑改过的说明');
   assert.equal(readCatalog().products.length, CATALOG.products.length);
 });
+test('旧数据库会补上新写的最近变化；编辑撤下的不会又冒出来', () => {
+  const d = db(), [fresh, pulled] = CATALOG.updates;
+  d.exec('PRAGMA foreign_keys=OFF');
+  d.prepare('DELETE FROM content_versions WHERE content_id=?').run(fresh.id); d.prepare('DELETE FROM content_items WHERE id=?').run(fresh.id);
+  d.prepare("UPDATE content_items SET status='archived' WHERE id=?").run(pulled.id);
+  closeDatabase();
+  const ids = readCatalog().updates.map(item => item.id);
+  assert.ok(ids.includes(fresh.id)); assert.ok(!ids.includes(pulled.id)); assert.equal(ids.length, CATALOG.updates.length - 1);
+  closeDatabase(); readCatalog();
+  assert.equal(db().prepare('SELECT COUNT(*) n FROM content_versions WHERE content_id=?').get(fresh.id)!.n, 1);
+});

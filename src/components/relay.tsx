@@ -4,12 +4,10 @@ import { useState } from "react";
 import { useChosen } from "./chosen";
 import { PromptSlip } from "./prompt-slip";
 import { ToolMark } from "./tool-mark";
+import { roleOf, type StepRole } from "@/lib/roles";
 
 export type RelayStep = { title: string; tool: string; why?: string; check?: string; prompt?: string };
-type Role = "pick" | "swap" | "chat" | "self";
-/** 从“用什么”这句话看出这一步交给谁。同一个接力里颜色只有四种。 */
-const roleOf = (tool: string): Role => /选出来|还是这一款|即梦/.test(tool) ? "pick" : /换另?一/.test(tool) ? "swap" : /聊天的 AI/.test(tool) ? "chat" : "self";
-const WHO: Record<Role, string> = { pick: "选出来的那款", swap: "换另一个 AI", chat: "平时聊天的 AI", self: "你自己" };
+const WHO: Record<StepRole, string> = { pick: "选出来的那款", swap: "换另一个 AI", chat: "平时聊天的 AI", self: "你自己" };
 
 /** 接力：哪一步给谁，为什么换手。点一步看细节。 */
 export function Relay({ steps, chosen: given = null, compact = false }: { steps: RelayStep[]; chosen?: string | null; compact?: boolean }) {

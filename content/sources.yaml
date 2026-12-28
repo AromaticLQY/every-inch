@@ -2077,5 +2077,68 @@
     "allowHosts": [
       "help.gamma.app"
     ]
+  },
+  {
+    "id": "src-news-claude-56",
+    "name": "Claude Opus 5.6 和 Sonnet 5.6 发布说明",
+    "type": "official",
+    "tier": 0,
+    "url": "https://www.anthropic.com/news/claude-sonnet-5-6",
+    "language": "en",
+    "region": "功能随访问地区和套餐变化",
+    "ingest": "manual",
+    "cadence": "manual",
+    "licenseNote": "只记录变化要点和链接，不转载原文。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方发布页，由编辑打开页面核对。",
+    "refreshPolicy": "超过 90 天重新核对。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-28",
+    "active": true,
+    "allowHosts": [
+      "www.anthropic.com"
+    ]
+  },
+  {
+    "id": "src-news-kimi-k32-flash",
+    "name": "Kimi K3.2 Flash 发布说明",
+    "type": "official",
+    "tier": 0,
+    "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "language": "en",
+    "region": "功能随访问地区和套餐变化",
+    "ingest": "manual",
+    "cadence": "manual",
+    "licenseNote": "只记录变化要点和链接，不转载原文。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方发布页，由编辑打开页面核对。",
+    "refreshPolicy": "超过 90 天重新核对。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-28",
+    "active": true,
+    "allowHosts": [
+      "www.kimi.com"
+    ]
+  },
+  {
+    "id": "src-chatgpt-releases",
+    "name": "ChatGPT 更新记录",
+    "type": "official",
+    "tier": 0,
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "language": "en",
+    "region": "功能随访问地区和套餐变化",
+    "ingest": "manual",
+    "cadence": "manual",
+    "licenseNote": "只记录变化要点和链接，不转载原文。",
+    "licenseStatus": "reference_only",
+    "trustBasis": "官方发布页，由编辑打开页面核对。",
+    "refreshPolicy": "超过 90 天重新核对。",
+    "health": "public_reference_checked",
+    "checkedAt": "2026-12-28",
+    "active": true,
+    "allowHosts": [
+      "help.openai.com"
+    ]
   }
 ]

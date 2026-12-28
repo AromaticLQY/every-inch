@@ -28,7 +28,7 @@ export const PICKS: ScenePick[] = [
       { id: "data", label: "行业报告，数据多", pick: "百度文库", because: "逻辑和数据两项都是 4.5 分，它会先翻文库里的资料再写。", unless: "嫌麻烦。要先搜文档、选参考、改大纲，步骤最多。", strength: "one", evidence: ["keynote"] },
       { id: "overseas", label: "要讲透一个观点", pick: "Claude", because: "六款工具做同一份 28 页报告，它的论证和版面评价最高。", unless: "用不了海外产品，或者要在 PowerPoint 里改图表。那次导出的图表不是原生图表。", strength: "one", evidence: ["slideworks"] },
       { id: "pretty", label: "做宣传，要好看", pick: "Gamma", because: "同一场测试里，它和 Claude 的版面都评了“好”。它几分钟就出 20 页，更适合做宣传。", unless: "要深入分析，它会把大段内容压成一张图。免费版一次最多 10 页。", strength: "one", evidence: ["slideworks"] },
-      { id: "private", label: "材料不能外传", pick: null, instead: "先别上传", because: "只告诉它听众、页数和大纲。数字和名字留在自己电脑里填。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
+      { id: "private", local: true, label: "材料不能外传", pick: null, instead: "先别上传", because: "只告诉它听众、页数和大纲。数字和名字留在自己电脑里填。", unless: "公司有批准过的工具，那就用那一个。", strength: "own", evidence: [] },
       { id: "free", label: "一分钱不想花", pick: null, instead: "先用手上那个", because: "免费额度变得快。我们只核到 Kimi 的价格页，上面没写免费版能做几份 PPT。先做 3 页，看扣了多少。", unless: "3 页就用完了额度。那就换一家，大纲照样能用。", strength: "own", evidence: ["kimi-price"] },
     ],
     clashTitle: "测评也会打架",

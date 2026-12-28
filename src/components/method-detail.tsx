@@ -25,7 +25,7 @@ export function MethodDetail({ method, catalog, currentVersion, returnTo }: { me
   const near = (item: Method) => catalog.tasks.find(entry => entry.id === item.taskId)?.scenarioId === scenario?.id ? 0 : 1;
   const next = catalog.methods.filter(item => item.id !== method.id).sort((a, b) => near(a) - near(b)).slice(0, 3);
   return <div className="container method-page">
-    <header className="method-top"><div>
+    <header className="method-top" data-tone="ink"><div>
       <nav className="crumbs" aria-label="当前位置"><Link href={backTo}>{backTo === "/methods" ? "照着做" : "返回筛选结果"}</Link>{scenario && <Link href={`/scenarios/${scenario.slug}`}>{scenario.title}</Link>}</nav>
       <h1>{method.title}</h1><p className="page-lead">{method.summary}</p>
       <p className="method-facts">大约 {task?.minutes ?? 20} 分钟，{method.budget === "paid" ? "可能要付费" : "免费版能试"}，{method.testedAt ? `${method.testedAt.slice(0, 10)} 实测过` : "还没拿产品实测过"}。</p>

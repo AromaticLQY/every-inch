@@ -11,7 +11,8 @@ import { crossCheck } from '../src/lib/cross-check.ts';
 import { MAKERS } from '../src/lib/makers.ts';
 import { strengthText } from '../src/lib/picks.ts';
 import { TOOLS } from '../src/lib/tools.ts';
-import { chosenSides, rounds, sidesFrom, tally } from '../src/lib/versus.ts';
+import { chosenSides, examStrips, priceStrip, rounds, sidesFrom, voteStrips } from '../src/lib/versus.ts';
+import { hang, headline, tally } from '../src/lib/strip.ts';
 
 const entry = (org: string, score: number, error: number, home = false): Entry => ({ model: `${org}-${score}`, org, product: org, company: org, home, score, low: score - error, high: score + error, votes: 1000 });
 
@@ -85,9 +86,25 @@ test('即梦和海螺自己有页，成绩只算用这个名字上榜的那几�
   for (const key of ['gamma', 'midjourney', 'notion']) assert.equal(all.find(item => item.key === key)!.home, false, key);
 });
 test('摆一起比：每项至少一家最好，并列的不算单独赢', () => {
-  const sides = chosenSides(sidesFrom(CATALOG.products), { t: 'kimi,qianwen,chatgpt' }), list = rounds(sides), sum = tally(sides, list);
+  const sides = chosenSides(sidesFrom(CATALOG.products), { t: 'kimi,qianwen,chatgpt' }), keys = sides.map(side => side.key), names = Object.fromEntries(sides.map(side => [side.key, side.name])), list = rounds(sides), strips = voteStrips(sides), sum = tally(keys, strips);
   for (const round of list) { const here = round.cells.filter(cell => cell.row).length, best = round.cells.filter(cell => cell.best).length; assert.equal(best > 0, here > 1, round.sheet.test.id); assert.equal(round.tie, best > 1); }
   assert.equal(sum.sides.reduce((total, item) => total + item.alone, 0) + list.filter(item => item.tie).length, sum.shared);
+  const order = [...sum.sides].sort((a, b) => b.alone - a.alone || b.tied - a.tied); assert.match(headline(keys, names, strips, false), new RegExp(names[order[0].key]));
+  // 挑一件事，大字就只说那一件。
+  for (const strip of strips.filter(item => item.marks.length > 1)) assert.equal(headline(keys, names, [strip], true), strip.say);
+});
+test('摆一起比：盲测、考试、价钱都挂得上同一种尺子，越靠右越好', () => {
+  for (const t of ['kimi,qianwen,doubao', 'chatgpt,claude,gemini', 'jimeng,kling,hailuo', 'kimi,qianwen,doubao,deepseek']) {
+    const sides = chosenSides(sidesFrom(CATALOG.products), { t }), price = priceStrip(sides), strips = [...voteStrips(sides), ...examStrips(sides), ...(price ? [price] : [])];
+    assert.equal(new Set(strips.map(item => item.id)).size, strips.length);
+    for (const strip of strips) {
+      assert.equal(strip.marks.length + strip.missing.length, sides.length, strip.id); assert.ok(strip.say);
+      for (const mark of strip.marks) { assert.ok(mark.from <= mark.at && mark.at <= mark.to && mark.from >= 0 && mark.to <= 100, `${strip.id} ${mark.name}`); assert.ok(mark.model && mark.value); }
+      for (const at of strip.others) assert.ok(at >= 0 && at <= 100);
+      if (strip.marks.length > 1) { const top = Math.max(...strip.marks.map(mark => mark.at)); assert.ok(strip.marks.find(mark => mark.at === top)!.best, strip.id); assert.ok(strip.marks.some(mark => mark.best)); }
+      for (const full of [336, 640]) { const { lanes, halves, deep } = hang(strip.marks, full); assert.ok(deep <= strip.marks.length); strip.marks.forEach((a, i) => strip.marks.forEach((b, j) => { if (i < j && lanes[i] === lanes[j]) { const spot = (index: number) => Math.min(full - halves[index], Math.max(halves[index], strip.marks[index].at / 100 * full)); assert.ok(Math.abs(spot(i) - spot(j)) >= halves[i] + halves[j], `${strip.id} ${a.name} 压住 ${b.name}`); } })); }
+    }
+  }
 });
 test('做法卡：每个场景都有，角色对应的盲测都存在，国内都有人选', () => {
   for (const pick of PICKS) { const kit = KITS[pick.slug]; assert.ok(kit, pick.slug); for (const role of kit.roles) { assert.notEqual(Boolean(role.ability), Boolean(role.who), role.job); if (role.ability) assert.ok(sheetOf(role.ability)!.entries.some(row => row.home), role.job); } }

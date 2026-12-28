@@ -36,18 +36,25 @@ function refreshTools(products: Catalog['products']) {
         d.prepare('INSERT INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run('product', p.id, version, 'published', body, null, time);
     }
 }
-/** 已经在用的数据库，补上后来新增的来源和工具，没人改过的工具换成目录里的新说法；编辑改过的一条都不动。 */
+/** 地址已经被编辑占了的那条不写，不去动编辑的东西。 */
+function insertUpdates(updates: Catalog['updates']) {
+    const d = db(), time = now();
+    for (const item of updates)
+        if (d.prepare('INSERT OR IGNORE INTO content_items VALUES(?,?,?,?,?,?,?,?)').run(item.id, item.slug, item.sourceId, item.status, 1, JSON.stringify(item), time, time).changes)
+            d.prepare('INSERT OR IGNORE INTO content_versions VALUES(?,?,?,?,?,?)').run(item.id, 1, JSON.stringify(item), item.status, null, time);
+}
+/** 已经在用的数据库，补上后来新增的来源、工具和最近变化，没人改过的工具换成目录里的新说法；编辑改过的一条都不动。 */
 let toppedUp: ReturnType<typeof db> | undefined;
 function addNewTools() {
     const d = db();
     if (toppedUp === d || d.isTransaction)
         return;
     const known = (table: string) => new Set(d.prepare(`SELECT id FROM ${table}`).all().map(row => String(row.id)));
-    const sourceIds = known('sources'), productIds = known('products');
-    const sources = CATALOG.sources.filter(item => !sourceIds.has(item.id)), products = CATALOG.products.filter(item => !productIds.has(item.id));
+    const sourceIds = known('sources'), productIds = known('products'), updateIds = known('content_items');
+    const sources = CATALOG.sources.filter(item => !sourceIds.has(item.id)), products = CATALOG.products.filter(item => !productIds.has(item.id)), updates = CATALOG.updates.filter(item => !updateIds.has(item.id));
     const outdated = outdatedTools();
-    if (sources.length + products.length + outdated.length > 0)
-        transaction(() => { insertTools(sources, products); refreshTools(outdated); seedRelations(CATALOG); });
+    if (sources.length + products.length + updates.length + outdated.length > 0)
+        transaction(() => { insertTools(sources, products); insertUpdates(updates); refreshTools(outdated); seedRelations(CATALOG); });
     toppedUp = d;
 }
 export function initializeCatalog() {
@@ -78,10 +85,7 @@ export function initializeCatalog() {
         for (const [kind, items] of Object.entries({ scenario: CATALOG.scenarios, task: CATALOG.tasks, method: CATALOG.methods, skill: CATALOG.skills }))
             for (const entity of items)
                 d.prepare('INSERT OR IGNORE INTO entity_revisions VALUES(?,?,?,?,?,?,?)').run(kind, entity.id, 'version' in entity ? Number(entity.version) : 1, 'published', JSON.stringify(entity), null, time);
-        for (const item of CATALOG.updates) {
-            d.prepare('INSERT OR IGNORE INTO content_items VALUES(?,?,?,?,?,?,?,?)').run(item.id, item.slug, item.sourceId, item.status, 1, JSON.stringify(item), time, time);
-            d.prepare('INSERT OR IGNORE INTO content_versions VALUES(?,?,?,?,?,?)').run(item.id, 1, JSON.stringify(item), item.status, null, time);
-        }
+        insertUpdates(CATALOG.updates);
         seedRelations(CATALOG);
         d.prepare('INSERT INTO catalog_seed VALUES(?,?,?)').run('initial', hash(CATALOG), time);
     });

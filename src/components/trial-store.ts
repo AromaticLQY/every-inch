@@ -12,7 +12,7 @@ export async function keepTrial(method: Method, note: TrialNote, key: string): P
     return "cloud";
   }
   const stored: unknown = JSON.parse(localStorage.getItem(TRIALS_KEY) || "[]");
-  if (!Array.isArray(stored)) throw new Error("这个浏览器里的旧记录格式不对，没有覆盖。请先到“我的试用”导出备份。");
+  if (!Array.isArray(stored)) throw new Error("这个浏览器里的旧记录格式不对，没有覆盖。请先到“我的记录”导出备份。");
   const now = new Date().toISOString();
   localStorage.setItem(TRIALS_KEY, JSON.stringify([{ id: key, ownerId: "local", methodId: method.id, methodVersion: method.version, title: method.title, ...note, createdAt: now, updatedAt: now, methodSnapshot: method }, ...stored.filter(item => item?.id !== key)]));
   window.dispatchEvent(new Event("raspberry:changed"));

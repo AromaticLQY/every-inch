@@ -20,7 +20,7 @@
 .compare-selection-disclosure,
 .compare-detail-disclosure {
   border: 1px solid var(--border);
-  border-radius:var(--radius);
+  ;
   background: var(--surface);
   margin: 22px 0;
   min-width: 0;
@@ -77,7 +77,7 @@
   padding: 23px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius:var(--radius);
+  ;
 }
 .compare-summary-card header { min-height: 110px; }
 .compare-summary-card h3 { font-size: 20px; margin: 14px 0 7px; overflow-wrap: anywhere; }

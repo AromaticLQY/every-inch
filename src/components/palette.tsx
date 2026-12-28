@@ -30,7 +30,9 @@ export function Palette({ start, onClose }: { start: string; onClose: () => void
   function go(item: Find | undefined) {
     if (!item) return;
     if (item !== all) try { localStorage.setItem(PAST, JSON.stringify([item, ...readPast().filter(seen => seen.u !== item.u)].slice(0, 5))); } catch { /* 存不下就不记 */ }
-    onClose(); router.push(item.u);
+    onClose();
+    // 就在这一页里跳：让浏览器自己跳，页面才知道要打开哪一条。
+    const [path, spot] = item.u.split("#"); if (spot && path === window.location.pathname) window.location.assign(item.u); else router.push(item.u);
   }
   function keys(event: KeyboardEvent) {
     if (event.nativeEvent.isComposing) return;

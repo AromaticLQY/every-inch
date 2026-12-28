@@ -11,17 +11,19 @@
 
 - 25 张对比图（`content/boards.ts`，24 张分数图、1 张“有没有”的表）都抄自场景里已登记的外部测评或说明，2026-12-14 整理。两处是我们算的，图下面写明了：SuperCLUE 数据分析第八名的 16 分，按原文“最高最低差 72 分”倒推；查资料里“加起来再乘 100”的那张。星级和“强、好、一般、弱”按档次画柱子。
 
-- **大样本盲测**（`content/arena.data.ts`，`npm run data:arena` 生成，2026-12-15 取）：来自 Arena（原 LMArena）放在 Hugging Face 的 [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)，许可 CC BY 4.0。我们只留每家最好的四款和总榜前四十，把公司名换成中文产品名，按误差重算名次；分数、误差、票数没动。文字、联网、读文件用的是去掉篇幅和排版影响的子集。“办公任务”来自 `agent_capability`，不是投票。没用 `search_factuality`，因为没找到它的说明。
+- **大样本盲测**（`content/arena.data.ts`，`npm run data:arena` 生成，2026-12-28 取）：来自 Arena（原 LMArena）放在 Hugging Face 的 [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)，许可 CC BY 4.0。我们只留每家最好的四款和总榜前四十，把公司名换成中文产品名，按误差重算名次；分数、误差、票数没动。文字、联网、读文件用的是去掉篇幅和排版影响的子集。“办公任务”来自 `agent_capability`，不是投票。没用 `search_factuality`，因为没找到它的说明。
 - **盲测的往期**（`content/arena.history.ts`）：同一个数据集的 `full` 部分，每项每月取最后一期，最多 12 个月，每家只留分最高的一款。“查资料”“读文件”开得晚，不满一年；“办公任务”不是投票，只看名次，不画走势。每期分数的零点会挪，所以“盲选被选中几次”只在同一期里算，从不拿两期的分数相减。
 - **方法页的“用哪个 AI”**（`content/kits.ts` 的 `METHOD_KITS`，`src/lib/method-picks.ts`）：每一步要哪种本事是我们定的，名字按对应那项盲测算，分不出高下的都列；协议没读到的往后放。这是按底子推的，我们没拿这 11 件事逐个测过。
 - **同题实测的题**（`scripts/lab/tasks.ts`，不进网站）：两道，人名、公司、订单都是编的，坑是故意埋的，标准答案能从题里逐条数出来。走阿里云百炼的官方接口发题，每家条件一样：新对话、只发这道题、打开思考、别的用默认。接口里的型号和 App 免费版不一定是同一个，以后放结果时要写明。
 - **接口价和上下文长度**：[models.dev](https://models.dev/)，MIT 许可。按型号名对，对不上的留空。
-- **型号库的考试分**（`content/models.data.ts`，`npm run data:models` 生成，2026-12-27 取）：Epoch AI 的数据包，许可 CC BY 4.0，署名写作 Epoch AI, ‘Capabilities & benchmarking’, [epoch.ai/benchmarks](https://epoch.ai/benchmarks)。用它的综合指数和它自己跑的五套考试（第五套是看照片挑错，2026-12-27 加的）：GPQA Diamond（研究生理科题）、FrontierMath 1–3 级（难数学题）、SimpleQA Verified（冷知识）、[MirrorCode](https://epoch.ai/benchmarks/mirrorcode)（写整个程序，2026-12-20 加）。别家报来、Epoch 转引的成绩（文件名带 `_external`）不用。同一款开了几个思考档位的，取考得最好的那档，页面上写明是哪档。
+- **型号库的考试分**（`content/models.data.ts`，`npm run data:models` 生成，2026-12-28 取）：Epoch AI 的数据包，许可 CC BY 4.0，署名写作 Epoch AI, ‘Capabilities & benchmarking’, [epoch.ai/benchmarks](https://epoch.ai/benchmarks)。用它的综合指数和它自己跑的五套考试（第五套是看照片挑错，2026-12-27 加的）：GPQA Diamond（研究生理科题）、FrontierMath 1–3 级（难数学题）、SimpleQA Verified（冷知识）、[MirrorCode](https://epoch.ai/benchmarks/mirrorcode)（写整个程序，2026-12-20 加）。别家报来、Epoch 转引的成绩（文件名带 `_external`）不用。同一款开了几个思考档位的，取考得最好的那档，页面上写明是哪档。
 - **编造率**：Vectara 的 [hallucination-leaderboard](https://github.com/vectara/hallucination-leaderboard)，Apache 2.0。名字对不上的不收，脚本会把没对上的列出来。
 - **“看懂 AI”的结论**（`src/lib/notes.ts`）：句子里的数都是从上面几份数据现算的，数据一换，话跟着变。结论的方向（比如“问一句代码，各家差得不多”）由 `tests/models.test.ts` 核对，数据不再支持时测试会失败，要改说法。论文和外部文章只给链接。
 - **开源工具**（`content/oss.ts`、`content/oss.data.ts`）：“做什么、要什么配置、要留神什么”是 2026-12-27 读各项目的 README 和许可证原文后，用自己的话写的，没有抄原文，也没有逐个装过。收藏数、最近一版、更新日期来自 GitHub 公开的搜索接口和版本订阅，`npm run data:oss` 更新；仓库改名、归档或变成复制品，脚本会停下来说。README 没写要不要显卡的，页面照写“没写”。
+- **能装在自己电脑上的模型**（`content/local.ts`、`content/local.data.ts`，2026-12-28 取）：文件多大来自 Hugging Face 和魔搭公开的文件列表；许可证读的是各模型自己的页面。“占多少”是文件大小乘 1.2，办法来自 Hugging Face 的[估算说明](https://huggingface.co/docs/accelerate/main/en/usage_guides/model_size_estimator)；给系统留 4 GB 是我们自己估的，页面上写明了。分数用型号库里 Epoch AI 的综合考试，没人公开考过的单放一排，不估。我们没有逐款装过。
 - **新加的八件事**（`content/picks/` 里的 code、poster、video、meeting、contract、translate、resume、homework）：结论优先用对得上的盲测；盲测没考到的，用能打开原文的测评和研究，每份都写了怎么测的、要打什么折扣。
 - **能下载的四份数据**（`src/lib/exports.ts`）：Arena 和 Epoch 是 CC BY 4.0，Vectara 是 Apache 2.0，models.dev 是 MIT，都允许转载，条件是署名；署名写在下载页上，JSON 里也带着。单篇测评的分数没放进去：那些文章没有写明能转载。
+- **“最近变化”里 2026-12-28 新写的四条**（`content/catalog.ts`）：读的是 [Anthropic](https://www.anthropic.com/news/claude-sonnet-5-6)、[Kimi](https://www.kimi.com/en/blog/kimi-k3-2-flash)、[ChatGPT](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) 和 [DeepSeek](https://api-docs.deepseek.com/zh-cn/updates/) 的官方说明，原文没写的就写“没写”。“这个月新出的”由 `src/lib/fresh.ts` 从型号库现算。
 - **没有用 Artificial Analysis 的数字**：条款不许转载，也不许用来做同类网站。只在 `/method` 放了链接。
 - **赚钱的 13 条路**（`content/ways.ts`）：名单和数字整理自希平 2026-12-13 的[文章](https://x.com/xiping_ai/status/2131948044471935445)，用自己的话重写，数字都是当事人自己晒的，没有核实。没抄年龄、学历、家庭。“难在哪”和“第一步”是我们写的。代充和中转站的条款依据：[OpenAI 服务协议](https://openai.com/policies/services-agreement/)、[Anthropic 条款](https://www.anthropic.com/legal)。
 

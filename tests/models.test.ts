@@ -8,6 +8,8 @@ import { ALL_TESTS, TEST_GROUPS, testOf } from '../src/lib/arena-tests.ts';
 import { because, choose, isFree, PRESETS, type Fact, type Needs, type Slim } from '../src/lib/choose.ts';
 import { find, pairOf } from '../src/lib/find.ts';
 import { findIndex } from '../src/lib/find-index.ts';
+import { promptShelf } from '../src/lib/prompts.ts';
+import { WAYS } from '../content/ways.ts';
 import { MAKERS } from '../src/lib/makers.ts';
 import { axisOf, edge, METRICS, placeOf, rank, show, valueOf, type Model } from '../src/lib/metrics.ts';
 import { ALL, after, before, betterDeals, cheaperPeers, lags, META, records, rowOf, slugOfEntry, versions } from '../src/lib/models.ts';
@@ -126,6 +128,13 @@ test('即时搜索：搜得准，别名认得，两家名字连着就给对比',
   assert.equal(first('claude fable 5.2').u, '/models/claude-fable-5-2'); assert.equal(first('法律').u, '/?test=law'); assert.equal(first('token').k, 'word');
   assert.equal(pairOf(items, 'Kimi 和豆包')!.u, '/versus?t=kimi,doubao'); assert.equal(pairOf(items, 'Kimi vs 豆包 哪个好')!.u, '/versus?t=kimi,doubao'); assert.equal(pairOf(items, 'Kimi K3 vs GPT-6 Sol')!.u, '/models?pin=kimi-k3,gpt-6-sol#side-by-side');
   assert.equal(pairOf(items, '图和文字'), null); assert.equal(pairOf(items, 'kimi'), null); assert.deepEqual(find(items, '   '), []); assert.deepEqual(find(items, 'zzqqxx'), []);
+});
+test('照人说话的样子搜，第一条就该是要的那一条', () => {
+  const items = findIndex(CATALOG), first = (query: string) => find(items, query)[0]?.u;
+  for (const [query, want] of [['ppt', '/picks/deck'], ['做ppt用哪个ai', '/picks/deck'], ['租房合同', '/picks/contract'], ['录音转文字', '/picks/meeting'], ['写论文', '/picks/research'], ['怎么去ai味', '/picks/copy'], ['生日贺卡', '/picks/poster'], ['孩子作业', '/picks/homework'], ['数据分析', '/picks/table'], ['做网站', '/picks/code'], ['国内怎么用chatgpt', '/tools/chatgpt'], ['豆包收费吗', '/tools/doubao'], ['千问会员多少钱', '/tools/qianwen'], ['即梦', '/tools/jimeng'], ['哪个ai画图好', '/?test=image'], ['哪个ai最好', '/'], ['怎么赚钱', '/routes'], ['mac 能跑什么', '/local'], ['最新模型', '/discover'], ['版权', '/tools']]) assert.equal(first(query), want, query);
+  // 站里没有的，就空着，不拿沾边的凑。
+  for (const query of ['写歌', '大疆', '数字人', 'sora']) assert.equal(first(query), undefined, query);
+  const ids = new Set(items.filter(item => item.k === 'prompt').map(item => item.u)); assert.equal(ids.size, promptShelf().length); assert.equal(items.filter(item => item.k === 'way').length, WAYS.length);
 });
 test('页面里点得开的词，名词表里都有；数字写成汉字不出错', async () => {
   const { readdirSync, readFileSync, statSync } = await import('node:fs'), { join } = await import('node:path'), { hanzi } = await import('../src/lib/words.ts');

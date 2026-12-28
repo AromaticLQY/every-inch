@@ -4,7 +4,7 @@ export const COPY: ScenePick = {
   slug: "copy", line: "work", want: "我要", title: "写一篇文案", short: "写文案", ask: "写文案，用哪个 AI？",
   lead: "换个地方发，答案就变。先说写给谁看。",
   chooseTitle: "写给谁看？", checkedAt: "2026-12-13",
-  keywords: ["文案", "写作", "小红书", "公众号", "朋友圈", "知乎", "种草", "软文", "周报", "广告", "商品描述", "推文", "deepseek"],
+  keywords: ["文案", "写作", "小红书", "公众号", "朋友圈", "知乎", "种草", "软文", "周报", "广告", "商品描述", "推文", "deepseek", "邮件", "演讲稿", "发言稿", "祝福语", "情书", "去AI味"],
   conditions: [
     { id: "social", label: "发小红书或朋友圈", pick: "豆包", because: "同一道防晒霜的题，四款里只有它拿了五颗星，写得最像人在说话。", unless: "它会替你编经历。那篇样稿里的“用空了一支”就是编的，没用过就删掉。", strength: "one", evidence: ["aibang"] },
     { id: "long", label: "发公众号长文", pick: "Claude", because: "六款写同一篇博客，它的口语、句式和“我”的视角都最高，总分 54，满分 70。", unless: "用不了海外产品。同一份测评的第二名是 Kimi，47 分。", strength: "one", evidence: ["poju"] },

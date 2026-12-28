@@ -21,7 +21,7 @@ const USE: Record<Exclude<Grade, "blind">, string> = {
 
 export default function MethodPage() {
   return <div className="container list-page">
-    <header className="page-top"><h1>分数怎么来的</h1><p className="page-lead">这里的分数都不是我们打的。我们做的是挑出来源，按可信程度分好，再换成看得懂的话。</p></header>
+    <header className="page-top" data-tone="tape"><h1>分数怎么来的</h1><p className="page-lead">这里的分数都不是我们打的。我们做的是挑出来源，按可信程度分好，再换成看得懂的话。</p></header>
 
     <section className="part" id="grades" aria-labelledby="grades-title"><header><h2 id="grades-title">先看是谁测的</h2><p>从上到下，越往下越要打折听。</p></header>
       <ul className="rows grades">

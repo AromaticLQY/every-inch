@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { url } = readSite();
   if (!url) return [];
   const catalog = await getCatalog();
-  const paths = ["/", "/picks", "/choose", "/models", "/versus", "/discover", "/evaluations", "/learn", "/method", "/methods", "/stacks", "/routes", "/tools", "/open-source", "/skills", "/about",
+  const paths = ["/", "/picks", "/choose", "/models", "/versus", "/discover", "/evaluations", "/learn", "/method", "/methods", "/stacks", "/routes", "/tools", "/open-source", "/local", "/prompts", "/about",
     ...notes().map(item => `/learn/${item.id}`), ...ALL.map(item => `/models/${item.slug}`),
     ...PICKS.map(item => `/picks/${item.slug}`), ...catalog.scenarios.map(item => `/scenarios/${item.slug}`), ...catalog.methods.map(item => `/methods/${item.slug}`),
     ...catalog.suites.map(item => `/evaluations/${item.slug}`), ...catalog.products.map(item => `/tools/${item.slug}`), ...catalog.updates.map(item => `/discover/${item.slug}`)];

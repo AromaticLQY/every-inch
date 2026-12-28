@@ -14,7 +14,7 @@ export default async function OpenSourcePage({ searchParams }: { searchParams: P
   const query = readOssQuery(await searchParams), rows = ossRows.filter(item => ossMatch(item, query)), filtered = Object.keys(query).length > 0;
   const toggle = <K extends keyof OssQuery>(key: K, value: OssQuery[K], label: string) => { const on = query[key] === value, next = { ...query, [key]: on ? undefined : value }; return <Link key={label} href={ossHref(next)} scroll={false} aria-current={on ? "true" : undefined}>{label}<span>{ossRows.filter(item => ossMatch(item, { ...query, [key]: value })).length}</span></Link>; };
   return <div className="container list-page">
-    <header className="page-top"><h1>装在自己电脑上的 AI 工具</h1><p className="page-lead">{ossRows.length} 个开源项目，都不收软件钱。配置和许可证读的是各家自己写的原文，我们没有逐个装过。</p></header>
+    <header className="page-top" data-tone="ink"><h1>装在自己电脑上的 AI 工具</h1><p className="page-lead">{ossRows.length} 个开源项目，都不收软件钱。配置和许可证读的是各家自己写的原文，我们没有逐个装过。想看电脑装得下哪款模型，去<Link href="/local">拉一下尺子</Link>。</p></header>
 
     {!filtered && <section className="oss-first" aria-labelledby="first-title"><h2 id="first-title">你是哪种情况？</h2><ul>{OSS_FIRST.map(item => { const tool = ossRows.find(row => row.id === item.tool)!; return <li key={item.when}><a href={`#${item.tool}`}><span>{item.when}</span><b><ToolMark name={tool.name} size={26} />{tool.name}</b><small>{item.because}</small></a></li>; })}</ul></section>}
 

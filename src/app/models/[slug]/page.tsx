@@ -36,9 +36,8 @@ export default async function ModelPage({ params }: Props) {
   const best = groups.flatMap(group => group.items).sort((a, b) => a.mine[5] / a.total - b.mine[5] / b.total), ladder = Object.entries(row.ladder ?? {}) as [ExamId, Record<string, number>][];
   const how = price && (price.place <= price.of / 3 ? "算便宜的" : price.place <= price.of * 2 / 3 ? "价钱在中间" : "算贵的");
   return <div className="container list-page" data-from={model.home ? "home" : "away"}>
-    <nav className="breadcrumbs" aria-label="现在在哪"><Link href="/models">型号库</Link><span aria-hidden="true">/</span><span>{model.name}</span></nav>
-    <header className="model-top">
-      <div><h1><ToolMark name={model.product} size={46} />{model.name}</h1>
+    <header className="page-top model-top" data-tone="tape">
+      <div><nav className="crumbs" aria-label="现在在哪"><Link href="/models">型号库</Link><span aria-current="page">{model.product}</span></nav><h1><ToolMark name={model.product} size={64} />{model.name}</h1>
         <p className="metadata"><Link className="text-inline" href={`/tools/${keyOf(model.org)}`}>{model.product}</Link><span>{maker.company}</span><span>{model.released.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}发布</span><span>{model.home ? "国内直接能用" : "在国内要额外条件"}</span>{model.open && <span><Term id="open-weights">权重公开</Term>，能自己装</span>}</p></div>
       <Link className="button secondary" href={`/models?pin=${model.slug}`}>拿去和别的比</Link>
     </header>
@@ -49,7 +48,7 @@ export default async function ModelPage({ params }: Props) {
       <p className="ends" aria-hidden="true"><span>差</span><span>好</span></p>
     </section>
 
-    {groups.length > 0 && <section className="part" aria-labelledby="task-title"><header><h2 id="task-title">落到具体的事上</h2><p>{best.length > 2 && `名次最靠前的是“${best[0].test.label}”，排第 ${best[0].mine[5]}；最靠后的是“${best.at(-1)!.test.label}”，排第 ${best.at(-1)!.mine[5]}。`}同一款开了几个思考档位的，榜上分开算，这里取分最高的那档。</p></header>
+    {groups.length > 0 && <section className="part" aria-labelledby="task-title"><header><h2 id="task-title">落到具体的事上</h2><p>{best.length > 2 && `名次最靠前的是“${best[0].test.label}”，${best[0].total} 款里第 ${best[0].mine[5]}；最靠后的是“${best.at(-1)!.test.label}”，${best.at(-1)!.total} 款里第 ${best.at(-1)!.mine[5]}。`}同一款开了几个思考档位的，榜上分开算，这里取分最高的那档。</p></header>
       <div className="task-groups">{groups.map(group => <section key={group.title}><h3>{group.title}</h3><ul>{group.items.map(({ test, mine, total }) => <li key={test.id}><Link href={`/evaluations?test=${test.id}&models=all`}>{test.label}</Link><span>第 <b>{mine[5]}</b> / {total}</span><i aria-hidden="true" style={width(Math.max(2, Math.round((1 - (mine[5] - 1) / Math.max(1, total - 1)) * 100)))} /></li>)}</ul></section>)}</div></section>}
 
     {ladder.length > 0 && <section className="part" aria-labelledby="ladder-title"><header><h2 id="ladder-title">让它多想一会儿，值不值</h2><p>同一款开不同的思考档位，考同一套题。想得越久越慢，也越贵。</p></header>

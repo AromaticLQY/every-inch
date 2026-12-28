@@ -17,7 +17,7 @@ if (!source) throw new Error('请给出 NotoSansSC-VF.ttf 的路径');
 const { CATALOG } = await import(pathToFileURL(join(process.cwd(), 'content/catalog.ts')).href);
 const { PRACTICES } = await import(pathToFileURL(join(process.cwd(), 'content/practice.ts')).href);
 const files = dir => readdirSync(dir).flatMap(name => { const path = join(dir, name); return statSync(path).isDirectory() ? files(path) : path.endsWith('.tsx') && !/admin|operations|revision/.test(path) ? [path] : []; });
-let text = files('src').map(path => readFileSync(path, 'utf8')).join('') + readFileSync('content/routes.ts', 'utf8') + ['content/picks.ts', 'content/boards.ts', 'content/ways.ts', 'content/kits.ts', 'content/oss.ts', 'src/lib/history.ts', 'src/lib/tools.ts', 'src/lib/makers.ts', 'src/lib/arena.ts', 'src/lib/arena-tests.ts', 'src/lib/words.ts', 'src/lib/notes.ts', 'src/lib/choose.ts', 'src/lib/metrics.ts', 'src/lib/find-index.ts', 'src/lib/blind.ts', 'src/lib/exports.ts', 'src/lib/oss.ts', 'src/lib/cross-check.ts', 'content/glossary.ts', ...readdirSync('content/picks').map(name => join('content/picks', name))].map(path => readFileSync(path, 'utf8')).join('');
+let text = files('src').map(path => readFileSync(path, 'utf8')).join('') + readFileSync('content/routes.ts', 'utf8') + ['content/picks.ts', 'content/boards.ts', 'content/ways.ts', 'content/kits.ts', 'content/oss.ts', 'src/lib/history.ts', 'src/lib/tools.ts', 'src/lib/makers.ts', 'src/lib/arena.ts', 'src/lib/arena-tests.ts', 'src/lib/words.ts', 'src/lib/notes.ts', 'src/lib/choose.ts', 'src/lib/metrics.ts', 'src/lib/find-index.ts', 'src/lib/blind.ts', 'src/lib/exports.ts', 'src/lib/oss.ts', 'src/lib/cross-check.ts', 'src/lib/things.ts', 'content/glossary.ts', ...readdirSync('content/picks').map(name => join('content/picks', name))].map(path => readFileSync(path, 'utf8')).join('');
 for (const list of [CATALOG.scenarios, CATALOG.tasks, CATALOG.methods, CATALOG.updates, CATALOG.skills]) for (const item of list) text += item.title;
 for (const product of CATALOG.products) text += product.name + product.category;
 for (const method of CATALOG.methods) text += method.steps.map(step => step.title).join('') + method.stuck.map(item => item.problem).join('');
@@ -26,8 +26,15 @@ for (const practice of PRACTICES) text += practice.trap;
 text += readFileSync('src/lib/feeling.ts', 'utf8');
 for (let code = 32; code < 127; code++) text += String.fromCharCode(code);
 const characters = [...new Set(text)].join('');
-if (source === '--chars') { writeFileSync(toolRoot, characters); console.log(JSON.stringify({ characters: characters.length, file: toolRoot })); process.exit(0); }
+// 首页第一眼的大字：标题、十三件事、上榜的产品名、数字。
+const { things } = await import(pathToFileURL(join(process.cwd(), 'src/lib/things.ts')).href);
+const { SHEETS } = await import(pathToFileURL(join(process.cwd(), 'src/lib/arena.ts')).href);
+const heroText = 'AI 树莓派手上是什么事？我要，用哪个 AI？接着做完了，下一件全部收起先' + things().map(item => item.label).join('') + SHEETS.flatMap(sheet => sheet.entries.map(item => item.product)).join('') + Array.from({ length: 95 }, (_, code) => String.fromCharCode(code + 32)).join('');
+const sets = { display: characters, hero: [...new Set(heroText)].join('') };
+if (source === '--chars') { writeFileSync(toolRoot, JSON.stringify(sets)); console.log(JSON.stringify({ display: characters.length, hero: sets.hero.length, file: toolRoot })); process.exit(0); }
 const subsetFont = createRequire(join(toolRoot, 'x.js'))('subset-font');
-const output = await subsetFont(readFileSync(source), characters, { targetFormat: 'woff2', variationAxes: { wght: 760 } });
-writeFileSync('src/app/fonts/display.woff2', output);
-console.log(JSON.stringify({ characters: characters.length, kilobytes: Math.round(output.length / 1024) }));
+for (const [name, chars] of Object.entries(sets)) {
+  const output = await subsetFont(readFileSync(source), chars, { targetFormat: 'woff2', variationAxes: { wght: 900 } });
+  writeFileSync(`src/app/fonts/${name}.woff2`, output);
+  console.log(JSON.stringify({ file: name, characters: chars.length, kilobytes: Math.round(output.length / 1024) }));
+}

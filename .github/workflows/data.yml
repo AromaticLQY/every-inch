@@ -1,0 +1,32 @@
+# 手动点一下，把榜单、型号、开源项目、本地模型的数据重取一遍，测过再放到新分支上，等人看过再合并。
+# 想让它每周自己跑，在 on 下面加一段 schedule 就行；默认不开。
+name: 更新数据
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: npm ci
+      - run: npm run data:arena
+      - run: npm run data:models
+      - run: npm run data:oss
+      - run: npm run data:local
+      - run: npm run validate && npm test
+      - name: 有变化就放到新分支
+        run: |
+          if git diff --quiet; then echo "数据没有变化"; exit 0; fi
+          branch="data-$(date -u +%Y%m%d-%H%M)"
+          git switch -c "$branch"
+          git -c user.name=data-refresh -c user.email=data-refresh@localhost commit -am "更新数据 $(date -u +%F)"
+          git push origin "$branch"
+          echo "新分支：$branch" >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat HEAD~1 >> "$GITHUB_STEP_SUMMARY"

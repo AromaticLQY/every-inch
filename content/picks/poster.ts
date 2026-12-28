@@ -4,7 +4,7 @@ export const POSTER: ScenePick = {
   slug: "poster", line: "work", want: "我要", title: "做海报和商品图", short: "做海报", ask: "做海报、修商品图，用哪个 AI？",
   lead: "图它画得又快又好，字常常写错，商品也会被它悄悄改样。",
   chooseTitle: "你要做的是哪一种？", checkedAt: "2026-12-27",
-  keywords: ["海报", "商品图", "主图", "封面", "宣传图", "做图", "修图", "生图", "设计", "logo", "电商", "banner", "邀请函"],
+  keywords: ["海报", "商品图", "主图", "封面", "宣传图", "做图", "修图", "生图", "设计", "logo", "电商", "banner", "邀请函", "抠图", "换背景", "贺卡", "头像"],
   conditions: [
     { id: "make", label: "做一张海报或封面", pick: "即梦", because: "海报、包装、商品图这一类，同一句描述各画一张，真人来挑。国内的里面，它在第一梯队。", unless: "主要靠字说话的海报。先看“图上要有中文字”那一条。", strength: "blind", evidence: [], blind: { test: "poster", pool: "home" } },
     { id: "product", label: "给商品图换背景", pick: "即梦", because: "给一张图，再说改哪里，这一项国内它在第一梯队。", unless: "颜色和接口不能差一点。改完对着实物，一处一处看。", strength: "blind", evidence: [], blind: { test: "edit", pool: "home" } },

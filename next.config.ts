@@ -23,6 +23,7 @@ const config: NextConfig = {
   ] },
   async headers() { return [{ source: "/:path*", headers: SAFE }, { source: "/:kind(icons|share)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] }]; },
   async redirects() { return [
+    { source: "/skills", destination: "/prompts", permanent: false },
     { source: "/workbench", destination: "/me/trials", permanent: false },
     { source: "/assistant", destination: "/methods", permanent: false },
     { source: "/all", destination: "/discover", permanent: false },

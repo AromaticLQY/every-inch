@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { shareCard } from "@/lib/site";
 import { getCatalog } from "@/lib/content";
@@ -31,6 +32,8 @@ import "@/app/styles/oss.css";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const find = (slug: string) => PICKS.find(item => item.slug === slug);
+/** 大数字有几个字宽：汉字和全角引号算一个，数字和西文算半个多点。字号按它缩，长的不折行。 */
+const wideOf = (text: string) => [...text].reduce((sum, char) => sum + (char === "%" || char.codePointAt(0)! > 0x2000 && !"–−→".includes(char) ? 1 : char === " " ? .25 : .6), 0);
 const NAV: [string, string][] = [["choose", "用哪个"], ["blind", "看盲测"], ["use", "照着做"], ["learn", "学几招"], ["earn", "拿它接活"], ["evidence", "看出处"]];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pick = find((await params).slug);
@@ -48,14 +51,14 @@ export default async function PickPage({ params, searchParams }: Props) {
   const rights = sortByRights(pick.conditions.map(item => item.pick), catalog.products);
   const kit = KITS[pick.slug], own = ossFor(pick.slug), blind = sheets.map(sheet => sheet.test.id), prompts = pick.steps.flatMap((step, index) => step.prompt ? [`【第 ${index + 1} 步：${step.title}】\n\n${step.prompt}`] : []);
   return <ChosenProvider key={asked ?? ""} first={chosen}><div className="container scene" data-scene={pick.slug}>
-    <header className="scene-top"><h1>{pick.ask}</h1><p>{pick.lead}</p>
+    <header className="scene-top"><ViewTransition name={`thing-${pick.slug}`} share="fly" default="none"><h1 style={{ "--long": Math.max(...pick.ask.split(/(?<=，)/).map(wideOf)) } as React.CSSProperties}>{pick.ask}</h1></ViewTransition><p>{pick.lead}</p>
       <p className="scene-date">{Number(pick.checkedAt.slice(5, 7))} 月 {Number(pick.checkedAt.slice(8))} 日核对过。用到 {blind.length} 项真人盲测{tested > 0 && `、${tested} 份单篇测评`}。我们自己还没测。</p></header>
     <PageNav items={NAV} />
 
     <section id="choose" aria-label={pick.chooseTitle}>
-      <h2 className="sr-only">用哪个</h2><Explorer scenes={[toScene(raw, catalog.products)]} asked={asked} />
+      <h2 className="sr-only">用哪个</h2><Explorer scene={toScene(raw, catalog.products)} asked={asked} />
       {pick.clashes && <div className="clashes"><h2>{pick.clashTitle}</h2>{pick.clashes.map(item => <article key={item.about}><h3>{item.about}</h3>{(["a", "b"] as const).map(side => <blockquote key={side} data-good={item.good === side}><p>{item[side].text}</p><Ref id={item[side].evidence} /></blockquote>)}<p>{item.advice}</p></article>)}</div>}
-      {pick.proof && <div className="proof"><h2>{pick.proof.title}</h2><dl>{pick.proof.tiles.map(item => <div key={item.big}><dt>{item.big}</dt><dd><strong>{item.text}</strong><span>{item.detail}</span><Ref id={item.evidence} /></dd></div>)}</dl><p>{pick.proof.verdict}</p></div>}
+      {pick.proof && <div className="proof"><h2>{pick.proof.title}</h2><dl>{pick.proof.tiles.map(item => <div key={item.big}><dt style={{ "--wide": wideOf(item.big) } as React.CSSProperties}>{item.big}</dt><dd><strong>{item.text}</strong><span>{item.detail}</span><Ref id={item.evidence} /></dd></div>)}</dl><p>{pick.proof.verdict}</p></div>}
     </section>
 
     <section id="blind" className="part" aria-labelledby="blind-title">

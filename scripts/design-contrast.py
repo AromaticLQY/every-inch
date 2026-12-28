@@ -15,7 +15,7 @@ def blocks(path):
 
 def tokens(path, selector):
     for selectors, body in blocks(path):
-        if selectors.strip() == selector and '--' in body:
+        if selectors.split('{')[-1].strip() == selector and '--' in body:
             return {k.strip(): v.strip() for k, v in re.findall(r'(--[\w-]+):([^;]+)', body)}
     raise SystemExit(f'{path} 里没有 {selector}')
 
@@ -38,28 +38,34 @@ def check(label, front, back, need=4.5):
 
 
 light = tokens('src/app/globals.css', ':root')
-for theme, values in (('浅色', light), ('深色', {**light, **tokens('src/app/globals.css', '[data-theme=dark]')})):
-    for front, back in [('ink', 'bg'), ('muted', 'bg'), ('ink', 'paper'), ('muted', 'paper'), ('muted', 'soft'), ('button-ink', 'accent'), ('button-ink', 'accent-hover'),
+shell = tokens('src/app/styles/shell.css', ':root')
+dark = tokens('src/app/globals.css', '[data-theme=dark]')
+for theme, values in (('浅色', light), ('深色', {**light, **dark})):
+    for front, back in [('ink', 'bg'), ('muted', 'bg'), ('ink', 'paper'), ('muted', 'paper'), ('muted', 'soft'), ('ink', 'accent-soft'), ('button-ink', 'accent'),
                         ('green', 'green-soft'), ('amber', 'amber-soft'), ('red', 'red-soft'), ('pen-text', 'paper'), ('ink', 'pen-soft')]:
         check(f'{theme}：{front} 在 {back} 上', values[f'--{front}'], values[f'--{back}'])
+    check(f'{theme}：按钮移上去', '#0b0b0c', values['--accent-hover'])
     check(f'{theme}：焦点框在底色上', values['--focus'], values['--bg'], 3)
 
 for scene in ('deck', 'table', 'copy', 'research', 'feeling', 'code', 'poster', 'video', 'meeting', 'contract', 'translate', 'resume', 'homework'):
     look = tokens('src/app/styles/shell.css', f'[data-scene={scene}]')
-    check(f'{scene}：图上的文字', look['--on'], look['--stage'])
-    check(f'{scene}：第一名的柱子', look['--lit'], look['--stage'], 3)
+    check(f'{scene}：色块上的字', look['--on'], look['--stage'])
+for tone in ('tape', 'ink', 'mint', 'lilac', 'sky'):
+    look = tokens('src/app/styles/shell.css', f'[data-tone={tone}]')
+    check(f'{tone} 页头上的字', look['--on-tone'], look['--tone'])
+    if '--muted' in look: check(f'{tone} 页头上的灰字', look['--muted'], look['--tone'])
+# 名牌、首字方块、两边的大色块：蓝底白字，橙底黑字
+check('国内：蓝底白字', '#ffffff', shell['--home'])
+check('国外：橙底黑字', '#0b0b0c', shell['--away'])
+check('尺子上的字', '#0b0b0c', shell['--tape'])
 
 charts = tokens('src/app/styles/arena.css', ':root')
-for theme, values in (('浅色', {**light, **charts}), ('深色', {**light, **tokens('src/app/globals.css', '[data-theme=dark]'), **charts, **tokens('src/app/styles/arena.css', '[data-theme=dark]')})):
-    for name in ('home', 'away'):
-        check(f'{theme}：图上的 {name} 在白面上', values[f'--{name}'], values['--paper'], 3)
+for theme, values in (('浅色', {**light, **shell, **charts}), ('深色', {**light, **dark, **shell, **charts, **tokens('src/app/styles/arena.css', '[data-theme=dark]')})):
+    check(f'{theme}：图上的国内在底色上', values['--home'], values['--bg'], 3)
+    check(f'{theme}：图上的国外在底色上', values['--away'], values['--bg'], 3)
     check(f'{theme}：热力格 0', values['--ink'], values['--s0'])
     for step in '1234':
         check(f'{theme}：热力格 {step}', values[f'--s{step}t'], values[f'--s{step}'])
-
-tools = (ROOT / 'src/lib/tools.ts').read_text(encoding='utf-8')
-for color in sorted(set(re.findall(r'color: "(#[0-9a-f]{6})"', tools))):
-    check(f'首字方块 {color}', '#ffffff', color)
 
 print(json.dumps({'scope': '样式里写明的颜色。文字 4.5:1，图形和焦点框 3:1。不含照片、缩放、键盘和读屏。', 'passed': sum(row['pass'] for row in rows), 'total': len(rows), 'checks': [row for row in rows if not row['pass']] or '全部通过'}, ensure_ascii=False, indent=1))
 if not all(row['pass'] for row in rows):

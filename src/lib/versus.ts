@@ -1,5 +1,8 @@
-import { bestOfEach, better, ORG_OF, owns, place, SHEETS, standing, type Placed, type Sheet } from "./arena.ts";
+import { bestOfEach, better, chance, glue, jobCost, money, ORG_OF, owns, place, placeText, round2, scale, SHEETS, standing, type Placed, type Sheet } from "./arena.ts";
 import { MAKERS } from "./makers.ts";
+import { axisOf, metricOf, placeOf, rank, show, spanOf, valueOf, type MetricId, type Model } from "./metrics.ts";
+import { ALL, rowOf } from "./models.ts";
+import { sayOf, type Strip, type StripMark } from "./strip.ts";
 import { isAway } from "./tools.ts";
 
 /** 摆在一起比的一方：可能工具库里有，可能只在榜上有，也可能两边都有。 */
@@ -34,8 +37,45 @@ export function rounds(sides: Side[], sheets: Sheet[] = SHEETS): Round[] {
     return [{ sheet, cells: mine.map((row, index) => ({ row, best: best[index] })), tie: best.filter(Boolean).length > 1 }];
   });
 }
-/** 一句话：几项里谁单独最好、谁并列最好。只数两家以上都有分的。 */
-export function tally(sides: Side[], list: Round[]): { shared: number; sides: { side: Side; alone: number; tied: number }[] } {
-  const shared = list.filter(item => item.cells.filter(cell => cell.row).length > 1);
-  return { shared: shared.length, sides: sides.map((side, index) => ({ side, alone: shared.filter(item => item.cells[index].best && !item.tie).length, tied: shared.filter(item => item.cells[index].best && item.tie).length })) };
+
+const clip = (value: number) => round2(Math.min(100, Math.max(0, value)));
+const named = (rows: { mark: StripMark; score: number }[]) => [...rows].sort((a, b) => b.score - a.score);
+/** 盲测画成尺子：分数、误差、别家都在哪，再说一句谁领先、领先多少。 */
+export function voteStrips(sides: Side[], sheets: Sheet[] = SHEETS): Strip[] {
+  return rounds(sides, sheets).map(({ sheet, cells }) => {
+    const all = bestOfEach(sheet.entries), { min, max } = scale(all), at = (value: number) => clip((value - min) / (max - min) * 100), { test } = sheet, kind = test.medium === "text" ? "text" as const : "media" as const;
+    const rows = cells.flatMap(({ row, best }, index) => row ? [{ row, score: row.score, mark: { side: sides[index].key, name: sides[index].name, home: row.home, at: at(row.score), from: at(row.low), to: at(row.high), value: String(Math.round(row.score)), error: `±${Math.round((row.high - row.low) / 2)}`, place: `${all.length} 家里第 ${placeText(row)}`, model: row.product === sides[index].name ? row.model : `${row.product}：${row.model}`, best } }] : []);
+    const marks = rows.map(item => item.mark), sorted = named(rows), top = rows.find(item => item.mark === sorted[0].mark)!, next = sorted.find(item => !item.mark.best), rest = next && rows.find(item => item.mark === next.mark)!;
+    const more = marks.length < 2 || !rest ? "" : test.how === "vote" ? glue("和", rest.mark.name, "放在一起盲选，一百次里大约选", `${marks.filter(mark => mark.best).length > 1 ? top.mark.name : "它"} ${chance(top.score, rest.score)} 次`) : glue("比", rest.mark.name, `高 ${Math.round(top.score - rest.score)} 分`);
+    return { id: test.id, label: test.label, asks: test.asks, kind, href: `/evaluations?test=${test.id}`, others: all.filter(item => !rows.some(({ row }) => row === item || row.model === item.model)).map(item => at(item.score)), zone: marks.length > 1 ? [top.mark.from, top.mark.to] : null, marks, missing: cells.flatMap((cell, index) => cell.row ? [] : [sides[index].name]), say: sayOf(marks, kind, false), more };
+  });
+}
+const EXAMS: MetricId[] = ["eci", "facts", "maths", "code", "madeUp"];
+/** 考试画成尺子：每家派自己考得最好的那款去。误差碰得到一起的算并列；没给误差的，只说谁的数字好看。 */
+export function examStrips(sides: Side[]): Strip[] {
+  const teams = sides.map(side => side.org && !side.only ? ALL.filter(item => item.org === side.org) : []);
+  return EXAMS.flatMap((id): Strip[] => {
+    const metric = metricOf(id)!, low = metric.better === "low", axis = axisOf(ALL, id), at = (value: number) => clip((low ? 1 - axis.at(value) : axis.at(value)) * 100);
+    const span = (model: Model): [number, number] => { const value = valueOf(model, id)!, error = id === "facts" || id === "maths" || id === "code" ? rowOf(model.slug)?.exams?.[id]?.[1] ?? 0 : 0; return spanOf(model, id) ?? [value - error, value + error]; };
+    const rows = teams.flatMap((team, index) => { const [model] = rank(team.filter(item => valueOf(item, id) !== null), id); return model ? [{ model, index, value: valueOf(model, id)!, span: span(model) }] : []; });
+    if (rows.length < 2) return [];
+    const lead = rows.reduce((top, row) => (low ? row.value < top.value : row.value > top.value) ? row : top), tied = (row: typeof lead) => row === lead || (low ? row.span[0] <= lead.span[1] : row.span[1] >= lead.span[0]);
+    const marks = rows.map((row): StripMark => { const ends = row.span.map(at).sort((a, b) => a - b), half = (row.span[1] - row.span[0]) / 2; return { side: sides[row.index].key, name: sides[row.index].name, home: sides[row.index].home, at: at(row.value), from: ends[0], to: ends[1], value: show(id, row.value), error: half ? `±${Math.round(half * 10) / 10}` : "", place: `${placeOf(row.model, id, ALL)!.of} 款里第 ${placeOf(row.model, id, ALL)!.place}`, model: row.model.name, best: tied(row) }; });
+    const mine = marks[rows.indexOf(lead)];
+    return [{ id, label: metric.label, asks: metric.asks, kind: "exam", href: `/models?y=${id}`, others: ALL.filter(item => !rows.some(row => row.model === item)).flatMap(item => { const value = valueOf(item, id); return value === null ? [] : [at(value)]; }), zone: mine.from < mine.to ? [mine.from, mine.to] : null, marks, missing: sides.filter((_, index) => !rows.some(row => row.index === index)).map(side => side.name), say: sayOf(marks, "exam", low), more: "" }];
+  });
+}
+/** 哪家便宜。拿中文问答里最好、又查得到官方报价的那款来比。 */
+export function priceStrip(sides: Side[]): Strip | null {
+  const rows = sides.flatMap((side, index) => { const row = pricedRow(side); return row ? [{ index, row, cost: jobCost(row.price!) }] : []; });
+  if (rows.length < 2) return null;
+  const axis = axisOf(ALL, "cost"), at = (value: number) => clip((1 - axis.at(value)) * 100), order = [...rows].sort((a, b) => a.cost - b.cost), [first, second] = order;
+  const marks = rows.map(({ index, row, cost }): StripMark => ({ side: sides[index].key, name: sides[index].name, home: sides[index].home, at: at(cost), from: at(cost), to: at(cost), value: money(cost), error: "", place: `读 100 万 token ${money(row.price!.input)}，写 ${money(row.price!.output)}`, model: row.model, best: cost === first.cost })), times = second.cost / first.cost;
+  return { id: "cost", label: "一份活的价钱", asks: "读 100 万 token、写 10 万 token，按官网接口价算", kind: "price", href: "/models?x=cost", others: ALL.flatMap(item => item.cost === null ? [] : [at(item.cost)]), zone: null, marks, missing: sides.filter((_, index) => !rows.some(row => row.index === index)).map(side => side.name), say: sayOf(marks, "price", true), more: times >= 1.5 ? glue(sides[second.index].name, `是它的 ${times >= 10 ? Math.round(times) : Math.round(times * 10) / 10} 倍`) : "" };
+}
+/** 这一家在文字盲测里最好、又查得到官方报价的那款。 */
+export function pricedRow(side: Side): Placed | null {
+  if (!side.org) return null;
+  for (const sheet of SHEETS) if (sheet.test.medium === "text") { const row = place(bestOfEach(sheet.entries)).find(item => owns(item, side.org!, side.only)); if (row?.price) return row; }
+  return null;
 }

@@ -1,11 +1,11 @@
-.product-facts-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:12px 15px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px}
+.product-facts-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--muted);padding:12px 15px;background:var(--soft);margin-bottom:16px}
 .product-maintenance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.product-maintenance-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0}
+.product-maintenance-card{padding:16px 0 21px;border-top:3px solid var(--ink);min-width:0}
 .product-maintenance-card>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
 .product-maintenance-card h3{font-size:17px;line-height:1.6;overflow-wrap:anywhere}
 .product-maintenance-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 21px;margin:0}
 .product-maintenance-card dl>div{min-width:0}.product-maintenance-card .fact-wide{grid-column:1/-1}
-.product-maintenance-card dt{font-size:13px;color:var(--muted);margin-bottom:5px}.product-maintenance-card dd{font-size:14px;line-height:1.8;margin:0;overflow-wrap:anywhere}
-.product-maintenance-card>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:17px;font-size:13px;color:var(--muted)}
-.product-maintenance-card>footer>a{font-size:13px;max-width:75%;overflow-wrap:anywhere}.product-maintenance-card>p{font-size:14px;line-height:1.9}.model-facts-grid{margin-top:16px}
+.product-maintenance-card dt{font-size:15px;color:var(--muted);margin-bottom:5px}.product-maintenance-card dd{font-size:16px;line-height:1.8;margin:0;overflow-wrap:anywhere}
+.product-maintenance-card>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:17px;font-size:15px;color:var(--muted)}
+.product-maintenance-card>footer>a{font-size:15px;max-width:75%;overflow-wrap:anywhere}.product-maintenance-card>p{font-size:16px;line-height:1.9}.model-facts-grid{margin-top:16px}
 @media(max-width:720px){.product-maintenance-grid{grid-template-columns:minmax(0,1fr);gap:13px}.product-maintenance-card{padding:18px}.product-maintenance-card dl{gap:15px}.product-maintenance-card>header{gap:9px;flex-wrap:wrap}.product-maintenance-card h3{font-size:16px}}
