@@ -4,6 +4,7 @@ import { LazyMotion, useSpring, useTransform, useVelocity, type MotionStyle } fr
 import * as m from "motion/react-m";
 import { useEffect, type CSSProperties } from "react";
 import { scale, type Placed, type Sheet } from "@/lib/arena";
+import { fromOrg } from "@/lib/makers";
 import { emWidth } from "@/lib/shapes";
 
 const features = () => import("motion/react").then(part => part.domAnimation);
@@ -29,7 +30,7 @@ function settle(rows: Placed[], at: (score: number) => number) {
 function Tag({ hung: { row, at, lane }, over, onOver }: { hung: Hung; over: boolean; onOver: (model: string | null) => void }) {
   const spring = useSpring(at, { stiffness: 90, damping: 17 }), speed = useVelocity(spring), sway = useSpring(useTransform(speed, value => Math.max(-38, Math.min(38, value * .32))), { stiffness: 130, damping: 5.5 }), left = useTransform(spring, value => `${value}%`);
   useEffect(() => { spring.set(at); }, [spring, at]);
-  return <m.li className="tag" data-from={row.home ? "home" : "away"} data-over={over || undefined} style={{ left, rotate: sway, "--lane": lane } as MotionStyle} onPointerEnter={() => onOver(row.model)} onPointerLeave={() => onOver(null)}><b>{row.product}</b><span>{Math.round(row.score)}</span></m.li>;
+  return <m.li className="tag" data-from={fromOrg(row)} data-over={over || undefined} style={{ left, rotate: sway, "--lane": lane } as MotionStyle} onPointerEnter={() => onOver(row.model)} onPointerLeave={() => onOver(null)}><b>{row.product}</b><span>{Math.round(row.score)}</span></m.li>;
 }
 /** 黄尺子。横轴是分数，名牌挂在自己的分数上；黑的那一段，落进去就和第一名分不出高下。手机上尺子竖过来。 */
 export function Tape({ rows: every, sheet, over, onOver }: { rows: Placed[]; sheet: Sheet; over: string | null; onOver: (model: string | null) => void }) {
@@ -43,6 +44,6 @@ export function Tape({ rows: every, sheet, over, onOver }: { rows: Placed[]; she
       <div className="tape-ticks" key={`${min}-${max}`}>{marks.map(index => <i key={index} data-size={index % 10 === 0 ? 3 : index % 5 === 0 ? 2 : undefined} style={{ "--x": `${Math.round(index / (marks.length - 1) * 10000) / 100}%` } as CSSProperties}>{index % 10 === 0 && index < marks.length - 1 && <span>{min + index * small}</span>}</i>)}</div>
     </div>
     <ul className="tape-tags is-wide" aria-hidden="true">{wide.map(item => <Tag key={item.row.org} hung={item} over={item.row.model === over} onOver={onOver} />)}</ul>
-    <div className="tape-tall" aria-hidden="true"><svg width="100%" height={HIGH}>{high.map(({ row, real, lane, y }) => <path key={row.org} d={`M0 ${real.toFixed(1)}L${lane ? SECOND : 18} ${y.toFixed(1)}`} />)}</svg><ul>{high.map(({ row, lane, y }) => <li key={row.org} data-from={row.home ? "home" : "away"} style={{ top: Math.round(y), left: lane ? SECOND : 18 }}>{row.product}</li>)}</ul></div>
+    <div className="tape-tall" aria-hidden="true"><svg width="100%" height={HIGH}>{high.map(({ row, real, lane, y }) => <path key={row.org} d={`M0 ${real.toFixed(1)}L${lane ? SECOND : 18} ${y.toFixed(1)}`} />)}</svg><ul>{high.map(({ row, lane, y }) => <li key={row.org} data-from={fromOrg(row)} style={{ top: Math.round(y), left: lane ? SECOND : 18 }}>{row.product}</li>)}</ul></div>
   </div></LazyMotion>;
 }

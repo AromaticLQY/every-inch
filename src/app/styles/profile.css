@@ -1,6 +1,7 @@
 /* 工具成绩单 */
 .profile{--c:var(--away);background:var(--paper);overflow:clip;font-variant-numeric:tabular-nums}
 .profile[data-home]{--c:var(--home)}
+.profile:has(.strip[data-unsure]){--c:var(--muted)}
 .profile table{width:100%;border-collapse:collapse;table-layout:fixed}
 .profile :is(th,td){padding:13px 12px;text-align:left;vertical-align:middle;font-weight:400}
 .profile thead th{padding-block:14px 8px;font-size:14.5px;color:var(--muted);white-space:nowrap}
@@ -12,7 +13,7 @@
 @media(min-width:761px) and (max-width:1080px){.profile tr>:first-child{width:24%;padding-left:20px}.profile tr>:nth-child(2){width:21%}.profile tr>:nth-child(4){width:128px}.profile tr>:last-child{width:104px;padding-right:20px}}
 .profile tbody th a{font-weight:600}
 .profile tbody th a:hover{text-decoration:underline;text-underline-offset:4px}
-.profile small{display:block;overflow:hidden;font-size:13.5px;color:var(--muted);white-space:nowrap;text-overflow:ellipsis}
+.profile small{display:block;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
 .profile-place b{font:600 17px/1.4 var(--display)}
 .profile [data-top] .profile-place b{font-weight:800}
 .profile-share b{font:700 19px/1.3 var(--display)}

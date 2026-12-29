@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Catalog, Method, Update } from "@/lib/domain";
 import type { ScenePick } from "@/lib/picks";
+import { dateText } from "@/lib/dates";
 import { methodDetailPath } from "@/lib/method-paths";
 import { methodPick } from "@/lib/method-picks";
 import { Chip } from "./block";
@@ -38,7 +39,7 @@ export function SceneRows({ picks, level = "h3" }: { picks: ScenePick[]; level?:
 /** 官网没写发布日期时，只能说“哪天看到的”，不能当成发布日期。 */
 export function UpdateDate({ update, catalog }: { update: Update; catalog: Catalog }) {
   const day = update.publishedAt.slice(0, 10), seen = catalog.sources.find(item => item.id === update.sourceId)?.checkedAt?.slice(0, 10);
-  return <time dateTime={day}>{Number(day.slice(5, 7))} 月 {Number(day.slice(8))} 日{seen === day ? "看到" : "发布"}</time>;
+  return <time dateTime={day}>{dateText(day)}{seen === day ? "看到" : "发布"}</time>;
 }
 export function UpdateRows({ updates, catalog, level = "h3" }: { updates: Update[]; catalog: Catalog; level?: "h2" | "h3" }) {
   const Title = level;

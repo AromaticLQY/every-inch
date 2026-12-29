@@ -4,10 +4,10 @@
 用法：npm run data:arena
 榜单：LMArena 官方数据集（CC BY 4.0，要署名，也要写明我们改过什么）。
 报价：models.dev（MIT），它收的是各家官网的接口价。
-只读公开接口，不登录，不需要密钥。取不全就报错退出，不会写一半。
+只读公开接口，不登录，不需要密钥。取不全就报错退出，不会写一半；取到的页先存在 .data/arena-pages，六小时内重跑接着取。
 用 Python 是因为它会自动走系统代理，Node 22 的 fetch 不会。
 """
-import datetime, json, os, re, sys, time, urllib.parse, urllib.request
+import datetime, hashlib, json, os, re, shutil, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -15,13 +15,23 @@ ROWS, DATASET, PRICES = 'https://datasets-server.huggingface.co/filter', 'lmaren
 OFFICIAL = {'openai': ['openai'], 'anthropic': ['anthropic'], 'google': ['google'], 'xai': ['xai'], 'meta': ['meta'], 'mistral': ['mistral'], 'perplexity': ['perplexity'], 'moonshot': ['moonshotai'], 'alibaba': ['alibaba', 'alibaba-cn'], 'deepseek': ['deepseek'], 'zai': ['zai'], 'minimax': ['minimax'], 'xiaomi': ['xiaomi'], 'stepfun': ['stepfun'], 'bytedance': ['volcengine'], 'tencent': ['tencent-tokenhub'], 'amazon': ['amazon-bedrock']}
 
 
+PAGES = '.data/arena-pages'
+
+
 def read(url):
-    for turn in range(6):
+    page = f'{PAGES}/{hashlib.sha1(url.encode()).hexdigest()}.json'
+    if os.path.exists(page) and time.time() - os.path.getmtime(page) < 6 * 3600:
+        return json.load(open(page, encoding='utf-8'))
+    for turn in range(10):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'leaderboard-reader/1.0'}), timeout=60))
+            data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'leaderboard-reader/1.0'}), timeout=60))
+            os.makedirs(PAGES, exist_ok=True)
+            json.dump(data, open(f'{page}.part', 'w', encoding='utf-8'), ensure_ascii=False)
+            os.replace(f'{page}.part', page)
+            return data
         except Exception as error:  # 公开接口偶尔会忙，隔一会儿再试
             last = error
-            time.sleep(3 * (turn + 1))
+            time.sleep(min(15, 2 * (turn + 1)))
     raise SystemExit(f'取不到 {url}\n{last}')
 
 
@@ -41,14 +51,24 @@ def key(text):
     return re.sub(r'[^a-z0-9]', '', re.sub(r'[ -]?preview$|[ -]\d{4}$|-20\d{6}$|^dola |^doubao-', '', text))
 
 
+def swapped(item, id_):
+    """接口名没变，后面已经换成新一版：腾讯的 hy4-flash 现在给的是 Hy4.1 Flash。这种的日期和价钱都不是老款的。"""
+    real = key((item.get('canonical_model_id') or '').rpartition('/')[2])
+    return bool(real) and id_ not in (real, key(item['name']))
+
+
 makers = re.findall(r'^  "?([a-z0-9-]+)"?: \{ name:', open('src/lib/makers.ts', encoding='utf-8').read(), re.M)
 tests = re.findall(r'\{ id: "(\w+)".*?config: "(\w+)", category: "(\w+)", medium: "(\w+)"', open('src/lib/arena-tests.ts', encoding='utf-8').read())
 if len(makers) < 20 or len(tests) < 8:
     raise SystemExit('没读出公司或榜单的清单，先看看两个 ts 文件的写法是不是变了')
 core = len(re.findall(r'config: "', open('src/lib/arena-tests.ts', encoding='utf-8').read().split('MORE_TESTS: ArenaTest[]')[0]))
 catalog, prices, missing, output, full = read(PRICES), {}, [], [], {}
-with ThreadPoolExecutor(5) as pool:  # 一项项取要四五分钟，同时取五项
+with ThreadPoolExecutor(3) as pool:  # 同时取三项。再多，网络不稳时连接会被掐断
     boards = dict(zip([test[0] for test in tests], pool.map(lambda test: board(test[1], test[2]), tests)))
+# 前四十名里有没收的公司，排出来的名次就不对。先停下，把它补进 src/lib/makers.ts
+unknown = {row['organization']: f"{id_} 第 {index + 1} {row['model_name']}" for id_, rows in boards.items() for index, row in reversed(list(enumerate(rows[:40]))) if row['organization'] not in makers}
+if unknown:
+    raise SystemExit(f'前四十名里有没收的公司：{unknown}')
 for id_, config, category, medium in tests:
     rows = [row for row in boards[id_] if row['organization'] in makers]
     dates = {str(row['leaderboard_publish_date'])[:10] for row in rows}
@@ -63,7 +83,7 @@ for id_, config, category, medium in tests:
         name, pick = row['model_name'], lambda a, b: round(row[a] if row.get(a) is not None else row[b], 1)
         kept.append([name, row['organization'], pick('rating', 'index_score'), pick('rating_lower', 'index_score_ci_lower'), pick('rating_upper', 'index_score_ci_upper'), int(row.get('vote_count') or row.get('session_count'))])
         if medium == 'text' and name not in prices and name not in missing:
-            hit = next((model for provider in OFFICIAL.get(row['organization'], []) for model in catalog.get(provider, {}).get('models', {}).values() if key(name) in (key(model['id']), key(model['name'])) and (model.get('cost') or {}).get('input')), None)
+            hit = next((model for provider in OFFICIAL.get(row['organization'], []) for model in catalog.get(provider, {}).get('models', {}).values() if key(name) in (key(model['id']), key(model['name'])) and not swapped(model, key(name)) and (model.get('cost') or {}).get('input')), None)
             if hit:
                 prices[name] = {'input': hit['cost']['input'], 'output': hit['cost']['output'], 'context': (hit.get('limit') or {}).get('context') or 0}
             else:
@@ -101,5 +121,6 @@ export const ARENA_MORE: ArenaPart[] = [
 ''')
 os.makedirs('.data', exist_ok=True)
 json.dump(full, open('.data/boards.json', 'w', encoding='utf-8'), ensure_ascii=False)
+shutil.rmtree(PAGES, ignore_errors=True)
 print('常用', core, '项，其余', len(output) - core, '项')
 print('有报价', len(prices), '款；没对上：', '、'.join(missing))

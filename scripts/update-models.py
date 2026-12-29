@@ -55,11 +55,17 @@ table = lambda name: list(csv.DictReader(io.TextIOWrapper(pack.open(name), 'utf-
 specs, models, stray = json.loads(prices), {}, []
 
 
+def swapped(item, id_):
+    """接口名没变，后面已经换成新一版：腾讯的 hy4-flash 现在给的是 Hy4.1 Flash。这种的日期和价钱都不是老款的。"""
+    real = key((item.get('canonical_model_id') or '').rpartition('/')[2])
+    return bool(real) and id_ not in (real, key(item['name']))
+
+
 def spec_of(org, id_):
     """返回规格，和报价取自哪个平台。深度求索官网只挂最新的一版，老版本的价取自还在卖它的国内云。"""
     for provider in OFFICIAL.get(org, []):
         for item in specs.get(provider, {}).get('models', {}).values():
-            if id_ in (key(item['id']), key(item['name'])) or provider == 'deepseek' and id_ == key(f"{item['name']} {(item.get('release_date') or '')[5:].replace('-', '')}"):
+            if id_ in (key(item['id']), key(item['name'])) and not swapped(item, id_) or provider == 'deepseek' and id_ == key(f"{item['name']} {(item.get('release_date') or '')[5:].replace('-', '')}"):
                 return item, provider
     return None, None
 
@@ -68,7 +74,7 @@ def known_elsewhere(id_):
     """官网没有列的，从别的平台查发布日期和规格。那边的价不是官网价，不取。"""
     for provider in specs.values():
         for item in provider.get('models', {}).values():
-            if len(item.get('release_date') or '') == 10 and not re.search(r'20\d\d|0709', id_) and id_ in (key(item['id'].rpartition('/')[2]), key(item['name'])):
+            if len(item.get('release_date') or '') == 10 and not re.search(r'20\d\d|0709', id_) and id_ in (key(item['id'].rpartition('/')[2]), key(item['name'])) and not swapped(item, id_):
                 return {**item, 'cost': None}
 
 

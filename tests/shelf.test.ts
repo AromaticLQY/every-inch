@@ -5,7 +5,7 @@ import { PICKS } from '../content/picks.ts';
 import { freshModels } from '../src/lib/fresh.ts';
 import { META } from '../src/lib/models.ts';
 import { quickest, starters } from '../src/lib/starters.ts';
-import { meets, NEEDS, pickTools } from '../src/lib/tool-line.ts';
+import { meets, NEEDS, pickTools, sayWish } from '../src/lib/tool-line.ts';
 import { GROUPS, shelfOf } from '../src/lib/tool-shelf.ts';
 
 test('工具架子：一款不少，没核到的不算符合，条件越多剩得越少', () => {
@@ -18,8 +18,14 @@ test('工具架子：一款不少，没核到的不算符合，条件越多剩�
   let left = items.length; const needs: (typeof NEEDS)[number][0][] = [];
   for (const [need] of NEEDS) { needs.push(need); const now = pickTools(items, { ...none, needs: [...needs] }); assert.ok(now.length <= left && now.every(item => needs.every(one => meets(item, one)))); left = now.length; }
   assert.ok(left > 0);
-  for (const pick of PICKS) for (const item of pickTools(items, { ...none, thing: pick.slug })) assert.ok(item.uses.some(use => use.slug === pick.slug));
+  for (const pick of PICKS) for (const item of pickTools(items, { ...none, thing: pick.slug })) assert.ok(item.uses.some(use => use.slug === pick.slug) || item.beside === pick.slug);
   assert.equal(pickTools(items, { ...none, q: '通义' })[0].id, 'qianwen'); assert.ok(pickTools(items, { ...none, q: '做视频' }).some(item => item.id === 'kling')); assert.deepEqual(pickTools(items, { ...none, q: 'zzqq' }), []);
+});
+test('工具库的标题就是条件说成的一句话，数和下面列的对得上', () => {
+  const items = shelfOf(CATALOG), things = PICKS.map(item => ({ slug: item.slug, short: item.short })), say = (wish: Parameters<typeof pickTools>[1]) => sayWish(wish, pickTools(items, wish).length, things);
+  assert.equal(say({ needs: [], thing: null, q: '' }), `${items.length} 款工具，先挑能用的`);
+  const wish = { needs: ['home', 'free'] as ('home' | 'free')[], thing: 'deck', q: '' }; assert.equal(say(wish), `能做 PPT、国内直接能用、有免费版的，有 ${pickTools(items, wish).length} 款`);
+  assert.equal(say({ needs: ['sell'], thing: null, q: ' zzqq ' }), '和“zzqq”有关、能商用的，一款都没有');
 });
 test('这个月新出的：日期在一个月里，赢没赢按误差算，不按差几分算', () => {
   const list = freshModels(); assert.ok(list.length > 0);

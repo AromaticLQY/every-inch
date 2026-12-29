@@ -34,7 +34,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <Opening things={all} detail={asked ? detailOf(asked.slug, catalog.products) : null} />
     <div className="container home">
       <DataAge />
-      <section id="board" aria-label="真人盲测的名次"><ArenaBoard matrix remember links={LINKS} extra={extraSheet(test)} first={test} home={single(query.who) === "home"} all={single(query.models) === "all"} /></section>
+      <section id="board" aria-label="真人盲测的名次"><ArenaBoard matrix remember links={LINKS} extra={extraSheet(test)} things={Object.fromEntries(all.map(item => [item.slug, item.test.id]))} /></section>
       <section className="part" id="models" aria-labelledby="models-title"><header><h2 id="models-title">换把尺子，看型号</h2><p>盲测看大家喜不喜欢。会不会做难题、编得多不多、贵不贵，要另外量。</p><Link className="go" href="/models">{ALL.length} 款都在型号库</Link></header><ModelTops lists={tops()} /></section>
       <Moment />
       <div className="home-end">

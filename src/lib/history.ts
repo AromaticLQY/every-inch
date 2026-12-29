@@ -1,4 +1,5 @@
 import { HISTORY } from "../../content/arena.history.ts";
+import { EVERY } from "./all-boards.ts";
 import { bestOfEach, better, chance, glue, jobCost, joinNames, keyOf, owns, place, placeText, SHEETS, type Entry, type Placed, type Sheet } from "./arena.ts";
 import { MAKERS, productName } from "./makers.ts";
 
@@ -8,12 +9,14 @@ const cache = new Map<string, Issue[]>();
 export function issuesOf(sheet: Sheet): Issue[] {
   const known = cache.get(sheet.test.id);
   if (known) return known;
-  const past = (HISTORY[sheet.test.id] ?? []).filter(item => item.date < sheet.date).map(item => ({ date: item.date, rows: place(item.rows.map(([model, org, score, low, high]): Entry => ({ model, org, product: productName(org, sheet.test.medium), company: MAKERS[org].company, home: MAKERS[org].home, score, low, high, votes: 0 }))) }));
+  const past = (HISTORY[sheet.test.id] ?? []).filter(item => item.date < sheet.date).map(item => ({ date: item.date, rows: place(item.rows.map(([model, org, score, low, high]): Entry => ({ model, org, product: productName(org, sheet.test.medium), company: MAKERS[org].company, home: MAKERS[org].home, ...(MAKERS[org].unsure && { unsure: true as const }), score, low, high, votes: 0 }))) }));
   const list = [...past, { date: sheet.date, rows: place(bestOfEach(sheet.entries)) }];
   cache.set(sheet.test.id, list);
   return list;
 }
 const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
+/** 存没存往期。没存的，不能说人家“刚上榜”。 */
+export const hasPast = (sheet: Sheet): boolean => issuesOf(sheet).length > 1;
 /** 大约一个月前的那一期。隔得太近看不出变化。 */
 export const monthAgo = (sheet: Sheet): Issue | null => issuesOf(sheet).filter(item => days(item.date, sheet.date) >= 20).at(-1) ?? null;
 /** 和除它以外最强的那家放在一起盲选，一百次里被选中几次。50 以上就是它领先。 */
@@ -30,7 +33,7 @@ export const trail = (org: string, sheet: Sheet): Point[] => sheet.test.how === 
 export interface Gap { sheet: Sheet; points: (Point & { home: string; away: string })[]; /** 有没有满一年。有的项目开得晚。 */ year: boolean; first: number; last: number; home: string; away: string; }
 export function gaps(sheets = SHEETS): Gap[] {
   return sheets.filter(sheet => sheet.test.how === "vote").flatMap(sheet => {
-    const points = issuesOf(sheet).flatMap(issue => { const home = issue.rows.find(row => row.home), away = issue.rows.find(row => !row.home); return home && away ? [{ date: issue.date, value: chance(home.score, away.score), home: home.product, away: away.product }] : []; });
+    const points = issuesOf(sheet).flatMap(issue => { const home = issue.rows.find(row => row.home), away = issue.rows.find(row => !row.home && !row.unsure); return home && away ? [{ date: issue.date, value: chance(home.score, away.score), home: home.product, away: away.product }] : []; });
     const last = points.at(-1);
     return last && points.length > 1 ? [{ sheet, points, year: days(points[0].date, last.date) >= 300, first: points[0].value, last: last.value, home: last.home, away: last.away }] : [];
   });
@@ -72,9 +75,12 @@ export function compareIssues(before: Placed[], after: Placed[]): Move[] {
 export interface Change { sheet: Sheet; since: string; moves: Move[]; }
 export const changes = (sheets = SHEETS): Change[] => sheets.flatMap(sheet => { const before = monthAgo(sheet); return before ? [{ sheet, since: before.date, moves: compareIssues(before.rows, issuesOf(sheet).at(-1)!.rows) }] : []; });
 
-/** 一家公司在每一项里的成绩，按强到弱排。 */
+/** 一家公司在每一项里的成绩，按强到弱排。十一项常用的一项都没上，就去全部三十五项里找，不能人在榜上、点进去却说没有。 */
 export interface Result { sheet: Sheet; row: Placed; rows: Placed[]; /** 只和国内的比排第几，国外的没有。 */ home: string | null; trail: Point[]; share: number | null; }
-export function profile(org: string, only?: string, sheets = SHEETS): Result[] {
+export function profile(org: string, only?: string, sheets?: Sheet[]): Result[] {
+  const list = resultsIn(sheets ?? SHEETS, org, only); return list.length || sheets ? list : resultsIn(EVERY, org, only);
+}
+function resultsIn(sheets: Sheet[], org: string, only?: string): Result[] {
   return sheets.flatMap(sheet => {
     const rows = place(bestOfEach(sheet.entries)), row = rows.find(item => owns(item, org, only));
     if (!row) return [];
@@ -83,7 +89,7 @@ export function profile(org: string, only?: string, sheets = SHEETS): Result[] {
   }).sort((a, b) => Number(b.row.top) - Number(a.row.top) || (a.row.from + a.row.to) / a.rows.length - (b.row.from + b.row.to) / b.rows.length);
 }
 /** 一句话说清它行在哪。只说相对名次，不说“好”“不好”。 */
-export function profileLine(results: Result[], tests = SHEETS.length): string {
+export function profileLine(results: Result[], tests = results.every(item => SHEETS.includes(item.sheet)) ? SHEETS.length : EVERY.length): string {
   const name = (list: Result[]) => joinNames(list.slice(0, 3).map(item => item.sheet.test.label)), top = results.filter(item => item.row.top), late = results.filter(item => !item.row.top && item.row.from > item.rows.length / 2);
   if (results.length && late.length === results.length) return `${tests} 项盲测里上了 ${results.length} 项：${joinNames(results.map(item => item.sheet.test.label))}，${results.length > 1 ? "都" : ""}排在后半截。`;
   const homeTop = results.filter(item => item.home && !item.row.top && !late.includes(item) && /^1(–|$)/.test(item.home));

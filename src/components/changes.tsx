@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { dateText, glue, keyOf, SHEETS } from "@/lib/arena";
 import type { Verdict } from "@/lib/cross-check";
+import { monthOf } from "@/lib/dates";
 import type { Change, Gap, Move } from "@/lib/history";
 import { Spark } from "./profile";
 import { ToolMark } from "./tool-mark";
 
-const month = (date: string) => `${Number(date.slice(5, 7))} 月`;
 /** 国内最好的那款，离国外最好的还差多少。十张小图，同一把尺子。 */
 export function GapWall({ gaps }: { gaps: Gap[] }) {
   return <>
     <ul className="gap-wall">{gaps.map(item => <li key={item.sheet.test.id}><Link href={`/?test=${item.sheet.test.id}`}>
-      <h3>{item.sheet.test.label}</h3><p className="gap-now"><b>{item.last}</b><span>{item.last === item.first ? `和${item.year ? "一年前" : ` ${month(item.points[0].date)}`}一样` : `${item.last > item.first ? "↑" : "↓"} ${item.year ? "一年前" : `${month(item.points[0].date)}时`} ${item.first}`}</span></p>
-      <Spark points={item.points} wide={200} tall={64} label={`${month(item.points[0].date)}是 ${item.first}，现在是 ${item.last}`} />
+      <h3>{item.sheet.test.label}</h3><p className="gap-now"><b>{item.last}</b><span>{item.last === item.first ? `和${item.year ? "一年前" : ` ${monthOf(item.points[0].date)}`}一样` : `${item.last > item.first ? "↑" : "↓"} ${item.year ? "一年前" : `${monthOf(item.points[0].date)}时`} ${item.first}`}</span></p>
+      <Spark points={item.points} wide={200} tall={64} label={`${monthOf(item.points[0].date)}是 ${item.first}，现在是 ${item.last}`} />
       <p className="gap-who">{glue(item.home, "对", item.away)}</p>
     </Link></li>)}</ul>
     <p className="quiet gap-note">每个数是：国内最好的那款和国外最好的放在一起盲选，一百次里大约选国内几次。虚线是 50，打平。每月取一期，差 3 次以内多半是误差。</p>

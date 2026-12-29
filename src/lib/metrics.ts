@@ -39,7 +39,6 @@ export function spanOf(model: Model, id: MetricId): [number, number] | null {
 export const tokens = (value: number) => `${Math.round(value / 10000)} 万`;
 /** 服务器和浏览器算对数，末位会差一点。坐标取两位小数，两边才对得上。 */
 export const round2 = (value: number) => Math.round(value * 100) / 100;
-export const monthText = (date: string) => `${date.slice(0, 4)} 年 ${Number(date.slice(5, 7))} 月`;
 export function show(id: MetricId, value: number | null): string {
   if (value === null) return "—";
   if (id === "cost") return money(value);

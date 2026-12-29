@@ -19,7 +19,7 @@ export default async function DiscoverDetailPage({ params }: Props) {
   const methods = catalog.methods.filter(item => update.taskIds.includes(item.taskId)), products = catalog.products.filter(item => update.productIds.includes(item.id));
   const source = catalog.sources.find(item => item.id === update.sourceId), related = update.relatedSources ?? [];
   return <article className="container article">
-    <header className="page-top" data-tone="tape"><nav className="crumbs" aria-label="当前位置"><Link href="/discover">最近变化</Link>{products.map(item => <Link key={item.id} href={`/tools/${item.slug}`}>{item.name}</Link>)}</nav><h1>{update.title}</h1><p className="page-lead">{update.summary}</p></header>
+    <header className="page-top"><nav className="crumbs" aria-label="当前位置"><Link href="/discover">最近变化</Link>{products.map(item => <Link key={item.id} href={`/tools/${item.slug}`}>{item.name}</Link>)}</nav><h1>{update.title}</h1><p className="page-lead">{update.summary}</p></header>
     <section><h2>变了什么</h2><p>{update.changes}</p><p className="source-line"><a href={update.sourceUrl} target="_blank" rel="noopener noreferrer">{source?.name ?? "原始来源"}</a>，<UpdateDate update={update} catalog={catalog} /></p></section>
     <section><h2>怎么试</h2><ol className="plain">{update.steps.map(step => <li key={step}>{step}</li>)}</ol></section>
     <section><h2>先知道这些</h2><ul className="plain">{update.limitations.map(item => <li key={item}>{item}</li>)}{update.verification !== "tested" && <li>以上来自官方说明，我们还没有自己测过。</li>}</ul></section>

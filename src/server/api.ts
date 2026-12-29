@@ -287,7 +287,7 @@ async function handleApiRequest(request: Request): Promise<Response> {
                 return ok({ ...page, items: page.items.map(suite => getEvaluationReport(suite.id)) });
             }
             const maps: Record<string, keyof Catalog> = { scenarios: 'scenarios', tasks: 'tasks', methods: 'methods', tools: 'products', products: 'products', discover: 'updates', sources: 'sources', skills: 'skills' };
-            if (area in maps) {
+            if (Object.hasOwn(maps, area)) {
                 const keyName = maps[area];
                 let rows = catalog[keyName] as unknown as Array<Record<string, unknown>>;
                 if (resource) {

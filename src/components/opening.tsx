@@ -14,18 +14,21 @@ import { glue, joinNames } from "@/lib/words";
 const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const plain = (event: MouseEvent) => !(event.ctrlKey || event.metaKey || event.shiftKey || event.button);
 /** 地址是唯一的状态：选了哪件事写在 ?do= 里，后退回到积木，刷新和分享都是同一个答案。 */
-const visit = (slug: string | null) => { jump = true; startTransition(() => window.history.pushState(null, "", slug ? `/?do=${slug}` : "/")); };
+const visit = (slug: string | null) => {
+  jump = true; const query = new URLSearchParams(window.location.search); query.delete("test"); query.delete("for"); if (slug) query.set("do", slug); else query.delete("do");
+  startTransition(() => window.history.pushState(null, "", query.size ? `/?${query}` : "/"));
+};
 /** 自己点的才回到顶上看答案；按后退的，浏览器会回到原来的位置。 */
 let jump = false;
 
 /** 首页前两屏。先问手上是什么事；点一块，马上分成国内、国外两半，各给一个答案。 */
 export function Opening({ things, detail }: { things: Thing[]; /** 地址里点了名的那件，服务器先带来。 */ detail: ThingDetail | null }) {
-  const asked = useSearchParams().get("do"), thing = things.find(item => item.slug === asked) ?? null, fetched = useThing(thing?.slug ?? null), before = useRef(asked);
-  useLayoutEffect(() => { if (jump) { jump = false; scrollTo({ top: 0, behavior: "instant" }); } }, [asked]);
+  const asked = useSearchParams().get("do"), thing = things.find(item => item.slug === asked) ?? null, fetched = useThing(thing?.slug ?? null);
+  // 点过的那块没了，焦点会掉回页面开头。用键盘和读屏的人，要接在答案上。
+  useLayoutEffect(() => { if (!jump) return; jump = false; scrollTo({ top: 0, behavior: "instant" }); if (document.activeElement === document.body) document.getElementById("split-title")?.focus({ preventScroll: true }); }, [asked]);
   useEffect(() => {
     if (thing && detail?.slug !== thing.slug) fetchThing(thing.slug);
-    if (before.current !== asked) { before.current = asked; if (thing) dispatchEvent(new CustomEvent("raspberry:test", { detail: thing.test.id })); }
-  }, [thing, asked, detail]);
+  }, [thing, detail]);
   if (!thing) return <Blocks things={things} />;
   const ready = detail?.slug === thing.slug ? detail : fetched;
   return <><Split thing={thing} things={things} />{ready === "fail" ? <p className="container notice error" role="status">这件事的步骤没取到。<button type="button" className="text-link" onClick={() => fetchThing(thing.slug)}>再取一次</button></p> : ready ? <DoIt key={thing.slug} thing={thing} detail={ready} onGo={visit} /> : <div className="do-wait" aria-hidden="true" data-scene={thing.slug} />}</>;
@@ -69,7 +72,7 @@ function Split({ thing, things }: { thing: Thing; things: Thing[] }) {
   // 手机上这一排装不下十三件，选中的那件挪到中间来，看得见自己在哪。
   useLayoutEffect(() => { const row = bar.current, at = row?.querySelector<HTMLElement>("[aria-current]"); if (row && at) row.scrollLeft += at.getBoundingClientRect().left + at.offsetWidth / 2 - innerWidth / 2; }, [thing.slug]);
   return <section className="split" aria-labelledby="split-title">
-    <h1 id="split-title"><span>我要<ViewTransition name={`thing-${thing.slug}`} share="fly" default="none"><span className="token" data-scene={thing.slug}>{thing.label}</span></ViewTransition>，</span><wbr /><span>用哪个 AI？</span></h1>
+    <h1 id="split-title" tabIndex={-1}><span>我要<ViewTransition name={`thing-${thing.slug}`} share="fly" default="none"><span className="token" data-scene={thing.slug}>{thing.label}</span></ViewTransition>，</span><wbr /><span>用哪个 AI？</span></h1>
     <div className="split-sides">{(["home", "away"] as const).map(from => { const side = thing[from]; return <div key={from} className="split-side" data-from={from} style={{ flexGrow: side.times, "--n": emWidth(side.product) } as CSSProperties}>
       <p className="split-who">{from === "home" ? "国内直接能用的" : "国外的"}</p>
       <p className="split-times"><b>{side.times}</b> 次<span>真人盲选一百次，大约选它这么多次</span></p>

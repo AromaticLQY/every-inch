@@ -93,11 +93,6 @@
 .relay-face[data-role=self]>i{background:var(--tape);color:#0b0b0c}
 .relay-face[data-role=swap]>i{background:var(--ink);color:var(--paper)}
 .relay-face[data-role=pick]>i:not(.mark){background:var(--stage,var(--ink));color:var(--on,var(--paper))}
-.relay.is-compact{margin-top:8px}
-.relay.is-compact li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px}
-.relay.is-compact li+li::before{content:"";position:absolute;left:16px;top:-7px;height:14px;border-left:2px solid var(--line)}
-.relay.is-compact .relay-face>i:not(.mark){width:26px;height:26px;font-size:15.5px}
-.relay.is-compact li>span:last-child{font-size:15.5px;color:var(--muted)}
 .relay-full{background:var(--soft)}
 .relay-full .relay{display:flex;gap:3px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
 .relay-full .relay li{flex:1 0 172px;display:flex;position:relative}

@@ -19,10 +19,10 @@ export default async function MethodsPage({ searchParams }: { searchParams: Prom
   const methods = await getMethods({ ...query, maxMinutes: query.maxMinutes ? Number(query.maxMinutes) : undefined });
   const selected = Object.entries(query), here = methodsPath(query), extra = selected.filter(([key]) => !["q", "scenario"].includes(key));
   const without = (key: string) => { const next = { ...query }; delete next[key]; return methodsPath(next); };
-  const label = (key: string, value: string) => catalog.tasks.find(item => item.id === value)?.title ?? catalog.scenarios.find(item => item.id === value)?.title ?? LABELS[value] ?? (key === "maxMinutes" ? `${value} 分钟内` : value);
+  const label = (key: string, value: string) => catalog.tasks.find(item => item.id === value)?.title ?? catalog.scenarios.find(item => item.id === value)?.title ?? (Object.hasOwn(LABELS, value) ? LABELS[value] : null) ?? (key === "maxMinutes" ? `${value} 分钟内` : value);
   const select = (key: string, all: string, options: [string, string][]) => <label><span>{NAMES[key]}</span><select name={key} defaultValue={query[key] ?? ""}><option value="">{all}</option>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>;
   return <div className="container list-page">
-    <header className="page-top" data-tone="ink"><h1>手上这件事，怎么交给 AI</h1>
+    <header className="page-top"><h1>手上这件事，怎么交给 AI</h1>
       <Form action="/methods" className="search-bar" role="search"><Search size={20} aria-hidden="true" /><label className="sr-only" htmlFor="method-query">搜方法</label><input key={query.q ?? ""} id="method-query" name="q" defaultValue={query.q} placeholder="会议、去重、商品文案…" maxLength={200} autoComplete="off" />{selected.filter(([key]) => key !== "q").map(([key, value]) => <input key={key} type="hidden" name={key} value={value} />)}<button className="button" type="submit">找</button></Form>
     </header>
     <div className="filter-row">
@@ -32,8 +32,8 @@ export default async function MethodsPage({ searchParams }: { searchParams: Prom
         {select("difficulty", "都看看", [["beginner", "入门"], ["intermediate", "要点经验"]])}
         {select("budget", "都看看", [["free", "免费版能试"], ["paid", "可能要付费"], ["unknown", "还不确定"]])}
         {select("privacy", "都看看", [["public-only", "只用公开材料"], ["local", "在自己电脑上处理"], ["unknown", "还不确定"]])}
-        <label><span>{NAMES.input}</span><input name="input" defaultValue={query.input} placeholder="例如：会议、CSV" /></label>
-        <label><span>{NAMES.output}</span><input name="output" defaultValue={query.output} placeholder="例如：待办、规格表" /></label>
+        <label><span>{NAMES.input}</span><input name="input" defaultValue={query.input} placeholder="例如：会议、CSV" autoComplete="off" /></label>
+        <label><span>{NAMES.output}</span><input name="output" defaultValue={query.output} placeholder="例如：待办、规格表" autoComplete="off" /></label>
         {["q", "scenario", "task", "language", "verification"].filter(key => query[key]).map(key => <input key={key} type="hidden" name={key} value={query[key]} />)}
         <button type="submit" className="button">按这些找</button>
       </Form></details>

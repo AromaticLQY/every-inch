@@ -7,6 +7,7 @@ import { METRICS } from "@/lib/metrics";
 import { ALL, META } from "@/lib/models";
 import { GRADE, type Grade } from "@/lib/picks";
 import { GapMeter } from "@/components/gap-meter";
+import { METHOD_LOG } from "../../../content/method-log";
 import { PICKS } from "../../../content/picks";
 import "@/app/styles/choose.css";
 
@@ -21,7 +22,7 @@ const USE: Record<Exclude<Grade, "blind">, string> = {
 
 export default function MethodPage() {
   return <div className="container list-page">
-    <header className="page-top" data-tone="tape"><h1>分数怎么来的</h1><p className="page-lead">这里的分数都不是我们打的。我们做的是挑出来源，按可信程度分好，再换成看得懂的话。</p></header>
+    <header className="page-top"><h1>分数怎么来的</h1><p className="page-lead">这里的分数都不是我们打的。我们做的是挑出来源，按可信程度分好，再换成看得懂的话。</p></header>
 
     <section className="part" id="grades" aria-labelledby="grades-title"><header><h2 id="grades-title">先看是谁测的</h2><p>从上到下，越往下越要打折听。</p></header>
       <ul className="rows grades">
@@ -57,9 +58,11 @@ export default function MethodPage() {
 
     <section className="part" id="tests" aria-labelledby="tests-title"><header><h2 id="tests-title">{ALL_TESTS.length} 项盲测各考什么</h2><p>点名字就能看那一项的榜。</p></header>{TEST_GROUPS.map(group => <section key={group.title} className="test-group"><h3>{group.title}</h3><div className="sheet-scroll" tabIndex={0} role="group" aria-label={`${group.title}，每项盲测的说明`}><table className="sheet tests-sheet"><thead><tr><th scope="col">项目</th><th scope="col">考的是什么</th><th scope="col">说明不了什么</th><th scope="col">哪一期</th></tr></thead><tbody>{group.ids.map(id => { const test = testOf(id)!, part = partOf(id)!; return <tr key={id}><th scope="row"><Link href={`/?test=${id}`}>{test.label}</Link></th><td data-name="考的是什么">{test.asks}</td><td data-name="说明不了什么">{test.blind}</td><td data-name="哪一期">{dateText(part.date)}，{part.total} 款</td></tr>; })}</tbody></table></div></section>)}</section>
 
+    <section className="part" id="log" aria-labelledby="log-title"><header><h2 id="log-title">规矩改过几次</h2><p>会让名次或推荐变样的改动，都记在这里。</p></header><ol className="method-log">{METHOD_LOG.map(item => <li key={item.what}><time dateTime={item.date}>{dateText(item.date)}</time><p>{item.what}</p><p>{item.why}</p></li>)}</ol></section>
+
     <section className="part" aria-labelledby="from-title"><header><h2 id="from-title">数据从哪来，我们改了什么</h2></header><div className="method-list">
       <p>排名来自 Arena（原来叫 LMArena）<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" {...out}>放在 Hugging Face 上的公开数据</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" {...out}>CC BY 4.0</a> 使用，{dateText(FETCHED)}取的。文字、联网和读文件这几项，用的是它去掉了篇幅和排版影响的那一版，答案写得长、排得花不会因此加分。</p>
-      <p>分数、误差和票数一个没动。我们做了三件事：只留每家最好的四款和总榜前四十；把公司名换成你认得的产品名；按误差重新算了名次。往期每月取最后一期，每家只留最好的一款。</p>
+      <p>分数、误差和票数一个没动。我们做了三件事：任何一项的前四十里有型号的公司都收，每家留最好的四款，再加上总榜前四十；把公司名换成你认得的产品名；按误差重新算了名次。往期每月取最后一期，每家只留最好的一款。</p>
       <p>综合考试和五套单项考试（冷知识、理科题、难数学、写整个程序、看照片挑错），来自 Epoch AI 的<a href="https://epoch.ai/benchmarks" {...out}>《Capabilities &amp; benchmarking》</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" {...out}>CC BY 4.0</a> 使用。单项考试只用它自己跑的，同一款取考得最好的那档。编造率来自 <a href="https://github.com/vectara/hallucination-leaderboard" {...out}>Vectara 的公开排行</a>（Apache 2.0），更新到 {dateText(META.madeUpAt)}。</p>
       <p>接口价和一次能读多长，来自 <a href="https://models.dev/" {...out}>models.dev</a>（MIT 许可）。对不上型号的，写“没查到”。</p>
     </div></section>

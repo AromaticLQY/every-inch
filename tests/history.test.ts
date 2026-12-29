@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HISTORY } from '../content/arena.history.ts';
 import { PICKS } from '../content/picks.ts';
-import { keyOf, place, SHEETS, standing, type Entry } from '../src/lib/arena.ts';
+import { EVERY } from '../src/lib/all-boards.ts';
+import { keyOf, place, SHEETS, standing, type Entry, type Sheet } from '../src/lib/arena.ts';
 import { verdicts } from '../src/lib/cross-check.ts';
 import { changes, compareIssues, gapLine, gaps, issuesOf, monthAgo, profile, profileLine, rivalsOf, share, worth } from '../src/lib/history.ts';
 import { MAKERS, makersIn } from '../src/lib/makers.ts';
@@ -64,10 +65,10 @@ test('推荐站不站得住：现在和一个月前都算，三种加起来一�
 });
 test('建议摆一起比的，至少有一项盲测两家都上了', () => {
   assert.equal(rivalsOf('kling').length, 2); assert.ok(!rivalsOf('kling').some(item => item.name === '豆包'), '做视频比的是即梦，不是豆包');
-  const tests = (org: string, only?: string) => profile(org, only).map(item => item.sheet.test.id);
+  const tests = (sheets: Sheet[], org: string, only?: string) => profile(org, only, sheets).map(item => item.sheet.test.id);
   const all = [...Object.keys(MAKERS).map(org => ({ org, only: undefined as string | undefined })), { org: 'bytedance', only: '即梦' }, { org: 'minimax', only: '海螺' }];
   for (const { org, only } of all) for (const rival of rivalsOf(org, only)) {
-    const other = standing(keyOf(rival.org, rival.name)) ?? { org: rival.org }, mine = tests(org, only);
-    assert.ok(tests(other.org, other.only).some(id => mine.includes(id)), `${only ?? org} 和 ${rival.name}`);
+    const other = standing(keyOf(rival.org, rival.name)) ?? { org: rival.org }, sheets = tests(SHEETS, org, only).length ? SHEETS : EVERY, mine = tests(sheets, org, only); // 常用的都没上，才去全部三十五项里找
+    assert.ok(tests(sheets, other.org, other.only).some(id => mine.includes(id)), `${only ?? org} 和 ${rival.name}`);
   }
 });

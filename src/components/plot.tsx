@@ -3,20 +3,23 @@
 import { useState, useSyncExternalStore, type PointerEvent } from "react";
 import { axisOf, edge, metricOf, round2, show, valueOf, type MetricId, type Model } from "@/lib/metrics";
 
-const NARROW = "(max-width:700px)";
-/** 窄屏上同样几个字占的宽度比例大，排名字时要按窄的算。 */
-const useNarrow = () => useSyncExternalStore(update => { const media = matchMedia(NARROW); media.addEventListener("change", update); return () => media.removeEventListener("change", update); }, () => matchMedia(NARROW).matches, () => false);
+/** 图越窄，同样几个字占的比例越大。排名字时按这三档估：每个字母占百分之几、离点多远、行有多高。 */
+const ROOM = { phone: { letter: 2.7, gap: 3.6, tall: 3.4 }, tablet: { letter: 1.2, gap: 2, tall: 2.8 }, desk: { letter: .74, gap: 1.2, tall: 2.8 } }, EDGES = ["(max-width:700px)", "(max-width:1000px)"];
+const useRoom = () => ROOM[useSyncExternalStore<keyof typeof ROOM>(update => { const media = EDGES.map(query => matchMedia(query)); media.forEach(item => item.addEventListener("change", update)); return () => media.forEach(item => item.removeEventListener("change", update)); }, () => matchMedia(EDGES[0]).matches ? "phone" : matchMedia(EDGES[1]).matches ? "tablet" : "desk", () => "desk")];
 type Side = "right" | "left" | "top" | "bottom";
 export function Plot({ models, x, y, pins, onPin, hint = "点一下，选进对比" }: { models: Model[]; x: MetricId; y: MetricId; pins: string[]; onPin: (slug: string) => void; /** 提示框最后一行：点了会怎样。 */ hint?: string }) {
-  const [over, setOver] = useState<string | null>(null), narrow = useNarrow(), list = models.filter(item => valueOf(item, x) !== null && valueOf(item, y) !== null);
+  const [over, setOver] = useState<string | null>(null), { letter, gap, tall } = useRoom(), list = models.filter(item => valueOf(item, x) !== null && valueOf(item, y) !== null);
   if (list.length < 2) return <p className="lab-none">这样筛下来，两项都有成绩的不到两款，画不成图。放宽一个条件试试。</p>;
   const ax = axisOf(list, x), ay = axisOf(list, y), line = edge(list, x, y), best = new Set(line.map(item => item.slug)), dots = list.map(item => ({ item, left: round2(ax.at(valueOf(item, x)!) * 100), up: round2(ay.at(valueOf(item, y)!) * 100) }));
   // 名字只给划算线上的和选中的写。右边、左边、上面、下面挨个试，挑压住的点最少的；实在没地方就不写，鼠标移上去都看得到。
+  // 压住别的划算点最糟，压住那条线次之，压住普通的点还好。
+  const path = line.map(item => dots.find(dot => dot.item === item)!);
+  const crosses = (left: number, wide: number, up: number, own: (typeof dots)[number]) => path.slice(1).some((end, index) => { const from = path[index]; return [0, .25, .5, .75, 1].some(part => { const at = left + wide * part, span = end.left - from.left; if (own.left === at || at < Math.min(from.left, end.left) || at > Math.max(from.left, end.left)) return false; return Math.abs(from.up + (span ? (at - from.left) / span : 0) * (end.up - from.up) - up) < tall; }); });
   const taken: { left: number; up: number; wide: number }[] = [], named = new Map<string, Side>();
   for (const dot of [...dots].filter(entry => best.has(entry.item.slug) || pins.includes(entry.item.slug)).sort((a, b) => Number(pins.includes(b.item.slug)) - Number(pins.includes(a.item.slug)) || b.up - a.up)) {
-    const wide = dot.item.name.length * (narrow ? 2.7 : .74) + .6, gap = narrow ? 3.6 : 1.2;
+    const wide = dot.item.name.length * letter + .6;
     const spots = ([["right", dot.left + gap, dot.up], ["top", dot.left - wide / 2, dot.up + 4.6], ["left", dot.left - wide - gap, dot.up], ["bottom", dot.left - wide / 2, dot.up - 4.6]] as [Side, number, number][]).filter(([, left, up]) => left > 0 && left + wide < 101 && up > 2 && !taken.some(other => Math.abs(other.up - up) < 4.4 && left < other.left + other.wide && left + wide > other.left))
-      .map(([side, left, up], order) => ({ side, left, up, hits: dots.filter(other => other !== dot && Math.abs(other.up - up) < (narrow ? 3.4 : 2.8) && other.left > left - .6 && other.left < left + wide + .6).length + order * .1 })).sort((a, b) => a.hits - b.hits);
+      .map(([side, left, up], order) => ({ side, left, up, hits: dots.reduce((sum, other) => other !== dot && Math.abs(other.up - up) < (best.has(other.item.slug) ? tall + 1.4 : tall) && other.left > left - .6 && other.left < left + wide + .6 ? sum + (best.has(other.item.slug) ? 4 : 1) : sum, 0) + (crosses(left, wide, up, dot) ? 1.5 : 0) + order * .1 })).sort((a, b) => a.hits - b.hits);
     if (!spots.length) continue;
     taken.push({ left: spots[0].left, up: spots[0].up, wide }); named.set(dot.item.slug, spots[0].side);
   }

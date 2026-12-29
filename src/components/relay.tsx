@@ -5,16 +5,16 @@ import { useChosen } from "./chosen";
 import { PromptSlip } from "./prompt-slip";
 import { ToolMark } from "./tool-mark";
 import { roleOf, type StepRole } from "@/lib/roles";
+import { glue } from "@/lib/words";
 
 export type RelayStep = { title: string; tool: string; why?: string; check?: string; prompt?: string };
 const WHO: Record<StepRole, string> = { pick: "选出来的那款", swap: "换另一个 AI", chat: "平时聊天的 AI", self: "你自己" };
 
 /** 接力：哪一步给谁，为什么换手。点一步看细节。 */
-export function Relay({ steps, chosen: given = null, compact = false }: { steps: RelayStep[]; chosen?: string | null; compact?: boolean }) {
-  const [at, setAt] = useState(0), step = steps[at], shared = useChosen(), name = shared ? shared.name : given, chosen = name === "手上的聊天 AI" ? null : name;
-  const face = (tool: string) => { const role = roleOf(tool); return <span className="relay-face" data-role={role}>{role === "pick" && chosen ? <ToolMark name={chosen} size={compact ? 26 : 34} /> : <i aria-hidden="true">{role === "pick" ? "选" : role === "swap" ? "换" : role === "chat" ? "聊" : "你"}</i>}</span>; };
-  const who = (tool: string) => { const role = roleOf(tool); return role === "pick" && chosen ? chosen : WHO[role]; };
-  if (compact) return <ol className="relay is-compact">{steps.map(item => <li key={item.title}>{face(item.tool)}<b>{item.title}</b><span>{who(item.tool)}</span></li>)}</ol>;
+export function Relay({ steps, critics }: { steps: RelayStep[]; /** 用了哪款，挑错时换谁。没选具体哪款的，看空名字那一条。 */ critics: Record<string, string> }) {
+  const [at, setAt] = useState(0), step = steps[at], name = useChosen()?.name ?? null, chosen = name === "手上的聊天 AI" ? null : name, critic = critics[chosen ?? ""] ?? critics[""];
+  const face = (tool: string) => { const role = roleOf(tool); return <span className="relay-face" data-role={role}>{role === "pick" && chosen ? <ToolMark name={chosen} size={34} /> : role === "swap" && critic ? <ToolMark name={critic} size={34} /> : <i aria-hidden="true">{role === "pick" ? "选" : role === "swap" ? "换" : role === "chat" ? "聊" : "你"}</i>}</span>; };
+  const who = (tool: string) => { const role = roleOf(tool); return role === "pick" && chosen ? chosen : role === "swap" && critic ? `换一家，${glue("比如", critic)}` : WHO[role]; };
   return <div className="relay-full">
     <ol className="relay">{steps.map((item, index) => <li key={item.title}><button type="button" aria-pressed={index === at} aria-controls="relay-detail" onClick={() => setAt(index)}>{face(item.tool)}<b>{item.title}</b><span>{who(item.tool)}</span></button></li>)}</ol>
     <div className="relay-detail" id="relay-detail">

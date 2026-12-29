@@ -93,7 +93,7 @@
 .lab-scroll tbody tr:is(:hover,[data-pin])>*{background:color-mix(in srgb,var(--soft) 62%,var(--paper))}
 .lab-scroll tbody th{display:flex;align-items:center;gap:10px}
 .lab-scroll tbody th>span{display:grid;min-width:0;line-height:1.35}
-.lab-scroll tbody th a{overflow:hidden;min-height:26px;padding-block:3px;font-weight:600;font-size:16.5px;text-overflow:ellipsis}
+.lab-scroll tbody th a{min-height:26px;padding-block:3px;font-weight:600;font-size:16.5px;white-space:normal;overflow-wrap:anywhere}
 .lab-scroll tbody th a:hover{text-decoration:underline;text-underline-offset:4px}
 .lab-scroll tbody th small{font-size:13.5px;color:var(--muted)}
 .lab-scroll td b{font-weight:500}
@@ -119,6 +119,7 @@
 [data-from=home]{--c:var(--home)}
 [data-from=away]{--c:var(--away)}
 .model-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px var(--gap);align-items:end}
+.model-top>*{grid-column:auto}
 .model-top h1{display:flex;align-items:center;gap:20px}
 .model-top .metadata{margin-top:16px;font-size:18px;font-weight:600;color:inherit}
 .model-say{max-width:46em;margin-top:16px;font-size:18px;line-height:1.8}

@@ -10,7 +10,7 @@ const REVISED = "2026 年 12 月 18 日";
 export default function AboutPage() {
   const { contact, operator } = readSite(), accounts = !previewMode();
   return <div className="container list-page">
-    <header className="page-top" data-tone="ink"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>
+    <header className="page-top"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>
 
     <section className="part" aria-labelledby="ties-title"><header><h2 id="ties-title">和提到的公司有没有关系</h2></header><dl className="facts">
       <div><dt>广告和推广</dt><dd>页面里没有广告，连到各家官网的链接也不带推广码。谁排在前面，只看测评。</dd></div>

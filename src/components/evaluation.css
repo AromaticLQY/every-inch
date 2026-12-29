@@ -458,3 +458,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* 考题：左边材料，右边该怎么答 */
+.exam{margin:0;padding:0;list-style:none}
+.exam>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-top:3px solid var(--ink);padding:26px 0 clamp(40px,4.4vw,68px)}
+.exam h3{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;margin-bottom:20px;font:900 clamp(25px,2.4vw,38px)/1.2 var(--display);letter-spacing:-.045em}
+.exam h3 b{min-width:.7em}
+.exam-given,.exam-answer{padding:clamp(20px,2.4vw,36px)}
+.exam-given{background:var(--soft);font-size:18px;line-height:1.7}
+.exam-given p{display:flex;gap:14px}
+.exam-given p+p{margin-top:10px}
+.exam-given p>b{flex:none;height:28px;margin-top:2px;padding:0 7px;background:var(--ink);color:var(--bg);font-size:15px;line-height:28px;font-variant-numeric:tabular-nums}
+.exam-answer{background:var(--tape);color:#0b0b0c}
+.exam-answer h4{margin-bottom:10px;font-size:16.5px;font-weight:800}
+.exam-answer>p{font:900 clamp(22px,2vw,31px)/1.38 var(--display);letter-spacing:-.035em;text-wrap:pretty}
+.exam table{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}
+.exam :is(th,td){padding:9px 12px 9px 0;border-bottom:1px solid;text-align:left;font-weight:600}
+.exam-given :is(th,td){border-color:var(--line)}
+.exam thead th{font-size:16px;font-weight:400}
+.exam-answer td:last-child{padding-right:0;font-size:16px;font-weight:800;text-align:right}
+.exam-answer tfoot td:last-child{font-size:18px}
+.exam-answer [data-drop] td:not(:last-child){text-decoration:line-through;text-decoration-thickness:2px;opacity:.62}
+.exam td i{padding:3px 8px;background:#0b0b0c;color:#fff;font-size:15px;font-style:normal}
+.exam tfoot :is(th,td){border-bottom:0;font-weight:900}
+@media(max-width:820px){.exam>li{grid-template-columns:minmax(0,1fr)}}

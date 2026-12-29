@@ -1,119 +1,99 @@
-# AI 树莓派 · 这件事，该用哪个 AI
+# AI 树莓派
 
-产品定义见 `docs/product-definition.md`。首页的排名是 Arena 公开的真人盲测，数据在 `content/arena.data.ts`（往期在 `content/arena.history.ts`），用 `npm run data:arena` 更新；场景结论在 `content/picks/`，单篇测评的分数在 `content/boards.ts`，赚钱的路在 `content/ways.ts`，界面规则见 `docs/design-and-states.md`。十三件事的总览在 `/picks`，每件一页，比如 `/picks/deck`。开源工具在 `/open-source`，我们写的话在 `content/oss.ts`，收藏数和版本在 `content/oss.data.ts`，用 `npm run data:oss` 更新（查 GitHub 公开接口，不登录，约半分钟）。自己电脑能跑哪款模型在 `/local`（`content/local.ts`，`npm run data:local` 更新），三十三条提示词在 `/prompts`。
+**手上有件事，该用哪个 AI？** 点一下是什么事，马上给答案：国内用哪个、国外用哪个，怎么搭配，一步步怎么做。每个结论都写着凭什么、哪天核对的。
 
-这次重构面向普通人的具体任务：找到方法、了解产品适用条件、查看同任务评测，再保存自己的试用。首页分三段：先问手上是什么事，点一块积木，马上给国内、国外各一个答案；接着填空、照做、说成没成；再往下是盲测的尺子。顶栏放五个常去的地方，其余在右上角“全部”里。型号库的数据在 `content/models.data.ts`，用 `npm run data:models` 更新；“看懂 AI”的结论在 `src/lib/notes.ts` 里现算。Ctrl K 打开即时搜索。每次推到 GitHub 会自动跑一遍测试和构建（`.github/workflows/check.yml`）。整份数据从 `/data/*.csv` 和 `/data/models.json` 下载，订阅地址是 `/feed.xml`（`src/lib/exports.ts`、`src/lib/feed.ts`）。旧 V22 工程与数据没有被覆盖，新源码独立实现。
+![首页：十三件常做的事，点一块就有答案](docs/images/home.jpg)
 
-当前交付是**可本地持久运行的重构应用**。公开浏览、方法和评测协议、真实账号权限、个人记录、管理编辑、队列、手工评测与证据复核均有实现。云端生产资源尚未接通，Vercel 模式明确只读；不要把它当成已上线的生产数据服务。
+比如点“做 PPT”，屏幕分成两半。蓝的是国内直接能用的，橙的是国外的。上面的数来自真人盲选：两份答案不写名字，摆在一起一百次，大约选中它几次。
 
-准备上线先看 `docs/release.md`，再跑 `npm run release:check`：它会说清楚还差什么。V1.0 按只读公开站开，不开账号和后台。
+![点了“做 PPT”以后：国内 Kimi，国外 ChatGPT](docs/images/answer.jpg)
 
-## 干净环境启动
+## 能拿它做什么
 
-当前优化与逐项验收见 `docs/iteration-20261212.md`；最终测试、HTTP、构建与类型检查记录在 `evidence/optimization-20261212/verification.json`。2026-12-14 已在本机 Edge 里检查五种宽度、深浅色和主要操作，见 `docs/acceptance.md`。
+| 你想 | 去哪一页 | 那里有什么 |
+| --- | --- | --- |
+| 知道一件事该用谁 | 按事情选 `/picks` | 13 件常做的事，分成 95 种情况。同样是做 PPT，赶时间和要讲透，答案不同 |
+| 在几款里挑一个 | 摆一起比 `/versus` | 最多四款放在同一把尺子上，可以只看分得出高下的那几项 |
+| 按条件筛 | 工具库 `/tools`、型号库 `/models` | 国内能不能直接用、有没有免费版、能不能商用；151 款型号的考试分、盲测和价钱 |
+| 照着做出来 | 照着做 `/methods`、提示词 `/prompts` | 要准备什么、每一步怎么说、做完长什么样；33 条提示词填空就能用 |
+| 把几款搭起来 | 怎么搭配 `/stacks` | 谁先谁后，每一步交给下一步什么 |
+| 材料不能外传 | 自己电脑能跑哪款 `/local` | 拉一下内存的尺子，看装得下的里面谁最强 |
+| 学会以后接点活 | 学会和赚钱 `/routes` | 13 条路，怎么收钱、难在哪、这周先试哪一步 |
 
-本轮验证环境：Node.js 24.24.0、npm 11.21.3、Linux；CSV 配方另需 Python 3。SQLite 使用 Node 自带模块，不需要另装数据库服务。已修复锁文件缺失版本记录，独立目录 `npm ci` 成功；当前 npm 对一个可选 postinstall 提示未批准，未绕过该策略。新机器安装需要正常 npm registry 访问。必须在本目录运行命令。
+<table>
+<tr><td width="50%"><img src="docs/images/scene.jpg" alt="做汇报 PPT 的页面：左边选最在意哪一点，右边马上换成对应的测评"></td><td width="50%"><img src="docs/images/versus.jpg" alt="Kimi、千问、豆包和 ChatGPT 摆在一起比"></td></tr>
+<tr><td>先说最在意哪一点，答案跟着换</td><td>四款摆在一起，谁强在哪一眼看完</td></tr>
+</table>
+
+## 在自己电脑上打开
+
+先装好 [Node.js 22](https://nodejs.org/) 和 [Git](https://git-scm.com/)，再打开终端，一行一行运行：
 
 ```bash
+git clone https://github.com/AromaticLQY/ai-raspberry.git
+cd ai-raspberry
 npm ci
-cp .env.example .env.local
-npm run db:init
 npm run dev
 ```
 
-打开 http://localhost:3000 。无任何外部密钥也能浏览，不会自行调用付费模型。Web 和 worker 必须使用相同数据库与证据目录；下列管理脚本会读取 `.env.local`。Node CLI 提示该文件不存在时使用默认本地路径。
+看到 `Ready` 以后，用浏览器打开 <http://localhost:3000>。
 
-需要验证账号和后台时，在自己的终端设置长度至少 12 的本地测试密码，再创建本地账号：
+不用注册，不用填密钥，也不会去调用要花钱的模型：所有数据都在仓库里。想关掉，在终端里按 `Ctrl + C`。
 
-```bash
-read -r -s -p '本地测试密码（至少12位）: ' DEMO_ADMIN_PASSWORD
-export DEMO_ADMIN_PASSWORD
-npm run demo:seed
-unset DEMO_ADMIN_PASSWORD
+**打不开的时候：**
+
+- 提示 3000 端口被占用：把最后一行换成 `npm run dev -- --port 3001`，再打开 <http://localhost:3001>。
+- `npm ci` 提示 Node 版本不对：运行 `node -v` 看一眼，开头要是 `v22`。
+- 第一次点开一页会慢几秒，是在现场编译，第二次就快了。
+
+## 答案凭什么
+
+从上到下，越往下越要打折听，页面上每一条都标着是哪一种：
+
+1. **大样本盲测**，35 项。真人看两份匿名答案，挑更好的。分不出高下的，我们就写分不出，不硬排第一。
+2. **统一考试**。机构用同一套题把各家型号考一遍。
+3. **单篇测评**，31 份。每份都写着谁测的、怎么测的、可信到什么程度。
+4. **我们的建议**。没人测过的地方，按常理给，标着“没有测评”。
+
+**还没做到的，先说清楚：** 我们自己还没有实测过任何一款，题和评分办法准备好了，分数还没有。快慢没有数据。线上版本还没开，现在要自己下载来看。
+
+以上数字是 2026 年 12 月 29 日的，页面上的会跟着数据变。
+
+## 想改、想补
+
+- **哪个结论不对，或者过时了**：开一个 Issue，写上是哪一页、哪一句，附上能打开的出处。
+- **改一件事的答案**：内容在 `content/picks/`，一件事一个文件。
+- **更新数据**：`npm run data:arena`（盲测）、`data:models`（型号）、`data:oss`（开源工具）、`data:local`（本地模型），需要 Python 3。
+- **改完先查一遍**：`npm run validate`、`npm test`、`npm run lint`、`npm run build`。没写出处的结论，`validate` 会拦下来。
+
+```text
+content/      内容和数据：场景、方法、工具、盲测、型号
+src/app/      每一页
+src/lib/      怎么算名次、怎么从数据写成一句话
+src/server/   账号、后台和审核，只在本机用
+scripts/      取数据、查内容、裁字体
+tests/        自动测试
+docs/         产品定义、设计规则、每一轮的验收记录
 ```
 
-登录 `/login`：`editor@raspberry.local` 是本地管理员，`alice@raspberry.local`、`bob@raspberry.local` 是不同普通用户。脚本不会打印密码或重置已有账号。它拒绝在 production/只读环境创建账号。
+技术上是 Next.js 16、React 19、TypeScript，样式手写，数据库用 Node 自带的 SQLite。账号、后台和队列怎么开，看 [docs/development.md](docs/development.md)；为什么这样做产品，看 [docs/product-definition.md](docs/product-definition.md)。
 
-另开一个终端运行持久队列 worker：
+## 数据和字体是谁的
 
-```bash
-npm run worker
-```
+下面这些属于各自的作者，转用时按他们的许可署名：
 
-`npm run worker -- --once` 只领取一个任务。后台创建任务返回 202，不会把“已入队”显示为“已完成”。生产构建可用 `npm run build`，随后 `npm start`。首次数据库建立和每次升级会依次运行 `db/migrations/001`–`012`。
+| 用在哪 | 来源 | 许可 |
+| --- | --- | --- |
+| 盲测名次 | [Arena](https://arena.ai/leaderboard) 公开数据 | CC BY 4.0 |
+| 考试分 | Epoch AI, ‘Capabilities & benchmarking’, [epoch.ai/benchmarks](https://epoch.ai/benchmarks) | CC BY 4.0 |
+| 编造率 | Vectara [hallucination-leaderboard](https://github.com/vectara/hallucination-leaderboard) | Apache 2.0 |
+| 接口价和上下文长度 | [models.dev](https://models.dev/) | MIT |
+| 标题字体 | 思源黑体（Noto Sans SC），裁过字 | SIL OFL 1.1，全文在 `public/fonts/OFL.txt` |
 
-## 2026-12-11 低成本优化
+单篇测评只引用结论和分数，附原文链接，没有转载全文。每一条的来历见 [docs/content-provenance.md](docs/content-provenance.md)。
 
-- 任务搜索与成果展台、分组卡片和五项导航说明；颜色对比度按实际 CSS 计算。
-- 中英文任务别名、多关键词检索、匹配理由和分页；搜索不调用付费模型。
-- 目录热读缓存、跨进程失效与公开 API ETag；个人试用并发保护。
-- 来源条件请求、失败退避、原文修订、资料时效与来源更新工作区。
-- 后台按需加载、切换保留输入、超时和迟到响应保护；账号错误不再默默切本地。
-- 干净安装修复、部署追踪排除非运行材料；附件每次校验权限，撤回后不复用公开缓存。
+各家产品的名字和商标归各自公司，本项目和它们没有关系，也没有收钱排名。名字里的“树莓派”也和 Raspberry Pi 硬件及其公司无关。
 
-来源更新通过后台“来源更新”中的“检查到期来源”每次加入最多 5 个任务，仍需运行既有 worker。它不是自动定时服务。完整测量与边界见 `docs/optimization-20261211.md`。
+## In English
 
-## 前序重构能力
-
-- 返回详情保留列表条件；详情先跟做再记录试用；旧版收藏读取真实历史快照。
-- 比较页进入同任务方法；后台模型/套餐条件会更新前台工具资料，不改冻结评测条件。
-- 来源原文、AI草稿与人工内容对照；采纳、退回、拒绝、归并、审核历史和最后有效版本撤回。
-- 来源、实体和协议固定编辑版本；来源与协议并发测试确认同令牌仅一方成功。
-- 维护扫描、费用与人工作业台账；未知留空，不混算币种、估算与实测、人工与等待。
-- 私有测试包和评测正文分别核对公开权限；新协议材料默认私有，历史哈希不变。
-
-## 从一个任务走完整条链
-
-1. 首页选任务，进入 `/methods`；筛选条件保存在 URL，可分享和刷新。
-2. 方法详情先看适合谁、材料、成果样例，再展开步骤和复制完整模板。样例注明原创示意，未测方法注明待实测。
-3. 打开关联的场景评测，选择同协议 2–4 个候选。缺失结果保持空值，不生成赢家。
-4. 保存方法或开始试用；匿名记录存本机，登录记录由服务端按 owner 隔离。进入 `/me/trials` 记录用时、结果、问题，也可导出和删除。
-5. 管理者进入 `/admin`：创建固定测试包任务 → worker 建立运行 → 录入真实输出和获授权证据 → 记录评分依据 → 复核。fixture 始终注明演示，不能进入 live。
-
-## 证据与实际验证
-
-`docs/acceptance.md` 是本轮验收账本，区分软件验证、真实本地执行和未完成项。原始日志保存在 `evidence/`，测试不会调用外部模型。
-
-```bash
-npm run validate
-npm test
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run smoke:http
-```
-
-HTTP 验收脚本会启动独立生产服务器和新临时数据库，使用随机密码建立真实会话，再验证权限、个人记录、队列与证据复核；密码不保存。它需要先构建。测试数据只进入 `.data/http-*`，不会修改默认数据库。
-
-实际执行过原创 Python CSV 配方：5 个不同案例，每例 3 次，15/15 自动规则检查通过。它是确定性本地脚本，**不是 ChatGPT、Claude 等产品评测**；没有人工效率基线、主观评分或正式发布。输入、预期输出、哈希和实际结果在 `fixtures/csv/` 与 `evidence/live-csv/`。可再次执行：
-
-```bash
-npm run eval:csv
-```
-
-再次执行会在默认本地数据库新增待复核运行，并输出到新的 batch 子目录；不会覆盖本轮原始证据。
-
-## 内容维护与扩展
-
-- 方法模板：`content/methods/_template.md`；结构定义：`src/lib/domain.ts`；首批内容：`content/catalog.ts`。
-- 评测模板：`content/evaluations/_template.md`；55 份原创案例与 11 个任务协议在目录中。案例、输入和协议版本冻结，改内容应新建版本。
-- 信源注册：`content/sources.yaml`；只有许可明确、域名允许的来源可自动抓取。未知事实、套餐和价格保留 unknown/null。
-- 已有数据库通过 `/admin` 的版本编辑维护；修改种子文件不会默默覆盖已有库。`content/catalog.ts` 里新增的工具、来源和“最近变化”会自动补进已有库。已有的工具，没有人在 `/admin` 改过的会换成目录里的新内容，并留下一个新版本；有人改过的一条不动。新增初始内容先运行 `npm run validate`，裸断言会使构建失败。
-- 开源来源导入示例见 `docs/import-source.md`。本轮真实导入一条官方版本元数据、重复导入跳过；只生成待审候选，未直接公开英文标题。
-- DeepSeek 草稿适配器默认关闭，服务端只处理登记信源的文本。配置与调用上限见 `.env.example`、`docs/operations.md`。模型输出必须经过结构、中文标题、任务和引用校验，再由人工审核；不自动发布。
-
-## 文档与限制
-
-| 文件 | 内容 |
-| --- | --- |
-| `MASTER_PROMPT.txt`、`METHOD_REFERENCE.md` | 本轮完整需求与冲突依据 |
-| `docs/baseline.md`、`decision-log.md` | 旧版现状、保留和改变、迁移取舍 |
-| `docs/reverse-engineering.md` | AIBase/Futurepedia 实际公开操作与固定字段融合映射 |
-| `docs/architecture.md`、`api.md` | 数据关系、模块边界、消息流与接口权限 |
-| `docs/editorial-review.md`、`publication-boundaries.md` | 候选审核、出处与公开权限 |
-| `docs/catalog-admin.md`、`maintenance-ledger.md` | 模型套餐、维护和成本合同 |
-| `docs/design-and-states.md` | 视觉 token、页面状态与验收边界 |
-| `docs/operations.md` | worker、预算、备份恢复、回滚与故障处理 |
-| `docs/acceptance.md`、`requirement-traceability.md` | 实际检查、证据位置、未做与外部阻塞 |
-
-本轮没有购买资源、连接生产数据库、调用付费模型或发布新站。真实 AI 产品效果与人工基线待相应账号/运行条件；视觉和键盘操作已在本机浏览器检查，Lighthouse 没有跑。本轮没有替换现有测试站；线上内容不能代表此次交付。
+A Chinese-language site that answers one question: *for the task in front of me, which AI should I use, and how?* It covers 13 everyday tasks, with one pick that works in mainland China and one from abroad, backed by large-sample blind votes and dated sources. Run `npm ci && npm run dev` with Node.js 22 and open <http://localhost:3000>. No keys, no sign-up.

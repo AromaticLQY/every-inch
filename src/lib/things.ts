@@ -2,11 +2,13 @@ import { PICK_GROUPS, PICKS } from "../../content/picks.ts";
 import { anySheet } from "./all-boards.ts";
 import { bestOfEach, chance, place, type Sheet } from "./arena.ts";
 import { withBlind } from "./blind.ts";
+import { criticFor } from "./critic.ts";
 import { crossCheck } from "./cross-check.ts";
 import type { Product } from "./domain.ts";
 import { monthOf, shortName } from "./evidence-label.ts";
 import { strengthText, type ScenePick } from "./picks.ts";
 import { firstOf } from "./scenes.ts";
+import { steadyFor, turnLine } from "./steady.ts";
 import { productOf } from "./tools.ts";
 
 /** 首页一点就要给出来的那点东西：国内一个，国外一个，真人各选几次。十三件事一起下发，所以只留最少的。 */
@@ -33,7 +35,7 @@ const pickOf = (slug: string) => PICKS.find(item => item.slug === slug)!;
 /** 去掉“用多大力气”和日期尾巴。 */
 const brief = (model: string) => model.replace(/\s*\([^)]*\)$/, "").replace(/-20\d{6}$/, "").replace(/-preview$/i, "");
 export function split(sheet: Sheet): Pick<Thing, "close" | "home" | "away"> | null {
-  const pool = (home: boolean) => place(bestOfEach(sheet.entries.filter(item => item.home === home))), home = pool(true), away = pool(false);
+  const pool = (home: boolean) => place(bestOfEach(sheet.entries.filter(item => item.home === home && !item.unsure))), home = pool(true), away = pool(false);
   if (sheet.test.how !== "vote" || !home.length || !away.length) return null;
   const times = chance(home[0].score, away[0].score), side = (rows: typeof home, value: number): Side => ({ product: rows[0].product, model: brief(rows[0].model), times: value, ties: rows.slice(1).filter(row => row.top).map(row => row.product) });
   return { close: home[0].high >= away[0].low && away[0].high >= home[0].low, home: side(home, times), away: side(away, 100 - times) };
@@ -51,9 +53,9 @@ export const sameAsLead = (name: string | null, lead: { home: Pick<Side, "produc
 /** 选好一件事以后才取的那一份：你的情况、头一条提示词、哪里会做砸。 */
 export interface ThingDetail {
   slug: string; label: string; ask: string; first: string;
-  cases: { id: string; label: string; pick: string | null; say: string; because: string; unless: string; proof: string; blind: string | null; local?: true }[];
+  cases: { id: string; label: string; pick: string | null; say: string; because: string; unless: string; proof: string; blind: string | null; /** 挑错的时候换谁。 */ swap: string | null; local?: true }[];
   steps: { title: string; tool: string; check: string; prompt?: string }[]; swap: { bad: string; good: string } | null; rescues: { problem: string; fix: string }[];
-  /** 工具名对应的官网，复制完直接去。 */ open: Record<string, string>; /** 这里面能聊天的几款。 */ chat: string[]; /** 顺手能接着做的下一件。 */ next: { slug: string; label: string }[];
+  /** 工具名对应的官网，复制完直接去。 */ open: Record<string, string>; /** 这里面能聊天的几款。 */ chat: string[]; /** 榜首换得勤不勤。往期不够的没有。 */ steady: string | null; /** 顺手能接着做的下一件。 */ next: { slug: string; label: string }[];
 }
 export function detailOf(slug: string, products: Product[]): ThingDetail | null {
   const raw = PICKS.find(item => item.slug === slug); if (!raw) return null;
@@ -61,14 +63,16 @@ export function detailOf(slug: string, products: Product[]): ThingDetail | null 
   const sides = split(anySheet(LEAD[slug].test)!)!;
   // 上半屏刚说完用谁，下半屏先亮着的那种情况要接得上；接不上才用场景页的默认。
   const usual = firstOf(pick), first = sameAsLead(usual.pick, sides) ? usual : pick.conditions.find(item => sameAsLead(item.pick, { home: sides.home })) ?? usual;
+  const [past] = steadyFor(slug, LEAD[slug].test), home = Boolean(past?.home.rows.length);
   const url = (name: string) => products.find(item => item.id === productOf(name))?.url;
   return {
     slug, label: pick.short, ask: pick.chooseTitle, first: first.id,
-    cases: pick.conditions.map(item => { const from = item.evidence.flatMap(id => pick.evidence.find(entry => entry.id === id) ?? []); return { id: item.id, label: item.label, pick: item.pick, say: item.pick ?? item.instead!, because: item.because, unless: item.unless, proof: `${strengthText(item, pick.evidence)}${from.length ? `：${from.map(entry => `${shortName(entry.name)}，${monthOf(entry.testedAt)}`).join("；")}` : ""}`, blind: crossCheck(slug, item.pick)?.say ?? null, ...(item.local ? { local: item.local } : {}) }; }),
+    cases: pick.conditions.map(item => { const from = item.evidence.flatMap(id => pick.evidence.find(entry => entry.id === id) ?? []); return { id: item.id, label: item.label, pick: item.pick, say: item.pick ?? item.instead!, because: item.because, unless: item.unless, proof: `${strengthText(item, pick.evidence)}${from.length ? `：${from.map(entry => `${shortName(entry.name)}，${monthOf(entry.testedAt)}`).join("；")}` : ""}`, blind: crossCheck(slug, item.pick)?.say ?? null, swap: criticFor(slug, item.pick, products)?.name ?? null, ...(item.local ? { local: item.local } : {}) }; }),
     steps: pick.steps.map(({ title, tool, check, prompt }) => ({ title, tool, check, ...(prompt ? { prompt } : {}) })),
     swap: idea ? { bad: idea.bad!, good: idea.good! } : null, rescues: pick.rescues.slice(0, 4),
-    open: Object.fromEntries([...new Set([sides.home.product, ...names, sides.away.product])].flatMap(name => { const link = url(name); return link ? [[name, link]] : []; })),
+    open: Object.fromEntries([...new Set([sides.home.product, ...names, sides.away.product, ...pick.conditions.flatMap(item => criticFor(slug, item.pick, products)?.name ?? [])])].flatMap(name => { const link = url(name); return link ? [[name, link]] : []; })),
     chat: names.filter(name => products.find(item => item.id === productOf(name))?.category === "AI 助手"),
+    steady: past ? `“${past.sheet.test.label}”这项盲测，${turnLine(past, home)}。` : null,
     next: [...new Set([...group.slice(group.indexOf(slug) + 1), ...group.slice(0, group.indexOf(slug)), ...ORDER])].filter(other => other !== slug).slice(0, 2).map(other => ({ slug: other, label: pickOf(other).short })),
   };
 }

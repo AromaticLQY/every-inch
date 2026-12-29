@@ -114,3 +114,17 @@ export function CostCalc({ models, perChar }: { models: Priced[]; perChar: numbe
     </div>
   </div>;
 }
+
+export interface YearPlan { product: string; plan: string; month: number; year: number; unit: string; start: number; saving: number; }
+/** 用几个月，月付和年付哪个省。黄格子是年付开始划算的月份。 */
+export function YearCalc({ plans }: { plans: YearPlan[] }) {
+  const [months, setMonths] = useState(6), field = useEarly<HTMLInputElement>(box => { if (Number(box.value) !== months) setMonths(Number(box.value)); });
+  const yes = plans.filter(item => months >= item.start).length;
+  return <div className="yearly">
+    <label><span>你估计一年里会用几个月</span><b>{months} 个月</b><input ref={field} type="range" name="months" min={1} max={12} value={months} onChange={event => setMonths(Number(event.target.value))} /></label>
+    <p className="calc-say" aria-live="polite">{!yes ? "这几款，都是按月付省。" : yes === plans.length ? "这几款，都是年付省。" : `${plans.length} 款里，${yes} 款年付省，${plans.length - yes} 款按月付省。`}</p>
+    <ul>{plans.map(item => { const gap = item.month * months - item.year; return <li key={item.product} data-year={gap > 0 || undefined}><h3><ToolMark name={item.product} size={26} />{item.product}<small>{item.plan}，月付 {item.month} {item.unit}，年付 {item.year} {item.unit}</small></h3>
+      <span className="yearly-line" aria-hidden="true">{Array.from({ length: 12 }, (_, at) => <i key={at} data-year={at + 1 >= item.start || undefined} data-here={at + 1 === months || undefined}>{at + 1}</i>)}</span>
+      <p><b>{gap > 0 ? `年付省 ${gap}` : gap < 0 ? `按月付省 ${-gap}` : "两样一个价"}</b>{gap !== 0 && ` ${item.unit}`}<small>第 {item.start} 个月起年付划算</small></p></li>; })}</ul>
+  </div>;
+}

@@ -1,3 +1,4 @@
+import type { Ask } from "./ask.ts";
 import type { ScenePick } from "./picks.ts";
 
 /** 一项测评画成一张图：谁测的、满分多少、每家多少。不同来源的分数从不放进同一张图。 */
@@ -14,6 +15,14 @@ export const ranked = (board: BarBoard): BoardRow[] => [...board.rows].sort((a, 
 const even = (board: BarBoard, a: number, b: number) => Math.abs(a - b) <= (board.margin ?? 0);
 export const leaders = (board: BarBoard): string[] => { if (board.top) return board.top; const best = ranked(board)[0].value; return board.rows.filter(row => even(board, row.value, best)).map(row => row.name); };
 export const boardFor = (boards: Board[], condition: string | null): Board | undefined => boards.find(board => condition !== null && board.on.includes(condition));
+/** 场景页打开时看哪种情况、哪份测评。只点名了测评的，情况跟着测评走；哪种都对不上，就空着。 */
+export interface Opened { condition: string | null; board: string | null; }
+export const SCENE_KEYS = ["for", "by"] as const;
+export function opening(scene: { first: string; conditions: { id: string }[]; boards: Board[] }, ask: Ask): Opened {
+  const asked = scene.conditions.find(item => item.id === ask("for")[0])?.id, named = scene.boards.find(item => item.id === ask("by")[0]);
+  if (named) return { condition: asked ?? named.on[0] ?? null, board: named.id };
+  const condition = asked ?? scene.first; return { condition, board: boardFor(scene.boards, condition)?.id ?? null };
+}
 export const show = (row: BoardRow, board: BarBoard) => row.text ?? `${row.value}${board.unit}`;
 
 /** 硬伤：引用不存在的依据、指向不存在的情况、分数越界、推荐的工具在图里却没有分。 */

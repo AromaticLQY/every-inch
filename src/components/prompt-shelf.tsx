@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { searchPrompts, USE_NAME, type PromptItem, type PromptUse } from "@/lib/prompt-search";
+import { useEffect } from "react";
+import { PROMPT_KEYS, readPrompts, searchPrompts, USE_NAME, type PromptItem, type PromptUse } from "@/lib/prompt-search";
+import { useAsked } from "./asked";
 import { Chip } from "./block";
 import { useEarly } from "./early";
 import { FillPrompt } from "./fill-prompt";
 import { onHash } from "@/lib/hash";
 
 /** 提示词架子：搜、按用处挑、点开就能填空复制。 */
-export function PromptShelf({ items, start }: { items: PromptItem[]; start: { q: string; use: PromptUse | null } }) {
-  const [q, setQ] = useState(start.q), [use, setUse] = useState(start.use), found = searchPrompts(items, q, use), scenes = [...new Set(found.map(item => item.scene))];
-  function change(nextQ: string, nextUse: PromptUse | null) { setQ(nextQ); setUse(nextUse); const query = new URLSearchParams({ ...(nextQ.trim() ? { q: nextQ.trim() } : {}), ...(nextUse ? { use: nextUse } : {}) }).toString(); window.history.replaceState(null, "", `/prompts${query ? `?${query}` : ""}`); }
+export function PromptShelf({ items }: { items: PromptItem[] }) {
+  const [{ q, use }, set] = useAsked(PROMPT_KEYS, readPrompts), found = searchPrompts(items, q, use), scenes = [...new Set(found.map(item => item.scene))];
+  function change(nextQ: string, nextUse: PromptUse | null) { const query = new URLSearchParams({ ...(nextQ.trim() ? { q: nextQ.trim() } : {}), ...(nextUse ? { use: nextUse } : {}) }).toString(); set({ q: nextQ, use: nextUse }, `/prompts${query ? `?${query}` : ""}`); }
   const field = useEarly<HTMLInputElement>(input => { if (input.value !== q) change(input.value, use); });
   // 从搜索点过来的那一条，直接打开。
   useEffect(() => onHash(id => { const row = document.getElementById(id)?.querySelector("details"); if (row) { row.open = true; row.scrollIntoView({ block: "start" }); } }), []);

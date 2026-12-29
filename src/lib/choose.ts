@@ -1,4 +1,5 @@
 import { testOf } from "./arena-tests.ts";
+import type { Ask } from "./ask.ts";
 import type { Commercial } from "./domain.ts";
 import { MAKERS, productName } from "./makers.ts";
 import type { BoardFile } from "./model-types.ts";
@@ -10,7 +11,7 @@ export interface Needs { tasks: string[]; /** 最要紧的那件算双份。 */ 
 export interface Fact { key: string; free: boolean | null; commercial: Commercial | null; pricing: string | null; }
 export interface Slim { slug: string; name: string; org: string; open: boolean; context: number | null; cost: number | null; }
 export interface Mark { model: string; score: number; low: number; high: number; /** 第一名算 100，排在正中间的算 50，其余按差距折算。 */ points: number; place: number; /** 和第一名分不出高下。 */ top: boolean; }
-export interface Entrant { id: string; org: string; name: string; /** 用到的产品，写字的和画图的可能是两个。 */ names: string[]; home: boolean; marks: (Mark | null)[]; /** 几件事按轻重平均。缺一件就不算总分。 */ total: number | null; missing: string[]; /** 每一件都和领先的那家分不出高下。 */ tied: boolean; /** 不符合哪几条。 */ stops: string[]; model?: Slim; }
+export interface Entrant { id: string; org: string; name: string; /** 用到的产品，写字的和画图的可能是两个。 */ names: string[]; home: boolean; unsure?: true; marks: (Mark | null)[]; /** 几件事按轻重平均。缺一件就不算总分。 */ total: number | null; missing: string[]; /** 每一件都和领先的那家分不出高下。 */ tied: boolean; /** 不符合哪几条。 */ stops: string[]; model?: Slim; }
 export const MOST_TASKS = 3;
 /** 常见的几种活，各拆成哪几项成绩来看。 */
 export const PRESETS: { label: string; tasks: string[] }[] = [
@@ -24,6 +25,11 @@ export const PRESETS: { label: string; tasks: string[] }[] = [
   { label: "做短视频", tasks: ["video", "animate"] },
 ];
 export const CAPS: [number, string][] = [[0, "不限"], [5, "5 美元以内"], [2, "2 美元以内"], [1, "1 美元以内"], [.3, "0.3 美元以内"]];
+export const NEED_KEYS = ["for", "star", "way", "home", "free", "sell", "open", "long", "cap"] as const;
+export function readNeeds(ask: Ask): Needs {
+  const one = (key: typeof NEED_KEYS[number]) => ask(key)[0] ?? "", asked = [...new Set(one("for").split(","))].filter(id => testOf(id)).slice(0, MOST_TASKS), tasks = asked.length ? asked : PRESETS[0].tasks, cap = Number(one("cap"));
+  return { tasks, star: tasks.includes(one("star")) ? one("star") : null, way: one("way") === "api" ? "api" : "app", home: one("home") === "1", free: one("free") === "1", sell: one("sell") === "1", open: one("open") === "1", long: one("long") === "1", cap: CAPS.some(([value]) => value === cap) ? cap : 0 };
+}
 
 const middle = (values: number[]) => { const list = [...values].sort((a, b) => a - b), half = list.length >> 1; return list.length % 2 ? list[half] : (list[half - 1] + list[half]) / 2; };
 interface Raw { id: string; org: string; model: string; score: number; low: number; high: number; }
@@ -41,7 +47,7 @@ function field(file: BoardFile, way: Way, slims: Map<string, Slim>): Raw[] {
 }
 function stops(org: string, names: string[], slim: Slim | undefined, needs: Needs, facts: Record<string, Fact>): string[] {
   const list: string[] = [], say = (name: string, text: string) => list.push(names.length > 1 ? `${name}${text}` : text);
-  if (needs.home && !MAKERS[org].home) list.push("在国内要额外条件才能用");
+  if (needs.home && !MAKERS[org].home) list.push(MAKERS[org].unsure ? "国内能不能直接用，我们没核到" : "在国内要额外条件才能用");
   if (needs.way === "app") for (const name of names) {
     const fact = facts[name];
     if (needs.free && fact?.free !== true) say(name, fact?.free === false ? "没有免费版" : "有没有免费版，我们没核到");
@@ -60,7 +66,7 @@ export function choose(needs: Needs, files: Record<string, BoardFile>, facts: Re
   const all = ids.map((id): Entrant => {
     const model = slims.get(id), org = model?.org ?? id, marks = sheets.map(sheet => sheet.get(id) ?? null), full = marks.every(mark => mark !== null);
     const names = [...new Set(tasks.filter((_, index) => marks[index]).map(task => productName(org, testOf(task)!.medium)))];
-    return { id, org, names, name: model?.name ?? names.join(" 加 "), home: MAKERS[org].home, marks, total: full && tasks.length ? marks.reduce((sum, mark, index) => sum + mark!.points * weight[index], 0) / weight.reduce((a, b) => a + b, 0) : null, missing: tasks.filter((_, index) => !marks[index]), tied: false, stops: stops(org, names, model, needs, facts), model };
+    return { id, org, names, name: model?.name ?? names.join(" 加 "), home: MAKERS[org].home, ...(MAKERS[org].unsure && { unsure: true as const }), marks, total: full && tasks.length ? marks.reduce((sum, mark, index) => sum + mark!.points * weight[index], 0) / weight.reduce((a, b) => a + b, 0) : null, missing: tasks.filter((_, index) => !marks[index]), tied: false, stops: stops(org, names, model, needs, facts), model };
   });
   const order = (a: Entrant, b: Entrant) => b.total! - a.total!, ranked = all.filter(item => item.total !== null && !item.stops.length).sort(order), lead = ranked[0];
   const mean = (item: Entrant) => { const known = item.marks.flatMap(mark => mark ? [mark.points] : []); return known.reduce((sum, points) => sum + points, 0) / known.length; };

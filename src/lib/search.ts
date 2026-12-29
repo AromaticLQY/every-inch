@@ -36,6 +36,7 @@ const TASK_ALIASES: Record<string, readonly string[]> = {
   'data-brief': ['数据汇报', 'report', 'weekly report', '周报', '图表解读'],
 };
 export const PRODUCT_ALIASES: Record<string, readonly string[]> = {
+  aippt: ['aippt.cn'], 'quark-ppt': ['夸克', 'quark', '夸克ppt'], liveppt: ['美图', '美图设计室'], islide: ['ppt插件'],
   chatgpt: ['gpt', 'openai'], claude: ['anthropic', '克劳德'], gemini: ['google', '谷歌'], notebooklm: ['notebook lm', 'notebooklm'], qianwen: ['通义', '通义千问', 'qwen'], doubao: ['豆包工作'], yuanbao: ['腾讯元宝'], kling: ['kling', '快手可灵', '做视频', '文生视频'], jimeng: ['jimeng', 'seedream', 'seedance', '画图', '做视频'], hailuo: ['hailuo', '海螺视频', '做视频'], minimax: ['minimax code'], zai: ['智谱', 'chatglm', 'glm'], baidu: ['文心', '文心助手', 'ernie'], stepfun: ['阶跃', '跃问', 'stepfun'], wenku: ['文库', '百度文库ai'], 'wps-ai': ['wps', 'wps ai', '金山办公'], gamma: ['gamma app'], midjourney: ['mj', '画图'], 'adobe-express': ['adobe express'],
   'python-csv': ['python csv'], libreoffice: ['libre office', 'calc'],
 };

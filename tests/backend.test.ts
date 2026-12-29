@@ -110,3 +110,4 @@ test('AI failure retains the fetched source packet and cannot publish or overwri
     assert.equal(packet.aiError,'AI_PROVIDER_FAILED');
     assert.equal(readCatalog().updates.some(update=>update.sourceUrl===copy.url),false);
 });
+test('路径写成对象自带的名字，说找不到，不报错', async () => { for (const word of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) assert.equal((await api(word)).response.status, 404, word); });

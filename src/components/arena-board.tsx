@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useEffectEvent, useRef, useState, type CSSProperties } from "react";
-import { bargains, bestOfEach, chance, dateText, glue, homeLine, jobCost, joinNames, keyOf, money, place, placeText, round2, scale, SHEETS, sheetOf, steal, toSheet, verdict, type Placed, type Sheet } from "@/lib/arena";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { bargains, bestOfEach, chance, dateText, glue, homeLine, jobCost, joinNames, keyOf, money, nameIn, place, placeText, round2, scale, SHEETS, sheetOf, steal, toSheet, verdict, type Placed, type Sheet } from "@/lib/arena";
 import { TEST_GROUPS, testOf } from "@/lib/arena-tests";
+import { fromOrg, MAKERS } from "@/lib/makers";
 import { hanzi } from "@/lib/words";
+import { useAsked } from "./asked";
 import { fetchBoard, useBoard } from "./board-file";
 import { useEarly } from "./early";
 import { useFlip } from "./flip";
@@ -12,7 +14,7 @@ import { Tape } from "./tape";
 import { ToolMark } from "./tool-mark";
 
 const DATASET = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset";
-const MOST = 4;
+const MOST = 4, BOARD_KEYS = ["test", "do", "who", "models"] as const;
 const context = (tokens: number) => tokens >= 1_000_000 ? `${Math.round(tokens / 1_000_000)}M` : `${Math.round(tokens / 1000)}K`;
 
 /** 分数图：一个点是分数，横线是误差范围。灰底那一段，是和第一名分不出高下的范围。 */
@@ -25,7 +27,7 @@ function Ranking({ rows, sheet, links, picked, onPick, over, onOver }: { rows: P
     <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">名次</th><th role="columnheader" scope="col">产品和型号</th><th role="columnheader" scope="col" className="ranking-axis"><span className="sr-only">分数和误差范围</span><span aria-hidden="true">{ticks.map(tick => <i key={tick} style={{ left: `${at(tick)}%` }}>{tick}</i>)}</span></th><th role="columnheader" scope="col">分数</th><th role="columnheader" scope="col">{vote ? "对第一名" : "用过几次"}</th>{priced && <th role="columnheader" scope="col">一份活</th>}<th role="columnheader" scope="col"><span className="sr-only">摆一起比</span></th></tr></thead>
     <tbody role="rowgroup">{rows.map(row => {
       const first = !repeated.has(row.org); repeated.add(row.org);
-      return <tr key={single ? row.org : row.model} data-flip={single ? row.org : row.model} role="row" data-top={row.top || undefined} data-home={row.home || undefined} data-over={row.model === over || undefined} onMouseEnter={() => onOver(row.model)} onMouseLeave={() => onOver(null)}>
+      return <tr key={single ? row.org : row.model} data-flip={single ? row.org : row.model} role="row" data-top={row.top || undefined} data-home={row.home || undefined} data-unsure={row.unsure} data-over={row.model === over || undefined} onMouseEnter={() => onOver(row.model)} onMouseLeave={() => onOver(null)}>
         <td role="cell">{placeText(row)}</td>
         <th role="rowheader" scope="row"><ToolMark name={row.product} size={26} /><span><b><Link href={`/tools/${keyOf(row.org, row.product)}`}>{row.product}</Link></b><small>{links[row.model] ? <Link href={`/models/${links[row.model]}`}>{row.model}</Link> : row.model}</small></span></th>
         <td role="cell" className="ranking-plot" style={band}><span aria-hidden="true">{ticks.map(tick => <i key={tick} style={{ left: `${at(tick)}%` }} />)}<u style={{ left: `${at(row.low)}%`, right: `${100 - at(row.high)}%` }} /><em style={{ left: `${at(row.score)}%` }} /></span></td>
@@ -68,7 +70,7 @@ function Value({ rows, all, over, onOver }: { rows: Placed[]; all: boolean; over
       <line className="axis" x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} />
       <text x={W - PAD.right} y={H - 6} textAnchor="end">一份活的接口价，往右翻着倍涨</text>
       <polyline className="bargain" points={line.map(item => `${x(item.cost)},${y(item.score)}`).join(" ")} />
-      {points.map(item => <g key={item.model} className="point" data-home={item.home || undefined} data-over={item.model === over || undefined} onMouseEnter={() => onOver(item.model)} onMouseLeave={() => onOver(null)}><circle className="hit" cx={x(item.cost)} cy={y(item.score)} r="14" /><circle cx={x(item.cost)} cy={y(item.score)} r={item.model === over ? 7 : 5.5} />{names.has(item.model) && <text className="name" x={names.get(item.model)!.x} y={names.get(item.model)!.y} textAnchor={names.get(item.model)!.anchor}>{item.product}</text>}</g>)}
+      {points.map(item => <g key={item.model} className="point" data-home={item.home || undefined} data-unsure={item.unsure} data-over={item.model === over || undefined} onMouseEnter={() => onOver(item.model)} onMouseLeave={() => onOver(null)}><circle className="hit" cx={x(item.cost)} cy={y(item.score)} r="14" /><circle cx={x(item.cost)} cy={y(item.score)} r={item.model === over ? 7 : 5.5} />{names.has(item.model) && <text className="name" x={names.get(item.model)!.x} y={names.get(item.model)!.y} textAnchor={names.get(item.model)!.anchor}>{item.product}</text>}</g>)}
     </svg>
       {shown && <div className="value-tip" style={{ left: `${x(shown.cost) / W * 100}%`, top: `${y(shown.score) / H * 100}%` }} data-flip={x(shown.cost) > W * .55 || undefined}><b>{shown.product}</b><span>{shown.model}</span><span>{Math.round(shown.score)} 分，一份活 {money(shown.cost)}</span><span>一次最多读 {context(shown.price!.context)} token</span></div>}
     </div>
@@ -80,7 +82,7 @@ function Value({ rows, all, over, onOver }: { rows: Placed[]; all: boolean; over
 const shade = (row: Placed, index: number, of: number) => row.top ? 4 : Math.max(0, 3 - Math.floor(index / of * 4));
 function Matrix({ sheets, home, current, onTest }: { sheets: Sheet[]; home: boolean; current: string; onTest: (id: string) => void }) {
   const ranked = sheets.map(sheet => ({ sheet, rows: place(bestOfEach(home ? sheet.entries.filter(item => item.home) : sheet.entries)) }));
-  const orgs = [...new Set(ranked.flatMap(item => item.rows.map(row => row.org)))].map(org => ({ org, names: [...new Set(ranked.flatMap(item => item.rows.filter(row => row.org === org).map(row => row.product)))], isHome: ranked.some(item => item.rows.some(row => row.org === org && row.home)), on: ranked.filter(item => item.rows.some(row => row.org === org)).length }));
+  const orgs = [...new Set(ranked.flatMap(item => item.rows.map(row => row.org)))].map(org => ({ org, names: [...new Set(ranked.flatMap(item => item.rows.filter(row => row.org === org).map(row => row.product)))], from: fromOrg(MAKERS[org]), on: ranked.filter(item => item.rows.some(row => row.org === org)).length }));
   const spot = (org: string, id: string) => { const rows = ranked.find(item => item.sheet.test.id === id)!.rows, index = rows.findIndex(row => row.org === org); return index < 0 ? Infinity : index; };
   // 从文字换到图和视频，中间空一道。
   const turn = ranked.find(({ sheet }) => sheet.test.medium !== "text")?.sheet.test.id;
@@ -89,38 +91,38 @@ function Matrix({ sheets, home, current, onTest }: { sheets: Sheet[]; home: bool
   return <section className="matrix" aria-labelledby="matrix-title">
     <header><h2 id="matrix-title">各家擅长什么</h2><p>格子里是按分数排的名次，颜色最重的，是第一名，还有和它分不出高下的几家。点一列的名字，就按那一项排，上面的图也跟着换。</p></header>
     <div className="matrix-scroll" tabIndex={0} role="group" aria-label="各家名次，可以左右滑"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">产品</th>{ranked.map(({ sheet }) => <Fragment key={sheet.test.id}>{sheet.test.id === turn && <td className="matrix-gap" aria-hidden="true" />}<th role="columnheader" scope="col" aria-sort={sheet.test.id === current ? "ascending" : undefined}><button type="button" onClick={() => onTest(sheet.test.id)}>{sheet.test.label}</button></th></Fragment>)}</tr></thead>
-      <tbody role="rowgroup">{list.map(item => <tr key={item.org} role="row"><th role="rowheader" scope="row"><span><ToolMark name={item.names[0]} size={24} /><b><Link href={`/tools/${keyOf(item.org)}`}>{item.names.join(" / ")}</Link></b>{!item.isHome && <small>国外</small>}</span></th>{ranked.map(({ sheet, rows }) => { const index = rows.findIndex(entry => entry.org === item.org), row = rows[index]; return <Fragment key={sheet.test.id}>{sheet.test.id === turn && <td className="matrix-gap" aria-hidden="true" />}<td role="cell" data-current={sheet.test.id === current || undefined} data-shade={row ? shade(row, index, rows.length) : undefined} title={row ? `${row.model}，${Math.round(row.score)} 分，误差里排第 ${placeText(row)}` : undefined}>{row ? index + 1 : <span><span className="sr-only">没上榜</span></span>}</td></Fragment>; })}</tr>)}</tbody></table></div>
+      <tbody role="rowgroup">{list.map(item => <tr key={item.org} role="row"><th role="rowheader" scope="row"><span><ToolMark name={item.names[0]} size={24} /><b><Link href={`/tools/${keyOf(item.org)}`}>{item.names.join(" / ")}</Link></b>{item.from !== "home" && <small>{item.from === "away" ? "国外" : "没核到"}</small>}</span></th>{ranked.map(({ sheet, rows }) => { const index = rows.findIndex(entry => entry.org === item.org), row = rows[index]; return <Fragment key={sheet.test.id}>{sheet.test.id === turn && <td className="matrix-gap" aria-hidden="true" />}<td role="cell" data-current={sheet.test.id === current || undefined} data-shade={row ? shade(row, index, rows.length) : undefined} title={row ? `${row.model}，${Math.round(row.score)} 分，误差里排第 ${placeText(row)}` : undefined}>{row ? index + 1 : <span><span className="sr-only">没上榜</span></span>}</td></Fragment>; })}</tr>)}</tbody></table></div>
     <p className="quiet">每家只拿这一项里分最高的型号来比，一共 {Math.max(...ranked.map(item => item.rows.length))} 家。只有一个小点的格子是没上这个榜，不等于做不好。</p>
   </section>;
 }
 
 /** 全站的主角：同一把尺子量所有产品。换项目、换范围，结论和图一起变。 */
-export function ArenaBoard({ ids, first, extra, extras = [], links = {}, home: startHome = false, all: startAll = false, matrix = false, remember = false }: { /** 只看哪几项，不写就是全部，分组挑。 */ ids?: string[]; first?: string; /** 地址里点名的那一项不在常用的十一项里，服务器就把它的数先带过来。 */ extra?: Sheet; /** ids 里不常用的那几项，数跟着页面一起到。 */ extras?: Sheet[]; /** 榜上的型号名，对应型号库里的哪一页。 */ links?: Record<string, string>; home?: boolean; all?: boolean; matrix?: boolean; /** 把选择写进地址，刷新和分享都回得来。 */ remember?: boolean }) {
+export function ArenaBoard({ ids, extra, extras = [], links = {}, home: startHome = false, all: startAll = false, matrix = false, remember = false, things = {} }: { /** 只看哪几项，不写就是全部，分组挑。 */ ids?: string[]; /** 地址里只写了哪件事、没写哪一项的时候，看那件事对应的一项。 */ things?: Record<string, string>; /** 地址里点名的那一项不在常用的十一项里，服务器就把它的数先带过来。 */ extra?: Sheet; /** ids 里不常用的那几项，数跟着页面一起到。 */ extras?: Sheet[]; /** 榜上的型号名，对应型号库里的哪一页。 */ links?: Record<string, string>; home?: boolean; all?: boolean; matrix?: boolean; /** 把选择写进地址，刷新和分享都回得来。 */ remember?: boolean }) {
   const here = (which: string) => sheetOf(which) ?? extras.find(item => item.test.id === which);
-  const sheets = ids ? ids.flatMap(id => here(id) ?? []) : SHEETS, begin = extra?.test.id ?? sheets.find(item => item.test.id === first)?.test.id ?? sheets[0].test.id;
-  const [id, setId] = useState(begin), [last, setLast] = useState(begin), [home, setHome] = useState(startHome), [all, setAll] = useState(startAll), [more, setMore] = useState(false), [over, setOver] = useState<string | null>(null), [picked, setPicked] = useState<string[]>([]);
+  const sheets = ids ? ids.flatMap(id => here(id) ?? []) : SHEETS, base = sheets[0].test.id;
+  const [{ id, home, all }, set] = useAsked(remember ? BOARD_KEYS : [], ask => { const which = remember ? ask("test")[0] ?? things[ask("do")[0]] : undefined; return { id: which && testOf(which) ? which : base, home: remember && ask("who").length ? ask("who")[0] === "home" : startHome, all: remember && ask("models").length ? ask("models")[0] === "all" : startAll }; });
+  const [last, setLast] = useState(here(id) || extra?.test.id === id ? id : base), [more, setMore] = useState(false), [over, setOver] = useState<string | null>(null), [picked, setPicked] = useState<string[]>([]);
   // 常用的十一项跟着页面一起到，其余的点到才取。没取回来之前，先留着上一项，不闪空。
   const file = useBoard(id), kept = useBoard(last), read = (which: string, got: typeof file) => here(which) ?? (extra?.test.id === which ? extra : typeof got === "object" ? toSheet(testOf(which)!, got.part) : undefined), fresh = read(id, file);
   if (fresh && last !== id) setLast(id);
+  const missing = !here(id) && extra?.test.id !== id;
+  useEffect(() => { if (missing) fetchBoard(id); }, [missing, id]);
   const sheet = fresh ?? read(last, kept)!, group = TEST_GROUPS.find(item => item.ids.includes(id)) ?? TEST_GROUPS[0], pool = home ? sheet.entries.filter(item => item.home) : sheet.entries, rows = place(all ? pool : bestOfEach(pool)), short = all ? 20 : 12, shown = more ? rows : rows.slice(0, short);
   function change(next: { id?: string; home?: boolean; all?: boolean }) {
     const now = { id, home, all, ...next };
     if (!here(now.id)) fetchBoard(now.id);
-    setId(now.id); setHome(now.home); setAll(now.all); setMore(false); setOver(null);
-    if (!remember) return;
+    setMore(false); setOver(null);
+    if (!remember) return set(now);
     const query = new URLSearchParams(window.location.search); query.set("test", now.id);
     if (now.home) query.set("who", "home"); else query.delete("who");
-    if (now.all) query.set("models", "all"); else query.delete("models");
-    window.history.replaceState(null, "", `${window.location.pathname}?${query}${window.location.hash}`);
+    if (now.all === startAll) query.delete("models"); else query.set("models", now.all ? "all" : "best");
+    set(now, `${window.location.pathname}?${query}${window.location.hash}`);
   }
   const toggle = (org: string) => setPicked(now => now.includes(org) ? now.filter(item => item !== org) : [...now, org].slice(0, MOST));
   const board = useEarly<HTMLDivElement>(area => { const ticked = [...area.querySelectorAll<HTMLInputElement>(".ranking-pick input:checked")].map(field => field.value); if (ticked.length) setPicked(ticked.slice(0, MOST)); });
   const ready = (which: string) => { if (!here(which)) fetchBoard(which); };
   const tests = (list: string[], label: string) => <div role="group" aria-label={label}>{list.map(which => <button key={which} type="button" aria-pressed={which === id} onPointerEnter={() => ready(which)} onFocus={() => ready(which)} onClick={() => change({ id: which })}>{testOf(which)!.label}</button>)}</div>;
-  const front = rows.filter(row => row.top).map(row => row.org), names = picked.map(org => [...sheet.entries, ...SHEETS.flatMap(item => item.entries)].find(item => item.org === org)!.product), lead = rows[0], second = rows.find(row => !front.includes(row.org)), vote = sheet.test.how === "vote";
-  const follow = useEffectEvent((which: string) => { if (which === id) return; if (!here(which)) fetchBoard(which); setId(which); setMore(false); setOver(null); });
-  // 首页上面换了件事，这里跟着换到那件事对应的一项。
-  useEffect(() => { if (!remember) return; const listen = (event: Event) => follow((event as CustomEvent<string>).detail); addEventListener("raspberry:test", listen); return () => removeEventListener("raspberry:test", listen); }, [remember]);
+  const front = rows.filter(row => row.top).map(row => row.org), names = picked.map(org => nameIn(sheet, org)), lead = rows[0], second = rows.find(row => !front.includes(row.org)), vote = sheet.test.how === "vote";
   return <div className="arena" ref={board}>
     <div className="arena-panel" data-loading={!fresh && file !== "fail" || undefined}>
       <div className="arena-say" aria-live="polite"><h2>{sheet.test.doing}，<br />{verdict(rows)}</h2>{file === "fail" && <p className="notice warning" role="status">{testOf(id)!.label}这一项没取到，网络好了再点一次。下面还是“{sheet.test.label}”。</p>}<p>{home ? second ? `${glue("第一梯队之后是", second.product)}，比第一名低 ${Math.round(lead.score - second.score)} 分。` : "" : homeLine(sheet)}{sheet.test.asks}。</p></div>
@@ -135,7 +137,7 @@ export function ArenaBoard({ ids, first, extra, extras = [], links = {}, home: s
         </div>
         {sheet.test.medium === "text" && <Value rows={rows} all={all} over={over} onOver={setOver} />}
       </div>
-      <div className="arena-key"><span data-home="">国内直接能用</span><span>国外的</span><span data-band="">尺子上压着黑边的这段，落进去就和第一名分不出高下</span><b>名次写成 3–8，是说算上误差，第 3 到第 8 都有可能。</b></div>
+      <div className="arena-key"><span data-home="">国内直接能用</span><span>国外的</span>{rows.some(row => row.unsure) && <span data-unsure="">国内公司，能不能直接用没核到</span>}<span data-band="">尺子上压着黑边的这段，落进去就和第一名分不出高下</span><b>名次写成 3–8，是说算上误差，第 3 到第 8 都有可能。</b></div>
       <p className="arena-source">来自 <a href={DATASET} target="_blank" rel="noopener noreferrer">Arena 公开数据</a>，{dateText(sheet.date)}这一期，榜上 {sheet.total} 款。{vote ? "同一道题，两份匿名答案，真人挑更好的那份。" : "这一项不是投票，看的是真人让它干活时，事办成了没有、要不要反复纠正。"}{sheet.test.blind}。<Link href="/method">分数怎么来的</Link></p>
       {picked.length > 0 && <div className="arena-pick" role="status"><p>{picked.length < 2 ? `选了${glue("", names[0])}，再选一个就能摆一起比。` : `选了${glue("", joinNames(names))}。`}</p><button type="button" className="go" onClick={() => setPicked([])}>清空</button>{picked.length > 1 && <Link className="button" href={`/versus?t=${picked.map((org, index) => keyOf(org, names[index])).join(",")}`}>摆一起比</Link>}</div>}
     </div>

@@ -1,5 +1,6 @@
 /* 按事情选：一件事一条通栏的颜色，名字最大，右边直接写着什么情况用哪个。 */
-.picks-part{padding-top:0}
+.picks-part,.list-page .picks-part:first-of-type{padding-top:0}
+.picks-part:first-of-type>header{padding-top:clamp(14px,1.6vw,26px)}
 .picks-part>header{display:block;margin:0;padding:clamp(40px,4.6vw,76px) 0 clamp(16px,1.6vw,26px)}
 .picks{margin:0 calc(50% - 50vw);padding:0;list-style:none}
 .picks>li{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:10px var(--gap);padding:clamp(24px,2.6vw,42px) var(--edge);background:var(--stage);color:var(--on);--focus:currentColor}

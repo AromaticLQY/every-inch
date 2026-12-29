@@ -3,13 +3,14 @@
 import { Star, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useAsked } from "@/components/asked";
 import { fetchBoard, useBoards } from "@/components/board-file";
 import { CopyLink } from "@/components/copy-link";
 import { useEarly } from "@/components/early";
 import { ToolMark } from "@/components/tool-mark";
 import { TEST_GROUPS, testOf } from "@/lib/arena-tests";
-import { because, CAPS, choose, MOST_TASKS, PRESETS, type Entrant, type Fact, type Needs, type Slim } from "@/lib/choose";
-import { productName } from "@/lib/makers";
+import { because, CAPS, choose, MOST_TASKS, NEED_KEYS, PRESETS, readNeeds, type Entrant, type Fact, type Needs, type Slim } from "@/lib/choose";
+import { fromOrg, productName } from "@/lib/makers";
 import type { BoardFile } from "@/lib/model-types";
 import { money } from "@/lib/price";
 import { glue } from "@/lib/words";
@@ -31,14 +32,14 @@ function Marks({ item, tasks }: { item: Entrant; tasks: string[] }) {
   return <ul className="pick-marks">{tasks.map((id, index) => { const mark = item.marks[index]; return <li key={id} data-top={mark?.top || undefined}><span>{testOf(id)!.label}</span><i aria-hidden="true" style={{ "--w": `${mark ? Math.max(2, Math.round(mark.points)) : 0}%` } as CSSProperties} /><b>{mark ? mark.top ? "第一梯队" : `第 ${mark.place}` : "没上榜"}</b></li>; })}</ul>;
 }
 
-export function Chooser({ start, files, facts, models }: { start: Needs; /** 一开始就选中的几项，服务器先把数带过来。 */ files: Record<string, BoardFile>; facts: Record<string, Fact>; models: Slim[] }) {
-  const [needs, setNeeds] = useState(start), [more, setMore] = useState(false), fetched = useBoards(needs.tasks);
+export function Chooser({ files, facts, models }: { /** 一开始就选中的几项，服务器先把数带过来。 */ files: Record<string, BoardFile>; facts: Record<string, Fact>; models: Slim[] }) {
+  const [needs, setNeeds] = useAsked(NEED_KEYS, readNeeds), [more, setMore] = useState(false), fetched = useBoards(needs.tasks);
   const ready = Object.fromEntries(needs.tasks.flatMap(id => { const file = files[id] ?? fetched[id]; return typeof file === "object" ? [[id, file]] : []; })), waiting = needs.tasks.some(id => !ready[id] && fetched[id] !== "fail"), failed = needs.tasks.filter(id => !ready[id] && fetched[id] === "fail");
   function change(next: Partial<Needs>) {
     const now = { ...needs, ...next }; if (now.star && !now.tasks.includes(now.star)) now.star = null;
-    for (const id of now.tasks) if (!files[id]) fetchBoard(id);
-    setNeeds(now); setMore(false); window.history.replaceState(null, "", `${window.location.pathname}${address(now)}`);
+    setNeeds(now, `${window.location.pathname}${address(now)}`); setMore(false);
   }
+  useEffect(() => { for (const id of needs.tasks) if (!files[id]) fetchBoard(id); }, [needs.tasks, files]);
   // 窄屏上答案在条件下面老远。还没滑到它的时候，先在屏幕底下说一声是谁，改一下条件就跟着变。
   const spot = useRef<HTMLDivElement>(null), [seen, setSeen] = useState(true);
   useEffect(() => { const look = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting || entry.boundingClientRect.top < 0), { rootMargin: "0px 0px -140px" }); if (spot.current) look.observe(spot.current); return () => look.disconnect(); }, []);
@@ -71,7 +72,7 @@ export function Chooser({ start, files, facts, models }: { start: Needs; /** 一
     <div className="chooser-answer" id="pick-answer" ref={spot} data-loading={waiting || undefined}>
       {failed.length > 0 && <p className="notice warning" role="status">{failed.map(id => testOf(id)!.label).join("、")}的成绩没取到，下面没算进去。<button type="button" className="go" onClick={() => failed.forEach(fetchBoard)}>再取一次</button></p>}
       {!needs.tasks.length ? <p className="pick-none">先选要它做什么，答案就出在这里。</p> : lead ? <>
-        <section className="pick-lead" data-from={lead.home ? "home" : "away"} aria-live="polite">
+        <section className="pick-lead" data-from={fromOrg(lead)} aria-live="polite">
           <p>{tied.length ? "这几家分不出高下，先试这个" : far ? "最合适的是" : "先试这个"}</p>
           <h2><Link href={href(lead)}>{lead.name}</Link></h2>
           {!api && <p className="pick-model">{[...new Set(lead.marks.map(mark => mark!.model))].join("、")}</p>}
@@ -80,11 +81,11 @@ export function Chooser({ start, files, facts, models }: { start: Needs; /** 一
           <p className="pick-cost">{api ? lead.model!.cost !== null ? `一份活 ${money(lead.model!.cost)}，读 100 万 token、写 10 万 token 的官网接口价。` : "没查到官网接口价。" : prices.length ? prices.map(item => `${prices.length > 1 ? `${item.name}：` : ""}${item.pricing}`).join("") : "价钱我们还没核过。"}</p>
           <div className="pick-go">{answer.ranked.length > 1 && <Link className="button" href={versus}>{answer.ranked.length > 2 ? "前三名" : "这两家"}摆一起比</Link>}<Link className="button secondary" href={href(lead)}>{api ? "看这个型号" : "看它的价钱和条款"}</Link><CopyLink label="复制这个答案的链接" /></div>
         </section>
-        {shown.length > 0 && <section aria-labelledby="pick-rest"><h3 id="pick-rest">往后排</h3><ol className="pick-rest" start={2}>{shown.map((item, index) => <li key={item.id} data-from={item.home ? "home" : "away"}><span className="pick-place">{index + 2}</span><div><b><ToolMark name={logo(item)} size={26} /><Link href={href(item)}>{item.name}</Link></b><small>{item.tied ? "和第一分不出高下" : ""}{api && item.model!.cost !== null ? `${item.tied ? "，" : ""}一份活 ${money(item.model!.cost)}` : ""}</small></div><Marks item={item} tasks={tasks} /></li>)}</ol>{others.length > shown.length && <button type="button" className="go" onClick={() => setMore(true)}>再看 {Math.min(13, others.length - shown.length)} 家</button>}</section>}
+        {shown.length > 0 && <section aria-labelledby="pick-rest"><h3 id="pick-rest">往后排</h3><ol className="pick-rest" start={2}>{shown.map((item, index) => <li key={item.id} data-from={fromOrg(item)}><span className="pick-place">{index + 2}</span><div><b><ToolMark name={logo(item)} size={26} /><Link href={href(item)}>{item.name}</Link></b><small>{item.tied ? "和第一分不出高下" : ""}{api && item.model!.cost !== null ? `${item.tied ? "，" : ""}一份活 ${money(item.model!.cost)}` : ""}</small></div><Marks item={item} tasks={tasks} /></li>)}</ol>{others.length > shown.length && <button type="button" className="go" onClick={() => setMore(true)}>再看 {Math.min(13, others.length - shown.length)} 家</button>}</section>}
       </> : <div className="pick-none"><p>{waiting ? "正在取成绩…" : "没有同时满足这些条件、又在这几件事上都有成绩的。去掉一个条件，或者少选一件事。"}</p></div>}
       {blocked.length > 0 && <section aria-labelledby="pick-blocked"><h3 id="pick-blocked">成绩不错，被你的条件挡住的</h3><ul className="pick-blocked">{blocked.map(item => <li key={item.id}><ToolMark name={logo(item)} size={24} /><Link href={href(item)}>{item.name}</Link><span>{item.stops.join("，")}</span></li>)}</ul></section>}
-      {partial.length > 0 && <details className="pick-partial" open={answer.ranked.length < 4 || undefined} key={answer.ranked.length < 4 ? "open" : "shut"}><summary>还有 {partial.length} {api ? "款" : "家"}少一件成绩，不进排名</summary><p className="quiet">没上榜不等于做不好，多半是没送去测。别的几件事做得好，也值得试试。</p><ul className="pick-rest">{partial.slice(0, 8).map(item => <li key={item.id} data-from={item.home ? "home" : "away"}><span className="pick-place" aria-hidden="true">·</span><div><b><ToolMark name={logo(item)} size={26} /><Link href={href(item)}>{item.name}</Link></b>{api && item.model!.cost !== null && <small>一份活 {money(item.model!.cost)}</small>}</div><Marks item={item} tasks={tasks} /></li>)}</ul></details>}
+      {partial.length > 0 && <details className="pick-partial" open={answer.ranked.length < 4 || undefined} key={answer.ranked.length < 4 ? "open" : "shut"}><summary>还有 {partial.length} {api ? "款" : "家"}少一件成绩，不进排名</summary><p className="quiet">没上榜不等于做不好，多半是没送去测。别的几件事做得好，也值得试试。</p><ul className="pick-rest">{partial.slice(0, 8).map(item => <li key={item.id} data-from={fromOrg(item)}><span className="pick-place" aria-hidden="true">·</span><div><b><ToolMark name={logo(item)} size={26} /><Link href={href(item)}>{item.name}</Link></b>{api && item.model!.cost !== null && <small>一份活 {money(item.model!.cost)}</small>}</div><Marks item={item} tasks={tasks} /></li>)}</ul></details>}
     </div>
-    {lead && !seen && <a className="pick-now" href="#pick-answer" data-from={lead.home ? "home" : "away"}><span>先试</span><b>{lead.name}</b><small>为什么是它</small></a>}
+    {lead && !seen && <a className="pick-now" href="#pick-answer" data-from={fromOrg(lead)}><span>先试</span><b>{lead.name}</b><small>为什么是它</small></a>}
   </div>;
 }

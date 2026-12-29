@@ -1,3 +1,5 @@
+import { keyOf } from '../src/lib/arena.ts';
+import { MAKERS } from '../src/lib/makers.ts';
 import { spawn } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -45,6 +47,15 @@ try{
  for(const path of ['/lab','/api/lab','/blind']){assert.equal((await fetch(origin+path)).status,404,path);checks.push(`HTTP404 ${path}: testing stays out of the product`);}
  {const list=await fetch(origin+'/find');assert.equal(list.status,200);const body=await list.json() as {items?:unknown[]}|unknown[],items=Array.isArray(body)?body:body.items!;assert.ok(items.length>200);const one=await fetch(origin+'/boards/law');assert.equal(one.status,200);assert.equal((await one.json() as {part:{id:string}}).part.id,'law');assert.equal((await fetch(origin+'/boards/not-a-board')).status,404);const lost=await fetch(origin+'/models/not-a-model');assert.match(await lost.text(),/<meta name="robots" content="noindex"/);checks.push('instant search index, per-test board files and unknown model or board ids behave');}
  for(const [oldPath,newPath]of [['/workbench?tab=puzzle','/me/trials'],['/all','/discover'],['/daily','/discover'],['/assistant','/methods'],['/methods/method-material-inbox','/methods/bookmark-kit'],['/methods/method-project-questions','/methods/interview-proposal']]as const){const response=await fetch(origin+oldPath,{redirect:'manual'});assert.equal(response.status,307);assert.equal(new URL(response.headers.get('location')!,origin).pathname,newPath);checks.push(`legacy redirect ${oldPath} -> ${newPath}`);}
+ // 这几个词在 JS 里是对象自带的名字，查表时没防住就会报错。
+ for(const word of ['constructor','__proto__','toString'])for(const path of ['/methods?q=','/methods?input=','/tools?q=','/search?q=','/models?q=','/prompts?use=','/?do=','/versus?t='])assert.equal((await fetch(origin+path+word)).status,200,path+word);
+ assert.equal((await fetch(origin+'/api/constructor')).status,404);
+ checks.push('object-prototype names in addresses never break a page');
+ // 同一个条件在地址里写两遍，框架给的是一串，不是一句话。
+ for(const path of ['/login?next=/a&next=/b','/?test=video&test=image&do=deck&do=copy','/choose?for=image&for=video&star=image&star=video','/models?q=a&q=b&pin=a&pin=b','/tools?need=home&need=free&for=deck&for=copy','/tools?q=a&q=b','/picks/deck?for=rush&for=wps&by=logic&by=data','/stacks?do=deck&do=copy&pick=a&pick=b','/versus?t=kimi&t=doubao&do=chat&do=webdev','/search?q=a&q=b','/methods?q=a&q=b','/me/trials?method=a&method=b&version=1&version=2','/local?pc=mac&pc=card','/open-source?level=easy&level=docker','/prompts?q=a&q=b&use=make&use=check'])assert.equal((await fetch(origin+path)).status,200,path);
+ checks.push('repeated parameters in addresses never break a page');
+ for(const org of Object.keys(MAKERS)){const response=await fetch(`${origin}/tools/${keyOf(org)}`);assert.equal(response.status,200,`${org} 在榜上，点进去要有自己的一页`);await response.arrayBuffer();}
+ checks.push(`all ${Object.keys(MAKERS).length} companies on the boards have a page`);
  const missing=await fetch(origin+'/methods/not-a-real-method');assert.equal(missing.status,404);const missingHtml=await missing.text();assert.match(missingHtml,/这条内容暂时找不到/);assert.match(missingHtml,/<meta name="robots" content="noindex"/);checks.push(`unknown method renders not-found + noindex (HTTP404)`);
  assert.equal((await api('methods/not-a-real-method')).status,404);checks.push('unknown method API returns actual HTTP404');
  assert.equal((await api('me/trials')).status,401);checks.push('anonymous private endpoint denied');

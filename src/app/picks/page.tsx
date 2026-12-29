@@ -12,7 +12,7 @@ const SHOWN = 3;
 export default function PicksPage() {
   const cases = PICKS.reduce((sum, item) => sum + item.conditions.length, 0);
   return <div className="container list-page">
-    <header className="page-top" data-tone="ink"><h1>你要做的是哪件事？</h1><p className="page-lead">{PICKS.length} 件常做的事，分成 {cases} 种情况。同一件事，情况不同，答案就不同。</p>
+    <header className="page-top"><h1>你要做的是哪件事？</h1><p className="page-lead">{PICKS.length} 件常做的事，分成 {cases} 种情况。同一件事，情况不同，答案就不同。</p>
     <nav className="words" aria-label="直接跳到">{PICK_GROUPS.map(group => <a key={group.title} href={`#${group.slugs[0]}`}>{group.title}</a>)}</nav></header>
     {PICK_GROUPS.map(group => <section key={group.title} id={group.slugs[0]} className="part picks-part" aria-labelledby={`${group.slugs[0]}-title`}><header><h2 id={`${group.slugs[0]}-title`}>{group.title}</h2></header>
       <ul className="picks">{group.slugs.map(slug => {
@@ -20,7 +20,7 @@ export default function PicksPage() {
         return <li key={slug} data-scene={slug}>
           <div className="picks-name"><h3><Link href={`/picks/${slug}`}><ViewTransition name={`thing-${slug}`} share="fly" default="none"><span>{pick.title}</span></ViewTransition></Link></h3><p>{pick.lead}</p></div>
           <ul>{top.map(item => <li key={item.id}><Link href={`/picks/${slug}?for=${item.id}`}><span>{item.label}</span><ToolMark name={item.pick!} size={22} /><b>{item.pick}</b></Link></li>)}</ul>
-          <p className="picks-foot"><Link href={`/picks/${slug}`}>看全部 {pick.conditions.length} 种情况</Link><span>{tests} 项盲测，{papers} 份测评和研究</span></p>
+          <p className="picks-foot"><Link href={`/picks/${slug}`}>看全部 {pick.conditions.length} 种情况<span className="sr-only">：{pick.title}</span></Link><span>{tests} 项盲测，{papers} 份测评和研究</span></p>
         </li>;
       })}</ul></section>)}
   </div>;

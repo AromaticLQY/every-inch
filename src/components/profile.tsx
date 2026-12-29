@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { dateText, jobCost, joinNames, keyOf, money, PART_OF, placeText, round2, scale } from "@/lib/arena";
-import { profile, profileLine, worth, type Point, type Result } from "@/lib/history";
+import { monthText } from "@/lib/dates";
+import { hasPast, profile, profileLine, worth, type Point, type Result } from "@/lib/history";
 import { MAKERS } from "@/lib/makers";
 import { inline } from "@/lib/tools";
 import { ToolMark } from "./tool-mark";
@@ -8,7 +9,7 @@ import { ToolMark } from "./tool-mark";
 /** 同一项里的所有家都画成灰点，它自己画成彩色大点，一眼看出在前面还是后面。 */
 function Strip({ result }: { result: Result }) {
   const { min, max } = scale(result.rows), at = (value: number) => `${round2((value - min) / (max - min) * 100)}%`, { row, rows } = result;
-  return <div className="strip" data-home={row.home || undefined} role="img" aria-label={`${rows.length} 家里第 ${placeText(row)}，第一名是${rows[0].product}`}>
+  return <div className="strip" data-home={row.home || undefined} data-unsure={row.unsure} role="img" aria-label={`${rows.length} 家里第 ${placeText(row)}，第一名是${rows[0].product}`}>
     {rows.filter(item => item.org !== row.org).map(item => <i key={item.org} title={`${item.product}，${Math.round(item.score)} 分`} style={{ left: at(item.score) }} />)}
     <u style={{ left: at(row.low), right: `${round2((max - row.high) / (max - min) * 100)}%` }} /><em title={`${row.product}，${Math.round(row.score)} 分`} style={{ left: at(row.score) }} />
   </div>;
@@ -29,7 +30,6 @@ export function Spark({ points, label, wide = W, tall = H }: { points: Point[]; 
   </svg>;
 }
 const trend = (points: Point[]) => { const known = points.filter(point => point.value !== null); return known.length < 2 ? null : { from: known[0], to: known.at(-1)!, since: known.length }; };
-const monthText = (date: string) => `${date.slice(0, 4)} 年 ${Number(date.slice(5, 7))} 月`;
 
 /** 工具页的成绩单：十一项里行在哪、一年里是涨是跌、贵不贵。 */
 export function Profile({ org, name, only }: { org: string; name: string; only?: string }) {
@@ -45,7 +45,7 @@ export function Profile({ org, name, only }: { org: string; name: string; only?:
         <th role="rowheader" scope="row"><Link href={`/?test=${result.sheet.test.id}`}>{result.sheet.test.label}</Link><small>{result.row.product === name ? result.row.model : `${result.row.product}：${result.row.model}`}</small></th>
         <td role="cell" className="profile-place"><b>第 {placeText(result.row)}</b><small>{result.rows.length} 家{result.home && `，国内第 ${result.home}`}</small></td>
         <td role="cell" className="profile-strip"><Strip result={result} /></td>
-        <td role="cell" className="profile-trail">{change ? <Spark points={result.trail} label={`${monthText(change.from.date)}是 ${change.from.value} 次，${monthText(change.to.date)}是 ${change.to.value} 次`} /> : <span className="none">{result.sheet.test.how === "usage" ? "不是投票，没有走势" : "刚上榜"}</span>}</td>
+        <td role="cell" className="profile-trail">{change ? <Spark points={result.trail} label={`${monthText(change.from.date)}是 ${change.from.value} 次，${monthText(change.to.date)}是 ${change.to.value} 次`} /> : <span className="none">{result.sheet.test.how === "usage" ? "不是投票，没有走势" : hasPast(result.sheet) ? "刚上榜" : "往期没有存"}</span>}</td>
         <td role="cell" className="profile-share">{result.share === null ? <span className="none">—</span> : <><b>{result.share}</b><small> 次</small>{change && Math.abs(change.to.value! - change.from.value!) >= 4 && <em data-up={change.to.value! > change.from.value! || undefined}>{change.to.value! > change.from.value! ? "涨" : "降"}了 {Math.abs(change.to.value! - change.from.value!)}</em>}</>}</td>
       </tr>; })}</tbody></table>
       <p className="arena-source">彩色的点是{inline(name).trimEnd()}，灰点是别家，越靠右分越高。“盲选被选中”是和除它以外最强的那家放在一起，一百次里大约选它几次，走势图里的虚线是 50 次，也就是平手。数据来自 <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener noreferrer">Arena 公开数据</a>，最新一期 {newest && dateText(newest)}。<Link href="/method">分数怎么来的</Link></p>
@@ -71,5 +71,5 @@ export function Strengths({ org, only }: { org: string; only?: string }) {
 }
 /** 榜上的几家，一行一个。画图、做视频另有名字的，一起写出来。 */
 export function MakerRows({ orgs }: { orgs: string[] }) {
-  return <ul className="rest-tools">{orgs.map(org => { const maker = MAKERS[org], also = [...new Set([maker.image, maker.video])].filter(name => name && name !== maker.name); return <li key={org}><ToolMark name={maker.name} size={34} /><div><h3><Link href={`/tools/${keyOf(org)}`}>{maker.name}</Link>{(also.length > 0 || !maker.home) && <small>{[...also, ...(maker.home ? [] : ["国外"])].join("，")}</small>}</h3><Strengths org={org} /></div></li>; })}</ul>;
+  return <ul className="rest-tools">{orgs.map(org => { const maker = MAKERS[org], also = [...new Set([maker.image, maker.video])].filter(name => name && name !== maker.name); return <li key={org}><ToolMark name={maker.name} size={34} /><div><h3><Link href={`/tools/${keyOf(org)}`}>{maker.name}</Link>{(also.length > 0 || !maker.home) && <small>{[...also, ...(maker.home ? [] : [maker.unsure ? "国内能不能直接用没核到" : "国外"])].join("，")}</small>}</h3><Strengths org={org} /></div></li>; })}</ul>;
 }

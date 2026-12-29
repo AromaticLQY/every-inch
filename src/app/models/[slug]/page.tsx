@@ -8,7 +8,8 @@ import { partOf } from "@/lib/all-boards";
 import { dateText, keyOf, money } from "@/lib/arena";
 import { TEST_GROUPS, testOf } from "@/lib/arena-tests";
 import { MAKERS } from "@/lib/makers";
-import { axisOf, edge, EXAM_LABEL, metricOf, monthText, placeOf, round2, show, stepName, STEPS, tokens, valueOf, type MetricId, type Model } from "@/lib/metrics";
+import { monthText } from "@/lib/dates";
+import { axisOf, edge, EXAM_LABEL, metricOf, placeOf, round2, show, stepName, STEPS, tokens, valueOf, type MetricId, type Model } from "@/lib/metrics";
 import type { ExamId } from "@/lib/model-types";
 import { ALL, before, betterDeals, cheaperPeers, META, modelOf, rowOf, versions } from "@/lib/models";
 import "@/app/styles/models.css";
@@ -36,7 +37,7 @@ export default async function ModelPage({ params }: Props) {
   const best = groups.flatMap(group => group.items).sort((a, b) => a.mine[5] / a.total - b.mine[5] / b.total), ladder = Object.entries(row.ladder ?? {}) as [ExamId, Record<string, number>][];
   const how = price && (price.place <= price.of / 3 ? "算便宜的" : price.place <= price.of * 2 / 3 ? "价钱在中间" : "算贵的");
   return <div className="container list-page" data-from={model.home ? "home" : "away"}>
-    <header className="page-top model-top" data-tone="tape">
+    <header className="page-top model-top" data-from={model.home ? "home" : "away"}>
       <div><nav className="crumbs" aria-label="现在在哪"><Link href="/models">型号库</Link><span aria-current="page">{model.product}</span></nav><h1><ToolMark name={model.product} size={64} />{model.name}</h1>
         <p className="metadata"><Link className="text-inline" href={`/tools/${keyOf(model.org)}`}>{model.product}</Link><span>{maker.company}</span><span>{model.released.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1 年 $2 月 $3 日")}发布</span><span>{model.home ? "国内直接能用" : "在国内要额外条件"}</span>{model.open && <span><Term id="open-weights">权重公开</Term>，能自己装</span>}</p></div>
       <Link className="button secondary" href={`/models?pin=${model.slug}`}>拿去和别的比</Link>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ToolMark } from "@/components/tool-mark";
-import { monthText, rank, show } from "@/lib/metrics";
+import { monthText } from "@/lib/dates";
+import { rank, show } from "@/lib/metrics";
 import { ALL } from "@/lib/models";
 import "@/app/styles/models.css";
 

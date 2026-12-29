@@ -11,7 +11,7 @@
  .stage{grid-column:1;grid-row:3;padding-left:0}
  .explorer .answer{grid-row:2}
  .cases{padding:34px 0 6px}
- .cases ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cases ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
  .home-end,.moment,.ideas,.routes{grid-template-columns:minmax(0,1fr)}
  .moment-series{max-width:560px}
  .method-top,.relay-detail{grid-template-columns:minmax(0,1fr)}
@@ -40,7 +40,13 @@
  .menu-close{top:auto;bottom:0;left:0;width:100%;height:calc(62px + env(safe-area-inset-bottom))}
  .site-footer>div{grid-template-columns:minmax(0,1fr)}
  .page-nav{top:0}
+ .page-who{gap:5px;transition:opacity .2s}
+ .page-who b{display:none}
+ .page-who[data-on]{padding-right:16px}
  .part>header{grid-template-columns:minmax(0,1fr)}
+ .page-top{grid-template-columns:minmax(0,1fr)}
+ .page-top:not(:has(>.crumbs))>:is(h1,.page-lead,.search-bar):not(:only-child){grid-column:1;grid-row:auto}
+ .page-top:not(:has(>.crumbs))>:is(.page-lead,.search-bar){margin:12px 0 0}
  .part>header :is(p,.go){grid-column:1;grid-row:auto}
  .part>header .go{justify-self:start}
  .bibliography h3 a,.ref{display:inline-block;padding-block:4px}
@@ -81,10 +87,14 @@
  .answer-go{grid-column:1;grid-row:auto;justify-content:stretch}
  .answer-go .button{flex:1 1 auto}
  .home-end,.moment{margin-top:76px}
+ .earn-list summary{grid-template-columns:42px minmax(0,1fr) 20px;gap:2px 10px;padding:14px 0}
+ .earn-list summary p{grid-column:2;grid-row:2}
+ .earn-list summary>svg{grid-column:3;grid-row:1}
+ .earn-list [open]>summary p{display:none}
+ .earn-open{padding-left:0}
  .moment{padding-block:48px}
  .moment form>div{flex-direction:column}
  .part{padding-top:76px}
- :is(.rows,.news,.facts,.bibliography,.questions,.plain-steps,.rescues dl,.offers){}
  .facts>div,.rescues dl>div,.offers>li,.bibliography>li,.earn-how,.clashes article,.mini-boards{grid-template-columns:minmax(0,1fr)}
  .drill{padding:18px}
  .drill-question{font-size:19px}
@@ -106,12 +116,6 @@
  .sheet td::before{content:attr(data-name);display:block;font-size:15px;font-weight:650}
  .sheet td[data-best]{background:none}
  .filter-drawer form,.discovery-selectors{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}
- .stack-row{padding:18px 0}
- .stack-row .relay.is-compact{grid-auto-flow:row;grid-auto-columns:auto}
- .stack-row .relay.is-compact li{grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:0;align-content:center}
- .stack-row .relay.is-compact li+li::before{left:13px;top:-7px;width:0;height:14px;border-top:0;border-left:2px solid var(--line)}
- .stack-row .relay-face{margin:0}
- .stack-row header .go{margin-left:0;flex-basis:100%}
  .bench{}
  .bench-tabs{gap:0;justify-content:space-between}
  .bench-tabs button{font-size:16.5px;min-height:52px}
@@ -128,7 +132,7 @@
 /* 打到纸上：换回浅色，去掉只有屏幕上才用得着的，一张卡别拆成两页。 */
 @media print{
  :root{--bg:#fff;--paper:#fff;--soft:#f3f2ee;--ink:#111;--muted:#4d4b45;--line:#c9c6bd;--accent:#111;--accent-soft:#eee;--button-ink:#fff;color-scheme:light}
- .menu-open,:is(.topbar,.bottombar,.site-footer,.page-nav,.skip-link,.slip-foot,.drill,.jump,.oss-filter,.empty-state .button,.answer-go,.ranking-pick){display:none!important}
+ .menu-open,:is(.topbar,.bottombar,.site-footer,.page-nav,.skip-link,.slip-foot,.drill,.jump,.oss-shelf form,.empty-state .button,.answer-go,.ranking-pick){display:none!important}
  body{padding:0;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .container{width:auto;max-width:none;margin:0}
  .part{padding-top:28px}

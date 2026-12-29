@@ -1,3 +1,4 @@
+import { askOf } from "../src/lib/ask.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LOCAL_FILES } from "../content/local.data.ts";
@@ -35,5 +36,5 @@ test("自己电脑：每种电脑、每一档内存都有话说，推荐的一�
 });
 test("自己电脑：尺子上的位置来回换算不走样，地址乱写就用默认的", () => {
   for (const stop of STOPS) assert.equal(stopNear(alongTape(stop)), stop); assert.equal(stopNear(-20), STOPS[0]); assert.equal(stopNear(200), STOPS.at(-1));
-  assert.deepEqual(readPc({ pc: "card", gb: "24" }), { pc: "card", gb: 24 }); assert.deepEqual(readPc({ pc: "toString", gb: "17" }), { pc: null, gb: 16 });
+  assert.deepEqual(readPc(askOf({ pc: "card", gb: "24" })), { pc: "card", gb: 24 }); assert.deepEqual(readPc(askOf({ pc: "toString", gb: "17" })), { pc: null, gb: 16 });
 });

@@ -10,7 +10,7 @@ let kept: Promise<Find[]> | null = null;
 /** 目录一份到底只取一次。取坏了下次再取。 */
 export const fetchFinds = () => kept ??= fetch("/find").then(async reply => { if (!reply.ok) throw new Error(String(reply.status)); return await reply.json() as Find[]; }).catch(error => { kept = null; throw error; });
 const PAST = "raspberry:found";
-const readPast = (): Find[] => { try { const list = JSON.parse(localStorage.getItem(PAST) ?? "[]"); return Array.isArray(list) ? list.filter(item => typeof item?.t === "string" && typeof item?.u === "string" && item.u.startsWith("/") && item.k in FIND_NAME).slice(0, 5) : []; } catch { return []; } };
+const readPast = (): Find[] => { try { const list = JSON.parse(localStorage.getItem(PAST) ?? "[]"); return Array.isArray(list) ? list.filter(item => typeof item?.t === "string" && typeof item?.u === "string" && item.u.startsWith("/") && Object.hasOwn(FIND_NAME, item.k)).slice(0, 5) : []; } catch { return []; } };
 const EXAMPLES = ["Kimi 和豆包", "做 PPT", "编造率", "Claude Haiku", "token"];
 
 /** 边打边出结果。方向键挑，回车走；搜不到就去整站搜。 */

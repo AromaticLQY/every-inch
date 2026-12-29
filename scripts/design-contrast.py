@@ -50,10 +50,10 @@ for theme, values in (('浅色', light), ('深色', {**light, **dark})):
 for scene in ('deck', 'table', 'copy', 'research', 'feeling', 'code', 'poster', 'video', 'meeting', 'contract', 'translate', 'resume', 'homework'):
     look = tokens('src/app/styles/shell.css', f'[data-scene={scene}]')
     check(f'{scene}：色块上的字', look['--on'], look['--stage'])
-for tone in ('tape', 'ink', 'mint', 'lilac', 'sky'):
-    look = tokens('src/app/styles/shell.css', f'[data-tone={tone}]')
-    check(f'{tone} 页头上的字', look['--on-tone'], look['--tone'])
-    if '--muted' in look: check(f'{tone} 页头上的灰字', look['--muted'], look['--tone'])
+for tone, selector in (('黑', '[data-tone=ink]'), ('国内蓝', '.page-top[data-from=home]'), ('国外橙', '.page-top[data-from=away]'), ('没核到灰', '.page-top[data-from=unsure]')):
+    look = tokens('src/app/styles/shell.css', selector)
+    check(f'{tone}页头上的字', look['--on-tone'], look['--tone'])
+    if '--muted' in look: check(f'{tone}页头上的灰字', look['--muted'], look['--tone'])
 # 名牌、首字方块、两边的大色块：蓝底白字，橙底黑字
 check('国内：蓝底白字', '#ffffff', shell['--home'])
 check('国外：橙底黑字', '#0b0b0c', shell['--away'])

@@ -1,3 +1,4 @@
+import { EVERY } from "./all-boards.ts";
 import { bestOfEach, better, chance, glue, jobCost, money, ORG_OF, owns, place, placeText, round2, scale, SHEETS, standing, type Placed, type Sheet } from "./arena.ts";
 import { MAKERS } from "./makers.ts";
 import { axisOf, metricOf, placeOf, rank, show, spanOf, valueOf, type MetricId, type Model } from "./metrics.ts";
@@ -6,14 +7,15 @@ import { sayOf, type Strip, type StripMark } from "./strip.ts";
 import { isAway } from "./tools.ts";
 
 /** 摆在一起比的一方：可能工具库里有，可能只在榜上有，也可能两边都有。 */
-export interface Side { /** 地址里用的名字。 */ key: string; name: string; org?: string; /** 只算用这个名字上榜的那几项。 */ only?: string; product?: string; home: boolean; /** 在几项盲测里有分。 */ tests: number; }
+export interface Side { /** 地址里用的名字。 */ key: string; name: string; org?: string; /** 只算用这个名字上榜的那几项。 */ only?: string; product?: string; home: boolean; unsure?: true; /** 在几项盲测里有分。 */ tests: number; }
 export const MOST = 4;
 const productByOrg = Object.fromEntries(Object.entries(ORG_OF).map(([product, org]) => [org, product]));
-const countTests = (org: string, only?: string) => SHEETS.filter(sheet => sheet.entries.some(item => owns(item, org, only))).length;
+const on = (sheets: Sheet[], org: string, only?: string) => sheets.filter(sheet => sheet.entries.some(item => owns(item, org, only))).length;
+const countTests = (org: string, only?: string) => on(SHEETS, org, only) || on(EVERY, org, only);
 
 /** 能选的都有谁：榜上的公司，加上工具库里没上榜的产品。 */
 export function sidesFrom(products: { id: string; name: string }[]): Side[] {
-  const made = Object.entries(MAKERS).filter(([org]) => countTests(org) > 0).map(([org, maker]) => { const product = productByOrg[org], known = products.find(item => item.id === product); return { key: known ? known.id : org, name: known?.name ?? maker.name, org, product: known?.id, home: maker.home, tests: countTests(org) }; });
+  const made = Object.entries(MAKERS).filter(([org]) => countTests(org) > 0).map(([org, maker]) => { const product = productByOrg[org], known = products.find(item => item.id === product); return { key: known ? known.id : org, name: known?.name ?? maker.name, org, product: known?.id, home: maker.home, ...(maker.unsure && { unsure: true as const }), tests: countTests(org) }; });
   const rest = products.filter(item => !made.some(side => side.product === item.id)).map((item): Side => { const board = standing(item.id); return { key: item.id, name: item.name, ...board, product: item.id, home: !isAway(item.name), tests: board ? countTests(board.org, board.only) : 0 }; });
   return [...made.sort((a, b) => Number(b.home) - Number(a.home) || b.tests - a.tests), ...rest];
 }
@@ -44,7 +46,7 @@ const named = (rows: { mark: StripMark; score: number }[]) => [...rows].sort((a,
 export function voteStrips(sides: Side[], sheets: Sheet[] = SHEETS): Strip[] {
   return rounds(sides, sheets).map(({ sheet, cells }) => {
     const all = bestOfEach(sheet.entries), { min, max } = scale(all), at = (value: number) => clip((value - min) / (max - min) * 100), { test } = sheet, kind = test.medium === "text" ? "text" as const : "media" as const;
-    const rows = cells.flatMap(({ row, best }, index) => row ? [{ row, score: row.score, mark: { side: sides[index].key, name: sides[index].name, home: row.home, at: at(row.score), from: at(row.low), to: at(row.high), value: String(Math.round(row.score)), error: `±${Math.round((row.high - row.low) / 2)}`, place: `${all.length} 家里第 ${placeText(row)}`, model: row.product === sides[index].name ? row.model : `${row.product}：${row.model}`, best } }] : []);
+    const rows = cells.flatMap(({ row, best }, index) => row ? [{ row, score: row.score, mark: { side: sides[index].key, name: sides[index].name, home: row.home, ...(row.unsure && { unsure: true as const }), at: at(row.score), from: at(row.low), to: at(row.high), value: String(Math.round(row.score)), error: `±${Math.round((row.high - row.low) / 2)}`, place: `${all.length} 家里第 ${placeText(row)}`, model: row.product === sides[index].name ? row.model : `${row.product}：${row.model}`, best } }] : []);
     const marks = rows.map(item => item.mark), sorted = named(rows), top = rows.find(item => item.mark === sorted[0].mark)!, next = sorted.find(item => !item.mark.best), rest = next && rows.find(item => item.mark === next.mark)!;
     const more = marks.length < 2 || !rest ? "" : test.how === "vote" ? glue("和", rest.mark.name, "放在一起盲选，一百次里大约选", `${marks.filter(mark => mark.best).length > 1 ? top.mark.name : "它"} ${chance(top.score, rest.score)} 次`) : glue("比", rest.mark.name, `高 ${Math.round(top.score - rest.score)} 分`);
     return { id: test.id, label: test.label, asks: test.asks, kind, href: `/evaluations?test=${test.id}`, others: all.filter(item => !rows.some(({ row }) => row === item || row.model === item.model)).map(item => at(item.score)), zone: marks.length > 1 ? [top.mark.from, top.mark.to] : null, marks, missing: cells.flatMap((cell, index) => cell.row ? [] : [sides[index].name]), say: sayOf(marks, kind, false), more };

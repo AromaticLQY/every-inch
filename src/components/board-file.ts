@@ -13,6 +13,8 @@ export function fetchBoard(id: string) {
   kept.set(id, "wait"); tell();
   fetch(`/boards/${id}`).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<BoardFile>; }).then(file => { kept.set(id, file); tell(); }).catch(() => { kept.set(id, "fail"); tell(); });
 }
+/** 断网时没取到的，网回来自己补上。 */
+if (typeof window !== "undefined") addEventListener("online", () => kept.forEach((file, id) => { if (file === "fail") fetchBoard(id); }));
 /** 没点过是 undefined，在取是 wait，没取到是 fail。 */
 export function useBoard(id: string): BoardFile | "wait" | "fail" | undefined {
   return useSyncExternalStore(watch, () => kept.get(id), () => undefined);

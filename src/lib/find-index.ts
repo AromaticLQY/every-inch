@@ -24,7 +24,7 @@ export const PAGES: Find[] = [
   { k: "page", t: "最近变化", s: "榜上动了什么，要不要跟着换", u: "/discover", w: "更新 新闻 动态 新模型" },
   { k: "page", t: "照着做", s: "一步一步的做法，材料和要说的话都写好了", u: "/methods", w: "教程 方法 怎么做 练手" },
   { k: "page", t: "提示词", s: `${promptShelf().length} 条，空着的地方当场填，填完复制`, u: "/prompts", w: "prompt 模板 咒语 话术 复制 指令 小工序" },
-  { k: "page", t: "怎么搭配", s: "几样工具接起来用，哪一步换谁", u: "/stacks", w: "组合 工作流 流程" },
+  { k: "page", t: "怎么搭配", s: "一件事拆成几步，每步交给哪个 AI，做完交什么给下一步", u: "/stacks", w: "组合 工作流 流程 分工 接力 搭配 配合 几个AI一起用" },
   { k: "page", t: "学会和赚钱", s: "13 条路，从会用到有人付钱", u: "/routes", w: "副业 赚钱 挣钱 学习 入门 接单 搞钱 变现" },
   { k: "page", t: "看懂 AI", s: "常被问到的几个问题，再加一份名词解释", u: "/learn", w: "科普 知识 名词 术语 入门" },
   { k: "page", t: "分数怎么来的", s: "盲测怎么做、误差怎么看、说明不了什么", u: "/method", w: "方法论 误差 elo 可信" },
@@ -34,7 +34,7 @@ export const PAGES: Find[] = [
   { k: "page", t: "我的记录", s: "收藏的方法和跟做到哪一步", u: "/me/trials", w: "收藏 历史 进度" },
 ];
 /** 人会怎么搜这几篇。 */
-const NOTE_WORDS: Record<NoteId, string> = { code: "写代码 编程 程序 代码 coding 改代码 cursor 报错 网页", lines: "选型 区别 pro flash mini 旗舰 小号", price: "性价比 便宜 价格 划算", think: "思考 深度思考 推理 慢", vote: "盲测 跑分 榜单 考试", madeup: "幻觉 编造率 编造 胡说 瞎编 不准", gap: "国产 国内 国外 差距 追上", open: "开源 本地部署 私有化 下载 自己装", context: "上下文 长文本 字数 token 太长", cost: "api 接口 价格 成本 计费 多少钱" };
+const NOTE_WORDS: Record<NoteId, string> = { yearly: "会员 年费 包年 包月 月付 年付 订阅 续费 多少钱 划算 值不值 买哪个 充值", code: "写代码 编程 程序 代码 coding 改代码 cursor 报错 网页", lines: "选型 区别 pro flash mini 旗舰 小号", price: "性价比 便宜 价格 划算", think: "思考 深度思考 推理 慢", vote: "盲测 跑分 榜单 考试", madeup: "幻觉 编造率 编造 胡说 瞎编 不准", gap: "国产 国内 国外 差距 追上", open: "开源 本地部署 私有化 下载 自己装", context: "上下文 长文本 字数 token 太长", cost: "api 接口 价格 成本 计费 多少钱" };
 export function findIndex(catalog: Catalog): Find[] {
   return [
     ...PAGES,

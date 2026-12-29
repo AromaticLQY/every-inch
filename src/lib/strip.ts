@@ -13,6 +13,8 @@ export function tally(keys: string[], strips: Strip[]): { shared: number; sides:
 }
 const COUNT = (count: number) => count === 2 ? "两" : hanzi(count);
 /** 最上面那句大字。挑了几件事，就只按那几件说。 */
+/** 有一家明显比别家好，不是并列，也不是只有一家有成绩。 */
+export const apart = (strip: Strip) => strip.marks.length > 1 && strip.marks.filter(mark => mark.best).length === 1;
 export function headline(keys: string[], names: Record<string, string>, strips: Strip[], chosen: boolean): string {
   const { shared, sides } = tally(keys, strips), order = [...sides].sort((a, b) => b.alone - a.alone || b.tied - a.tied), [first, second] = order, name = names[first.key];
   if (!shared) return chosen ? "这几件事，没有同时测过它们" : "没有哪项盲测同时测过它们";

@@ -1682,6 +1682,192 @@ export const CATALOG: Catalog = {
         }
       ],
       "taskIds": []
+    },
+    {
+      "id": "aippt",
+      "slug": "aippt",
+      "name": "AiPPT",
+      "summary": "专门做 PPT 的网站，一句话或一份文档变成整套，模板多。",
+      "url": "https://www.aippt.cn/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "只有一次性的试用：注册送 1000 积分，经典生成一共 6 次，做出来的不能下载。会员分标准和专业两档，价钱要登录才显示，我们没看到。",
+      "pricingSourceId": "src-aippt-plans",
+      "pricingCheckedAt": "2026-12-28",
+      "privacy": "隐私政策说，存你上传的内容只为了让你再次使用，不作别的用途。",
+      "commercial": "paid",
+      "rights": "会员做的 PPT 可以以个人名义商用，到期前做好的，到期后还能接着用。这份授权只给个人，公司拿去用不算在内。免费用户做的，只能用在非商业的地方。",
+      "policySourceIds": [
+        "src-aippt-terms",
+        "src-aippt-privacy"
+      ],
+      "setup": "打开网页注册。应用商店里有好几款重名的，开发者不是这一家，从官网进最稳。",
+      "exportFormats": [
+        "PPTX",
+        "PDF",
+        "图片，都要会员"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "导入 Word、PDF、长文本，下载源文件，都要标准会员。专业模式标准会员能下载，创意模式和小方同学要专业版会员才能下载。",
+          "sourceIds": [
+            "src-aippt-plans"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "interview-proposal"
+      ]
+    },
+    {
+      "id": "quark-ppt",
+      "slug": "quark-ppt",
+      "name": "夸克 PPT",
+      "summary": "装在夸克浏览器里，一句话、文档、图片都能变成 PPT，页面能接着改。",
+      "url": "https://www.quark.cn/documents/help/ai-ppt",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "desktop",
+        "mobile"
+      ],
+      "pricing": "官方手册没写做 PPT 收不收费，我们也没查到单独的标价。",
+      "pricingSourceId": "src-quark-ppt",
+      "pricingCheckedAt": "2026-12-28",
+      "privacy": "用户协议写明，你输入的内容会拿去优化和训练模型，我们没看到能关掉的地方。",
+      "commercial": "no",
+      "rights": "《夸克智能服务协议》单独写了 AI PPT：只能用在非商业的学习和交流，点名不许拿去销售、做广告、做营销。",
+      "policySourceIds": [
+        "src-quark-ai-terms",
+        "src-quark-terms"
+      ],
+      "setup": "装好夸克浏览器，登录后打开夸克 PPT。",
+      "exportFormats": [
+        "PPTX",
+        "PDF",
+        "长图"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "能上传 Word、PDF 和图片生成，也能把现成的 PPT 交给它美化，还能存自己的模板。",
+          "sourceIds": [
+            "src-quark-ppt"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "study-tutorial"
+      ]
+    },
+    {
+      "id": "liveppt",
+      "slug": "liveppt",
+      "name": "美图 LivePPT",
+      "summary": "美图设计室里做 PPT 的那一块，偏视觉，带动画效果。",
+      "url": "https://www.designkit.cn/ppt/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "browser",
+        "mobile"
+      ],
+      "pricing": "会员连续包月 30 元，包季 68 元，包年 218 元，看的是应用商店。这个会员管不管下载 PPT 没写清楚，网页上只说生成大纲不要钱。",
+      "pricingSourceId": "src-liveppt-store",
+      "pricingCheckedAt": "2026-12-28",
+      "privacy": "隐私政策里没提会不会拿你的内容训练 AI。先用公开或去掉真名的材料。",
+      "commercial": "unclear",
+      "rights": "协议只管到海报：用它的模板和素材做的，仅限个人学习、交流这类非商业用途。AI 生成的 PPT 能不能商用，没有单独写。",
+      "policySourceIds": [
+        "src-liveppt-terms",
+        "src-liveppt-privacy"
+      ],
+      "setup": "打开网页，登录后用。",
+      "exportFormats": [
+        "还没核对"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "一句话、粘贴文字、导入 Word、PDF、XMind 都能生成，页数和大纲可以自己改。",
+          "sourceIds": [
+            "src-liveppt-home"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "interview-proposal"
+      ]
+    },
+    {
+      "id": "islide",
+      "slug": "islide",
+      "name": "iSlide",
+      "summary": "装在 PowerPoint 和 WPS 里的插件，不用换地方，就在手上那份里找模板、排版、让 AI 写。",
+      "url": "https://www.islide.cc/",
+      "category": "办公助手",
+      "languages": [
+        "zh-CN"
+      ],
+      "region": "中国大陆产品",
+      "access": [
+        "desktop",
+        "browser"
+      ],
+      "pricing": "有一部分模板登录就能下，不收钱。AI 功能先送几次，用完要开会员。会员多少钱，我们没找到公开的标价。",
+      "pricingSourceId": "src-islide-ai-terms",
+      "pricingCheckedAt": "2026-12-28",
+      "privacy": "你输入的内容会传给第三方的大模型，境内境外都有，协议说对方可能拿去训练。机密材料别往里放。",
+      "commercial": "unclear",
+      "rights": "模板写得清楚：不收钱的能商用，但要写明出处；会员模板能以个人名义商用，公司要用得买企业会员。AI 写的内容归谁，协议没写。",
+      "policySourceIds": [
+        "src-islide-rights",
+        "src-islide-ai-terms"
+      ],
+      "setup": "在官网下载插件，装好后打开 PowerPoint 或 WPS。",
+      "exportFormats": [
+        "PPTX，就在 PowerPoint 或 WPS 里"
+      ],
+      "modelRelation": "unknown",
+      "claims": [
+        {
+          "text": "会员期内下载过的模板，过期以后还能接着用，不用写出处。",
+          "sourceIds": [
+            "src-islide-rights"
+          ],
+          "verification": "vendor_claim",
+          "note": "官方说明，本站还没有单独测过。"
+        }
+      ],
+      "taskIds": [
+        "data-brief",
+        "interview-proposal"
+      ]
     }
   ],
   "methods": [
@@ -5224,6 +5410,258 @@ export const CATALOG: Catalog = {
       "active": true,
       "allowHosts": [
         "help.openai.com"
+      ]
+    },
+    {
+      "id": "src-aippt-plans",
+      "name": "AiPPT 会员权益对比",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.aippt.cn/personal-center",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.aippt.cn"
+      ]
+    },
+    {
+      "id": "src-aippt-terms",
+      "name": "AiPPT 增值服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.aippt.cn/help/vip-agreement",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.aippt.cn"
+      ]
+    },
+    {
+      "id": "src-aippt-privacy",
+      "name": "AiPPT 隐私政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.aippt.cn/help/privacy-policy",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.aippt.cn"
+      ]
+    },
+    {
+      "id": "src-quark-ppt",
+      "name": "夸克 PPT 使用手册",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.quark.cn/documents/help/ai-ppt",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.quark.cn"
+      ]
+    },
+    {
+      "id": "src-quark-ai-terms",
+      "name": "夸克智能服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://terms.alicdn.com/legal-agreement/terms/c_platform_service_agreement/20240531115521894/20240531115521894.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "terms.alicdn.com"
+      ]
+    },
+    {
+      "id": "src-quark-terms",
+      "name": "夸克 PC 端用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20230727183841535/20230727183841535.html",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "terms.alicdn.com"
+      ]
+    },
+    {
+      "id": "src-liveppt-home",
+      "name": "美图 LivePPT 官网",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.designkit.cn/ppt/",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.designkit.cn"
+      ]
+    },
+    {
+      "id": "src-liveppt-store",
+      "name": "美图设计室在苹果应用商店的标价",
+      "type": "official",
+      "tier": 1,
+      "url": "https://apps.apple.com/cn/app/id875654777",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "厂商在苹果应用商店自己填的标价；安卓和网页上可能不一样，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "apps.apple.com"
+      ]
+    },
+    {
+      "id": "src-liveppt-terms",
+      "name": "美图设计室用户协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.designkit.cn/agreement",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.designkit.cn"
+      ]
+    },
+    {
+      "id": "src-liveppt-privacy",
+      "name": "美图设计室个人信息保护政策",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.designkit.cn/legal-agreement",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.designkit.cn"
+      ]
+    },
+    {
+      "id": "src-islide-ai-terms",
+      "name": "iSlide AI 服务协议",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.islide.cc/legal/AI",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.islide.cc"
+      ]
+    },
+    {
+      "id": "src-islide-rights",
+      "name": "iSlide 版权声明",
+      "type": "official",
+      "tier": 0,
+      "url": "https://www.islide.cc/legal/copyright",
+      "language": "zh-CN",
+      "region": "全球公开资料；地区可用性未实测",
+      "ingest": "manual",
+      "cadence": "on_release",
+      "licenseNote": "仅保存来源链接与编辑摘要；不转载全文。自动采集须另行核验许可、条款和频率。",
+      "licenseStatus": "reference_only",
+      "trustBasis": "官方公开页面；仅证明厂商公开说明，不证明本网站已跑通。",
+      "refreshPolicy": "关键能力、套餐、价格或版本改变时进入复核队列。",
+      "health": "public_reference_checked",
+      "checkedAt": "2026-12-28",
+      "active": true,
+      "allowHosts": [
+        "www.islide.cc"
       ]
     }
   ],

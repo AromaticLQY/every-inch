@@ -96,7 +96,7 @@ test('每个工具的价钱都核过、有出处；写了能不能商用，就�
   }
 });
 test('往年的测评要带上年份，今年的只写月份', () => {
-  assert.equal(monthOf('2025-09-12', 2026), '2025 年 9 月'); assert.equal(monthOf('2026-09-12', 2026), '9 月'); assert.equal(monthOf(null, 2026), '没写日期');
+  assert.equal(monthOf('2025-09-12', '2026'), '2025 年 9 月'); assert.equal(monthOf('2026-09-12', '2026'), '9 月'); assert.equal(monthOf(null, '2026'), '没写日期');
 });
 test('场景里推荐谁，就说清拿去商用会怎样；接活前的清单一个不漏、不重复', () => {
   assert.equal(usageOf('豆包', CATALOG.products)?.commercial, 'no');

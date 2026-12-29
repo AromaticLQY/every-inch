@@ -60,6 +60,7 @@ body:has(.split) .topbar{--brand-ink:#fff;--bar-ink:#0b0b0c}
 .case-say dl{display:grid;gap:14px;margin:26px 0 0;max-width:38em}
 .case-say dt{font-size:15px;font-weight:800}
 .case-say dd{margin:0;font-size:16px;line-height:1.65}
+.case-say dd a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* 一步一步做 */
 .try{padding:clamp(56px,7.5vw,120px) var(--edge) 40px;outline:none;scroll-margin-top:0}
@@ -122,6 +123,7 @@ body:has(.split) .topbar{--brand-ink:#fff;--bar-ink:#0b0b0c}
 .tag b{display:flex;align-items:center;height:36px;padding:0 11px;background:#1d3bff;color:#fff;font:900 20px/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
 .tag span{display:block;padding-top:2px;font-size:13px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);padding-inline:4px}
 .tag[data-from=away] b{background:#ff5b1f;color:#0b0b0c}
+.tag[data-from=unsure] b{background:#5c6270;color:#fff}
 .tag[data-over]{z-index:40}
 .tag[data-over] b{background:var(--ink);color:var(--bg)}
 
@@ -173,4 +175,5 @@ body:has(.split) .topbar{--brand-ink:#fff;--bar-ink:#0b0b0c}
  .tape-tall ul{margin:0;padding:0;list-style:none}
  .tape-tall li{position:absolute;display:flex;align-items:center;height:34px;padding:0 9px;translate:0 -50%;background:#1d3bff;color:#fff;font:900 17px/1 var(--display);letter-spacing:-.03em;white-space:nowrap;transition:top .6s var(--ease)}
  .tape-tall li[data-from=away]{background:#ff5b1f;color:#0b0b0c}
+ .tape-tall li[data-from=unsure]{background:#5c6270;color:#fff}
 }

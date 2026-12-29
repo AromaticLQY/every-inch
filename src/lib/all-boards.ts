@@ -9,7 +9,10 @@ import { slugOfEntry } from "./models.ts";
 /** 三十五个榜全在这里。数据多，只给服务器用；浏览器点到哪个，从 /boards/<id> 取哪个。 */
 const PARTS: ArenaPart[] = [...ARENA.tests, ...ARENA_MORE];
 export const partOf = (id: string): ArenaPart | undefined => PARTS.find(item => item.id === id);
-export function anySheet(id: string): Sheet | undefined { const test = testOf(id), part = partOf(id); return test && part ? toSheet(test, part) : undefined; }
+/** 榜单在一次部署里不会变，拼好一次就记住。用的地方都是另抄一份再排，不改它。 */
+const MADE = new Map(PARTS.flatMap(part => { const test = testOf(part.id); return test ? [[part.id, toSheet(test, part)] as const] : []; }));
+export const EVERY: Sheet[] = [...MADE.values()];
+export const anySheet = (id: string): Sheet | undefined => MADE.get(id);
 export function boardFile(id: string): BoardFile | null {
   const part = partOf(id);
   return part ? { part, models: Object.fromEntries(MODELS.flatMap(item => item.tests?.[id] ? [[item.slug, item.tests[id]]] : [])) } : null;

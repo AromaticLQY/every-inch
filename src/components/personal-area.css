@@ -67,3 +67,4 @@
 .start-here ol :is(span,small){font-size:16.5px}
 .start-here ol small{text-align:right}
 @media(max-width:760px){.start-here ul{grid-template-columns:repeat(2,minmax(0,1fr))}.start-here ul a{gap:18px 8px;min-height:116px;padding:14px}.start-here ul b{font-size:22px}.start-here ol a{grid-template-columns:minmax(0,1fr)}.start-here ol small{text-align:left}}
+@media(scripting:none){.account-loading,.account-storage,.account-heading .account-actions{display:none}}

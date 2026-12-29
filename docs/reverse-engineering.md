@@ -17,7 +17,7 @@
 | F4 | /tool/claude | 有更新时间、用途摘要、价格、适用人群、能力与教学视频 | 采用事实/主张/实测分栏；本站不搬外站的价格、分数或“Verified”作为自己的实测 |
 | F5 | https://www.futurepedia.io/workflows → Analyst | 角色筛选后显示 Data Analysis & Reporting、Market Research Deep Dive 两项；卡片有耗时、难度、步骤摘要、工具与提示词数量 | 保留任务步骤、工具角色与可复制材料；估计耗时与实测效率分别记录 |
 | F6 | 首次打开 Data Analysis & Reporting 的 View Workflow | 出现四步预览、目标、工具对应关系和 Use Workflow；Use Workflow 跳到登录页 | 仅验证公开预览，未进入执行；不能声称跑过它的工作流 |
-| F7 | 再次打开同一预览 | 出现注册限制弹层；未继续登录或绕过 | 访问限制如实记录，后续内容未观察。截图：`evidence/futurepedia-workflow.jpg` |
+| F7 | 再次打开同一预览 | 出现注册限制弹层；未继续登录或绕过 | 访问限制如实记录，后续内容未观察。当时的截图属于对方网站，2026-12-29 已从仓库拿掉 |
 
 截图仅用于研究证据，不是本站产品资产。表格记录的是可见页面行为，不保证参考站所述功能、价格或第三方产品事实正确。没有运行 REA CLI；采用证据—状态—合同—实现—复核流程。
 

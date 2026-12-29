@@ -24,7 +24,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
   const [catalog, raw] = await Promise.all([getCatalog(), searchParams]);
   const query = readDiscoveryQuery(raw, "update"), result = browseUpdates(catalog, query), wall = gaps(), chase = homeChase(), fresh = freshModels();
   return <div className="container list-page">
-    <header className="page-top" data-tone="tape"><h1>最近变了什么</h1><p className="page-lead">新出的比上一代强多少，榜上谁换了位置，手上用的要不要换。融资、谁挖了谁，这里不收。<a className="text-inline" href="/feed.xml">用阅读器订阅</a></p></header>
+    <header className="page-top"><h1>最近变了什么</h1><p className="page-lead">新出的比上一代强多少，榜上谁换了位置，手上用的要不要换。融资、谁挖了谁，这里不收。<a className="text-inline" href="/feed.xml">用阅读器订阅</a></p></header>
     <DataAge />
     {fresh.length > 0 && <section className="part" aria-labelledby="fresh-title"><header><h2 id="fresh-title">这个月新出了 {fresh.length} 款</h2><p>和它自己的上一代比。考分在误差里、价钱又没变的，不用急着换。</p><Link className="go" href="/models">看全部型号</Link></header><FreshList list={fresh} /></section>}
     <section className="part" aria-labelledby="gap-title"><header><h2 id="gap-title">国内的追上多少了</h2><p>{gapLine(wall)}。</p></header><GapWall gaps={wall} /></section>

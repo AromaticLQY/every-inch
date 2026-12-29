@@ -27,4 +27,5 @@ export function fetchThing(slug: string) {
   going.add(slug);
   fetch(`/things/${slug}`).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<ThingDetail>; }).then(detail => kept.set(slug, detail), () => kept.set(slug, "fail")).finally(() => { going.delete(slug); waiting.forEach(update => update()); });
 }
+if (typeof window !== "undefined") addEventListener("online", () => kept.forEach((detail, slug) => { if (detail === "fail") fetchThing(slug); }));
 export const useThing = (slug: string | null) => useSyncExternalStore(update => { waiting.add(update); return () => { waiting.delete(update); }; }, () => slug ? kept.get(slug) : undefined, () => undefined);

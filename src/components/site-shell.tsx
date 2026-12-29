@@ -22,6 +22,8 @@ export function SiteNav({ scenes }: { scenes: SceneLink[] }) {
   const pathname = usePathname(), [open, setOpen] = useState(false), [asked, setAsked] = useState<string | null>(null), menu = useRef<HTMLDialogElement>(null);
   const dark = useSyncExternalStore(subscribeTheme, themeSnapshot, () => false);
   useEffect(() => { if (dark === themeSnapshot()) document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
+  // 手机浏览器最上面那一条，跟着这一页的页头走：做 PPT 是红的，Kimi 是蓝的，清单页是白的。
+  useEffect(() => { const top = document.querySelector("main :is(.page-top,.scene-top,.method-top)") ?? document.body, color = getComputedStyle(top).backgroundColor; document.querySelectorAll("meta[name=theme-color]").forEach(item => item.setAttribute("content", color)); }, [pathname, dark]);
   useEffect(() => {
     const keys = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); menu.current?.close(); setAsked(""); } };
     addEventListener("keydown", keys); return () => removeEventListener("keydown", keys);

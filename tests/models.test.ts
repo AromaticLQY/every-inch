@@ -67,7 +67,7 @@ test('慢几个月：往回找快的那边哪天到过这个分', () => {
 });
 
 test('看懂 AI 的话都是现算的：没有空数，结论和数据对得上', () => {
-  const list = notes(); assert.equal(new Set(list.map(item => item.id)).size, 10);
+  const list = notes(); assert.equal(new Set(list.map(item => item.id)).size, 11);
   for (const item of list) { assert.doesNotMatch(`${item.answer}${item.figure}`, /undefined|NaN|null|Infinity/, item.id); assert.ok(item.answer.length > 20 && item.answer.length < 160, item.id); }
   const deal = bargain(); assert.ok(deal.cheap.eci![0] >= deal.dear.eci![0] && deal.cheap.cost! < deal.dear.cost!);
   // 文章里说“想一点就涨得最多”“难数学反过来”，数据变了就要改说法。
@@ -142,4 +142,8 @@ test('页面里点得开的词，名词表里都有；数字写成汉字不出�
   const used = files('src').flatMap(path => [...readFileSync(path, 'utf8').matchAll(/<Term id="([^"]+)"/g)].map(hit => hit[1])); assert.ok(used.length > 0);
   for (const id of used) assert.ok(GLOSSARY.some(item => item.id === id), `名词表里没有 ${id}`);
   assert.deepEqual([1, 9, 10, 11, 20, 35, 99].map(hanzi), ['一', '九', '十', '十一', '二十', '三十五', '九十九']);
+});
+test('接口名被新一版接走的，老款的发布日期不跟着变新', () => {
+  // 腾讯的 hy4-flash 从 12 月 24 日起给的是 Hy4.1 Flash，11 月就出的 Hy4 Flash 不能算成这个月新出的。
+  const old = ALL.find(item => item.name === 'Hy4 Flash'); if (old) assert.match(old.released, /^2026-11-/);
 });

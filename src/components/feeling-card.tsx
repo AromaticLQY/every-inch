@@ -41,7 +41,7 @@ export function FeelingCard() {
       <label htmlFor="feeling-places">每次只换地点，先想三个，一行一个</label>
       <textarea id="feeling-places" rows={3} maxLength={160} value={feeling.places} onChange={event => set({ places: event.target.value })} />
       <label htmlFor="feeling-avoid">绝对不要出现什么</label>
-      <input id="feeling-avoid" maxLength={60} value={feeling.avoid} onChange={event => set({ avoid: event.target.value })} />
+      <input id="feeling-avoid" autoComplete="off" maxLength={60} value={feeling.avoid} onChange={event => set({ avoid: event.target.value })} />
       <fieldset><legend>它给人什么</legend><div className="card-choices"><button type="button" aria-pressed={feeling.gives === "alone"} onClick={() => set({ gives: "alone" })}>一个人待着也舒服</button><button type="button" aria-pressed={feeling.gives === "together"} onClick={() => set({ gives: "together" })}>还有人跟我一样</button></div><p className="quiet">{feeling.gives === "alone" ? "先想能带走的：壁纸、明信片、小画册。" : "先想能一起参加的：来信、共读、散步局。"}</p></fieldset>
       <p className="quiet">填的内容只存在这台设备上。<button type="button" onClick={reset}>换回示例</button></p>
     </div>

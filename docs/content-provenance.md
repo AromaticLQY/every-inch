@@ -13,10 +13,14 @@
 
 - **大样本盲测**（`content/arena.data.ts`，`npm run data:arena` 生成，2026-12-28 取）：来自 Arena（原 LMArena）放在 Hugging Face 的 [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset)，许可 CC BY 4.0。我们只留每家最好的四款和总榜前四十，把公司名换成中文产品名，按误差重算名次；分数、误差、票数没动。文字、联网、读文件用的是去掉篇幅和排版影响的子集。“办公任务”来自 `agent_capability`，不是投票。没用 `search_factuality`，因为没找到它的说明。
 - **盲测的往期**（`content/arena.history.ts`）：同一个数据集的 `full` 部分，每项每月取最后一期，最多 12 个月，每家只留分最高的一款。“查资料”“读文件”开得晚，不满一年；“办公任务”不是投票，只看名次，不画走势。每期分数的零点会挪，所以“盲选被选中几次”只在同一期里算，从不拿两期的分数相减。
+- **往期多存了三项**（2026-12-28）：法律和政策、长提问、拍照问作业，同一个数据集、同样的取法，给看合同、理纪要、陪孩子学用。
+- **“怎么搭配”里谁挑错、交什么给下一步**（`content/crew.ts`）：是我们的建议。挑错的按写明的那项盲测，在另一家公司里挑名次最靠前的；没有逐套实测过。
+- **年费那篇的价钱**（`content/plans.ts`）：和工具库的价格说明是同一次核的（Kimi 12 月 13 日，其余 12 月 15 日），测试会对两边的数字。只收月付和年付都核到的六家。“先按月付”是我们的建议。
+- **评测办法的改动记录**（`content/method-log.ts`）：日期来自提交记录和 `acceptance.md`。
 - **方法页的“用哪个 AI”**（`content/kits.ts` 的 `METHOD_KITS`，`src/lib/method-picks.ts`）：每一步要哪种本事是我们定的，名字按对应那项盲测算，分不出高下的都列；协议没读到的往后放。这是按底子推的，我们没拿这 11 件事逐个测过。
 - **同题实测的题**（`scripts/lab/tasks.ts`，不进网站）：两道，人名、公司、订单都是编的，坑是故意埋的，标准答案能从题里逐条数出来。走阿里云百炼的官方接口发题，每家条件一样：新对话、只发这道题、打开思考、别的用默认。接口里的型号和 App 免费版不一定是同一个，以后放结果时要写明。
-- **接口价和上下文长度**：[models.dev](https://models.dev/)，MIT 许可。按型号名对，对不上的留空。
-- **型号库的考试分**（`content/models.data.ts`，`npm run data:models` 生成，2026-12-28 取）：Epoch AI 的数据包，许可 CC BY 4.0，署名写作 Epoch AI, ‘Capabilities & benchmarking’, [epoch.ai/benchmarks](https://epoch.ai/benchmarks)。用它的综合指数和它自己跑的五套考试（第五套是看照片挑错，2026-12-27 加的）：GPQA Diamond（研究生理科题）、FrontierMath 1–3 级（难数学题）、SimpleQA Verified（冷知识）、[MirrorCode](https://epoch.ai/benchmarks/mirrorcode)（写整个程序，2026-12-20 加）。别家报来、Epoch 转引的成绩（文件名带 `_external`）不用。同一款开了几个思考档位的，取考得最好的那档，页面上写明是哪档。
+- **接口价和上下文长度**：[models.dev](https://models.dev/)，MIT 许可。按型号名对，对不上的留空。接口名没变、后面换成新一版的，不认（12 月 29 日起）：腾讯的 `hy4-flash` 从 12 月 24 日起给的是 Hy4.1 Flash，照接口名对，就会把新款的日期安到 11 月 16 日发布的 Hy4 Flash 头上。Hy4 Flash 现在写“没报价”，因为官网这个地址卖的已经不是它。
+- **型号库的考试分**（`content/models.data.ts`，`npm run data:models` 生成，2026-12-29 取）：Epoch AI 的数据包，许可 CC BY 4.0，署名写作 Epoch AI, ‘Capabilities & benchmarking’, [epoch.ai/benchmarks](https://epoch.ai/benchmarks)。用它的综合指数和它自己跑的五套考试（第五套是看照片挑错，2026-12-27 加的）：GPQA Diamond（研究生理科题）、FrontierMath 1–3 级（难数学题）、SimpleQA Verified（冷知识）、[MirrorCode](https://epoch.ai/benchmarks/mirrorcode)（写整个程序，2026-12-20 加）。别家报来、Epoch 转引的成绩（文件名带 `_external`）不用。同一款开了几个思考档位的，取考得最好的那档，页面上写明是哪档。
 - **编造率**：Vectara 的 [hallucination-leaderboard](https://github.com/vectara/hallucination-leaderboard)，Apache 2.0。名字对不上的不收，脚本会把没对上的列出来。
 - **“看懂 AI”的结论**（`src/lib/notes.ts`）：句子里的数都是从上面几份数据现算的，数据一换，话跟着变。结论的方向（比如“问一句代码，各家差得不多”）由 `tests/models.test.ts` 核对，数据不再支持时测试会失败，要改说法。论文和外部文章只给链接。
 - **开源工具**（`content/oss.ts`、`content/oss.data.ts`）：“做什么、要什么配置、要留神什么”是 2026-12-27 读各项目的 README 和许可证原文后，用自己的话写的，没有抄原文，也没有逐个装过。收藏数、最近一版、更新日期来自 GitHub 公开的搜索接口和版本订阅，`npm run data:oss` 更新；仓库改名、归档或变成复制品，脚本会停下来说。README 没写要不要显卡的，页面照写“没写”。
@@ -49,6 +53,39 @@
 | [LibreOffice CSV 帮助](https://help.libreoffice.org/latest/en-US/text/scalc/guide/csv_files.html) | 导入分隔符、字段类型、只导出当前表等限制 | 本机版本、语言、宏与权限已验证 |
 
 来源的 `public_reference_checked` 只表示本轮查到了一手公开参考，不表示已经登录或试用了产品。其余来源明确保留 `manual_check_required`。全部来源先采用链接与自行撰写的必要摘要；`reference_only` 不授权整站抓取、全文转载、品牌素材复用或脚本自动运行。
+
+2026-12-28 补四款国内 PPT 工具，下面都是当天打开官方页面读的，没有登录、没有注册、没有试用：
+
+| 来源 | 用于支持什么 | 不能支持什么 |
+| --- | --- | --- |
+| [AiPPT 会员权益对比](https://www.aippt.cn/personal-center) | 注册用户送 1000 积分、经典生成共 6 次；下载源文件、导出图片和 PDF、无水印导出都只给会员 | 会员价钱：要登录才显示，没看到 |
+| [AiPPT 增值服务协议](https://www.aippt.cn/help/vip-agreement) | 免费用户只能非商用，会员以个人名义可以商用 | 企业授权的条件 |
+| [夸克 PPT 使用手册](https://www.quark.cn/documents/help/ai-ppt) | 能导入什么、能导出什么 | 收不收费：手册没写 |
+| [夸克智能服务协议](https://terms.alicdn.com/legal-agreement/terms/c_platform_service_agreement/20240531115521894/20240531115521894.html) | 3.5 条专门写 AI PPT：只限非商业的学习和交流 | 工作汇报算不算商业用途，协议没写 |
+| [美图设计室在应用商店的标价](https://apps.apple.com/cn/app/id875654777) | 会员连续包月 30 元、包季 68 元、包年 218 元 | 这个会员管不管下载 PPT |
+| [iSlide AI 服务协议](https://www.islide.cc/legal/AI)、[版权声明](https://www.islide.cc/legal/copyright) | 内容会传给第三方大模型；模板的商用范围 | 会员价钱、AI 写的内容归谁 |
+
+没收的，和为什么：
+
+- 讯飞智文：官网把我们的网络转去了海外站，协议和价钱读不到；别处写的价钱互相对不上。
+- ChatPPT：网站上有价钱，协议页打不开，能不能商用说不准。
+- 应用商店里叫 AiPPT 的好几款，开发者不是 aippt.cn 那一家，价钱没有采用。
+- 一篇六款 PPT 工具的横评：每一项都把同一款排第一，像厂商稿，没有采用。另一篇七款的打不开，也没用。所以这四款没有名次。
+- Slideworks 那篇测评 12 月 28 日没能重新打开，用的仍是 12 月 13 日看的内容，出处里写明了。
+
+### 盲测里多收的 11 家（2026-12-28）
+
+规矩：任何一项榜单前四十名里有型号的公司，都要登记，名次一起排。以前漏了 11 家，大多做图和视频。补上以后，三十五项榜单的第一梯队一个都没变，中间的名次有变动。
+
+| 公司 | 国内能不能直接用 | 依据 |
+| --- | --- | --- |
+| 生数科技（Vidu） | 能 | `vidu.cn` 开得开，页脚有京 ICP 备案 |
+| 阿里 HappyHorse | 没核到 | 开发者能在[阿里云百炼](https://developer.aliyun.com/article/1743225)上调用；普通人从哪进，只见到[灰度测试的报道](https://stock.10jqka.com.cn/20260623/c677641196.shtml) |
+| 爱诗科技（PixVerse，国内叫拍我 AI） | 没核到 | [环球网](https://tech.huanqiu.com/article/4PNSWFOAIFG)、[投资界](https://news.pedaily.cn/20250606/108521.shtml)都写过国内版，可 `pai.video` 从这台电脑连不上，应用商店那一页是 404 |
+| 昆仑万维（SkyReels）、智象未来 | 没核到 | 官网能开的是海外样式，没找到写明国内能用的官方说法 |
+| Runway、Luma、Recraft、Pruna、英伟达、Thinking Machines | 国外 | 公司都在国外 |
+
+“没核到”自成一类，用灰色，不算国内，也不算国外；勾了“国内直接能用”就不出现。核到了改 `src/lib/makers.ts` 里的 `unsure`。
 
 ## 数据进入评测的规则
 

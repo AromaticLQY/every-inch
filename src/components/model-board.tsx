@@ -2,23 +2,24 @@
 
 import { Search } from "lucide-react";
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { useAsked } from "@/components/asked";
 import { fetchBoard, useBoard } from "@/components/board-file";
 import { useEarly } from "@/components/early";
 import { ModelSheet } from "@/components/model-sheet";
 import { Plot } from "@/components/plot";
 import { ToolMark } from "@/components/tool-mark";
 import { TEST_GROUPS, testOf } from "@/lib/arena-tests";
+import { LOOK_KEYS, MOST_PINS, readLook, type Look } from "@/lib/look";
 import { edge, metricOf, rank, show, valueOf, type MetricId, type Model } from "@/lib/metrics";
 import type { Vote } from "@/lib/model-types";
 import { glue } from "@/lib/words";
 
-export interface Look { x: MetricId; y: MetricId; sort: MetricId; down: boolean; test: string; q: string; org: string; home: boolean; open: boolean; see: boolean; long: boolean; pins: string[]; }
 const PLAIN = { x: "cost", y: "eci", sort: "eci", down: true, test: "chat", q: "", org: "", home: false, open: false, see: false, long: false } as const;
 const AXES: MetricId[] = ["eci", "vote", "facts", "science", "maths", "code", "look", "madeUp", "cost", "released"], COLUMNS: MetricId[] = ["eci", "vote", "facts", "science", "maths", "code", "look", "madeUp", "cost", "context", "released"];
 const PRESETS: [string, MetricId, MetricId][] = [["强不强，贵不贵", "cost", "eci"], ["一年涨了多少", "released", "eci"], ["考得好，聊得好吗", "eci", "vote"], ["记得牢，贵不贵", "cost", "facts"], ["编得少，贵不贵", "cost", "madeUp"]];
 const FLAGS: ["home" | "open" | "see" | "long", string][] = [["home", "国内直接能用"], ["open", "能自己下载安装"], ["see", "能看图"], ["long", "一次能读 100 万"]];
-const MOST = 4, FIRST = 40;
+const MOST = MOST_PINS, FIRST = 40;
 /** 看法写进地址，刷新和分享都回得来。和默认一样的就不写。 */
 function address(look: Look): string {
   const query = new URLSearchParams();
@@ -43,9 +44,10 @@ function saying(models: Model[], x: MetricId, y: MetricId): string {
 }
 
 /** 型号库：图、对比、表，三处看的是同一批、同一种排法。 */
-export function ModelBoard({ models, start, first }: { models: Model[]; start: Look; /** 地址里点名了哪一项盲测，服务器先把数带过来。 */ first?: Record<string, Vote> }) {
-  const [look, setLook] = useState(start), [all, setAll] = useState(false), file = useBoard(look.test);
-  function change(next: Partial<Look>) { setLook(now => { const then = { ...now, ...next }; window.history.replaceState(null, "", `${window.location.pathname}${address(then)}${window.location.hash}`); return then; }); if (next.test) fetchBoard(next.test); if ("sort" in next || "q" in next || "org" in next) setAll(false); }
+export function ModelBoard({ models, first }: { models: Model[]; /** 地址里点名了哪一项盲测，服务器先把数带过来。 */ first?: { test: string; votes: Record<string, Vote> } }) {
+  const [look, setLook] = useAsked(LOOK_KEYS, ask => readLook(ask, models)), [all, setAll] = useState(false), file = useBoard(look.test), sent = first?.test === look.test ? first.votes : null;
+  useEffect(() => { if (look.test !== "chat" && !sent) fetchBoard(look.test); }, [look.test, sent]);
+  function change(next: Partial<Look>) { const then = { ...look, ...next }; setLook(then, `${window.location.pathname}${address(then)}${window.location.hash}`); if ("sort" in next || "q" in next || "org" in next) setAll(false); }
   const area = useEarly<HTMLDivElement>(box => {
     const field = (name: string) => box.querySelector<HTMLInputElement & HTMLSelectElement>(`[name="${name}"]`), next: Partial<Look> = {};
     for (const key of ["q", "org", "test", "x", "y"] as const) { const value = field(key)?.value; if (value !== undefined && value !== look[key]) Object.assign(next, { [key]: value }); }
@@ -54,7 +56,7 @@ export function ModelBoard({ models, start, first }: { models: Model[]; start: L
     if (Object.keys(next).length) change(next);
   });
   // 换了盲测项目，“盲测”这一列就换成那一项的分。
-  const scores = look.test === start.test && first ? first : look.test === "chat" ? null : typeof file === "object" ? file.models : {}, full = scores ? models.map(item => ({ ...item, vote: scores[item.slug] ?? null })) : models, loading = look.test !== "chat" && !(look.test === start.test && first) && typeof file !== "object";
+  const scores = sent ? sent : look.test === "chat" ? null : typeof file === "object" ? file.models : {}, full = scores ? models.map(item => ({ ...item, vote: scores[item.slug] ?? null })) : models, loading = look.test !== "chat" && !sent && typeof file !== "object";
   const word = look.q.trim().toLowerCase(), list = full.filter(item => (!word || `${item.name} ${item.product}`.toLowerCase().includes(word)) && (!look.org || item.org === look.org) && (!look.home || item.home) && (!look.open || item.open) && (!look.see || item.reads.includes("image")) && (!look.long || (item.context ?? 0) >= 1000000));
   const rows = rank(list, look.sort, look.down), shown = all ? rows : rows.slice(0, FIRST), pinned = look.pins.flatMap(slug => full.find(item => item.slug === slug) ?? []), test = testOf(look.test)!;
   const orgs = [...new Map(models.map(item => [item.org, item])).values()].sort((a, b) => Number(b.home) - Number(a.home) || a.product.localeCompare(b.product, "zh")), spans = Object.fromEntries(COLUMNS.map(id => { const values = full.flatMap(item => valueOf(item, id) ?? []); return [id, [Math.min(...values), Math.max(...values)]]; })) as Record<MetricId, [number, number]>;
@@ -86,7 +88,8 @@ export function ModelBoard({ models, start, first }: { models: Model[]; start: L
         </tr>)}</tbody></table></div>
       {!rows.length && <p className="lab-none">没有同时满足这些条件的型号。</p>}
       {rows.length > FIRST && <button className="go" type="button" onClick={() => setAll(!all)}>{all ? "收起" : `再看 ${rows.length - FIRST} 款`}</button>}
-      <p className="quiet">{file === "fail" ? "这一项的盲测没取到，网络好了再选一次。" : ""}横杠是没查到，不是零分。条越长数越大，编造率和价钱是越短越好。盲测这一列现在看的是“{test.label}”：{test.asks}。</p>
+      {file === "fail" && !sent && <p className="notice warning" role="status">“{test.label}”这一项的盲测没取到，那一列先空着。<button type="button" className="text-link" onClick={() => fetchBoard(look.test)}>再取一次</button></p>}
+      <p className="quiet">横杠是没查到，不是零分。条越长数越大，编造率和价钱是越短越好。盲测这一列现在看的是“{test.label}”：{test.asks}。</p>
     </section>
     {look.pins.length > 0 && <div className="lab-tray" role="status"><p>{pinned.length < 2 ? `选了 ${pinned[0]?.name ?? ""}，再选一款就能对比。` : glue("选了", pinned.map(item => item.name).join("、"))}</p><button type="button" className="go" onClick={() => change({ pins: [] })}>清空</button>{pinned.length > 1 && <a className="button" href="#side-by-side">看对比</a>}</div>}
   </div>;

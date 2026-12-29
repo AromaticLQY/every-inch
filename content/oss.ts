@@ -62,10 +62,10 @@ export const OSS: OssTool[] = [
   { id: "n8n", repo: "n8n-io/n8n", name: "n8n", group: "make", does: "把一千多种软件串起来，到点自动跑。", level: "docker", card: "no", data: "either", needs: "一段 Docker 命令，或者用它的网页版。", watch: "先挑一件每周都做的小事来自动，跑顺了再加。", licence: "自定许可证", terms: "严格说不算开源：自己公司内部用可以，拿去当服务卖不行。", scenes: ["code"], keywords: "自动化 流程 定时 连接 zapier" },
   { id: "deeptutor", repo: "HKUDS/DeepTutor", name: "DeepTutor", group: "make", does: "按你给的教材讲题、出题，记下哪里还没学会。", level: "easy", card: "no", data: "either", needs: "有桌面版，还在预览；也能用 Python 装。", watch: "桌面版没有签名，Windows 会拦一下。讲错的地方要大人把关。", licence: "Apache-2.0", scenes: ["homework"], keywords: "学习 教材 辅导 出题 作业" },
 ];
-/** 第一次装，从这几种情况里认一种。 */
+/** 第一次装，从这几种情况里认一种。scene 只管那一块的颜色。 */
 export const OSS_FIRST = [
-  { when: "材料不能传出去", tool: "anything-llm", because: "用它自带的引擎，模型和文件都留在这台电脑上，没有显卡也能跑。" },
-  { when: "录音不能上传", tool: "buzz", because: "在本机转成文字，能分出谁在说。" },
-  { when: "好几家模型来回切", tool: "cherry-studio", because: "一个窗口接全，记录也在自己电脑上。" },
-  { when: "有一块好显卡，想认真出图", tool: "comfyui", because: "每一步都能换，出图、出视频是同一套。" },
+  { when: "材料不能传出去", tool: "anything-llm", scene: "contract", because: "用它自带的引擎，模型和文件都留在这台电脑上，没有显卡也能跑。" },
+  { when: "录音不能上传", tool: "buzz", scene: "meeting", because: "在本机转成文字，能分出谁在说。" },
+  { when: "好几家模型来回切", tool: "cherry-studio", scene: "copy", because: "一个窗口接全，记录也在自己电脑上。" },
+  { when: "有一块好显卡，想认真出图", tool: "comfyui", scene: "poster", because: "每一步都能换，出图、出视频是同一套。" },
 ];

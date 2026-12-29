@@ -1,14 +1,17 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { CodeTwists, CostCalc, FamilyPicker, Ladder, NotePlot, ReadCalc, type LadderSet } from "@/components/note-tools";
+import { CodeTwists, CostCalc, FamilyPicker, Ladder, NotePlot, ReadCalc, YearCalc, type LadderSet } from "@/components/note-tools";
 import { RecordChart } from "@/components/record-chart";
 import { ToolMark } from "@/components/tool-mark";
 import { gaps } from "@/lib/history";
-import { monthText, round2 } from "@/lib/metrics";
+import { monthText } from "@/lib/dates";
+import { round2 } from "@/lib/metrics";
 import { ALL, META } from "@/lib/models";
-import { bands, bargain, codeSets, codeSpread, examSpan, families, gains, homeChase, knowing, openChase, PER_CHAR, PRICED, rungs, sized, stepDown, twists, windows, type Chase, type NoteId, type Twist } from "@/lib/notes";
+import { bands, bargain, codeSets, codeSpread, examSpan, families, gains, homeChase, knowing, openChase, PER_CHAR, PRICED, rungs, savingOf, shifts, sized, startOf, stepDown, twists, windows, type Chase, type NoteId, type Twist } from "@/lib/notes";
 import { money } from "@/lib/price";
-import { glue, hanzi } from "@/lib/words";
+import { holdLine, real, type Steady } from "@/lib/steady";
+import { glue, hanzi, joinNames } from "@/lib/words";
+import { PLANS } from "../../content/plans";
 
 /** 一篇说明的三块：图，怎么办，说明不了什么。 */
 export interface Body { picture: string; hint?: ReactNode; chart: ReactNode; extra?: ReactNode; doing: [string, ReactNode][]; limits: ReactNode[]; from: [string, string][]; }
@@ -30,7 +33,23 @@ function Lags({ chase, slow, fast }: { chase: Chase; slow: string; fast: string 
   return <div className="sheet-scroll"><table className="lag-sheet"><caption>最近六次刷新纪录，各慢多久</caption><thead><tr><th scope="col">{slow}</th><th scope="col">慢了</th><th scope="col">考到</th><th scope="col">{fast}哪款先到</th><th scope="col">发布</th></tr></thead><tbody>{chase.list.slice(-6).reverse().map(item => <tr key={item.step.name}><th scope="row">{item.step.name}</th><td><b>{item.months}</b> 个月</td><td>{item.step.score}</td><td>{item.first.name}<small>{monthText(item.first.date)}</small></td><td>{monthText(item.step.date)}</td></tr>)}</tbody></table></div>;
 }
 
+/** 国内榜首换人的次数，一次一格。实心的是真拉开了差距。 */
+function Shifts({ list }: { list: Steady[] }) {
+  return <div className="shifts"><h3>{hanzi(list.length)}项盲测，国内榜首各换了几次</h3><p className="quiet"><i data-real="" />拉开了差距<i />换是换了，分不出高下</p><ul>{list.map(item => { const side = item.home, scene = item.sheet.test.scenes[0]; return <li key={item.sheet.test.id}><b><Link href={`/picks/${scene}#steady`}>{item.sheet.test.label}</Link></b>
+    <span role="img" aria-label={`换了 ${side.turns} 次，${real(side)} 次拉开了差距`}>{Array.from({ length: side.turns }, (_, at) => <i key={at} data-real={at < real(side) || undefined} />)}</span>
+    <p>{holdLine(side)}</p></li>; })}</ul></div>;
+}
+
 const BODY: Record<NoteId, () => Body> = {
+  yearly() {
+    const shift = shifts();
+    return {
+      picture: "拖一下，看你用几个月，哪种付法省", chart: <YearCalc plans={PLANS.map(plan => ({ ...plan, start: startOf(plan), saving: savingOf(plan) }))} />, extra: <Shifts list={shift.list} />,
+      doing: [["还没用过", "先用免费版。国内几家聊天的都有免费版，写东西、问问题多半够了。"], ["免费的总不够用", "按月付一个月。月底看看，这个月有几天真打开过它。"], ["连着三个月都离不开", "这时候再看年付。算算到期前还会不会用满，拿不准就接着按月。"], ["冲着榜首去的", `别为名次买年费。换了 ${shift.turns} 次榜首，有 ${shift.turns - shift.real} 次新旧两家分不出高下；真拉开差距的，多半在${joinNames(shift.list.slice(0, 2).map(item => item.sheet.test.label))}这几项。`], ["付之前", "看清楚到期会不会自动续、续多少。百度文库 2 元的体验卡，7 天后就按每月 30 元往下扣。"]],
+      limits: ["只收了月付和年付都核到价的几家。Claude 年付更便宜，具体多少没核到，所以没列。", "豆包和智谱清言的月价是连续包月，会自动续费。智谱清言同一页上还写着另一个包月价，以付款页为准。", "Kimi、Gamma、Midjourney 是美元价，国内看到的可能不一样。首月折扣和活动价没算。", "盲测比的是模型的底子。会员多给的次数、速度和文件大小，这里比不出来。"],
+      from: [["各家价格页和应用商店，12 月 13 日到 15 日看的", "/tools"], ARENA],
+    };
+  },
   lines() {
     const rows = families().map(family => { const down = stepDown(family), top = family.lines[0]; return { org: family.org, product: family.product, home: family.home, say: down ? `${glue(down.next.name, "比", down.top.name)} 少考 ${down.loses.toFixed(1)} 分，一份活从 ${money(down.top.cost!)} 降到 ${money(down.next.cost!)}。${down.loses < 5 ? "分数差得不多，先用它就好。" : "日常的活先用它，难题再往上换。"}` : `${top.name} 考得最好，也最便宜，直接用它。`, lines: family.lines.map(item => ({ slug: item.slug, name: item.name, eci: item.eci![0], cost: item.cost!, released: monthText(item.released) })) }; });
     return {

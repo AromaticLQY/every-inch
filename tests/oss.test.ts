@@ -1,3 +1,4 @@
+import { askOf } from "../src/lib/ask.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { OSS, OSS_FIRST, OSS_GROUPS } from "../content/oss.ts";
@@ -20,9 +21,15 @@ test("开源工具：自己写的许可证和 GitHub 认出来的一致；认不
   for (const item of ossRows) { assert.ok(item.rights.length > 6, item.name); if (/自定|条件/.test(item.licence)) assert.ok(item.terms, `${item.name} 的附加条件要写出来`); }
 });
 test("开源工具：筛选认得地址里的条件，乱写的当没写", () => {
-  assert.deepEqual(readOssQuery({ level: "easy", card: "no", data: "either" }), { level: "easy", card: "no" });
-  assert.deepEqual(readOssQuery({ level: "toString", card: ["no"] }), { card: "no" });
+  assert.deepEqual(readOssQuery(askOf({ level: "easy", card: "no", data: "either" })), { level: "easy", card: "no" });
+  assert.deepEqual(readOssQuery(askOf({ level: "toString", card: ["no"] })), { card: "no" });
   assert.equal(ossHref({ level: "easy", card: undefined }), "/open-source?level=easy"); assert.equal(ossHref({}), "/open-source");
   assert.ok(OSS.filter(item => ossMatch(item, { level: "easy", card: "no", data: "stay" })).length >= 4);
   assert.ok(ossFor("meeting").some(item => item.id === "buzz")); assert.equal(starsText(162175), "16.2 万"); assert.equal(starsText(9870), "9,870"); assert.equal(starsText(150000), "15 万");
+});
+test("会装 Docker 的人，也看得到下载就能用的；非连网不可的不算材料不出门", () => {
+  const has = (query: Parameters<typeof ossMatch>[1]) => OSS.filter(item => ossMatch(item, query)).map(item => item.level);
+  assert.ok(has({ level: "docker" }).includes("easy") && has({ level: "docker" }).includes("docker") && !has({ level: "docker" }).includes("command")); assert.equal(has({ level: "command" }).length, OSS.length);
+  assert.ok(OSS.filter(item => ossMatch(item, { data: "stay" })).every(item => item.data !== "out"));
+  assert.deepEqual(readOssQuery(askOf({ for: "code" })), { for: "code" }); assert.deepEqual(readOssQuery(askOf({ for: "<b>" })), {});
 });

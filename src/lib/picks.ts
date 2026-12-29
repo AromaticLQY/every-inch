@@ -1,3 +1,4 @@
+import type { ShelfCell } from "./shelf-match.ts";
 import { productOf } from "./tools.ts";
 
 /** 结论靠什么撑着。没有测评就直说，不能写得像测过。 */
@@ -30,6 +31,8 @@ export interface ScenePick {
   enough: { title: string; text: string }; maker?: boolean; steps: PickStep[]; rescues: { problem: string; fix: string }[];
   earn: { title: string; who: string; offers: { name: string; gives: string; price: string }[]; first: string[]; never: { text: string; evidence?: string }[] };
   evidence: PickEvidence[]; next: string[];
+  /** 大家常问、又没有可信测评的几款，只比条款，不排名次。 */
+  shelf?: { title: string; lead: string; rows: { name: string; free: ShelfCell; data: ShelfCell }[]; missing: string };
 }
 
 /** 搜“PPT”“小红书 风格”时，先给出已有结论的场景。 */

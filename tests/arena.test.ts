@@ -12,7 +12,7 @@ import { MAKERS } from '../src/lib/makers.ts';
 import { strengthText } from '../src/lib/picks.ts';
 import { TOOLS } from '../src/lib/tools.ts';
 import { chosenSides, examStrips, priceStrip, rounds, sidesFrom, voteStrips } from '../src/lib/versus.ts';
-import { hang, headline, tally } from '../src/lib/strip.ts';
+import { apart, hang, headline, tally } from '../src/lib/strip.ts';
 
 const entry = (org: string, score: number, error: number, home = false): Entry => ({ model: `${org}-${score}`, org, product: org, company: org, home, score, low: score - error, high: score + error, votes: 1000 });
 
@@ -90,6 +90,8 @@ test('摆一起比：每项至少一家最好，并列的不算单独赢', () =>
   for (const round of list) { const here = round.cells.filter(cell => cell.row).length, best = round.cells.filter(cell => cell.best).length; assert.equal(best > 0, here > 1, round.sheet.test.id); assert.equal(round.tie, best > 1); }
   assert.equal(sum.sides.reduce((total, item) => total + item.alone, 0) + list.filter(item => item.tie).length, sum.shared);
   const order = [...sum.sides].sort((a, b) => b.alone - a.alone || b.tied - a.tied); assert.match(headline(keys, names, strips, false), new RegExp(names[order[0].key]));
+  // “只看分得出高下的”：一家最好、至少两家有成绩；并列的和独一家的都不算。
+  for (const strip of strips) assert.equal(apart(strip), strip.marks.length > 1 && !list.find(item => item.sheet.test.id === strip.id)!.tie, strip.id);
   // 挑一件事，大字就只说那一件。
   for (const strip of strips.filter(item => item.marks.length > 1)) assert.equal(headline(keys, names, [strip], true), strip.say);
 });
