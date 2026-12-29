@@ -14,7 +14,7 @@ import "./styles/narrow.css";
 import { ConnectionStatus } from "@/components/connection-status";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-shell";
-import { ASKED_SCRIPT, EARLY_SCRIPT } from "@/lib/early-text";
+import { askedScript, EARLY_SCRIPT } from "@/lib/early-text";
 import { NAME, PITCH, readSite, shareCard, TAGLINE } from "@/lib/site";
 import { PICK_GROUPS, PICKS } from "../../content/picks";
 import { STATIC } from "@/lib/mode";
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 // 在画第一帧之前定好深浅色，深色用户刷新时不会先闪一下白屏。
-const THEME = `try{if(localStorage.getItem("every-inch:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{};${EARLY_SCRIPT}${STATIC ? `;${ASKED_SCRIPT}` : ""}`;
+const THEME = `try{if(localStorage.getItem("every-inch:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{};${EARLY_SCRIPT}${STATIC ? `;${askedScript()}` : ""}`;
 /** 静态版没有服务器告诉页面地址里带了什么，要自己盯着。 */
 const Shell = STATIC ? AddressProvider : Fragment;
 export default function RootLayout({ children }: { children: React.ReactNode }) {

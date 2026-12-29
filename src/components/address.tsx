@@ -16,10 +16,15 @@ function Watch({ onChange }: { onChange: (query: URLSearchParams) => void }) {
 /** 只有静态版要套这一层。 */
 export function AddressProvider({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState(NONE);
-  // 这一页不用另外取数，摆好了就亮出来；要取的，由 ByQuery 取到再说。
-  useEffect(() => { if (query !== NONE && !document.querySelector(".by-query.is-wait")) settle(); }, [query]);
   return <Context value={query}><Suspense fallback={null}><Watch onChange={setQuery} /></Suspense>{children}</Context>;
 }
-const useWatched = () => useContext(Context);
+/** 打包时和刚接手的那一下，还不知道地址里有什么。 */
+export const known = (query: URLSearchParams) => query !== NONE;
+/** 读地址的部件拿到真的地址、照着摆好以后，才把这一页亮出来。要另外取数的，由 ByQuery 说了算。 */
+function useWatched() {
+  const query = useContext(Context);
+  useEffect(() => { if (known(query) && !document.querySelector(".by-query")) settle(); }, [query]);
+  return query;
+}
 /** 地址里带的条件。静态版打包时一律当没有，页面接手后马上换成真的。 */
 export const useAddress: () => URLSearchParams = STATIC ? useWatched : useSearchParams;

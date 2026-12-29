@@ -1,4 +1,4 @@
-import { inSite } from "./mode.ts";
+import { BASE } from "./mode.ts";
 /**
  * 大输入框里的字，React 接手页面时会冲回原样。layout 里的小脚本先替访客记着，接手后再放回去。
  * 这段脚本要写进服务端的 HTML，所以单独放，不能和 "use client" 的文件在一起。
@@ -12,9 +12,12 @@ export function earlyTexts(area: ParentNode | null): Record<string, string> {
   return kept;
 }
 
+/** 正文要到浏览器里照地址重拼的几页，和部件自己会读地址的几页。别的页不看地址，不用等。 */
+export const REDRAWN = ["versus", "search", "tools", "methods", "discover", "evaluations"], READERS = ["", "choose", "models", "stacks", "local", "open-source", "prompts", "me/trials", "picks/[^/]+"];
 /**
  * 静态版打包时不知道链接里带了什么条件，摆好之前先别亮出来，免得别人看到的是另外几家。
- * 要在浏览器里拼的那几页，趁这时候就去取数据，不等别的脚本。最多等 6 秒：脚本没取到的话，看默认的也比空着强。
+ * 谁读地址，谁接手以后说一声“摆好了”（settle）。要重拼的几页，趁这时候就去取数据，不等别的脚本。
+ * 6 秒还没好，先亮出默认的，顶上写明还没照链接换（late）；取到了再换。
  */
-export const ASKED_SCRIPT = `if(location.search.length>1){var d=document.documentElement;d.dataset.asked="";setTimeout(function(){delete d.dataset.asked},6e3);if(/\\/(versus|search|tools|methods|discover|evaluations)$/.test(location.pathname)){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="${inSite("/catalog.json")}";document.head.append(l)}}`;
+export const askedScript = (base = BASE) => `if(location.search.length>1){var w=location.pathname.slice(${base.length}).replace(/^\\/|\\/$/g,""),r=/^(${REDRAWN.join("|")})$/.test(w);if(r||/^(${READERS.join("|").replaceAll("/", "\\/")})$/.test(w)){var d=document.documentElement;d.dataset.asked="";setTimeout(function(){if("asked" in d.dataset)d.dataset.asked="late"},6e3);if(r){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="${base}/catalog.json";document.head.append(l)}}}`;
 export const settle = () => { delete document.documentElement.dataset.asked; };

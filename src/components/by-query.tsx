@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { useAddress } from "./address";
+import { known, useAddress } from "./address";
 import { settle } from "@/lib/early-text";
 import { inSite, STATIC } from "@/lib/mode";
 import { NAME } from "@/lib/site";
@@ -37,7 +37,7 @@ function Redraw({ view, children }: { view: ViewName; children: ReactNode }) {
     return () => { on = false; };
   }, [wanted, part, view, turn]);
   useLayoutEffect(() => { if (live && held.current >= 0) { [...box.current?.querySelectorAll<HTMLElement>("select,input,button,a") ?? []][held.current]?.focus({ preventScroll: true }); held.current = -1; } }, [live]);
-  useEffect(() => { if (live || failed) settle(); }, [live, failed]);
+  useEffect(() => { if (live || failed || (known(query) && !wanted)) settle(); }, [live, failed, query, wanted]);
   useEffect(() => { if (live && title) document.title = `${title} · ${NAME}`; }, [live, title]);
   // 人还在看的时候，先把材料取好，等点了搜索、换了条件就不用等。开着省流量的不取。
   useEffect(() => {
