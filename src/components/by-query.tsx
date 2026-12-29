@@ -42,7 +42,7 @@ function Redraw({ view, children }: { view: ViewName; children: ReactNode }) {
   // 人还在看的时候，先把材料取好，等点了搜索、换了条件就不用等。开着省流量的不取。
   useEffect(() => {
     if (kept.has(view) || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    const id = setTimeout(() => { takePack().then(LOAD[view]).then(made => { if (!kept.has(view)) kept.set(view, made); }, () => {}); }, 1200);
+    const id = setTimeout(() => { takePack().then(LOAD[view]).then(made => { if (!kept.has(view)) kept.set(view, made); }, () => {}); }, 300);
     return () => clearTimeout(id);
   }, [view]);
   useEffect(() => { const again = () => setTurn(now => now + 1); addEventListener("online", again); return () => removeEventListener("online", again); }, []);
