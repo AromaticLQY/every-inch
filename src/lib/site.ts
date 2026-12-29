@@ -7,7 +7,7 @@ type Env = Record<string, string | undefined>;
 export const NAME = "寸有所长";
 export const TAGLINE = "这件事，用哪个 AI";
 /** 名字取自“尺有所短，寸有所长”：没有一款 AI 样样都好，每一款都有拿手的地方。 */
-export const PITCH = "没有一款 AI 样样都好。说出你要做的事，看谁拿手、怎么搭配、怎么做。每个分数都写着谁测的、哪天测的。";
+export const PITCH = "手上有件事想交给 AI，不知道该开哪个？点一下，国内国外各给你一个，提示词也写好了，复制过去就能用。";
 
 /** 只认 https 的域名，本机调试时认 http。后面带的路径一律去掉。 */
 function origin(value?: string) {

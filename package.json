@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "寸有所长：手上有件事，该用哪个 AI。国内国外各给一个答案，写明证据和日期。",
+  "description": "手上有件事想交给 AI，不知道该开哪个？点一下，国内国外各给你一个，提示词也写好了。",
   "engines": {
     "node": "22.x"
   },
