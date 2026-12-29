@@ -16,8 +16,8 @@ import { processOneJob } from '../src/server/worker.ts';
 
 let admin: User, user: User;
 beforeEach(() => {
-    closeDatabase(); delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
-    process.env.RASPBERRY_DB_PATH = join(mkdtempSync(join(tmpdir(), 'raspberry-source-health-')), 'db.sqlite');
+    closeDatabase(); delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
+    process.env.EVERY_INCH_DB_PATH = join(mkdtempSync(join(tmpdir(), 'every-inch-source-health-')), 'db.sqlite');
     initializeCatalog();
     admin = createUser('admin@source.test', 'Synthetic-password-123!', 'Test admin', 'admin');
     user = createUser('user@source.test', 'Synthetic-password-123!', 'Test user');
@@ -147,10 +147,10 @@ test('private source administration checks persisted roles and readonly writes r
     assert.throws(() => getSourceHealth(user), /权限/);
     assert.throws(() => getSourceRevisions({ ...user, role: 'admin' }), /权限/);
     assert.throws(() => enqueueDueSources({ ...user, role: 'admin' }), /权限/);
-    process.env.RASPBERRY_READONLY_DEMO = '1';
+    process.env.EVERY_INCH_READONLY_DEMO = '1';
     await assert.rejects(() => fetchSourceDocument(src, src.url), (e: unknown) => e instanceof AppError && e.code === 'READ_ONLY_PREVIEW');
     assert.throws(() => reviewSourceRevision(admin, 'missing', { decision: 'dismiss', reason: '只读拒绝写入', expectedVersion: 1 }), (e: unknown) => e instanceof AppError && e.code === 'READ_ONLY_PREVIEW');
-    delete process.env.RASPBERRY_READONLY_DEMO;
+    delete process.env.EVERY_INCH_READONLY_DEMO;
 });
 
 test('coverage never calls the entire source pool healthy after just one successful URL', async () => {

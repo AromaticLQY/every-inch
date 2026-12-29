@@ -7,10 +7,10 @@ import { aiConfigured, draftSource } from "../src/server/ai.ts";
 import { AppError, errorResponse } from "../src/server/errors.ts";
 import { closeDatabase, db } from "../src/server/db.ts";
 
-const directory = mkdtempSync(join(tmpdir(), "raspberry-ai-boundaries-"));
-process.env.RASPBERRY_DB_PATH = join(directory, "ai.sqlite");
+const directory = mkdtempSync(join(tmpdir(), "every-inch-ai-boundaries-"));
+process.env.EVERY_INCH_DB_PATH = join(directory, "ai.sqlite");
 delete process.env.VERCEL;
-delete process.env.RASPBERRY_READONLY_DEMO;
+delete process.env.EVERY_INCH_READONLY_DEMO;
 const token = "test-ai-token-not-a-real-key";
 const source =
   "Synthetic tool can export a CSV action checklist. Its source records keep owner and due date.";
@@ -45,11 +45,11 @@ const code = (expected: string) => (error: unknown) => {
 };
 
 beforeEach((context) => {
-  process.env.RASPBERRY_AI_ENABLE_LIVE = "1";
-  process.env.RASPBERRY_AI_API_KEY = token;
-  process.env.RASPBERRY_AI_DAILY_LIMIT = "100";
+  process.env.EVERY_INCH_AI_ENABLE_LIVE = "1";
+  process.env.EVERY_INCH_AI_API_KEY = token;
+  process.env.EVERY_INCH_AI_DAILY_LIMIT = "100";
   delete process.env.DEEPSEEK_API_KEY;
-  delete process.env.RASPBERRY_AI_MODEL;
+  delete process.env.EVERY_INCH_AI_MODEL;
   db().prepare("DELETE FROM rate_limits WHERE key LIKE 'ai:%'").run();
   context.mock.method(globalThis, "fetch", async () => {
     throw new Error("Unexpected test fetch: no external calls are allowed.");
@@ -61,14 +61,14 @@ after(() => {
 });
 
 test("live drafting requires an explicit enable flag and a key", async () => {
-  process.env.RASPBERRY_AI_ENABLE_LIVE = "0";
+  process.env.EVERY_INCH_AI_ENABLE_LIVE = "0";
   assert.equal(aiConfigured(), false);
   await assert.rejects(
     draftSource(source, registered),
     code("AI_NOT_CONFIGURED"),
   );
-  process.env.RASPBERRY_AI_ENABLE_LIVE = "1";
-  delete process.env.RASPBERRY_AI_API_KEY;
+  process.env.EVERY_INCH_AI_ENABLE_LIVE = "1";
+  delete process.env.EVERY_INCH_AI_API_KEY;
   assert.equal(aiConfigured(), false);
   await assert.rejects(
     draftSource(source, registered),
@@ -206,7 +206,7 @@ test("request byte limits and a fixed registered task vocabulary fail before fet
 });
 
 test("daily request budget is enforced before a second provider call", async (context) => {
-  process.env.RASPBERRY_AI_DAILY_LIMIT = "1";
+  process.env.EVERY_INCH_AI_DAILY_LIMIT = "1";
   let calls = 0;
   context.mock.method(globalThis, "fetch", async () => {
     calls++;

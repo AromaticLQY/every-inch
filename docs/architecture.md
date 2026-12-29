@@ -22,9 +22,9 @@ flowchart TD
 
 - **Web 进程**负责页面、会话、短请求、创建任务和审核；页面通过内容或评测领域服务读取，不直读文件/数据库。
 - **worker 进程**从 `jobs` 表领取任务，不依赖浏览器在线，也不在一个 HTTP 请求里长时间执行。
-- **SQLite 文件**默认 `.data/raspberry.sqlite`，`RASPBERRY_DB_PATH` 可改为持久磁盘路径；启用外键、WAL 和 busy timeout。
-- **证据文件**默认 `.data/evidence`，`RASPBERRY_ASSET_DIR` 可配置；文件名使用服务器 UUID，数据库保存 owner、环境、来源类型、哈希、许可和公开状态。
-- `VERCEL` 环境或 `RASPBERRY_READONLY_DEMO=1` 使用内存 SQLite 读取种子，并关闭写入。它是只读内容预览，不提供伪造的持久上传、个人云记录或运行队列。
+- **SQLite 文件**默认 `.data/every-inch.sqlite`，`EVERY_INCH_DB_PATH` 可改为持久磁盘路径；启用外键、WAL 和 busy timeout。
+- **证据文件**默认 `.data/evidence`，`EVERY_INCH_ASSET_DIR` 可配置；文件名使用服务器 UUID，数据库保存 owner、环境、来源类型、哈希、许可和公开状态。
+- `VERCEL` 环境或 `EVERY_INCH_READONLY_DEMO=1` 使用内存 SQLite 读取种子，并关闭写入。它是只读内容预览，不提供伪造的持久上传、个人云记录或运行队列。
 
 ## 实际代码职责
 

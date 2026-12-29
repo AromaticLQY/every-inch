@@ -9,17 +9,17 @@ import { initializeCatalog, createTrial } from "../src/server/repository.ts";
 import { createUser } from "../src/server/auth.ts";
 import { seedRelations, syncTrialSteps, validateTrialStepIds } from "../src/server/seed-relations.ts";
 
-const temporary = mkdtempSync(join(tmpdir(), "raspberry-relations-"));
-const previous = { path: process.env.RASPBERRY_DB_PATH, readonly: process.env.RASPBERRY_READONLY_DEMO, vercel: process.env.VERCEL };
+const temporary = mkdtempSync(join(tmpdir(), "every-inch-relations-"));
+const previous = { path: process.env.EVERY_INCH_DB_PATH, readonly: process.env.EVERY_INCH_READONLY_DEMO, vercel: process.env.VERCEL };
 const count = (table: string) => Number(db().prepare(`SELECT count(*) n FROM ${table}`).get()?.n);
 before(() => {
-  closeDatabase(); process.env.RASPBERRY_DB_PATH = join(temporary, "relations.sqlite"); delete process.env.RASPBERRY_READONLY_DEMO; delete process.env.VERCEL;
+  closeDatabase(); process.env.EVERY_INCH_DB_PATH = join(temporary, "relations.sqlite"); delete process.env.EVERY_INCH_READONLY_DEMO; delete process.env.VERCEL;
   initializeCatalog(); db().exec(readFileSync(new URL("../db/migrations/003_relations.sql", import.meta.url), "utf8"));
   transaction(() => seedRelations(CATALOG));
 });
 after(() => {
   closeDatabase(); rmSync(temporary, { recursive: true, force: true });
-  for (const [key, value] of [["RASPBERRY_DB_PATH", previous.path], ["RASPBERRY_READONLY_DEMO", previous.readonly], ["VERCEL", previous.vercel]] as const) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  for (const [key, value] of [["EVERY_INCH_DB_PATH", previous.path], ["EVERY_INCH_READONLY_DEMO", previous.readonly], ["VERCEL", previous.vercel]] as const) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
 });
 
 test("normalization is idempotent and does not fabricate models, prices or tested capabilities", () => {
@@ -63,7 +63,7 @@ test("skill changes create a new immutable version instead of editing history", 
   assert.throws(() => db().prepare("UPDATE skill_versions SET snapshot='{}' WHERE skill_id=? AND version=1").run(skill.id), /skill_version_immutable/);
 });
 test("trial steps distinguish no observation from false and enforce the saved method version", () => {
-  const user = createUser("relations-test@raspberry.local", "local-test-password-123", "Relations test");
+  const user = createUser("relations-test@every-inch.local", "local-test-password-123", "Relations test");
   const method = CATALOG.methods[0], trial = createTrial(user.id, method.id, "本地测试条件");
   transaction(() => syncTrialSteps(trial));
   const read = () => db().prepare("SELECT step_id,completed,record_status FROM trial_steps WHERE trial_id=? ORDER BY step_id").all(trial.id);

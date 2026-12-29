@@ -12,7 +12,7 @@ let savedRequest: Promise<CloudSaved[]> | null = null;
 
 function readSaved(): Saved[] {
   try {
-    const data: unknown = JSON.parse(localStorage.getItem("raspberry:saved:v1") || "[]");
+    const data: unknown = JSON.parse(localStorage.getItem("every-inch:saved:v1") || "[]");
     return Array.isArray(data) ? data.filter((x): x is Saved => Boolean(x && typeof x === "object" && typeof x.id === "string" && Number.isInteger(x.version))) : [];
   } catch { return []; }
 }
@@ -82,10 +82,10 @@ export function FavoriteButton({ id, version, label, compact = false }: { id: st
     }
     void refresh();
     const refreshFromEvent = () => { void refresh(); };
-    const storageChanged = (event: StorageEvent) => { if (event.key === null || event.key === "raspberry:saved:v1") void refresh(); };
-    window.addEventListener("raspberry:changed", refreshFromEvent);
+    const storageChanged = (event: StorageEvent) => { if (event.key === null || event.key === "every-inch:saved:v1") void refresh(); };
+    window.addEventListener("every-inch:changed", refreshFromEvent);
     window.addEventListener("storage", storageChanged);
-    return () => { live = false; window.removeEventListener("raspberry:changed", refreshFromEvent); window.removeEventListener("storage", storageChanged); };
+    return () => { live = false; window.removeEventListener("every-inch:changed", refreshFromEvent); window.removeEventListener("storage", storageChanged); };
   }, [id, retry]);
 
   async function toggle() {
@@ -98,10 +98,10 @@ export function FavoriteButton({ id, version, label, compact = false }: { id: st
       } else {
         const rows = readSaved().filter(row => row.id !== id);
         if (!saved) rows.push({ id, version });
-        localStorage.setItem("raspberry:saved:v1", JSON.stringify(rows));
+        localStorage.setItem("every-inch:saved:v1", JSON.stringify(rows));
         setSaved(!saved); setNotice(saved ? "已取消收藏" : "已保存在本浏览器");
       }
-      window.dispatchEvent(new Event("raspberry:changed"));
+      window.dispatchEvent(new Event("every-inch:changed"));
     } catch (error) { setNotice(error instanceof Error ? error.message : "保存失败，请重试"); }
     finally { setBusy(false); }
   }

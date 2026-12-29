@@ -7,9 +7,9 @@ import { closeDatabase, db } from '../src/server/db.ts';
 import { initializeCatalog, readCatalog } from '../src/server/repository.ts';
 import { CATALOG } from '../content/catalog.ts';
 
-const folder = mkdtempSync(join(tmpdir(), 'raspberry-topup-')), previous = process.env.RASPBERRY_DB_PATH;
-before(() => { closeDatabase(); process.env.RASPBERRY_DB_PATH = join(folder, 'old.sqlite'); initializeCatalog(); });
-after(() => { closeDatabase(); rmSync(folder, { recursive: true, force: true }); if (previous === undefined) delete process.env.RASPBERRY_DB_PATH; else process.env.RASPBERRY_DB_PATH = previous; });
+const folder = mkdtempSync(join(tmpdir(), 'every-inch-topup-')), previous = process.env.EVERY_INCH_DB_PATH;
+before(() => { closeDatabase(); process.env.EVERY_INCH_DB_PATH = join(folder, 'old.sqlite'); initializeCatalog(); });
+after(() => { closeDatabase(); rmSync(folder, { recursive: true, force: true }); if (previous === undefined) delete process.env.EVERY_INCH_DB_PATH; else process.env.EVERY_INCH_DB_PATH = previous; });
 
 test('目录里的说法更新了：没人改过的跟着换，编辑动过的不动', () => {
   const d = db(), old = (id: string) => JSON.stringify({ ...CATALOG.products.find(item => item.id === id)!, pricing: '旧的价钱' });

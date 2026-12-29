@@ -2,9 +2,10 @@
 export type Site = { url?: string; contact?: { href: string; label: string }; operator?: string; icp?: string };
 type Env = Record<string, string | undefined>;
 
-export const NAME = "AI 树莓派";
+export const NAME = "寸有所长";
 export const TAGLINE = "这件事，用哪个 AI";
-export const PITCH = "说出你要做的事，看几个 AI 谁更合适、怎么搭配、怎么做。每个分数都写着谁测的、哪天测的。";
+/** 名字取自“尺有所短，寸有所长”：没有一款 AI 样样都好，每一款都有拿手的地方。 */
+export const PITCH = "没有一款 AI 样样都好。说出你要做的事，看谁拿手、怎么搭配、怎么做。每个分数都写着谁测的、哪天测的。";
 
 /** 只认 https 的域名，本机调试时认 http。后面带的路径一律去掉。 */
 function origin(value?: string) {

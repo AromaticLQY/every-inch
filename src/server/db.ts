@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 let instance: DatabaseSync | undefined;
 let openedPath = '';
-export function previewMode() { return process.env.RASPBERRY_READONLY_DEMO === '1' || Boolean(process.env.VERCEL); }
-export function databasePath() { return process.env.RASPBERRY_DB_PATH || resolve(process.cwd(), '.data/raspberry.sqlite'); }
+export function previewMode() { return process.env.EVERY_INCH_READONLY_DEMO === '1' || Boolean(process.env.VERCEL); }
+export function databasePath() { return process.env.EVERY_INCH_DB_PATH || resolve(process.cwd(), '.data/every-inch.sqlite'); }
 export function db() {
     const path = previewMode() ? ':memory:' : databasePath();
     if (instance && openedPath === path) return instance;

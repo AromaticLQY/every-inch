@@ -5,7 +5,7 @@ import type { ThingDetail } from "@/lib/things";
 
 /** 做到哪了，只记在这台设备上。下次打开从这里接着。 */
 export interface Progress { slug: string; label: string; /** 当时选的哪种情况、说的是用哪个。 */ case: string; say: string; /** 接下来该做第几步，从 0 数。 */ step: number; of: number; title: string; done: boolean; at: string; }
-const KEY = "raspberry:things:v1", EVENT = "raspberry:things";
+const KEY = "every-inch:things:v1", EVENT = "every-inch:things";
 const NONE = "[]";
 const raw = () => { try { return localStorage.getItem(KEY) ?? NONE; } catch { return NONE; } };
 const good = (item: unknown): item is Progress => { const one = item as Progress; return Boolean(one) && typeof one.slug === "string" && typeof one.label === "string" && typeof one.say === "string" && typeof one.case === "string" && typeof one.title === "string" && typeof one.at === "string" && Number.isInteger(one.step) && Number.isInteger(one.of); };

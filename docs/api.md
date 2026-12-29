@@ -23,10 +23,10 @@
 ## 身份与写入来源
 
 - `GET /api/auth/session` 返回当前用户和 `readOnly/mode`；未登录时 `user:null`。
-- `POST /api/auth/login` 接收 `{email,password}`，使用数据库里的密码派生值验证，创建随机会话；Cookie 为 `raspberry_session`，HttpOnly、SameSite=Lax，HTTPS 下 Secure，有效期 7 天。服务器只保存 token 哈希。
+- `POST /api/auth/login` 接收 `{email,password}`，使用数据库里的密码派生值验证，创建随机会话；Cookie 为 `every_inch_session`，HttpOnly、SameSite=Lax，HTTPS 下 Secure，有效期 7 天。服务器只保存 token 哈希。
 - `POST /api/auth/logout` 撤销当前会话并清 Cookie。
 - 没有公开自助注册/提权 API。开发账户由本地受限脚本创建，生产身份供应商未接入。
-- 所有写入先经过持久环境判定、CSRF 来源检查和速率限制。浏览器请求的 `Origin` 必须等于本站 origin；无 Origin 的本地 API 客户端须显式传 `X-Raspberry-CSRF: 1`，同时提供有效会话。该头不是用户身份凭据。
+- 所有写入先经过持久环境判定、CSRF 来源检查和速率限制。浏览器请求的 `Origin` 必须等于本站 origin；无 Origin 的本地 API 客户端须显式传 `X-Every-Inch-CSRF: 1`，同时提供有效会话。该头不是用户身份凭据。
 - 普通用户的 owner 从会话产生，不能通过 body 提交 `ownerId` 读取他人数据。编辑/管理员权限来自数据库角色，不来自前端字段。
 
 | 身份 | 可读 | 可写 |

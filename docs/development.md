@@ -34,7 +34,7 @@ npm run demo:seed
 unset DEMO_ADMIN_PASSWORD
 ```
 
-登录 `/login`：`editor@raspberry.local` 是本地管理员，`alice@raspberry.local`、`bob@raspberry.local` 是不同普通用户。脚本不会打印密码或重置已有账号。它拒绝在 production/只读环境创建账号。
+登录 `/login`：`editor@every-inch.local` 是本地管理员，`alice@every-inch.local`、`bob@every-inch.local` 是不同普通用户。脚本不会打印密码或重置已有账号。它拒绝在 production/只读环境创建账号。
 
 另开一个终端运行持久队列 worker：
 

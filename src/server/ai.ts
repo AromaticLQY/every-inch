@@ -53,8 +53,8 @@ const providerSchema = z.object({
 
 export function aiConfigured() {
   return (
-    process.env.RASPBERRY_AI_ENABLE_LIVE === "1" &&
-    Boolean(process.env.RASPBERRY_AI_API_KEY || process.env.DEEPSEEK_API_KEY)
+    process.env.EVERY_INCH_AI_ENABLE_LIVE === "1" &&
+    Boolean(process.env.EVERY_INCH_AI_API_KEY || process.env.DEEPSEEK_API_KEY)
   );
 }
 
@@ -127,7 +127,7 @@ export async function draftSource(text: string, taskIds: string[]) {
     "AI_TASK_REGISTRY",
     "任务注册表不合法，未请求外部模型。",
   );
-  const limit = Number(process.env.RASPBERRY_AI_DAILY_LIMIT || 10);
+  const limit = Number(process.env.EVERY_INCH_AI_DAILY_LIMIT || 10);
   assert(
     Number.isInteger(limit) && limit >= 1 && limit <= 100,
     503,
@@ -147,10 +147,10 @@ export async function draftSource(text: string, taskIds: string[]) {
       redirect: "error",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.RASPBERRY_AI_API_KEY || process.env.DEEPSEEK_API_KEY}`,
+        Authorization: `Bearer ${process.env.EVERY_INCH_AI_API_KEY || process.env.DEEPSEEK_API_KEY}`,
       },
       body: JSON.stringify({
-        model: process.env.RASPBERRY_AI_MODEL || "deepseek-chat",
+        model: process.env.EVERY_INCH_AI_MODEL || "deepseek-chat",
         temperature: 0,
         max_tokens: 1800,
         response_format: { type: "json_object" },
@@ -209,7 +209,7 @@ export async function draftSource(text: string, taskIds: string[]) {
     );
     return {
       draft: result.data,
-      model: process.env.RASPBERRY_AI_MODEL || "deepseek-chat",
+      model: process.env.EVERY_INCH_AI_MODEL || "deepseek-chat",
       usage: {
         inputTokens: provider.data.usage?.prompt_tokens ?? null,
         outputTokens: provider.data.usage?.completion_tokens ?? null,

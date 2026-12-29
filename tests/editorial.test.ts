@@ -10,8 +10,8 @@ import {db,closeDatabase} from '../src/server/db.ts';
 import {initializeCatalog,readCatalog,saveContent,hash} from '../src/server/repository.ts';
 import {getSourceReview,reviewSourceItem} from '../src/server/editorial.ts';
 
-const root=mkdtempSync(join(tmpdir(),'raspberry-editorial-'));
-process.env.RASPBERRY_DB_PATH=join(root,'db.sqlite');delete process.env.VERCEL;delete process.env.RASPBERRY_READONLY_DEMO;
+const root=mkdtempSync(join(tmpdir(),'every-inch-editorial-'));
+process.env.EVERY_INCH_DB_PATH=join(root,'db.sqlite');delete process.env.VERCEL;delete process.env.EVERY_INCH_READONLY_DEMO;
 let editor:User,user:User;
 const source=CATALOG.sources[0];
 function candidate(id:string,environment='live'){const time=new Date().toISOString(),url=new URL(source.url);url.searchParams.set('original-case',id);const body={environment,originalText:`原创软件测试来源：${id}，不属于产品事实或真实新闻。`,ai:null,aiChecks:{screened:false,translated:false,titled:false}};db().prepare('INSERT INTO source_items VALUES(?,?,?,?,?,?,?,?)').run(id,source.id,environment==='fixture'?`fixture://test/${id}`:url.href,hash(body),'needs_review',JSON.stringify(body),time,time);return getSourceReview(editor,id).item;}

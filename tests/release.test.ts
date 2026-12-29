@@ -7,7 +7,7 @@ import { readSite } from '../src/lib/site.ts';
 
 const now = new Date('2026-12-18T12:00:00+08:00');
 const facts: Facts = { now, fetchedAt: '2026-12-18', prices: [{ name: '甲', checkedAt: '2026-12-13' }], tracked: ['.env.example', 'src/app/page.tsx'], changed: 0 };
-const ready = { SITE_URL: 'https://example.com', SITE_CONTACT: 'hello@example.com', SITE_OPERATOR: '某某', SITE_ICP: '京ICP备00000000号-1', RASPBERRY_READONLY_DEMO: '1' };
+const ready = { SITE_URL: 'https://example.com', SITE_CONTACT: 'hello@example.com', SITE_OPERATOR: '某某', SITE_ICP: '京ICP备00000000号-1', EVERY_INCH_READONLY_DEMO: '1' };
 const stops = (env: Record<string, string>, more: Partial<Facts> = {}) => review(env, { ...facts, ...more }).filter(item => item.level === 'stop').map(item => item.text);
 
 test('网址只认 https，去掉后面的路径；认不出的当没填', () => {
@@ -31,7 +31,7 @@ test('缺网址、缺联系方式、数据太旧、密钥进了仓库，都会�
   for (const path of ['.env.local', '.data/lab/bailian.key', 'x/y.pem', 'a.sqlite']) assert.match(stops(ready, { tracked: [path] })[0], /不该进仓库/, path);
 });
 test('用平台自带的地址会提醒，不会挡住', () => {
-  const url = 'https://raspberry.vercel.app'; assert.deepEqual(stops({ ...ready, SITE_URL: url }), []);
+  const url = 'https://every-inch.vercel.app'; assert.deepEqual(stops({ ...ready, SITE_URL: url }), []);
   assert.ok(review({ ...ready, SITE_URL: url }, facts).some(item => item.level === 'warn' && /内地常常打不开/.test(item.text)));
 });
 test('密钥、数据库和内部测试脚本不在上传名单里', () => {

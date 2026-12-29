@@ -11,8 +11,8 @@ import { ThingLog } from "./thing-log";
 import { allProgress, clearProgress, useProgress } from "./thing-store";
 import "./personal-area.css";
 
-const SAVED_KEY = "raspberry:saved:v1";
-const TRIALS_KEY = "raspberry:trials:v1";
+const SAVED_KEY = "every-inch:saved:v1";
+const TRIALS_KEY = "every-inch:trials:v1";
 type Saved = { id: string; version: number };
 type CloudSaved = { methodId: string; methodVersion: number; method: Method; createdAt: string };
 type PersonalTrial = Trial & { methodSnapshot?: Method };
@@ -26,7 +26,7 @@ function localRead<T>(key: string, check: (value: unknown) => value is T): T[] {
 }
 function isSaved(value: unknown): value is Saved { return !!value && typeof value === "object" && typeof (value as Saved).id === "string" && Number.isInteger((value as Saved).version) && (value as Saved).version > 0; }
 function isTrial(value: unknown): value is PersonalTrial { return !!value && typeof value === "object" && typeof (value as Trial).id === "string" && typeof (value as Trial).methodId === "string" && typeof (value as Trial).status === "string" && Object.hasOwn(STATUS, (value as Trial).status); }
-function writeLocal(key: string, value: unknown) { localStorage.setItem(key, JSON.stringify(value)); window.dispatchEvent(new Event("raspberry:changed")); }
+function writeLocal(key: string, value: unknown) { localStorage.setItem(key, JSON.stringify(value)); window.dispatchEvent(new Event("every-inch:changed")); }
 function dateLabel(value: string) { const date = new Date(value); return Number.isNaN(date.valueOf()) ? "日期待核对" : date.toLocaleDateString("zh-CN"); }
 function editableTrial(record: PersonalTrial) { return JSON.stringify({ status: record.status, conditions: record.conditions, minutes: record.minutes, result: record.result, steps: Object.entries(record.steps).sort(([a], [b]) => a.localeCompare(b)) }); }
 
@@ -73,8 +73,8 @@ export function PersonalArea({ methods, starters, quick = [], initialMethod, ini
   useEffect(() => {
     const changed = () => { if (session && !busy) void reload(session).catch(handleFailure); };
     const storageChanged = (event: StorageEvent) => { if (event.key === null || event.key === SAVED_KEY || event.key === TRIALS_KEY) changed(); };
-    window.addEventListener("raspberry:changed", changed); window.addEventListener("storage", storageChanged);
-    return () => { window.removeEventListener("raspberry:changed", changed); window.removeEventListener("storage", storageChanged); };
+    window.addEventListener("every-inch:changed", changed); window.addEventListener("storage", storageChanged);
+    return () => { window.removeEventListener("every-inch:changed", changed); window.removeEventListener("storage", storageChanged); };
   }, [busy, handleFailure, reload, session]);
   useEffect(() => {
     if (!dirty && !(creating && conditions.trim())) return;
@@ -162,14 +162,14 @@ export function PersonalArea({ methods, starters, quick = [], initialMethod, ini
   }
   async function exportData() {
     setError("");
-    try { downloadJson("raspberry-personal-records.json", cloud ? await accountApi("/api/me/export") : { mode: "local", exportedAt: new Date().toISOString(), saved, trials, things: allProgress(), raw: { saved: localStorage.getItem(SAVED_KEY), trials: localStorage.getItem(TRIALS_KEY) } }); }
+    try { downloadJson("every-inch-personal-records.json", cloud ? await accountApi("/api/me/export") : { mode: "local", exportedAt: new Date().toISOString(), saved, trials, things: allProgress(), raw: { saved: localStorage.getItem(SAVED_KEY), trials: localStorage.getItem(TRIALS_KEY) } }); }
     catch (failure) { handleFailure(failure); }
   }
   async function logout() { if (!discardDraft()) return; try { await accountApi("/api/auth/logout", { method: "POST", body: "{}" }); window.location.reload(); } catch (failure) { setError(accountError(failure)); } }
   async function clearPersonalData() {
     if (!session || busy || authExpired || !window.confirm(cloud ? "删除此账号的全部收藏和试用记录？无法撤销，请先导出备份。" : "清除本浏览器里的全部收藏、试用记录和做到哪一步？无法撤销，请先导出备份。")) return;
     setBusy(true); setError("");
-    try { if (cloud) await accountApi("/api/me/data", { method: "DELETE", body: "{}" }); else { localStorage.removeItem(SAVED_KEY); localStorage.removeItem(TRIALS_KEY); clearProgress(); window.dispatchEvent(new Event("raspberry:changed")); } await reload(session); setDraft(undefined); setSelectedId(""); setNotice("收藏和试用记录已删除。"); }
+    try { if (cloud) await accountApi("/api/me/data", { method: "DELETE", body: "{}" }); else { localStorage.removeItem(SAVED_KEY); localStorage.removeItem(TRIALS_KEY); clearProgress(); window.dispatchEvent(new Event("every-inch:changed")); } await reload(session); setDraft(undefined); setSelectedId(""); setNotice("收藏和试用记录已删除。"); }
     catch (failure) { handleFailure(failure); } finally { setBusy(false); }
   }
   const visible = trials.filter(item => filter === "all" || item.status === filter);

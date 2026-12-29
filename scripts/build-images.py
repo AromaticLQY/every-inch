@@ -36,7 +36,7 @@ def home():
     """十三块积木排一排，站在黄尺子上。"""
     ticks = ''.join(f'<b style="left:{index * 40}px;height:{(64, 26, 26, 26, 26, 42, 26, 26, 26, 26)[index % 10]}px"></b>' for index in range(31))
     return (BASE + 'body{background:#fff;color:#0b0b0c}header{position:absolute;left:64px;top:48px}h1{position:absolute;left:58px;top:104px;font-size:134px}ul{position:absolute;left:64px;right:64px;bottom:112px;padding:0;display:flex;align-items:flex-end;justify-content:space-between}footer{position:absolute;inset:auto 0 0;height:112px;background:#ffd400}b{position:absolute;bottom:0;width:5px;background:#0b0b0c}',
-            f'<header>AI 树莓派</header><h1>手上这件事，<br>用哪个 AI？</h1><ul>{"".join(block(pick, 66) for pick in PICKS)}</ul><footer>{ticks}</footer>')
+            f'<header>寸有所长</header><h1>手上这件事，<br>用哪个 AI？</h1><ul>{"".join(block(pick, 66) for pick in PICKS)}</ul><footer>{ticks}</footer>')
 
 
 def scene(pick):
@@ -44,7 +44,7 @@ def scene(pick):
     stage, ink = COLOR[pick['slug']]
     size = min(158, 318 // len(lines), int(1070 / max(sum(.56 if ord(char) < 256 else .94 for char in line) for line in lines)))
     return (BASE + f'body{{background:{stage};color:{ink}}}header{{position:absolute;left:64px;top:48px}}h1{{position:absolute;left:58px;top:150px;font-size:{size}px}}footer{{position:absolute;inset:auto 0 0;height:112px;display:flex;align-items:center;padding:0 64px;background:#0b0b0c;color:#fff;font-size:38px;letter-spacing:-.03em}}',
-            f'<header>AI 树莓派</header><h1>{"<br>".join(map(html.escape, lines))}</h1><footer>先试哪个，怎么搭配，怎么做</footer>')
+            f'<header>寸有所长</header><h1>{"<br>".join(map(html.escape, lines))}</h1><footer>先试哪个，怎么搭配，怎么做</footer>')
 
 
 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:

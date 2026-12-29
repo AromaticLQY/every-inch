@@ -13,8 +13,8 @@ import type { User } from '../src/lib/domain.ts';
 import { getOverview } from '../src/server/execution.ts';
 import { getSourceReview } from '../src/server/editorial.ts';
 
-process.env.RASPBERRY_DB_PATH = join(mkdtempSync(join(tmpdir(), 'raspberry-refinement-')), 'db.sqlite');
-delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
+process.env.EVERY_INCH_DB_PATH = join(mkdtempSync(join(tmpdir(), 'every-inch-refinement-')), 'db.sqlite');
+delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
 let admin: User, adminCookie = '', readerCookie = '';
 function request(path: string, cookie = '') {
   return handleApi(new Request('http://localhost/api/' + path, { headers: cookie ? { Cookie: cookie } : {} }));
@@ -23,7 +23,7 @@ before(async () => {
   initializeCatalog();
   for (const role of ['admin', 'user'] as const) {
     const user = createUser(`${role}@refinement.local`, 'Local-fixture-pass-1728', role, role);
-    const response = await handleApi(new Request('http://localhost/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Raspberry-CSRF': '1' }, body: JSON.stringify({ email: user.email, password: 'Local-fixture-pass-1728' }) }));
+    const response = await handleApi(new Request('http://localhost/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Every-Inch-CSRF': '1' }, body: JSON.stringify({ email: user.email, password: 'Local-fixture-pass-1728' }) }));
     const cookie = response.headers.get('set-cookie')!.split(';')[0];
     if (role === 'admin') { admin = user; adminCookie = cookie; } else readerCookie = cookie;
   }
@@ -69,7 +69,7 @@ test('established public publication metadata is read without taking a writer lo
   const suite = readCatalog().suites[0];
   const warm = await request(`evaluations/${suite.id}`);
   assert.equal(warm.status, 200);
-  const writer = new DatabaseSync(process.env.RASPBERRY_DB_PATH!);
+  const writer = new DatabaseSync(process.env.EVERY_INCH_DB_PATH!);
   db().exec('PRAGMA busy_timeout=50');
   writer.exec('BEGIN IMMEDIATE');
   try {

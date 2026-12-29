@@ -13,9 +13,9 @@ import { listRuns } from '../src/server/execution.ts';
 import { recordSourceRevision } from '../src/server/source-freshness.ts';
 
 const runId=randomUUID();
-process.env.RASPBERRY_DB_PATH=resolve(`.data/http-${runId}/db.sqlite`);
-process.env.RASPBERRY_ASSET_DIR=resolve(`.data/http-${runId}/assets`);
-delete process.env.VERCEL;delete process.env.RASPBERRY_READONLY_DEMO;
+process.env.EVERY_INCH_DB_PATH=resolve(`.data/http-${runId}/db.sqlite`);
+process.env.EVERY_INCH_ASSET_DIR=resolve(`.data/http-${runId}/assets`);
+delete process.env.VERCEL;delete process.env.EVERY_INCH_READONLY_DEMO;
 initializeCatalog();
 const catalog=readCatalog(),method=catalog.methods.find(m=>m.slug==='meeting-actions')!,suite=catalog.suites.find(s=>s.taskId===method.taskId)!;
 const password=randomBytes(24).toString('base64url');
@@ -29,7 +29,7 @@ const child=spawn(process.execPath,[resolve('node_modules/next/dist/bin/next'),'
 let serverOutput='';child.stdout.on('data',v=>{serverOutput+=v.toString();});child.stderr.on('data',v=>{serverOutput+=v.toString();});
 const cookies:Record<string,string>={};
 async function api(path:string,verb='GET',payload?:unknown,who=''){
- const response=await fetch(origin+'/api/'+path,{method:verb,headers:{...(payload===undefined?{}:{'Content-Type':'application/json'}),...(verb==='GET'?{}:{'X-Raspberry-CSRF':'1'}),...(who?{Cookie:cookies[who]}:{})},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
+ const response=await fetch(origin+'/api/'+path,{method:verb,headers:{...(payload===undefined?{}:{'Content-Type':'application/json'}),...(verb==='GET'?{}:{'X-Every-Inch-CSRF':'1'}),...(who?{Cookie:cookies[who]}:{})},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
  const result=await response.json();return{status:response.status,result,response};
 }
 mkdirSync('evidence/rendered',{recursive:true});
@@ -41,7 +41,7 @@ try{
  }
  {const response=await fetch(origin+'/compare',{redirect:'manual'});assert.equal(response.status,307);assert.equal(new URL(response.headers.get('location')!,origin).pathname,'/versus');const empty=await fetch(origin+`/compare?evaluation=${suite.slug}`,{redirect:'manual'});assert.equal(empty.status,307);assert.equal(new URL(empty.headers.get('location')!,origin).pathname,`/evaluations/${suite.slug}`);checks.push('nothing tested yet: comparison falls back to /versus and to the question set');}
  {const response=await fetch(origin+'/');for(const [name,want]of [['content-security-policy',/frame-ancestors 'self'/],['x-content-type-options',/nosniff/],['referrer-policy',/strict-origin/],['x-frame-options',/SAMEORIGIN/]]as const)assert.match(response.headers.get(name)??'',want,name);assert.equal(response.headers.get('x-powered-by'),null);checks.push('security headers on every page');}
- for(const [path,want]of [['/robots.txt',/Disallow: \/admin/],['/sitemap.xml',/<urlset/],['/manifest.webmanifest',/"AI 树莓派"/]]as const){const response=await fetch(origin+path);assert.equal(response.status,200,path);assert.match(await response.text(),want);checks.push(`HTTP200 ${path}`);}
+ for(const [path,want]of [['/robots.txt',/Disallow: \/admin/],['/sitemap.xml',/<urlset/],['/manifest.webmanifest',/"寸有所长"/]]as const){const response=await fetch(origin+path);assert.equal(response.status,200,path);assert.match(await response.text(),want);checks.push(`HTTP200 ${path}`);}
  for(const [path,kind,least]of [['/data/blind-tests.csv','text/csv',1000],['/data/models.csv','text/csv',100],['/data/open-source.csv','text/csv',20],['/data/models.json','application/json',100]]as const){const response=await fetch(origin+path);assert.equal(response.status,200,path);assert.match(response.headers.get('content-type')??'',new RegExp(kind),path);assert.match(response.headers.get('content-disposition')??'',/attachment/,path);const body=Buffer.from(await response.arrayBuffer());if(kind==='text/csv')assert.deepEqual([...body.subarray(0,3)],[0xef,0xbb,0xbf],path+' opens in Excel without garbled Chinese');const count=kind==='text/csv'?body.toString('utf8').trimEnd().split('\r\n').length-1:JSON.parse(body.toString('utf8')).models.length;assert.ok(count>least,`${path}: ${count}`);checks.push(`download ${path}: attachment, ${count} rows`);}
  {assert.equal((await fetch(origin+'/data/not-a-file.csv')).status,404);const response=await fetch(origin+'/feed.xml'),body=await response.text();assert.equal(response.status,200);assert.match(response.headers.get('content-type')??'',/application\/atom\+xml/);assert.match(body,/<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);assert.ok((body.match(/<entry>/g)??[]).length>5);assert.ok(!body.includes('undefined'));checks.push('Atom feed is served with entries; unknown download names return 404');}
  for(const path of ['/lab','/api/lab','/blind']){assert.equal((await fetch(origin+path)).status,404,path);checks.push(`HTTP404 ${path}: testing stays out of the product`);}
@@ -143,7 +143,7 @@ try{
  await processOneJob('http-smoke-worker');const status=await api(`admin/jobs/${queued.result.data.id}`,'GET',undefined,'admin');assert.equal(status.result.data.status,'waiting_review');checks.push('HTTP202 idempotent job -> separate worker -> persisted waiting_review');
  const run=listRuns().find(r=>r.suiteId===suite.id&&r.environment==='fixture')!;
  const form=new FormData();form.set('file',new Blob(['Original software fixture, not a product test.'],{type:'text/plain'}),'fixture.txt');form.set('environment','fixture');form.set('origin','demo_fixture');form.set('license','Original software-test fixture; redistribution permitted.');form.set('redacted','true');
- const upload=await fetch(origin+'/api/admin/uploads',{method:'POST',headers:{Cookie:cookies.admin,'X-Raspberry-CSRF':'1'},body:form});assert.equal(upload.status,201);const asset=(await upload.json()).data;
+ const upload=await fetch(origin+'/api/admin/uploads',{method:'POST',headers:{Cookie:cookies.admin,'X-Every-Inch-CSRF':'1'},body:form});assert.equal(upload.status,201);const asset=(await upload.json()).data;
  const recorded=await api('admin/manual-result','POST',{runId:run.id,output:'演示样例，非真实评测。',gates:Object.fromEntries(suite.gates.map(g=>[g.id,'pass'])),scores:Object.fromEntries(suite.dimensions.map(d=>[d.id,{value:null,evidence:'未进行人工产品评分。'}])),evidenceIds:[asset.id],elapsedMs:10,humanMinutes:null,cost:0,failure:null},'admin');assert.equal(recorded.status,200);
  const reviewed=await api('admin/review','POST',{runId:run.id,decision:'confirmed',outputRedacted:true,reason:'仅复核原创软件 fixture 流程，不是独立人工产品评测。'},'admin');assert.equal(reviewed.status,200);
  const live=await api(`evaluations/${suite.id}`),fixture=await api(`evaluations/${suite.id}?environment=fixture`);assert.equal(live.result.data.runs.length,0);assert.equal(fixture.result.data.runs.length,1);assert.equal(fixture.result.data.runs[0].origin,'demo_fixture');checks.push('multipart evidence + result + review; fixture never leaks into live reports');
@@ -161,13 +161,13 @@ try{
  assert.equal((await api(`me/trials/${trial.id}`,'DELETE',undefined,'alice')).status,200);checks.push('authenticated personal export and deletion');
  // 上线用的就是这一种：只读，没有账号和后台，四项站点信息都填了。
  const openPort=port+400,openOrigin=`http://127.0.0.1:${openPort}`;
- const openSite=spawn(process.execPath,[resolve('node_modules/next/dist/bin/next'),'start','--hostname','127.0.0.1','--port',String(openPort)],{cwd:process.cwd(),env:{...process.env,NEXT_TELEMETRY_DISABLED:'1',RASPBERRY_READONLY_DEMO:'1',SITE_URL:'https://example.com',SITE_CONTACT:'hello@example.com',SITE_OPERATOR:'检查用的名字',SITE_ICP:'检查用的备案号'},stdio:'ignore'});
+ const openSite=spawn(process.execPath,[resolve('node_modules/next/dist/bin/next'),'start','--hostname','127.0.0.1','--port',String(openPort)],{cwd:process.cwd(),env:{...process.env,NEXT_TELEMETRY_DISABLED:'1',EVERY_INCH_READONLY_DEMO:'1',SITE_URL:'https://example.com',SITE_CONTACT:'hello@example.com',SITE_OPERATOR:'检查用的名字',SITE_ICP:'检查用的备案号'},stdio:'ignore'});
  try{
   let up=false;for(let i=0;i<80&&!up;i++){try{up=(await fetch(openOrigin+'/api/health')).ok;}catch{}if(!up)await new Promise(r=>setTimeout(r,100));}assert(up,'read-only site did not start');
   const read=async(path:string)=>(await fetch(openOrigin+path)).text();
   const home=await read('/'),about=await read('/about'),admin=await read('/admin'),pick=await read('/picks/deck');
   assert.match(admin,/这条内容暂时找不到/);assert.match(admin,/<meta name="robots" content="noindex"/);assert.equal((await fetch(openOrigin+'/admin')).status,404);const login=await fetch(openOrigin+'/login',{redirect:'manual'});assert.equal(login.status,307);assert.equal(new URL(login.headers.get('location')!,openOrigin).pathname,'/me/trials');
-  assert.equal((await fetch(openOrigin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Raspberry-CSRF':'1'},body:JSON.stringify({email:'admin@http.local',password})})).status,503);checks.push('read-only site: no admin page, login goes to local records, writes refused');
+  assert.equal((await fetch(openOrigin+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Every-Inch-CSRF':'1'},body:JSON.stringify({email:'admin@http.local',password})})).status,503);checks.push('read-only site: no admin page, login goes to local records, writes refused');
   assert.match(about,/没有账号，不用注册/);assert.ok(!about.includes('加密过的密码'));assert.ok(about.includes('检查用的名字'));assert.ok(home.includes('href="mailto:hello@example.com"'));assert.ok(home.includes('检查用的备案号'));assert.ok(home.includes('https://beian.miit.gov.cn/'));assert.ok(!home.includes('href="/admin"'));
   assert.match(await(await fetch(origin+'/about')).text(),/加密过的密码/);checks.push('privacy wording follows the mode; contact, operator and filing number appear only when set');
   assert.ok(home.includes('<link rel="canonical" href="https://example.com"/>'));assert.ok(pick.includes('content="https://example.com/share/deck.png"'));const card=await fetch(openOrigin+'/share/deck.png');assert.equal(card.headers.get('content-type'),'image/png');

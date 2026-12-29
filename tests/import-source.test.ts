@@ -59,7 +59,7 @@ test("license changes and private drafts stop the import for manual review", () 
   const draft = copy(); draft.records[0].draft = true; assert.throws(() => importSourcePacket(draft), /draft release/);
 });
 test("CLI writes one real candidate file, skips a second import and preserves old bytes on invalid input", () => {
-  const dir = mkdtempSync(join(tmpdir(), "raspberry-import-"));
+  const dir = mkdtempSync(join(tmpdir(), "every-inch-import-"));
   try {
     const input = join(dir, "input.json"), output = join(dir, "candidates.json");
     writeFileSync(input, JSON.stringify(copy()));

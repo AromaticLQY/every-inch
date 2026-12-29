@@ -17,8 +17,8 @@ import { createSourceRevisionDraft, getSourceRevisionDraft } from '../src/server
 
 let editor: User, user: User, source: Source;
 beforeEach(() => {
-    closeDatabase(); delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
-    process.env.RASPBERRY_DB_PATH = join(mkdtempSync(join(tmpdir(), 'raspberry-revision-draft-')), 'db.sqlite');
+    closeDatabase(); delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
+    process.env.EVERY_INCH_DB_PATH = join(mkdtempSync(join(tmpdir(), 'every-inch-revision-draft-')), 'db.sqlite');
     initializeCatalog();
     editor = createUser('editor@revision.local', 'Software-test-only-123!', 'Editor', 'editor');
     user = createUser('user@revision.local', 'Software-test-only-123!', 'User');
@@ -177,9 +177,9 @@ test('fixture jobs, forged roles and read-only mode cannot adopt or read private
     assert.throws(() => createSourceRevisionDraft(editor, fixtureId, request(fixtureId)), code('FIXTURE_CONTENT_BLOCKED'));
     assert.throws(() => getSourceRevisionDraft({ ...user, role: 'admin' }, fixtureId), code('FORBIDDEN'));
     assert.throws(() => createSourceRevisionDraft({ ...user, role: 'admin' }, fixtureId, request(fixtureId)), code('FORBIDDEN'));
-    process.env.RASPBERRY_READONLY_DEMO = '1';
+    process.env.EVERY_INCH_READONLY_DEMO = '1';
     assert.throws(() => createSourceRevisionDraft(editor, fixtureId, {}), code('READ_ONLY_PREVIEW'));
-    delete process.env.RASPBERRY_READONLY_DEMO;
+    delete process.env.EVERY_INCH_READONLY_DEMO;
 });
 
 test('discarded revisions must be reopened and active adopted content cannot be silently dismissed', () => {

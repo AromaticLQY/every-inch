@@ -16,7 +16,7 @@ export function entries(updates: Pick<Update, "slug" | "title" | "summary" | "pu
   return [...boards, ...fresh, ...news].filter(item => /^\d{4}-\d\d-\d\d$/.test(item.date)).sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key)).slice(0, MOST);
 }
 const safe = (text: string) => text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const uuid = (key: string) => { const hash = createHash("sha256").update(`ai-raspberry:${key}`).digest("hex"); return `urn:uuid:${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`; };
+const uuid = (key: string) => { const hash = createHash("sha256").update(`every-inch:${key}`).digest("hex"); return `urn:uuid:${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`; };
 /** Atom 格式的订阅。 */
 export function atom(list: Entry[], origin: string): string {
   const when = (date: string) => `${date}T00:00:00Z`;

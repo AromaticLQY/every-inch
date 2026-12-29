@@ -9,9 +9,9 @@ import { initializeCatalog, readCatalog } from '../src/server/repository.ts';
 import { contentRelatedSources } from '../src/server/source-provenance.ts';
 import type { Catalog, Update } from '../src/lib/domain.ts';
 
-const directory = mkdtempSync(join(tmpdir(), 'raspberry-catalog-benchmark-'));
-process.env.RASPBERRY_DB_PATH = join(directory, 'benchmark.sqlite');
-delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
+const directory = mkdtempSync(join(tmpdir(), 'every-inch-catalog-benchmark-'));
+process.env.EVERY_INCH_DB_PATH = join(directory, 'benchmark.sqlite');
+delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
 initializeCatalog();
 // Preserved behavior of the pre-optimization implementation, against the same DB.
 function before(): Catalog {

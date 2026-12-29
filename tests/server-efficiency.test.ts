@@ -16,10 +16,10 @@ import type { User } from '../src/lib/domain.ts';
 let admin: User;
 beforeEach(() => {
     closeDatabase();
-    const directory = mkdtempSync(join(tmpdir(), 'raspberry-efficient-'));
-    process.env.RASPBERRY_DB_PATH = join(directory, 'state.sqlite');
-    process.env.RASPBERRY_ASSET_DIR = join(directory, 'evidence');
-    delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
+    const directory = mkdtempSync(join(tmpdir(), 'every-inch-efficient-'));
+    process.env.EVERY_INCH_DB_PATH = join(directory, 'state.sqlite');
+    process.env.EVERY_INCH_ASSET_DIR = join(directory, 'evidence');
+    delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
     initializeCatalog();
     admin = createUser('efficient-admin@unit.local', 'Strong-test-password-123', 'Admin', 'admin');
 });
@@ -47,7 +47,7 @@ test('catalog refreshes after another process commits and after reconnecting to 
     execFileSync(process.execPath, ['--experimental-strip-types', '--input-type=module', '-e', script], { cwd: process.cwd(), env: process.env, stdio: ['ignore', 'pipe', 'pipe'] });
     assert.equal(readCatalog().sources.find(s => s.id === source.id)!.name, 'Independent writer');
     closeDatabase();
-    process.env.RASPBERRY_DB_PATH = join(mkdtempSync(join(tmpdir(), 'raspberry-reconnect-')), 'other.sqlite');
+    process.env.EVERY_INCH_DB_PATH = join(mkdtempSync(join(tmpdir(), 'every-inch-reconnect-')), 'other.sqlite');
     assert.equal(readCatalog().sources.find(s => s.id === source.id)!.name, CATALOG.sources[0].name);
 });
 
@@ -109,7 +109,7 @@ process.once('message',()=>{try{updateTrial(${JSON.stringify(admin.id)},${JSON.s
 });
 
 test('parallel startup rechecks migrations after acquiring the writer lock', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'raspberry-migrate-race-'));
+    const directory = mkdtempSync(join(tmpdir(), 'every-inch-migrate-race-'));
     const migrationDirectory = join(directory, 'db/migrations'); mkdirSync(migrationDirectory, { recursive: true });
     writeFileSync(join(migrationDirectory, '001_first.sql'), 'CREATE TABLE startup(id INTEGER PRIMARY KEY); WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<150000) INSERT INTO startup SELECT x FROM n;');
     writeFileSync(join(migrationDirectory, '002_second.sql'), "ALTER TABLE startup ADD COLUMN label TEXT DEFAULT 'migrated';");
@@ -117,7 +117,7 @@ test('parallel startup rechecks migrations after acquiring the writer lock', asy
     const initial = new DatabaseSync(path); initial.exec('PRAGMA journal_mode=WAL; CREATE TABLE migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)'); initial.close();
     const dbModule = pathToFileURL(resolve('src/server/db.ts')).href;
     const script = `import {db,closeDatabase} from ${JSON.stringify(dbModule)}; process.once('message',()=>{try{const d=db();if(d.prepare('SELECT count(*) n FROM migrations').get().n!==2)throw new Error('missing migration');closeDatabase();console.log(JSON.stringify({ok:true}));}catch(error){console.log(JSON.stringify({ok:false,code:error.code}));}process.disconnect();});process.send({ready:true});`;
-    const workers = [writer(script, directory, { ...process.env, RASPBERRY_DB_PATH: path }), writer(script, directory, { ...process.env, RASPBERRY_DB_PATH: path })];
+    const workers = [writer(script, directory, { ...process.env, EVERY_INCH_DB_PATH: path }), writer(script, directory, { ...process.env, EVERY_INCH_DB_PATH: path })];
     await Promise.all(workers.map(w => w.ready)); workers.forEach(w => w.start());
     const outcomes = await Promise.all(workers.map(w => w.result));
     assert.deepEqual(outcomes, [{ ok: true }, { ok: true }]);
@@ -125,12 +125,12 @@ test('parallel startup rechecks migrations after acquiring the writer lock', asy
 });
 
 test('failed startup closes the half-open connection and can retry a corrected migration', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'raspberry-migrate-retry-'));
+    const directory = mkdtempSync(join(tmpdir(), 'every-inch-migrate-retry-'));
     const migrationDirectory = join(directory, 'db/migrations'); mkdirSync(migrationDirectory, { recursive: true });
     writeFileSync(join(migrationDirectory, '001_first.sql'), 'CREATE TABLE startup(id INTEGER PRIMARY KEY);');
     const brokenPath = join(migrationDirectory, '002_second.sql');
     writeFileSync(brokenPath, 'ALTER TABLE startup ADD COLUMN label TEXT; THIS IS INVALID SQL;');
     const script = `import assert from 'node:assert/strict'; import {writeFileSync} from 'node:fs'; import {db,closeDatabase} from ${JSON.stringify(pathToFileURL(resolve('src/server/db.ts')).href)}; assert.throws(()=>db()); writeFileSync(${JSON.stringify(brokenPath)},'ALTER TABLE startup ADD COLUMN label TEXT;'); const d=db();assert.equal(d.prepare('SELECT count(*) n FROM migrations').get().n,2);assert.equal(d.prepare('PRAGMA table_info(startup)').all().filter(c=>c.name==='label').length,1);closeDatabase();console.log('recovered');`;
-    const result = execFileSync(process.execPath, ['--experimental-strip-types', '--input-type=module', '-e', script], { cwd: directory, env: { ...process.env, RASPBERRY_DB_PATH: join(directory, 'state.sqlite') }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const result = execFileSync(process.execPath, ['--experimental-strip-types', '--input-type=module', '-e', script], { cwd: directory, env: { ...process.env, EVERY_INCH_DB_PATH: join(directory, 'state.sqlite') }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     assert.equal(result.trim(), 'recovered');
 });

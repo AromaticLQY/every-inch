@@ -270,5 +270,5 @@ export function saveContent(item: Omit<Update, 'status'> & { expectedVersion?:nu
  });
 }
 
-export function requireWritable() { if (process.env.RASPBERRY_READONLY_DEMO === '1' || process.env.VERCEL)
+export function requireWritable() { if (process.env.EVERY_INCH_READONLY_DEMO === '1' || process.env.VERCEL)
     throw new AppError(503, 'READ_ONLY_PREVIEW', '此预览不含持久数据库，写入已关闭。请在本地持久环境运行。'); }

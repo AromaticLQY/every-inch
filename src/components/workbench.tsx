@@ -34,7 +34,7 @@ export function Workbench({ method, practice, tools }: { method: Method; practic
   const [saved, setSaved] = useState<"cloud" | "local" | null>(null);
   const [problem, setProblem] = useState("");
   const bench = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null), loaded = useRef(false), receipt = useRef("");
-  const storageKey = `raspberry:bench:${method.id}:${method.version}:`;
+  const storageKey = `every-inch:bench:${method.id}:${method.version}:`;
 
   // 去 AI 那边再回来，材料和答案还在；只存在这个标签页里，关掉就没了。
   useEffect(() => {

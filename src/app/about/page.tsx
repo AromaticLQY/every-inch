@@ -12,10 +12,13 @@ export default function AboutPage() {
   return <div className="container list-page">
     <header className="page-top"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>
 
+    <section className="part" aria-labelledby="name-title"><header><h2 id="name-title">为什么叫这个名字</h2></header><dl className="facts">
+      <div><dt>尺有所短，寸有所长</dt><dd>没有一款 AI 样样都好。做 PPT 拿手的，看合同未必。所以这里不排总名次，先问你手上是什么事，再看谁在这件事上拿手。</dd></div>
+    </dl></section>
+
     <section className="part" aria-labelledby="ties-title"><header><h2 id="ties-title">和提到的公司有没有关系</h2></header><dl className="facts">
       <div><dt>广告和推广</dt><dd>页面里没有广告，连到各家官网的链接也不带推广码。谁排在前面，只看测评。</dd></div>
       <div><dt>产品名和商标</dt><dd>都归各自的公司。写在这里，只为说清楚讲的是哪一款。</dd></div>
-      <div><dt>树莓派电脑</dt><dd>本站和做单板电脑的 Raspberry Pi 没有关系，也不卖硬件。Raspberry Pi 是 Raspberry Pi Ltd 的商标。</dd></div>
       {operator && <div><dt>谁在做</dt><dd>{operator}</dd></div>}
     </dl></section>
 

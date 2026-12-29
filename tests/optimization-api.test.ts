@@ -10,12 +10,12 @@ import { initializeCatalog, readCatalog } from '../src/server/repository.ts';
 import { searchCatalog } from '../src/lib/search.ts';
 import { createAsset } from '../src/server/assets.ts';
 
-process.env.RASPBERRY_DB_PATH=join(mkdtempSync(join(tmpdir(),'raspberry-optimization-')),'db.sqlite');
-process.env.RASPBERRY_ASSET_DIR=process.env.RASPBERRY_DB_PATH+'-assets';
-delete process.env.VERCEL;delete process.env.RASPBERRY_READONLY_DEMO;
+process.env.EVERY_INCH_DB_PATH=join(mkdtempSync(join(tmpdir(),'every-inch-optimization-')),'db.sqlite');
+process.env.EVERY_INCH_ASSET_DIR=process.env.EVERY_INCH_DB_PATH+'-assets';
+delete process.env.VERCEL;delete process.env.EVERY_INCH_READONLY_DEMO;
 let adminCookie='',userCookie='';
 function request(path:string,method='GET',payload?:unknown,cookie='',etag=''){
- return handleApi(new Request('http://localhost/api/'+path,{method,headers:{'Content-Type':'application/json','X-Raspberry-CSRF':'1',...(cookie?{Cookie:cookie}:{}),...(etag?{'If-None-Match':etag}:{})},...(payload===undefined?{}:{body:JSON.stringify(payload)})}));
+ return handleApi(new Request('http://localhost/api/'+path,{method,headers:{'Content-Type':'application/json','X-Every-Inch-CSRF':'1',...(cookie?{Cookie:cookie}:{}),...(etag?{'If-None-Match':etag}:{})},...(payload===undefined?{}:{body:JSON.stringify(payload)})}));
 }
 before(async()=>{initializeCatalog();for(const [name,role]of [['admin','admin'],['reader','user']]as const){createUser(`${name}@optimization.local`,'Local-fixture-pass-9812',name,role);const login=await request('auth/login','POST',{email:`${name}@optimization.local`,password:'Local-fixture-pass-9812'});const cookie=login.headers.get('set-cookie')!.split(';')[0];if(role==='admin')adminCookie=cookie;else userCookie=cookie;}});
 after(()=>closeDatabase());

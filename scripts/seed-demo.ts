@@ -7,7 +7,7 @@ const password = process.env.DEMO_ADMIN_PASSWORD;
 if (!password || password.length < 12)
     throw new Error('Set DEMO_ADMIN_PASSWORD to at least 12 characters; it is never printed.');
 initializeCatalog();
-for (const [email, name, role] of [['editor@raspberry.local', 'Local editor', 'admin'], ['alice@raspberry.local', 'Local Alice', 'user'], ['bob@raspberry.local', 'Local Bob', 'user']] as const) {
+for (const [email, name, role] of [['editor@every-inch.local', 'Local editor', 'admin'], ['alice@every-inch.local', 'Local Alice', 'user'], ['bob@every-inch.local', 'Local Bob', 'user']] as const) {
     if (!db().prepare('SELECT id FROM users WHERE email=?').get(email)) {
         createUser(email, password, name, role);
         console.log(JSON.stringify({ created: email, role }));

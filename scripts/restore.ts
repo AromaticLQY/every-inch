@@ -13,7 +13,7 @@ const manifest = JSON.parse(readFileSync(resolve(source, 'manifest.json'), 'utf8
 };
 if (manifest.schema !== 1)
     throw new Error('Unsupported or missing backup manifest.');
-const path = resolve(source, 'raspberry.sqlite'), test = new DatabaseSync(path, { readOnly: true });
+const path = resolve(source, 'every-inch.sqlite'), test = new DatabaseSync(path, { readOnly: true });
 const check = test.prepare('PRAGMA integrity_check').get();
 const evidence = test.prepare('SELECT id,sha256 FROM evidence_assets WHERE deleted_at IS NULL').all();
 test.close();
@@ -31,7 +31,7 @@ mkdirSync(dirname(target), { recursive: true, mode: 0o700 });
 for (const suffix of ['-wal', '-shm'])
     rmSync(target + suffix, { force: true });
 copyFileSync(path, target);
-const assets = resolve(source, 'evidence'), assetTarget = resolve(process.env.RASPBERRY_ASSET_DIR || resolve(process.cwd(), '.data/evidence'));
+const assets = resolve(source, 'evidence'), assetTarget = resolve(process.env.EVERY_INCH_ASSET_DIR || resolve(process.cwd(), '.data/evidence'));
 if (existsSync(assets))
     cpSync(assets, assetTarget, { recursive: true });
 const restored = new DatabaseSync(target);

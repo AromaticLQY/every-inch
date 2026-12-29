@@ -11,11 +11,11 @@ npm ci
 npm run db:init
 ```
 
-默认数据库是 `.data/raspberry.sqlite`，证据目录是 `.data/evidence`。若需放在其他持久磁盘，在启动任何 Web/worker 前统一设置：
+默认数据库是 `.data/every-inch.sqlite`，证据目录是 `.data/evidence`。若需放在其他持久磁盘，在启动任何 Web/worker 前统一设置：
 
 ```bash
-export RASPBERRY_DB_PATH="$PWD/.data/raspberry.sqlite"
-export RASPBERRY_ASSET_DIR="$PWD/.data/evidence"
+export EVERY_INCH_DB_PATH="$PWD/.data/every-inch.sqlite"
+export EVERY_INCH_ASSET_DIR="$PWD/.data/evidence"
 ```
 
 这些进程必须指向同一组数据路径。不要在进程运行中切换环境变量或直接覆盖数据库。初始化脚本拒绝只读预览模式；迁移来源是 `db/migrations/*.sql`。
@@ -26,7 +26,7 @@ export RASPBERRY_ASSET_DIR="$PWD/.data/evidence"
 npm run demo:seed
 ```
 
-脚本只在本地非 production 模式运行，创建 `editor@raspberry.local`（本地 admin）、`alice@raspberry.local`、`bob@raspberry.local`（普通用户）；密码由操作者刚设置的环境变量提供，不打印密码。已存在账户不会被静默重置。它们是软件验证身份，不是生产公众账号系统。
+脚本只在本地非 production 模式运行，创建 `editor@every-inch.local`（本地 admin）、`alice@every-inch.local`、`bob@every-inch.local`（普通用户）；密码由操作者刚设置的环境变量提供，不打印密码。已存在账户不会被静默重置。它们是软件验证身份，不是生产公众账号系统。
 
 两个终端分别运行：
 
@@ -45,7 +45,7 @@ npm run worker
 | 模式 | 数据与行为 |
 | --- | --- |
 | 本地持久 | SQLite 文件、证据文件、真实 session/owner 权限、持久任务和审核流程。 |
-| `RASPBERRY_READONLY_DEMO=1` | 内存种子只读；写入返回 503，不能保存云端个人记录或上传证据。 |
+| `EVERY_INCH_READONLY_DEMO=1` | 内存种子只读；写入返回 503，不能保存云端个人记录或上传证据。 |
 | Vercel | 自动按只读预览处理，即使没有显式设置上述变量。需要另行提供持久数据库/worker/对象存储后才能改变部署契约。 |
 | fixture 任务 | 真实本地数据库、队列、权限和审核流程，只有外部输入/输出是明确演示；origin 为 demo_fixture，不进入 live。 |
 | live 任务 | 必须记录真正来源/对象/材料/环境；缺外部账号或权限则待人工录入，不能补造成功输出。 |
@@ -54,10 +54,10 @@ npm run worker
 
 来源 AI 草稿目前有 DeepSeek 服务端适配器，但默认不启用付费调用。启用需已有具体授权和服务器密钥：
 
-- `RASPBERRY_AI_ENABLE_LIVE=1`：显式 live 开关。
-- `RASPBERRY_AI_API_KEY` 或 `DEEPSEEK_API_KEY`：仅服务端读取。
-- `RASPBERRY_AI_MODEL`：模型名称。
-- `RASPBERRY_AI_DAILY_LIMIT`：当前按调用次数限制，合法范围 1–100，默认 10；按香港时区的日键计数，仍受持久窗口限流。
+- `EVERY_INCH_AI_ENABLE_LIVE=1`：显式 live 开关。
+- `EVERY_INCH_AI_API_KEY` 或 `DEEPSEEK_API_KEY`：仅服务端读取。
+- `EVERY_INCH_AI_MODEL`：模型名称。
+- `EVERY_INCH_AI_DAILY_LIMIT`：当前按调用次数限制，合法范围 1–100，默认 10；按香港时区的日键计数，仍受持久窗口限流。
 
 没有 live 开关/密钥时，来源原文保留待审核，语义筛选、中文翻译、标题生成标为未执行，不公开未处理英文标题。适配器返回输入/输出 token 用量；供应商响应不含实际账单金额时，cost 保留 null，不把估计数字写成实测费用。当前没有完整货币预算结算或跨供应商费用控制台，不能把“调用次数上限”表述成完整费用系统。
 
@@ -79,7 +79,7 @@ npm run worker
 npm run backup -- /absolute/new-backup-directory
 ```
 
-实际脚本使用 SQLite backup API 写 `raspberry.sqlite`，复制 evidence 目录，并写 `manifest.json`。目标应为新目录；已有证据目录不会被脚本默默覆盖。只读预览没有持久数据，备份脚本会拒绝运行。
+实际脚本使用 SQLite backup API 写 `every-inch.sqlite`，复制 evidence 目录，并写 `manifest.json`。目标应为新目录；已有证据目录不会被脚本默默覆盖。只读预览没有持久数据，备份脚本会拒绝运行。
 
 ## 恢复演练
 

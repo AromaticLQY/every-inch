@@ -49,7 +49,7 @@ test("花费按标价算；断了重跑只补缺的，一轮一轮来", () => {
   assert.deepEqual(missing([run], [meeting], list, 2).map(item => `${item.model}${item.round}`), ["b1", "a2", "b2"]); assert.equal(missing([run, run], [meeting], [list[0]], 2).length, 0);
 });
 test("存下来的回答读得回来，坏文件跳过，文件里没有密钥", () => {
-  const folder = mkdtempSync(join(tmpdir(), "raspberry-lab-"));
+  const folder = mkdtempSync(join(tmpdir(), "every-inch-lab-"));
   try { const run = save(folder, meeting, "千问", "m", { answer: "| 写稿 |", tokens: 9, sent: 5, got: 4, finish: "stop" }); writeFileSync(join(folder, "run-00000000-0000-4000-8000-000000000000.json"), "{");
     assert.deepEqual(readRunsIn(folder).map(item => [item.id, item.plan, item.answer]), [[run.id, "api", "| 写稿 |"]]); assert.ok(readdirSync(folder).every(name => !readFileSync(join(folder, name), "utf8").includes(KEY)));
   } finally { rmSync(folder, { recursive: true, force: true }); }

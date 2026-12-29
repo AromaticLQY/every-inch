@@ -1,4 +1,6 @@
-# AI 树莓派
+# 寸有所长
+
+尺有所短，寸有所长：没有一款 AI 样样都好，做 PPT 拿手的，看合同未必。
 
 **手上有件事，该用哪个 AI？** 点一下是什么事，马上给答案：国内用哪个、国外用哪个，怎么搭配，一步步怎么做。每个结论都写着凭什么、哪天核对的。
 
@@ -30,8 +32,8 @@
 先装好 [Node.js 22](https://nodejs.org/) 和 [Git](https://git-scm.com/)，再打开终端，一行一行运行：
 
 ```bash
-git clone https://github.com/AromaticLQY/ai-raspberry.git
-cd ai-raspberry
+git clone https://github.com/AromaticLQY/every-inch.git
+cd every-inch
 npm ci
 npm run dev
 ```
@@ -78,9 +80,11 @@ docs/         产品定义、设计规则、每一轮的验收记录
 
 技术上是 Next.js 16、React 19、TypeScript，样式手写，数据库用 Node 自带的 SQLite。账号、后台和队列怎么开，看 [docs/development.md](docs/development.md)；为什么这样做产品，看 [docs/product-definition.md](docs/product-definition.md)。
 
-## 数据和字体是谁的
+## 许可
 
-下面这些属于各自的作者，转用时按他们的许可署名：
+代码和我们自己写的文字用 [MIT 许可](LICENSE)：可以用、可以改、可以商用，保留版权声明就行。
+
+下面这些属于各自的作者，不在 MIT 之内，转用时按他们的许可署名：
 
 | 用在哪 | 来源 | 许可 |
 | --- | --- | --- |
@@ -92,8 +96,8 @@ docs/         产品定义、设计规则、每一轮的验收记录
 
 单篇测评只引用结论和分数，附原文链接，没有转载全文。每一条的来历见 [docs/content-provenance.md](docs/content-provenance.md)。
 
-各家产品的名字和商标归各自公司，本项目和它们没有关系，也没有收钱排名。名字里的“树莓派”也和 Raspberry Pi 硬件及其公司无关。
+各家产品的名字和商标归各自公司，本项目和它们没有关系，也没有收钱排名。
 
 ## In English
 
-A Chinese-language site that answers one question: *for the task in front of me, which AI should I use, and how?* It covers 13 everyday tasks, with one pick that works in mainland China and one from abroad, backed by large-sample blind votes and dated sources. Run `npm ci && npm run dev` with Node.js 22 and open <http://localhost:3000>. No keys, no sign-up.
+**Every Inch** (寸有所长) is a Chinese-language site that answers one question: *for the task in front of me, which AI should I use, and how?* It covers 13 everyday tasks, with one pick that works in mainland China and one from abroad, backed by large-sample blind votes and dated sources. The name comes from a proverb: a foot can be too short, an inch can be long enough; every AI is good at something. Run `npm ci && npm run dev` with Node.js 22 and open <http://localhost:3000>. No keys, no sign-up. Code is MIT-licensed; third-party data keeps its own licences (table above).

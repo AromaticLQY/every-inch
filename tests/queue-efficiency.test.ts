@@ -14,8 +14,8 @@ import { claimJob, enqueue, failJob, finishJob, getJob, requestCancel } from '..
 let admin: User;
 beforeEach(() => {
     closeDatabase();
-    process.env.RASPBERRY_DB_PATH = join(mkdtempSync(join(tmpdir(), 'raspberry-queue-')), 'state.sqlite');
-    delete process.env.RASPBERRY_READONLY_DEMO; delete process.env.VERCEL;
+    process.env.EVERY_INCH_DB_PATH = join(mkdtempSync(join(tmpdir(), 'every-inch-queue-')), 'state.sqlite');
+    delete process.env.EVERY_INCH_READONLY_DEMO; delete process.env.VERCEL;
     initializeCatalog();
     admin = createUser('queue-admin@unit.local', 'Strong-test-password-123', 'Queue admin', 'admin');
 });
@@ -49,7 +49,7 @@ test('idle polling remains read-only while another connection holds the writer l
     const waiting = job('future-retry'), active = job('active-lease');
     db().prepare('UPDATE jobs SET retry_after=? WHERE id=?').run(iso(60000), waiting.id);
     const claimed = claimJob('active-worker')!; assert.equal(claimed.job.id, active.id);
-    const connection = new DatabaseSync(process.env.RASPBERRY_DB_PATH!);
+    const connection = new DatabaseSync(process.env.EVERY_INCH_DB_PATH!);
     connection.exec('BEGIN IMMEDIATE');
     db().exec('PRAGMA busy_timeout=20');
     try {

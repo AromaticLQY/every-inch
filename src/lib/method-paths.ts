@@ -23,7 +23,7 @@ export function methodsPath(query:Record<string,string|string[]|undefined>):stri
 }
 export function safeMethodReturn(value?:string|string[]):string {
   if(typeof value!=="string"||!value||value.includes("\\")||value.startsWith("//")||!value.startsWith("/"))return "/methods";
-  try {const url=new URL(value,"https://raspberry.invalid");if(url.origin!=="https://raspberry.invalid"||url.pathname!=="/methods")return "/methods";return methodsPath(Object.fromEntries(url.searchParams));}
+  try {const url=new URL(value,"https://every-inch.invalid");if(url.origin!=="https://every-inch.invalid"||url.pathname!=="/methods")return "/methods";return methodsPath(Object.fromEntries(url.searchParams));}
   catch{return "/methods";}
 }
 export function methodDetailPath(slug:string,returnTo?:string):string {
@@ -45,7 +45,7 @@ export function legacyMethodRedirect(
 ): string | null {
   const canonical = methodAliases[slug];
   if (!canonical) return null;
-  const path = new URL(methodDetailPath(canonical, query.from), "https://raspberry.invalid");
+  const path = new URL(methodDetailPath(canonical, query.from), "https://every-inch.invalid");
   if (query.version !== undefined) {
     // Preserve invalid versions too: the canonical route will reject them rather
     // than silently upgrading the user's old record to today's method.

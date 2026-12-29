@@ -21,7 +21,7 @@ export function seriesPrompt(feeling: Feeling): string {
   return [`附上的是第一张。接下来要 ${places.length || "【几】"} 张，和它是同一个系列。`, "", `三样不许变：`, `- 颜色：${feeling.colors.join("、")}`, `- 视角：${angleLabel(feeling.angle)}`, `- 语气：安静，不煽情，不解释`, "", "只换地点：", ...(places.length ? places.map((place, index) => `${index + 1}. ${place}`) : ["1. 【地点】"]), "", ...(feeling.avoid ? [`每张都不要出现：${feeling.avoid}`] : []), "一次只出一张，等我说“下一张”再继续。"].join("\n");
 }
 
-export const FEELING_KEY = "raspberry:feeling:v1";
+export const FEELING_KEY = "every-inch:feeling:v1";
 /** 读回上次填的卡片；存的东西坏了就当没有。 */
 export function readFeeling(): Feeling | null {
   try {

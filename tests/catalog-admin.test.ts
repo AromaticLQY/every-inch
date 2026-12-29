@@ -12,19 +12,19 @@ import { saveEntity } from '../src/server/entities.ts';
 import { seedRelations } from '../src/server/seed-relations.ts';
 import { getCatalogHistory, listCatalogAdmin, publicProductFacts, replaceProductModels, saveModel, saveModelVersion, savePlan } from '../src/server/catalog-admin.ts';
 
-const temporary = mkdtempSync(join(tmpdir(), 'raspberry-catalog-admin-'));
-const previous = { path: process.env.RASPBERRY_DB_PATH, readonly: process.env.RASPBERRY_READONLY_DEMO, vercel: process.env.VERCEL };
+const temporary = mkdtempSync(join(tmpdir(), 'every-inch-catalog-admin-'));
+const previous = { path: process.env.EVERY_INCH_DB_PATH, readonly: process.env.EVERY_INCH_READONLY_DEMO, vercel: process.env.VERCEL };
 const reason = '本地隔离数据库中的领域合同测试';
 const source = CATALOG.sources.find(item => item.active && item.allowHosts.includes(new URL(item.url).hostname))!;
 const provenance = { sourceId: source.id, sourceUrl: source.url, checkedAt: '2026-11-01T00:00:00Z' };
 let admin: User, ordinary: User;
 before(() => {
-  closeDatabase(); process.env.RASPBERRY_DB_PATH = join(temporary, 'catalog.sqlite'); delete process.env.RASPBERRY_READONLY_DEMO; delete process.env.VERCEL;
-  initializeCatalog(); admin = createUser('catalog-editor@raspberry.local', 'isolated-test-password-123', 'Catalog editor', 'editor'); ordinary = createUser('catalog-user@raspberry.local', 'isolated-test-password-456', 'Catalog user');
+  closeDatabase(); process.env.EVERY_INCH_DB_PATH = join(temporary, 'catalog.sqlite'); delete process.env.EVERY_INCH_READONLY_DEMO; delete process.env.VERCEL;
+  initializeCatalog(); admin = createUser('catalog-editor@every-inch.local', 'isolated-test-password-123', 'Catalog editor', 'editor'); ordinary = createUser('catalog-user@every-inch.local', 'isolated-test-password-456', 'Catalog user');
 });
 after(() => {
   closeDatabase(); rmSync(temporary, { recursive: true, force: true });
-  for (const [key, value] of [['RASPBERRY_DB_PATH', previous.path], ['RASPBERRY_READONLY_DEMO', previous.readonly], ['VERCEL', previous.vercel]] as const) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  for (const [key, value] of [['EVERY_INCH_DB_PATH', previous.path], ['EVERY_INCH_READONLY_DEMO', previous.readonly], ['VERCEL', previous.vercel]] as const) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
 });
 function modelWithVersion(suffix: string) {
   const model = saveModel(admin, { id: `test-model-${suffix}`, name: `Isolated test model ${suffix}`, expectedVersion: 0, reason });
@@ -39,9 +39,9 @@ function planInput(key: string) {
 test('catalog roles use database identity and reject forged editor fields and read-only writes', () => {
   assert.throws(() => listCatalogAdmin({ ...ordinary, role: 'admin' }), error => (error as { code: string }).code === 'FORBIDDEN');
   assert.throws(() => saveModel({ ...ordinary, role: 'editor' }, { id: 'forged-model', name: 'forged', expectedVersion: 0, reason }), error => (error as { code: string }).code === 'FORBIDDEN');
-  process.env.RASPBERRY_READONLY_DEMO = '1';
+  process.env.EVERY_INCH_READONLY_DEMO = '1';
   try { assert.throws(() => saveModel(admin, { id: 'preview-model', name: 'preview', expectedVersion: 0, reason }), error => (error as { code: string }).code === 'READ_ONLY_PREVIEW'); }
-  finally { delete process.env.RASPBERRY_READONLY_DEMO; }
+  finally { delete process.env.EVERY_INCH_READONLY_DEMO; }
 });
 
 test('model edits enforce expected revisions and preserve immutable history and provenance', () => {

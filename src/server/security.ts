@@ -72,7 +72,7 @@ export async function safeFetch(raw: string, hosts: string[], options: Condition
     return await new Promise((resolve, reject) => {
         const req = request(url, {
             method: 'GET', family: selected.family,
-            headers: { 'User-Agent': 'AI-Raspberry-Research/1.0 (bounded public source verification)', 'Accept': 'text/html,application/json,application/rss+xml,text/plain', ...conditionalSourceHeaders(url.href, options) },
+            headers: { 'User-Agent': 'EveryInch-Research/1.0 (bounded public source verification)', 'Accept': 'text/html,application/json,application/rss+xml,text/plain', ...conditionalSourceHeaders(url.href, options) },
             lookup: (_host, _options, callback) => { callback(null, selected.address, selected.family); }, timeout: 8000,
         }, res => {
             const code = res.statusCode ?? 0;

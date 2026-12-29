@@ -17,5 +17,5 @@ function fold(line: string): string {
 }
 export function calendar({ title, note, url, when, now }: { title: string; note: string; url: string; when: When; now: Date }): string {
   const day = dayOf(when, now), stamp = now.toISOString().replace(/[-:]|\.\d+/g, "");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AI 树莓派//ZH", "BEGIN:VEVENT", `UID:${stamp}-${when}@raspberry`, `DTSTAMP:${stamp}`, `DTSTART:${local(day)}`, `DTEND:${local(day, day.getHours(), 30)}`, `SUMMARY:${safe(title)}`, `DESCRIPTION:${safe(`${note}\n${url}`)}`, `URL:${url}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${safe(title)}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//寸有所长//ZH", "BEGIN:VEVENT", `UID:${stamp}-${when}@every-inch`, `DTSTAMP:${stamp}`, `DTSTART:${local(day)}`, `DTEND:${local(day, day.getHours(), 30)}`, `SUMMARY:${safe(title)}`, `DESCRIPTION:${safe(`${note}\n${url}`)}`, `URL:${url}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${safe(title)}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }

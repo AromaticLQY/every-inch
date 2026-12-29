@@ -14,8 +14,8 @@ const BAR: Item[] = [{ href: "/", label: "比一比" }, { href: "/picks", label:
 const MAIN: Item[] = [{ href: "/", label: "比一比 AI" }, { href: "/choose", label: "帮我挑一个" }, { href: "/models", label: "型号库" }, { href: "/versus", label: "摆一起比", also: ["/compare"] }, { href: "/methods", label: "照着做", also: ["/scenarios"] }, { href: "/routes", label: "学会和赚钱" }, { href: "/learn", label: "看懂 AI" }];
 const MORE: Item[] = [{ href: "/picks", label: "按事情选" }, { href: "/evaluations", label: "测评数据" }, { href: "/discover", label: "最近变化" }, { href: "/method", label: "分数怎么来的" }, { href: "/tools", label: "工具库" }, { href: "/stacks", label: "怎么搭配" }, { href: "/prompts", label: "提示词" }, { href: "/local", label: "自己电脑能跑哪款" }, { href: "/open-source", label: "开源工具" }, { href: "/me/trials", label: "我的记录", also: ["/me"] }];
 const isHere = (pathname: string, item: Item) => item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some(root => pathname === root || pathname.startsWith(`${root}/`));
-function subscribeTheme(update: () => void) { window.addEventListener("raspberry:theme", update); window.addEventListener("storage", update); return () => { window.removeEventListener("raspberry:theme", update); window.removeEventListener("storage", update); }; }
-function themeSnapshot() { try { return localStorage.getItem("raspberry:theme") === "dark"; } catch { return false; } }
+function subscribeTheme(update: () => void) { window.addEventListener("every-inch:theme", update); window.addEventListener("storage", update); return () => { window.removeEventListener("every-inch:theme", update); window.removeEventListener("storage", update); }; }
+function themeSnapshot() { try { return localStorage.getItem("every-inch:theme") === "dark"; } catch { return false; } }
 
 /** 顶上一条，右上角一个“全部”。点开是铺满一屏的目录：左边大字，右边十三块积木。 */
 export function SiteNav({ scenes }: { scenes: SceneLink[] }) {
@@ -28,12 +28,12 @@ export function SiteNav({ scenes }: { scenes: SceneLink[] }) {
     const keys = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); menu.current?.close(); setAsked(""); } };
     addEventListener("keydown", keys); return () => removeEventListener("keydown", keys);
   }, []);
-  function theme() { const next = !dark; document.documentElement.dataset.theme = next ? "dark" : "light"; try { localStorage.setItem("raspberry:theme", next ? "dark" : "light"); } catch { /* 存不下就只管这一次 */ } window.dispatchEvent(new Event("raspberry:theme")); }
+  function theme() { const next = !dark; document.documentElement.dataset.theme = next ? "dark" : "light"; try { localStorage.setItem("every-inch:theme", next ? "dark" : "light"); } catch { /* 存不下就只管这一次 */ } window.dispatchEvent(new Event("every-inch:theme")); }
   const show = () => { menu.current?.showModal(); setOpen(true); }, close = () => menu.current?.close();
   const search = () => { close(); setAsked(""); }, warm = () => { void fetchFinds().catch(() => {}); };
   const link = (item: Item) => <Link key={item.href} href={item.href} prefetch={false} aria-current={isHere(pathname, item) ? "page" : undefined} onClick={close}>{item.label}</Link>;
   return <>
-    <header className="topbar"><Link href="/" className="brand">AI 树莓派</Link>
+    <header className="topbar"><Link href="/" className="brand">寸有所长</Link>
       <nav aria-label="常用">{BAR.map(item => <Link key={item.href} href={item.href} aria-current={isHere(pathname, item) ? "page" : undefined}>{item.label}</Link>)}</nav>
       <a href="/search" onPointerEnter={warm} onFocus={warm} onClick={event => { if (event.ctrlKey || event.metaKey) return; event.preventDefault(); search(); }}>搜索</a></header>
     <button type="button" className="menu-open" aria-haspopup="dialog" aria-expanded={open} aria-controls="menu" onClick={show}>全部</button>

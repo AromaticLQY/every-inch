@@ -11,15 +11,15 @@ import { createUser } from '../src/server/auth.ts';
 import { getOverview } from '../src/server/execution.ts';
 import { handleApi } from '../src/server/api.ts';
 import { initializeCatalog, readCatalog, saveSource } from '../src/server/repository.ts';
-const directory=mkdtempSync(join(tmpdir(),'raspberry-source-lock-'));
-process.env.RASPBERRY_DB_PATH=join(directory,'state.sqlite');
-process.env.RASPBERRY_ASSET_DIR=join(directory,'evidence');
+const directory=mkdtempSync(join(tmpdir(),'every-inch-source-lock-'));
+process.env.EVERY_INCH_DB_PATH=join(directory,'state.sqlite');
+process.env.EVERY_INCH_ASSET_DIR=join(directory,'evidence');
 delete process.env.VERCEL;
-delete process.env.RASPBERRY_READONLY_DEMO;
+delete process.env.EVERY_INCH_READONLY_DEMO;
 let admin:User,cookie='';
 const source=CATALOG.sources[0];
 function current(){return db().prepare('SELECT body,updated_at FROM sources WHERE id=?').get(source.id)!;}
-async function api(path:string,method='GET',body?:unknown){return handleApi(new Request('http://localhost:3000/api/'+path,{method,headers:{'Content-Type':'application/json','X-Raspberry-CSRF':'1',...(cookie?{cookie}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})}));}
+async function api(path:string,method='GET',body?:unknown){return handleApi(new Request('http://localhost:3000/api/'+path,{method,headers:{'Content-Type':'application/json','X-Every-Inch-CSRF':'1',...(cookie?{cookie}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})}));}
 before(async()=>{initializeCatalog();admin=createUser('source-editor@unit.local','Long-test-password-123','Editor','admin');const response=await api('auth/login','POST',{email:admin.email,password:'Long-test-password-123'});assert.equal(response.status,200);cookie=response.headers.get('set-cookie')!.split(';')[0];});
 after(()=>closeDatabase());
 test('new source requests remain compatible; existing records require a read token without changing original state',async()=>{

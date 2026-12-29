@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 // 在画第一帧之前定好深浅色，深色用户刷新时不会先闪一下白屏。
-const THEME = `try{if(localStorage.getItem("raspberry:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{};${EARLY_SCRIPT}`;
+const THEME = `try{if(localStorage.getItem("every-inch:theme")==="dark")document.documentElement.dataset.theme="dark"}catch{};${EARLY_SCRIPT}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="zh-CN" className={`${hero.variable} ${display.variable}`} data-theme="light" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: THEME }} />{/* 手机浏览器最上面那一条的底色，每页由 SiteNav 按页头改。放在这里而不用 viewport，是因为那边每换一页都会重写一遍。 */}<meta name="theme-color" content="#ffffff" suppressHydrationWarning /></head><body>
     <a className="skip-link" href="#main">跳到主要内容</a>

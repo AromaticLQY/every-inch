@@ -20,9 +20,9 @@ export function review(env: Env, facts: Facts): Line[] {
   if (!site.operator) add('warn', 'SITE_OPERATOR 没填，“关于本站”里就不写是谁在做。');
   if (site.icp) add('ok', `备案号：${site.icp}`); else add('warn', 'SITE_ICP 没填。服务器放在中国内地，要先备案才能开；放在境外可以不填。');
 
-  const readonly = env.RASPBERRY_READONLY_DEMO === '1' || Boolean(env.VERCEL);
-  if (readonly) add('ok', '只读公开站：不开账号，没有后台，访客的记录存在自己的浏览器里。'); else add('warn', '现在的设置会开放登录和后台。只想公开给人看，就设 RASPBERRY_READONLY_DEMO=1。');
-  if (env.RASPBERRY_AI_ENABLE_LIVE === '1') add('warn', '开着会花钱的 AI 草稿功能。公开站用不上，建议关掉。');
+  const readonly = env.EVERY_INCH_READONLY_DEMO === '1' || Boolean(env.VERCEL);
+  if (readonly) add('ok', '只读公开站：不开账号，没有后台，访客的记录存在自己的浏览器里。'); else add('warn', '现在的设置会开放登录和后台。只想公开给人看，就设 EVERY_INCH_READONLY_DEMO=1。');
+  if (env.EVERY_INCH_AI_ENABLE_LIVE === '1') add('warn', '开着会花钱的 AI 草稿功能。公开站用不上，建议关掉。');
 
   const age = ageInDays(facts.fetchedAt, facts.now);
   if (age > STALE_DAYS) add('stop', `榜单是 ${age} 天前取的，首页会自己挂出“数据旧了”。先跑 npm run data:arena。`); else if (age > 10) add('warn', `榜单是 ${age} 天前取的，上线前最好再跑一次 npm run data:arena。`); else add('ok', `榜单是 ${age} 天前取的。`);

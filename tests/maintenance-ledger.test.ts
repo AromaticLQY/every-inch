@@ -35,12 +35,12 @@ const directories: string[] = [];
 let admin: User, editor: User, ordinary: User, root: string;
 beforeEach((context) => {
   closeDatabase();
-  root = mkdtempSync(join(tmpdir(), "raspberry-maintenance-"));
+  root = mkdtempSync(join(tmpdir(), "every-inch-maintenance-"));
   directories.push(root);
-  process.env.RASPBERRY_DB_PATH = join(root, "db.sqlite");
-  process.env.RASPBERRY_ASSET_DIR = join(root, "assets");
+  process.env.EVERY_INCH_DB_PATH = join(root, "db.sqlite");
+  process.env.EVERY_INCH_ASSET_DIR = join(root, "assets");
   delete process.env.VERCEL;
-  delete process.env.RASPBERRY_READONLY_DEMO;
+  delete process.env.EVERY_INCH_READONLY_DEMO;
   initializeCatalog();
   admin = createUser(
     "admin@example.test",
@@ -118,9 +118,9 @@ test("maintenance uses actual persisted editor identity and rejects read-only wr
     () => listMaintenanceItems({ ...ordinary, role: "editor" }),
     /编辑或管理员/,
   );
-  process.env.RASPBERRY_READONLY_DEMO = "1";
+  process.env.EVERY_INCH_READONLY_DEMO = "1";
   assert.throws(() => scanMaintenance(admin), /写入已关闭/);
-  delete process.env.RASPBERRY_READONLY_DEMO;
+  delete process.env.EVERY_INCH_READONLY_DEMO;
 });
 test("untested is not stale; stale scans deduplicate and never enqueue automatic reruns", () => {
   assert.equal(scanMaintenance(admin).created, 0);

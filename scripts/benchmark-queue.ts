@@ -7,9 +7,9 @@ import { createUser } from '../src/server/auth.ts';
 import { initializeCatalog } from '../src/server/repository.ts';
 import { claimJob } from '../src/server/queue.ts';
 
-const directory = mkdtempSync(join(tmpdir(), 'raspberry-queue-bench-'));
-process.env.RASPBERRY_DB_PATH = join(directory, 'state.sqlite');
-delete process.env.VERCEL; delete process.env.RASPBERRY_READONLY_DEMO;
+const directory = mkdtempSync(join(tmpdir(), 'every-inch-queue-bench-'));
+process.env.EVERY_INCH_DB_PATH = join(directory, 'state.sqlite');
+delete process.env.VERCEL; delete process.env.EVERY_INCH_READONLY_DEMO;
 const counts = { succeeded: 20000, queuedFuture: 4000, runningFresh: 2000 };
 const probe = `SELECT
  EXISTS(SELECT 1 FROM jobs WHERE status='queued' AND cancel_requested=1)

@@ -29,7 +29,7 @@ export async function processOneJob(workerId = `worker-${process.pid}`, adapters
         if(job.environment==='fixture') {
             text='演示样例，非真实采集。示例产品新增结构化导出，可用于把会议记录整理成行动清单；尚未实测。';
             // A synthetic namespace prevents a fixture packet from claiming the live URL's canonical identity.
-            canonical=`https://fixture.raspberry.invalid/source/${hash(requestedUrl)}`;
+            canonical=`https://fixture.every-inch.invalid/source/${hash(requestedUrl)}`;
         } else {
             assert(source.ingest!=='manual'&&['allowed','open','verified_open','permitted'].includes(source.licenseStatus),422,'SOURCE_PERMISSION_PENDING','该来源仅允许人工录入，或采集许可尚待核实。');
             const fetched=await fetchSourceDocument(source,requestedUrl,{fetcher:adapters.fetchSource,canCommit:()=>heartbeat(job.id,token)});

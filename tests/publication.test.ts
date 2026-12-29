@@ -14,13 +14,13 @@ import {getEvaluationReport} from '../src/server/evaluation.ts';
 import {createEvaluationJob,getOverview,initializeRuns,listRuns,manualResult} from '../src/server/execution.ts';
 import {createAsset} from '../src/server/assets.ts';
 import {getPublications,PRIVATE_MATERIAL,PRIVATE_OUTPUT,publicSuite,recordOutputPublication,saveSuitePublication} from '../src/server/publication.ts';
-const folder=mkdtempSync(join(tmpdir(),'raspberry-publication-'));
-process.env.RASPBERRY_DB_PATH=join(folder,'state.sqlite');
-process.env.RASPBERRY_ASSET_DIR=join(folder,'evidence');
-delete process.env.VERCEL;delete process.env.RASPBERRY_READONLY_DEMO;
+const folder=mkdtempSync(join(tmpdir(),'every-inch-publication-'));
+process.env.EVERY_INCH_DB_PATH=join(folder,'state.sqlite');
+process.env.EVERY_INCH_ASSET_DIR=join(folder,'evidence');
+delete process.env.VERCEL;delete process.env.EVERY_INCH_READONLY_DEMO;
 let admin:User,editor:User,adminCookie='',editorCookie='',privateSuite:EvaluationSuite;
 const secret='SYNTHETIC_PRIVATE_CANARY_84291';
-async function api(path:string,method='GET',payload?:unknown,cookie=adminCookie){const r=await handleApi(new Request('http://localhost:3000/api/'+path,{method,headers:{'Content-Type':'application/json','X-Raspberry-CSRF':'1',...(cookie?{cookie}:{})},...(payload!==undefined?{body:JSON.stringify(payload)}:{})}));return {status:r.status,json:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};}
+async function api(path:string,method='GET',payload?:unknown,cookie=adminCookie){const r=await handleApi(new Request('http://localhost:3000/api/'+path,{method,headers:{'Content-Type':'application/json','X-Every-Inch-CSRF':'1',...(cookie?{cookie}:{})},...(payload!==undefined?{body:JSON.stringify(payload)}:{})}));return {status:r.status,json:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};}
 before(async()=>{
     initializeCatalog();admin=createUser('publication-admin@unit.local','Strong-test-password-123','Admin','admin');editor=createUser('publication-editor@unit.local','Strong-test-password-123','Editor','editor');
     adminCookie=(await api('auth/login','POST',{email:admin.email,password:'Strong-test-password-123'},'')).cookie!;
@@ -118,9 +118,9 @@ test('domain publication writes reject both read-only preview modes before openi
     const publication=getPublications().suites.find(p=>p.suiteId===privateSuite.id&&p.suiteVersion===privateSuite.version)!;
     const state=()=>({suites:d.prepare('SELECT * FROM suite_publication ORDER BY suite_id,suite_version').all(),outputs:d.prepare('SELECT * FROM run_output_publication ORDER BY run_id').all(),audit:d.prepare('SELECT * FROM audit_logs ORDER BY id').all()});
     const before=state();
-    const priorReadOnly=process.env.RASPBERRY_READONLY_DEMO,priorVercel=process.env.VERCEL;
+    const priorReadOnly=process.env.EVERY_INCH_READONLY_DEMO,priorVercel=process.env.VERCEL;
     try {
-        for(const key of ['RASPBERRY_READONLY_DEMO','VERCEL']) {
+        for(const key of ['EVERY_INCH_READONLY_DEMO','VERCEL']) {
             process.env[key]='1';
             assert.throws(()=>saveSuitePublication(admin,{suiteId:publication.suiteId,suiteVersion:publication.suiteVersion,materialsPublic:true,reason:'Readonly writes must never be persisted',expectedVersion:publication.version}),{code:'READ_ONLY_PREVIEW',status:503});
             assert.throws(()=>recordOutputPublication(editor,run,true),{code:'READ_ONLY_PREVIEW',status:503});
@@ -128,7 +128,7 @@ test('domain publication writes reject both read-only preview modes before openi
             delete process.env[key];
         }
     } finally {
-        if(priorReadOnly===undefined)delete process.env.RASPBERRY_READONLY_DEMO;else process.env.RASPBERRY_READONLY_DEMO=priorReadOnly;
+        if(priorReadOnly===undefined)delete process.env.EVERY_INCH_READONLY_DEMO;else process.env.EVERY_INCH_READONLY_DEMO=priorReadOnly;
         if(priorVercel===undefined)delete process.env.VERCEL;else process.env.VERCEL=priorVercel;
     }
 });
