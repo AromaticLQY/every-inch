@@ -5,10 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ToolMark } from "@/components/tool-mark";
 import { find, FIND_NAME, type Find } from "@/lib/find";
+import { inSite } from "@/lib/mode";
 
 let kept: Promise<Find[]> | null = null;
 /** 目录一份到底只取一次。取坏了下次再取。 */
-export const fetchFinds = () => kept ??= fetch("/find").then(async reply => { if (!reply.ok) throw new Error(String(reply.status)); return await reply.json() as Find[]; }).catch(error => { kept = null; throw error; });
+export const fetchFinds = () => kept ??= fetch(inSite("/find.json")).then(async reply => { if (!reply.ok) throw new Error(String(reply.status)); return await reply.json() as Find[]; }).catch(error => { kept = null; throw error; });
 const PAST = "every-inch:found";
 const readPast = (): Find[] => { try { const list = JSON.parse(localStorage.getItem(PAST) ?? "[]"); return Array.isArray(list) ? list.filter(item => typeof item?.t === "string" && typeof item?.u === "string" && item.u.startsWith("/") && Object.hasOwn(FIND_NAME, item.k)).slice(0, 5) : []; } catch { return []; } };
 const EXAMPLES = ["Kimi 和豆包", "做 PPT", "编造率", "Claude Haiku", "token"];
@@ -32,7 +33,7 @@ export function Palette({ start, onClose }: { start: string; onClose: () => void
     if (item !== all) try { localStorage.setItem(PAST, JSON.stringify([item, ...readPast().filter(seen => seen.u !== item.u)].slice(0, 5))); } catch { /* 存不下就不记 */ }
     onClose();
     // 就在这一页里跳：让浏览器自己跳，页面才知道要打开哪一条。
-    const [path, spot] = item.u.split("#"); if (spot && path === window.location.pathname) window.location.assign(item.u); else router.push(item.u);
+    const [path, spot] = item.u.split("#"); if (spot && inSite(path) === window.location.pathname) window.location.assign(inSite(item.u)); else router.push(item.u);
   }
   function keys(event: KeyboardEvent) {
     if (event.nativeEvent.isComposing) return;

@@ -10,3 +10,10 @@ export function earlyTexts(area: ParentNode | null): Record<string, string> {
   for (const field of area?.querySelectorAll("textarea") ?? []) { const early = (field as HTMLTextAreaElement & { early?: string }).early; if (early !== undefined) kept[field.id] = early; }
   return kept;
 }
+
+/**
+ * 静态版打包时不知道链接里带了什么条件，摆好之前先别亮出来，免得别人看到的是另外几家。
+ * 最多等 6 秒：脚本没取到的话，看默认的也比空着强。
+ */
+export const ASKED_SCRIPT = `if(location.search.length>1){var d=document.documentElement;d.dataset.asked="";setTimeout(function(){delete d.dataset.asked},6e3)}`;
+export const settle = () => { delete document.documentElement.dataset.asked; };

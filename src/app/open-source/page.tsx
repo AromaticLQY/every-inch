@@ -9,11 +9,12 @@ import { OSS_FIRST, OSS_GROUPS } from "../../../content/oss";
 import { PICK_GROUPS, PICKS } from "../../../content/picks";
 import "@/app/styles/oss.css";
 import { dateText } from "@/lib/dates";
+import { live } from "@/lib/live";
 
 /** 条件写在地址里，页面按地址先画好，不能提前打包成一张。 */
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "开源工具", description: "能装在自己电脑上的开源 AI 工具：做什么用、好不好装、要不要显卡、材料会不会传出去、能不能商用。", openGraph: shareCard() };
-export default function OpenSourcePage() {
+export default async function OpenSourcePage() {
+  await live();
   const things = PICK_GROUPS.flatMap(group => group.slugs).filter(slug => ossRows.some(item => item.scenes.includes(slug))).map(slug => { const pick = PICKS.find(item => item.slug === slug)!; return { slug, short: pick.short, title: pick.title }; });
   return <div className="container oss-page">
     <header className="page-top"><h1>装在自己电脑上的 AI 工具</h1><p className="page-lead">{ossRows.length} 个开源项目，都不收软件钱。配置和许可证读的是各家自己写的原文，没有逐个装过。想看电脑装得下哪款模型，去<Link href="/local">拉一下尺子</Link>。</p></header>

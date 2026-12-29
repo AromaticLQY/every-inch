@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import type { ThingDetail } from "@/lib/things";
+import { inSite } from "@/lib/mode";
 
 /** 做到哪了，只记在这台设备上。下次打开从这里接着。 */
 export interface Progress { slug: string; label: string; /** 当时选的哪种情况、说的是用哪个。 */ case: string; say: string; /** 接下来该做第几步，从 0 数。 */ step: number; of: number; title: string; done: boolean; at: string; }
@@ -25,7 +26,7 @@ const kept = new Map<string, ThingDetail | "fail">(), going = new Set<string>(),
 export function fetchThing(slug: string) {
   if (going.has(slug) || typeof kept.get(slug) === "object") return;
   going.add(slug);
-  fetch(`/things/${slug}`).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<ThingDetail>; }).then(detail => kept.set(slug, detail), () => kept.set(slug, "fail")).finally(() => { going.delete(slug); waiting.forEach(update => update()); });
+  fetch(inSite(`/things/${slug}.json`)).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<ThingDetail>; }).then(detail => kept.set(slug, detail), () => kept.set(slug, "fail")).finally(() => { going.delete(slug); waiting.forEach(update => update()); });
 }
 if (typeof window !== "undefined") addEventListener("online", () => kept.forEach((detail, slug) => { if (detail === "fail") fetchThing(slug); }));
 export const useThing = (slug: string | null) => useSyncExternalStore(update => { waiting.add(update); return () => { waiting.delete(update); }; }, () => slug ? kept.get(slug) : undefined, () => undefined);

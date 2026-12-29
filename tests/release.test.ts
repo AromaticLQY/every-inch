@@ -43,7 +43,8 @@ test('榜单旧了页面自己会说，没旧就不吭声', () => {
   assert.match(ageNote('2026-11-01', now)!, /11 月 1 日取的，过去 47 天了/);
 });
 test('隐私说明和代码对得上：没有统计脚本，也不从别家载入东西', () => {
-  const layout = readFileSync('src/app/layout.tsx', 'utf8'), config = readFileSync('next.config.ts', 'utf8');
-  assert.ok(!/next\/script|googletagmanager|hm\.baidu|analytics|<script[^>]+src=/.test(layout)); assert.match(config, /connect-src 'self'/); assert.match(config, /script-src 'self' 'unsafe-inline'"/);
+  const layout = readFileSync('src/app/layout.tsx', 'utf8'), config = readFileSync('next.config.ts', 'utf8'), policy = readFileSync('src/lib/policy.ts', 'utf8');
+  assert.match(config, /import \{ POLICY \}/); assert.match(layout, /Content-Security-Policy/);
+  assert.ok(!/next\/script|googletagmanager|hm\.baidu|analytics|<script[^>]+src=/.test(layout)); assert.match(policy, /connect-src 'self'/); assert.match(policy, /script-src 'self' 'unsafe-inline'[";]/);
   assert.match(readFileSync('src/components/workbench.tsx', 'utf8'), /sessionStorage/);
 });

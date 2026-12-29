@@ -1,3 +1,5 @@
+import { BASE } from "./mode.ts";
+
 /** 网站自己的几项信息，从环境变量里读，构建和运行时都要有。没填的，页面上就不出现，不拿假的顶上。 */
 export type Site = { url?: string; contact?: { href: string; label: string }; operator?: string; icp?: string };
 type Env = Record<string, string | undefined>;
@@ -23,7 +25,8 @@ function contact(value?: string): Site["contact"] {
   try { const url = new URL(text); return { href: url.href, label: url.host + (url.pathname === "/" ? "" : url.pathname) }; } catch { return undefined; }
 }
 export function readSite(env: Env = process.env): Site {
-  return { url: origin(env.SITE_URL) ?? origin(env.VERCEL_PROJECT_PRODUCTION_URL), contact: contact(env.SITE_CONTACT), operator: env.SITE_OPERATOR?.trim() || undefined, icp: env.SITE_ICP?.trim() || undefined };
+  const home = origin(env.SITE_URL) ?? origin(env.VERCEL_PROJECT_PRODUCTION_URL);
+  return { url: home && home + BASE, contact: contact(env.SITE_CONTACT), operator: env.SITE_OPERATOR?.trim() || undefined, icp: env.SITE_ICP?.trim() || undefined };
 }
 
 /** 发到群里时那张卡片。网址没填就不给图：图的地址得是完整的。 */

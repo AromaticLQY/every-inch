@@ -1,4 +1,5 @@
 import type { User } from "@/lib/domain";
+import { STATIC } from "../lib/mode.ts";
 
 export interface SessionInfo { user: User | null; readOnly: boolean; mode: "local" | "preview"; }
 export class AccountApiError extends Error {
@@ -10,6 +11,8 @@ export class AccountApiError extends Error {
 }
 export interface AccountRequestOptions extends RequestInit { timeoutMs?: number; }
 export async function accountApi<T>(path: string, options: AccountRequestOptions = {}): Promise<T> {
+  // 静态版没有账号，收藏和记录都在自己的浏览器里，不用去问。
+  if (STATIC) { if (path === "/api/auth/session") return { user: null, readOnly: true, mode: "preview" } satisfies SessionInfo as T; throw new AccountApiError("这个版本没有账号，记录都存在你的浏览器里。", 404, "NOT_FOUND"); }
   const { timeoutMs = 30_000, signal: callerSignal, ...requestOptions } = options;
   const controller = new AbortController();
   let timedOut = false;

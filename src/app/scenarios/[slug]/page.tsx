@@ -4,15 +4,17 @@ import { notFound } from "next/navigation";
 import { getCatalog, getEvaluation } from "@/lib/content";
 import { MethodRows } from "@/components/cards";
 import { EvaluationRow } from "@/components/discovery-cards";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
+export const generateStaticParams = async () => (await getCatalog()).scenarios.map(item => ({ slug: item.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
   const item = catalog.scenarios.find(entry => entry.slug === slug || entry.id === slug);
   return { title: item?.title ?? "场景", description: item ? `${item.summary}。这类事有哪些现成做法，先试哪个 AI。` : undefined };
 }
 export default async function ScenarioPage({ params }: Props) {
+  await live();
   const [{ slug }, catalog] = await Promise.all([params, getCatalog()]);
   const scenario = catalog.scenarios.find(item => item.slug === slug || item.id === slug);
   if (!scenario) notFound();

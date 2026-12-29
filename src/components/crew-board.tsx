@@ -14,6 +14,7 @@ import { useEarly } from "./early";
 import { FillPrompt } from "./fill-prompt";
 import { fetchThing, useThing } from "./thing-store";
 import { ToolMark } from "./tool-mark";
+import { inSite } from "@/lib/mode";
 
 const SEATS: Seat[] = ["pick", "chat", "swap"], ASK: Record<Seat, string> = { pick: "主力换一款", chat: "你平时聊的是哪个", swap: "换谁来挑错" };
 const SIDE: [CrewSide, string][] = [["home", "只用国内的"], ["away", "国外的也能用"]];
@@ -44,7 +45,7 @@ export function CrewBoard({ crews, benches, detail }: { crews: Crew[]; benches: 
     try { await navigator.clipboard.writeText(text); setCopied("done"); } catch { setCopied("fail"); }
   }
   return <div className="crew" data-scene={crew.slug}>
-    <form ref={area} action="/stacks" onSubmit={event => event.preventDefault()}>
+    <form ref={area} action={inSite("/stacks")} onSubmit={event => event.preventDefault()}>
       <fieldset className="crew-things"><legend className="sr-only">哪件事</legend><div ref={bar}>{crews.map(item => <label key={item.slug} data-scene={item.slug} onPointerEnter={() => fetchThing(item.slug)}><input type="radio" name="do" value={item.slug} checked={item.slug === crew.slug} onChange={() => change({ slug: item.slug })} /><Chip scene={item.slug} size={15} />{item.label}</label>)}</div></fieldset>
     <header className="crew-head"><h2>{crew.title}</h2><p role="status">{`${crew.legs.length} 步，用到${names.length > 1 ? ` ${names.length} 款：` : ""}${glue("", names.length > 1 ? joinNames(names) : inline(names[0]))}。`}{free.length === used.length ? soft.length ? `${glue("", joinNames(free.map(item => item.name)), "有免费版")}。` : names.length > 1 ? "都有免费版。" : "有免费版。" : ""}</p>
       <fieldset className="crew-from"><legend className="sr-only">能用哪些</legend><div>{SIDE.map(([id, label]) => <label key={id}><input type="radio" name="from" value={id} checked={now.side === id} onChange={() => change({ side: id })} />{label}</label>)}</div></fieldset></header>

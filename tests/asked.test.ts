@@ -51,7 +51,8 @@ test("场景页：点过的情况和测评，写进地址再读回来一个不�
   }
 });
 
+// versus-board 只在静态版里自己改：没有服务器可以重拼，换一款就换地址，页面跟着地址走。
 test("改地址只有一条路，退回来才不会丢条件", () => {
   const writers = readdirSync("src/components").filter(name => /history\.(replace|push)State/.test(readFileSync(`src/components/${name}`, "utf8"))).sort();
-  assert.deepEqual(writers, ["asked.ts", "do-it.tsx", "opening.tsx"], "别的块要改地址，用 useAsked");
+  assert.deepEqual(writers, ["asked.ts", "do-it.tsx", "opening.tsx", "versus-board.tsx"], "别的块要改地址，用 useAsked");
 });

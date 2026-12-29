@@ -9,8 +9,8 @@ import { WaysBoard } from "@/components/ways-board";
 import { PICKS } from "../../../content/picks";
 import { ROUTES } from "../../../content/routes";
 import { USD, WAYS, WAYS_SOURCE } from "../../../content/ways";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "学会和赚钱", description: "十三条用 AI 挣钱的路：卖什么、怎么收钱、别人晒过多少、难在哪、第一步做什么。再挑一条练手的路线。" };
 /** 照着文章结尾的三个问题，拆一个已经赚到钱的人。 */
 const DIG = `我想弄清楚一个人是怎么靠 AI 赚到第一笔钱的。下面是我从他早期帖子里抄来的原文，每段都带日期。
@@ -29,6 +29,7 @@ const DIG = `我想弄清楚一个人是怎么靠 AI 赚到第一笔钱的。下
 原文：
 【粘贴】`;
 export default async function RoutesPage() {
+  await live();
   const catalog = await getCatalog();
   return <div className="container list-page">
     <header className="page-top"><h1>先学会，再拿它挣钱</h1><p className="page-lead">{WAYS.length} 条路，先看怎么收钱、难在哪，再挑一条试一周。</p></header>

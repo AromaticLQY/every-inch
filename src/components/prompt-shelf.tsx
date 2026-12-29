@@ -8,6 +8,7 @@ import { Chip } from "./block";
 import { useEarly } from "./early";
 import { FillPrompt } from "./fill-prompt";
 import { onHash } from "@/lib/hash";
+import { inSite } from "@/lib/mode";
 
 /** 提示词架子：搜、按用处挑、点开就能填空复制。 */
 export function PromptShelf({ items }: { items: PromptItem[] }) {
@@ -17,7 +18,7 @@ export function PromptShelf({ items }: { items: PromptItem[] }) {
   // 从搜索点过来的那一条，直接打开。
   useEffect(() => onHash(id => { const row = document.getElementById(id)?.querySelector("details"); if (row) { row.open = true; row.scrollIntoView({ block: "start" }); } }), []);
   return <div className="shelf">
-    <form className="shelf-ask" role="search" action="/prompts" onSubmit={event => event.preventDefault()}><label className="sr-only" htmlFor="prompt-query">搜提示词</label><input ref={field} id="prompt-query" type="search" name="q" value={q} onChange={event => change(event.target.value, use)} placeholder="搜一句：合同、标题、挑错…" maxLength={60} autoComplete="off" />
+    <form className="shelf-ask" role="search" action={inSite("/prompts")} onSubmit={event => event.preventDefault()}><label className="sr-only" htmlFor="prompt-query">搜提示词</label><input ref={field} id="prompt-query" type="search" name="q" value={q} onChange={event => change(event.target.value, use)} placeholder="搜一句：合同、标题、挑错…" maxLength={60} autoComplete="off" />
       <div role="group" aria-label="按用处挑"><button type="button" aria-pressed={!use} onClick={() => change(q, null)}>全部</button>{(Object.keys(USE_NAME) as PromptUse[]).map(id => <button key={id} type="button" aria-pressed={use === id} onClick={() => change(q, use === id ? null : id)}>{USE_NAME[id]}</button>)}</div></form>
     <p className="sr-only" role="status">找到 {found.length} 条</p>
     {scenes.length ? scenes.map(scene => { const rows = found.filter(item => item.scene === scene); return <section key={scene} className="shelf-scene" data-scene={scene} aria-labelledby={`shelf-${scene}`}><h2 id={`shelf-${scene}`}><Chip scene={scene} size={44} /><Link href={`/picks/${scene}`}>{rows[0].label}</Link></h2>

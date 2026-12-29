@@ -23,9 +23,10 @@ import { productOf } from "@/lib/tools";
 import { BOARDS } from "../../../../content/boards";
 import { PICKS } from "../../../../content/picks";
 import "@/components/evaluation.css";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
+export const generateStaticParams = async () => [...(await getCatalog()).products.map(item => item.slug), ...Object.keys(MAKERS).filter(org => !Object.values(ORG_OF).includes(org) && profile(org).length)].map(slug => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
   const item = catalog.products.find(entry => entry.slug === slug || entry.id === slug);
@@ -43,6 +44,7 @@ function MakerPage({ org }: { org: string }) {
   </div>;
 }
 export default async function ToolDetailPage({ params }: Props) {
+  await live();
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
   const product = catalog.products.find(item => item.slug === slug || item.id === slug);
   if (!product) { if (!MAKERS[slug] || Object.values(ORG_OF).includes(slug) || !profile(slug).length) notFound(); return <MakerPage org={slug} />; }

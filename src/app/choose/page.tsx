@@ -9,11 +9,11 @@ import { MAKERS, productName, type Medium } from "@/lib/makers";
 import { ALL } from "@/lib/models";
 import { productOf } from "@/lib/tools";
 import "@/app/styles/choose.css";
+import { queryOf } from "@/lib/mode";
 
-export const dynamic = "force-dynamic";
 export const metadata = { title: "帮我挑", description: "说清要它做什么、有什么条件，从三十五项公开成绩里算出先试哪个，也写明为什么不是别的。" };
 export default async function ChoosePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [raw, catalog] = await Promise.all([searchParams, getCatalog()]), { tasks } = readNeeds(askOf(raw));
+  const [raw, catalog] = await Promise.all([queryOf(searchParams), getCatalog()]), { tasks } = readNeeds(askOf(raw));
   const facts = Object.fromEntries(Object.keys(MAKERS).flatMap(org => [...new Set((["text", "image", "video"] as Medium[]).map(medium => productName(org, medium)))].map((name): [string, Fact] => { const product = catalog.products.find(item => item.id === productOf(name)); return [name, { key: product?.slug ?? org, free: isFree(product?.pricing ?? null), commercial: product?.commercial ?? null, pricing: product?.pricing ?? null }]; })));
   return <div className="container list-page">
     <header className="page-top"><h1>帮我挑一个</h1><p className="page-lead">选要它做什么、有什么条件。答案从公开成绩里算出来，为什么是它、为什么不是别的，都写在旁边。</p></header>

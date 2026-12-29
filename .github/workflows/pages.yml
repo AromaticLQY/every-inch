@@ -1,0 +1,46 @@
+# 主分支一更新，就把整站打成文件，放到 GitHub 的免费网站上。别人复制一份仓库也能用：在 Settings → Pages 里把来源选成 GitHub Actions。
+name: 上线
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: 打包，核对每个地址
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:static -- "/$NAME"
+        env:
+          NAME: ${{ github.event.repository.name }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          SITE_CONTACT: ${{ github.server_url }}/${{ github.repository }}/issues
+          SITE_OPERATOR: ${{ github.repository_owner }}
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: node scripts/check-static.mjs "/$NAME"
+        env:
+          NAME: ${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: out, include-hidden-files: true }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    name: 发布
+    permissions: { pages: write, id-token: write }
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - id: go
+        uses: actions/deploy-pages@v5

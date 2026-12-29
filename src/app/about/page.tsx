@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NAME, readSite } from "@/lib/site";
 import { previewMode } from "@/server/db";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "关于本站", description: "这个网站做什么，和它提到的公司有没有关系，会留下你的哪些信息，写错了找谁。" };
 const REVISED = "2026 年 12 月 18 日";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await live();
   const { contact, operator } = readSite(), accounts = !previewMode();
   return <div className="container list-page">
     <header className="page-top"><h1>关于本站</h1><p className="page-lead">说出你要做的事，{NAME}告诉你先试哪个 AI、怎么搭配、怎么做。每个结论都写着证据和日期。</p></header>

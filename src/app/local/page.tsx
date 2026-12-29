@@ -6,11 +6,12 @@ import { SYSTEM } from "@/lib/local-fit";
 import { shareCard } from "@/lib/site";
 import "@/app/styles/local.css";
 import { dateText } from "@/lib/dates";
+import { live } from "@/lib/live";
 
 /** 条件写在地址里，页面按地址先画好，不能提前打包成一张。 */
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "你的电脑，能跑哪款", description: "拉到你电脑的内存或显存，看装得下的开源模型里谁考得最好，连安装命令一起给。", openGraph: shareCard() };
-export default function LocalPage() {
+export default async function LocalPage() {
+  await live();
   return <div className="container list-page">
     <header className="page-top local-top"><h1>你的电脑，能跑哪款</h1><p className="page-lead">模型装在自己电脑上，材料就不用发给别人。拉一下尺子，看装得下的里面谁最强。</p></header>
     <LocalBoard rows={localRows} levels={LEVELS} />

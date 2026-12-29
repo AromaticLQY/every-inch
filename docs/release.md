@@ -2,6 +2,18 @@
 
 V1.0 按**只读公开站**来开：访客不用注册，收藏和记录存在自己的浏览器里；没有登录，也没有后台。改内容靠改文件、重新构建。账号、后台和队列的代码都在，等真有人需要换设备同步，再单独上持久数据库。
 
+## 已经在用的：GitHub 的免费网站
+
+2026-12-29 起，主分支一更新，`.github/workflows/pages.yml` 就把整站打成一堆文件，发到 <https://aromaticlqy.github.io/every-inch>。没有服务器，也没有数据库，点开就能用。
+
+- 本机先看一眼：`npm run build:static`，文件在 `out/` 里。挂在子目录下就写成 `npm run build:static -- /every-inch`，再用 `node scripts/check-static.mjs /every-inch` 核对每个地址。
+- 进得去的页和带服务器时一样，少了登录、后台和“同题对比”（`*.server.tsx`、`*.server.ts` 不打进去）。
+- 链接里带的条件（`/versus?t=kimi,claude` 这类）在浏览器里现拼：取一次 `/catalog.json`，压缩后约 50 KB。取不到会写明，能再取一次。
+- 退回上一版：在仓库的 Actions 里找到上一次“上线”，点 Re-run；或者把那次提交撤掉再推。
+- 换成自己的域名：Settings → Pages 里填域名，把流程里的 `/$NAME` 去掉，`SITE_URL` 改成新域名。内地能不能稳定打开没测过。
+
+下面几节说的是放到 Vercel 上、带服务器的版本，还没发。
+
 ## 要使用者先定的
 
 | 事 | 为什么 |

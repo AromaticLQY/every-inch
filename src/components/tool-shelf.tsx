@@ -6,6 +6,7 @@ import { useAsked } from "./asked";
 import { Chip } from "./block";
 import { useEarly } from "./early";
 import { ToolLineRow } from "./tool-line";
+import { inSite } from "@/lib/mode";
 
 /** 工具架子：点条件、点要做的事，当场就剩下符合的。地址跟着变，发给别人看到的一样。 */
 export function ToolShelf({ items, groups, things, children }: { /** 条件没核过的那几家，只在没设条件时摆出来。 */ children: ReactNode; items: ToolLine[]; groups: { id: string; title: string }[]; things: { slug: string; short: string }[] }) {
@@ -25,7 +26,7 @@ export function ToolShelf({ items, groups, things, children }: { /** 条件没�
   const ways = found.length ? [] : [...wish.needs.map(need => ({ label: NEEDS.find(([id]) => id === need)![1], next: { needs: wish.needs.filter(item => item !== need) } as Partial<Wish> })), ...(wish.thing ? [{ label: things.find(item => item.slug === wish.thing)?.short ?? "", next: { thing: null } as Partial<Wish> }] : []), ...(wish.q.trim() ? [{ label: `“${wish.q.trim()}”`, next: { q: "" } as Partial<Wish> }] : [])].map(way => ({ ...way, count: pickTools(items, { ...wish, ...way.next }).length })).filter(way => way.count);
   return <div className="tool-shelf">
     <header className="page-top"><h1>{sayWish(wish, found.length, things)}</h1></header>
-    <form ref={area} role="search" action="/tools" onSubmit={event => event.preventDefault()}>
+    <form ref={area} role="search" action={inSite("/tools")} onSubmit={event => event.preventDefault()}>
       <fieldset className="tool-things"><legend>要做什么</legend><div ref={bar}><label><input type="radio" name="for" value="" checked={wish.thing === null} onChange={() => change({ thing: null })} />都看</label>{things.map(item => <label key={item.slug} data-scene={item.slug}><input type="radio" name="for" value={item.slug} checked={wish.thing === item.slug} onChange={() => change({ thing: item.slug })} /><Chip scene={item.slug} size={15} />{item.short}</label>)}</div></fieldset>
       <fieldset className="tool-needs"><legend>必须满足</legend><div>{NEEDS.map(([id, label]) => <label key={id}><input type="checkbox" name="need" value={id} checked={wish.needs.includes(id)} onChange={event => change({ needs: NEEDS.map(([need]) => need).filter(need => need === id ? event.target.checked : wish.needs.includes(need)) })} />{label}</label>)}</div></fieldset>
       <div className="tool-find"><label htmlFor="tool-find">知道名字</label><input id="tool-find" type="search" name="find" value={wish.q} onChange={event => change({ q: event.target.value })} placeholder="直接搜，比如 Kimi" maxLength={60} autoComplete="off" />{busy && <button type="button" className="go" onClick={() => change({ needs: [], thing: null, q: "" })}>条件全清掉</button>}</div>

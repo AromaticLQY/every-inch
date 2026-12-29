@@ -5,11 +5,12 @@ import { getCatalog } from "@/lib/content";
 import { promptShelf } from "@/lib/prompts";
 import { shareCard } from "@/lib/site";
 import "@/app/styles/prompts.css";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "提示词，填完就走", description: "13 件事的整套提示词：能搜，空着的地方当场填，填完一键复制。", openGraph: shareCard() };
 const USES: Record<string, [string, string]> = { "claim-to-source": ["cited-brief", "在简报里用一次"], "csv-verified-export": ["csv-clean", "清表格时用一次"] };
 export default async function PromptsPage() {
+  await live();
   const catalog = await getCatalog(), items = promptShelf(), scenes = new Set(items.map(item => item.scene)).size;
   return <div className="container list-page">
     <header className="page-top"><h1>提示词，填完就走</h1><p className="page-lead">{items.length} 条，配 {scenes} 件事。空着的地方当场填，填完复制，贴给 AI。</p></header>

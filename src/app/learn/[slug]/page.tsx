@@ -10,6 +10,7 @@ import { hanzi } from "@/lib/words";
 import "@/app/styles/models.css";
 import "@/app/styles/choose.css";
 import "@/app/styles/learn.css";
+import { inSite } from "@/lib/mode";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -25,7 +26,7 @@ export default async function NotePage({ params }: Props) {
     {body.extra && <div className="note-extra">{body.extra}</div>}
     <section className="part" aria-labelledby="do-title"><header><h2 id="do-title">所以怎么办</h2></header><dl className="note-do">{body.doing.map(([when, what]) => <div key={when}><dt>{when}</dt><dd>{what}</dd></div>)}</dl></section>
     <section className="part" aria-labelledby="not-title"><header><h2 id="not-title">要打的折扣</h2></header><ul className="note-limits">{body.limits.map((item, at) => <li key={at}>{item}</li>)}</ul>
-      <p className="quiet">{body.from.some(([, href]) => href.includes("lmarena")) && FETCHED !== META.fetchedAt ? `考试和价钱 ${dateText(META.fetchedAt)}取，盲测 ${dateText(FETCHED)}取。` : `数据 ${dateText(META.fetchedAt)}取。`}来自{body.from.map(([label, href], at) => <span key={href}>{at > 0 && "；"}<a className="text-inline" href={href} target="_blank" rel="noopener noreferrer">{label}</a></span>)}。</p></section>
+      <p className="quiet">{body.from.some(([, href]) => href.includes("lmarena")) && FETCHED !== META.fetchedAt ? `考试和价钱 ${dateText(META.fetchedAt)}取，盲测 ${dateText(FETCHED)}取。` : `数据 ${dateText(META.fetchedAt)}取。`}来自{body.from.map(([label, href], at) => <span key={href}>{at > 0 && "；"}<a className="text-inline" href={inSite(href)} target="_blank" rel="noopener noreferrer">{label}</a></span>)}。</p></section>
     <nav className="part" aria-labelledby="next-title"><header><h2 id="next-title">接着看</h2><Link className="go" href="/learn">{hanzi(notes().length)}个问题都在这</Link></header><ul className="note-list">{next.map(item => <li key={item.id}><Link href={`/learn/${item.id}`}><h3>{item.title}</h3><p>{item.answer}</p><span><b>{item.figure}</b>{item.unit}</span></Link></li>)}</ul></nav>
   </article>;
 }

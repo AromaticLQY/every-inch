@@ -9,16 +9,17 @@ import { CandidatePicker, ProtocolDimensions, ProtocolGates, ProtocolSnapshot, P
 import { dateLabel, evaluationStage, queryText } from "@/components/research-ui";
 import { PRACTICE_BY_METHOD } from "../../../../content/practice";
 import "@/components/evaluation.css";
+import { inSite, queryOf, STATIC } from "@/lib/mode";
 
-export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
+export const generateStaticParams = async () => (await getCatalog()).suites.map(item => ({ slug: item.slug }));
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, searchParams]);
+  const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, queryOf(searchParams)]);
   const suite = catalog.suites.find(item => item.slug === slug || item.id === slug), task = catalog.tasks.find(item => item.id === suite?.taskId);
   return { title: suite ? `${task?.title ?? suite.title} · 五道考题${queryText(query.environment) === "fixture" ? "（演示）" : ""}` : "考题", description: suite ? `${suite.cases.length} 道题，看 AI 在“${task?.title ?? suite.title}”这件事上会不会编。题目和标准答案都公开。` : undefined };
 }
 export default async function EvaluationDetailPage({ params, searchParams }: Props) {
-  const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, searchParams]);
+  const [catalog, { slug }, query] = await Promise.all([getCatalog(), params, queryOf(searchParams)]);
   const suite = catalog.suites.find(item => item.slug === slug || item.id === slug);
   if (!suite) notFound();
   const environment = queryText(query.environment) === "fixture" ? "fixture" : "live";
@@ -40,7 +41,7 @@ export default async function EvaluationDetailPage({ params, searchParams }: Pro
         <h3>一票否决</h3><ProtocolGates suite={suite} />
         <h3>打分项</h3><ProtocolDimensions suite={suite} />
         {(taken || environment === "fixture") && <div id="compare-selection"><h3>并排比两个方案</h3><CandidatePicker suite={suite} environment={environment} /></div>}
-        <p className="protocol-foot">第 {suite.version} 版，{dateLabel(suite.frozenAt, "还没定稿")} 定稿。题目或规则改了就出新版，旧成绩留在旧版里。<a href={`/api/evaluations/${suite.id}`} download={`${suite.slug}-v${suite.version}.json`} className="text-link">下载完整规则</a></p>
+        <p className="protocol-foot">第 {suite.version} 版，{dateLabel(suite.frozenAt, "还没定稿")} 定稿。题目或规则改了就出新版，旧成绩留在旧版里。<a href={STATIC ? inSite(`/rules/${suite.slug}.json`) : `/api/evaluations/${suite.id}`} download={`${suite.slug}-v${suite.version}.json`} className="text-link">下载完整规则</a></p>
         <p className="protocol-hash">校验码 <code>{report.protocolHash}</code></p>
       </div></details>
     </div>

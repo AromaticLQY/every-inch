@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { startTransition, useEffect, useLayoutEffect, useRef, useState, ViewTransition, type CSSProperties, type MouseEvent } from "react";
 import { shapeStyle, Chip } from "./block";
 import { DoIt } from "./do-it";
@@ -10,20 +9,22 @@ import { fetchThing, useProgress, useThing, type Progress } from "./thing-store"
 import { emWidth } from "@/lib/shapes";
 import type { Side, Thing, ThingDetail } from "@/lib/things";
 import { glue, joinNames } from "@/lib/words";
+import { inSite } from "@/lib/mode";
+import { useAddress } from "./address";
 
 const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const plain = (event: MouseEvent) => !(event.ctrlKey || event.metaKey || event.shiftKey || event.button);
 /** 地址是唯一的状态：选了哪件事写在 ?do= 里，后退回到积木，刷新和分享都是同一个答案。 */
 const visit = (slug: string | null) => {
   jump = true; const query = new URLSearchParams(window.location.search); query.delete("test"); query.delete("for"); if (slug) query.set("do", slug); else query.delete("do");
-  startTransition(() => window.history.pushState(null, "", query.size ? `/?${query}` : "/"));
+  startTransition(() => window.history.pushState(null, "", inSite(query.size ? `/?${query}` : "/")));
 };
 /** 自己点的才回到顶上看答案；按后退的，浏览器会回到原来的位置。 */
 let jump = false;
 
 /** 首页前两屏。先问手上是什么事；点一块，马上分成国内、国外两半，各给一个答案。 */
 export function Opening({ things, detail }: { things: Thing[]; /** 地址里点了名的那件，服务器先带来。 */ detail: ThingDetail | null }) {
-  const asked = useSearchParams().get("do"), thing = things.find(item => item.slug === asked) ?? null, fetched = useThing(thing?.slug ?? null);
+  const asked = useAddress().get("do"), thing = things.find(item => item.slug === asked) ?? null, fetched = useThing(thing?.slug ?? null);
   // 点过的那块没了，焦点会掉回页面开头。用键盘和读屏的人，要接在答案上。
   useLayoutEffect(() => { if (!jump) return; jump = false; scrollTo({ top: 0, behavior: "instant" }); if (document.activeElement === document.body) document.getElementById("split-title")?.focus({ preventScroll: true }); }, [asked]);
   useEffect(() => {
@@ -53,7 +54,7 @@ function Blocks({ things }: { things: Thing[] }) {
   }
   return <section className="blocks" aria-labelledby="blocks-title">
     {last ? <Again last={last} thing={things.find(item => item.slug === last.slug)} /> : <><h1 id="blocks-title">手上是什么事？</h1><p>点一块，马上告诉你用哪个 AI。</p></>}
-    <ul ref={field} data-picked={picked ? "" : undefined}>{things.map(item => <li key={item.slug}><ViewTransition name={`thing-${item.slug}`} share="fly" default="none"><a className="block" href={`/?do=${item.slug}`} data-block={item.slug} data-scene={item.slug} data-on={picked === item.slug || undefined} draggable={false} style={shapeStyle(item.slug)} onPointerEnter={() => fetchThing(item.slug)} onFocus={() => fetchThing(item.slug)} onClick={event => pick(event, item.slug)}><span>{item.label}</span></a></ViewTransition></li>)}</ul>
+    <ul ref={field} data-picked={picked ? "" : undefined}>{things.map(item => <li key={item.slug}><ViewTransition name={`thing-${item.slug}`} share="fly" default="none"><a className="block" href={inSite(`/?do=${item.slug}`)} data-block={item.slug} data-scene={item.slug} data-on={picked === item.slug || undefined} draggable={false} style={shapeStyle(item.slug)} onPointerEnter={() => fetchThing(item.slug)} onFocus={() => fetchThing(item.slug)} onClick={event => pick(event, item.slug)}><span>{item.label}</span></a></ViewTransition></li>)}</ul>
   </section>;
 }
 const day = (at: string) => { const date = new Date(at); return `${date.getMonth() + 1} 月 ${date.getDate()} 日`; };
@@ -62,7 +63,7 @@ function Again({ last, thing }: { last: Progress; thing?: Thing }) {
   const lead = thing?.home.product;
   return <><h1 id="blocks-title">{last.done ? `${glue(last.label, "做完了")}，下一件？` : `接着${last.label}？`}</h1>
     <p>{last.done ? `${glue(`${day(last.at)}做完的，当时用的是`, last.say)}。` : `${day(last.at)}停在第 ${last.step + 1} 步“${last.title}”，${glue("用的是", last.say)}。`}{lead && `${glue("这件事现在国内最靠前的是", lead)}。`}</p>
-    <p className="again"><a className="button" href={`/?do=${last.slug}&for=${last.case}`} onClick={event => { if (!plain(event)) return; event.preventDefault(); visit(last.slug); }}>{last.done ? "再做一次" : "接着做"}</a><span>也可以点一块，换件事。</span></p></>;
+    <p className="again"><a className="button" href={inSite(`/?do=${last.slug}&for=${last.case}`)} onClick={event => { if (!plain(event)) return; event.preventDefault(); visit(last.slug); }}>{last.done ? "再做一次" : "接着做"}</a><span>也可以点一块，换件事。</span></p></>;
 }
 
 const other = (side: Side) => side.ties.length ? `${glue("算上误差，和", side.ties.length > 3 ? side.ties.slice(0, 2).join("、") : joinNames(side.ties), side.ties.length > 3 ? `等 ${side.ties.length} 家分不出高下` : "分不出高下")}` : "这一边单独领先";
@@ -80,7 +81,7 @@ function Split({ thing, things }: { thing: Thing; things: Thing[] }) {
       <p className="split-ties">{side.model}。{thing.close && from === "home" ? "算上误差，两边分不出高下" : other(side)}。</p>
     </div>; })}</div>
     <div className="swap-bar">
-      <nav aria-label="换一件事"><ul ref={bar}>{things.map(item => <li key={item.slug}><a href={`/?do=${item.slug}`} aria-current={item.slug === thing.slug ? "true" : undefined} data-scene={item.slug} onPointerEnter={() => fetchThing(item.slug)} onFocus={() => fetchThing(item.slug)} onClick={event => { if (!plain(event)) return; event.preventDefault(); visit(item.slug); }}><Chip scene={item.slug} size={15} />{item.label}</a></li>)}</ul></nav>
+      <nav aria-label="换一件事"><ul ref={bar}>{things.map(item => <li key={item.slug}><a href={inSite(`/?do=${item.slug}`)} aria-current={item.slug === thing.slug ? "true" : undefined} data-scene={item.slug} onPointerEnter={() => fetchThing(item.slug)} onFocus={() => fetchThing(item.slug)} onClick={event => { if (!plain(event)) return; event.preventDefault(); visit(item.slug); }}><Chip scene={item.slug} size={15} />{item.label}</a></li>)}</ul></nav>
       <p>数来自 Arena 的“{thing.test.label}”盲测，两份答案不写名字。{thing.fit}<Link href="#board">看完整名次</Link></p>
     </div>
   </section>;

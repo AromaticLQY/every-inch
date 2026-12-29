@@ -13,8 +13,8 @@ import { rank, valueOf, type MetricId, type Model } from "@/lib/metrics";
 import { ALL } from "@/lib/models";
 import { detailOf, things } from "@/lib/things";
 import "./styles/learn.css";
+import { queryOf } from "@/lib/mode";
 
-export const dynamic = "force-dynamic";
 const PAIRS: [string[], string][] = [[["Kimi", "千问", "豆包", "DeepSeek"], "kimi,qianwen,doubao,deepseek"], [["ChatGPT", "Claude", "Gemini"], "chatgpt,claude,gemini"], [["千问", "ChatGPT"], "qianwen,chatgpt"], [["豆包", "元宝", "文心一言"], "doubao,yuanbao,baidu"], [["即梦", "可灵"], "doubao,kling"]];
 const STRONG = 155;
 /** 三把尺子各取前八。 */
@@ -29,7 +29,7 @@ function tops(): TopList[] {
 const single = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [query, catalog] = await Promise.all([searchParams, getCatalog()]), all = things(), asked = all.find(item => item.slug === single(query.do)), test = single(query.test) ?? asked?.test.id;
+  const [query, catalog] = await Promise.all([queryOf(searchParams), getCatalog()]), all = things(), asked = all.find(item => item.slug === single(query.do)), test = single(query.test) ?? asked?.test.id;
   return <>
     <Opening things={all} detail={asked ? detailOf(asked.slug, catalog.products) : null} />
     <div className="container home">

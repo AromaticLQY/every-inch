@@ -44,6 +44,18 @@ npm run worker
 
 `npm run worker -- --once` 只领取一个任务。后台创建任务返回 202，不会把“已入队”显示为“已完成”。生产构建可用 `npm run build`，随后 `npm start`。首次数据库建立和每次升级会依次运行 `db/migrations/001`–`012`。
 
+## 一份代码，两种版本
+
+- 带服务器的：`npm run build`，有登录、后台和接口，每次访问现拼。
+- 静态的：`npm run build:static`，打成文件，随便放哪儿都能开。开关是 `EVERY_INCH_STATIC=1`，网址前面那一截是 `EVERY_INCH_BASE`。
+
+写页面时记住四条：
+
+1. 只该出现在带服务器版本里的文件叫 `*.server.tsx` 或 `*.server.ts`，只给静态版的叫 `*.static.ts`（`next.config.ts` 里的 `pageExtensions`）。
+2. 手写的站内地址过一遍 `inSite()`（`src/lib/mode.ts`），`Link` 不用。漏了 `tests/static.test.ts` 会拦。
+3. 按地址里的条件换内容的页，正文放在 `src/views/`，页面里套一层 `<ByQuery>`。浏览器里读地址用 `useAddress()`。
+4. 页面开头写 `await live()`，别写 `dynamic = "force-dynamic"`，那一句会让静态版打不成。
+
 ## 2026-12-11 低成本优化
 
 - 任务搜索与成果展台、分组卡片和五项导航说明；颜色对比度按实际 CSS 计算。

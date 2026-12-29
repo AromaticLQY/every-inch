@@ -10,6 +10,7 @@ import { useAsked } from "./asked";
 import { Chip } from "./block";
 import { useEarly } from "./early";
 import { ToolMark } from "./tool-mark";
+import { inSite } from "@/lib/mode";
 
 interface OneThing { slug: string; short: string; title: string }
 const LEVELS: [OssLevel | "", string][] = [["easy", "只会下载安装"], ["docker", "会装 Docker"], ["", "敲命令也行"]];
@@ -33,7 +34,7 @@ export function OssShelf({ items, groups, things }: { items: OssRow[]; groups: {
   const ways = found.length ? [] : ([["level", LEVELS.find(([id]) => id === query.level)?.[1]], ["card", "没有独立显卡"], ["data", "材料不能传出去"], ["for", things.find(item => item.slug === query.for)?.short]] as [keyof OssQuery, string | undefined][]).filter(([key]) => query[key]).map(([key, label]) => ({ key, label: label ?? "", count: items.filter(item => ossMatch(item, { ...query, [key]: undefined })).length })).filter(way => way.count);
 
   return <div className="oss-shelf">
-    <form ref={area} action="/open-source" onSubmit={event => event.preventDefault()}>
+    <form ref={area} action={inSite("/open-source")} onSubmit={event => event.preventDefault()}>
       <fieldset><legend>你会到哪一步</legend><div>{LEVELS.map(([id, label]) => <label key={id}><input type="radio" name="level" value={id} checked={id === (query.level === "command" ? "" : query.level ?? "")} onChange={() => change({ level: id || undefined })} />{label}</label>)}</div></fieldset>
       <fieldset><legend>必须满足</legend><div><label><input type="checkbox" name="card" value="no" checked={query.card === "no"} onChange={event => change({ card: event.target.checked ? "no" : undefined })} />没有独立显卡</label><label><input type="checkbox" name="data" value="stay" checked={query.data === "stay"} onChange={event => change({ data: event.target.checked ? "stay" : undefined })} />材料不能传出去</label></div></fieldset>
       <fieldset className="oss-things"><legend>拿它做什么</legend><div ref={bar}><label><input type="radio" name="for" value="" checked={!query.for} onChange={() => change({ for: undefined })} />都看</label>{things.map(item => <label key={item.slug} data-scene={item.slug}><input type="radio" name="for" value={item.slug} checked={query.for === item.slug} onChange={() => change({ for: item.slug })} /><Chip scene={item.slug} size={15} />{item.short}</label>)}</div></fieldset>

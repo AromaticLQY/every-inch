@@ -10,6 +10,7 @@ import { glue } from "@/lib/words";
 import { useAsked } from "./asked";
 import { useEarly } from "./early";
 import { ToolMark } from "./tool-mark";
+import { inSite, STATIC } from "@/lib/mode";
 
 export type Choice = { key: string; name: string; home: boolean; unsure?: true; /** 在几项盲测里有分。 */ tests: number };
 const NONE: Record<StripKind, string> = { text: "没有成绩", media: "没有成绩", exam: "没有成绩", price: "没查到官方报价" };
@@ -29,7 +30,7 @@ export function StripRow({ strip, absent = [] }: { strip: Strip; /** 这一组�
     <p>{strip.say}{strip.more && <small>{strip.more}</small>}{missing.length > 0 && <small>{glue(missing.join("、"), NONE[strip.kind])}</small>}</p>
     <ChevronDown size={20} aria-hidden="true" />
   </summary>
-    <div className="beam-more"><p>{strip.asks}</p><dl>{strip.marks.map(mark => <div key={mark.side}><dt><ToolMark name={mark.name} size={24} />{mark.name}</dt><dd><b>{mark.value}</b>{mark.error && <span> {mark.error}</span>}<span>{mark.model}</span><span>{mark.place}</span></dd></div>)}</dl><a className="go" href={strip.href}>{strip.kind === "exam" || strip.kind === "price" ? "放在全部型号里看" : "看这项的完整排名"}</a></div>
+    <div className="beam-more"><p>{strip.asks}</p><dl>{strip.marks.map(mark => <div key={mark.side}><dt><ToolMark name={mark.name} size={24} />{mark.name}</dt><dd><b>{mark.value}</b>{mark.error && <span> {mark.error}</span>}<span>{mark.model}</span><span>{mark.place}</span></dd></div>)}</dl><a className="go" href={inSite(strip.href)}>{strip.kind === "exam" || strip.kind === "price" ? "放在全部型号里看" : "看这项的完整排名"}</a></div>
   </details>;
 }
 
@@ -46,8 +47,8 @@ export function VersusBoard({ choices, keys, strips, children }: { choices: Choi
   const address = (sides: string[], picked: string[], gap = only) => `/versus?t=${sides.join(",")}${picked.length ? `&do=${picked.join(",")}` : ""}${gap ? "&gap=1" : ""}`;
   // 换一款要问服务器。断网时硬换，整页会变成浏览器的错误页，正在看的也没了，不如先留着。
   const online = useSyncExternalStore(watchNet, () => navigator.onLine, () => true), [stuck, setStuck] = useState(false);
-  const go = (next: string[]) => { setStuck(!navigator.onLine); if (navigator.onLine) begin(() => router.replace(address(next, jobs), { scroll: false })); };
-  const pick = (next: string[], gap = only) => { setJobs(next, address(keys, next, gap)); setOnly(gap, address(keys, next, gap)); };
+  const go = (next: string[]) => { if (STATIC) return begin(() => window.history.replaceState(null, "", inSite(address(next, jobs)))); setStuck(!navigator.onLine); if (navigator.onLine) begin(() => router.replace(address(next, jobs), { scroll: false })); };
+  const pick = (next: string[], gap = only) => { setJobs(next, inSite(address(keys, next, gap))); setOnly(gap, inSite(address(keys, next, gap))); };
   const area = useEarly<HTMLDivElement>(box => {
     const sides = [...new Set([...box.querySelectorAll("select")].map(field => field.value).filter(Boolean))]; if (sides.length > 1 && sides.join() !== keys.join()) return go(sides);
     const ticked = [...box.querySelectorAll<HTMLInputElement>("input[name=do]:checked")].map(field => field.value), gap = box.querySelector<HTMLInputElement>("input[name=gap]")?.checked ?? only; if (ticked.join() !== chosen.join() || gap !== only) pick(ticked, gap);

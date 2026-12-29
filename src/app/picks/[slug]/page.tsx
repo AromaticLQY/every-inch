@@ -37,13 +37,14 @@ import { KITS } from "../../../../content/kits";
 import { PICKS } from "../../../../content/picks";
 import "@/app/styles/oss.css";
 import "@/app/styles/shelf.css";
+import { queryOf } from "@/lib/mode";
 
-export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const find = (slug: string) => PICKS.find(item => item.slug === slug);
 /** 大数字有几个字宽：汉字和全角引号算一个，数字和西文算半个多点。字号按它缩，长的不折行。 */
 const wideOf = (text: string) => [...text].reduce((sum, char) => sum + (char === "%" || char.codePointAt(0)! > 0x2000 && !"–−→".includes(char) ? 1 : char === " " ? .25 : .6), 0);
 const NAV: [string, string][] = [["choose", "用哪个"], ["shelf", "比条款"], ["blind", "看盲测"], ["steady", "稳不稳"], ["use", "照着做"], ["learn", "学几招"], ["earn", "拿它接活"], ["evidence", "看出处"]];
+export const generateStaticParams = () => PICKS.map(item => ({ slug: item.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pick = find((await params).slug);
   return pick ? { title: pick.ask, description: pick.lead, openGraph: shareCard(pick.slug) } : { title: "没找到", robots: { index: false } };
@@ -52,7 +53,7 @@ export default async function PickPage({ params, searchParams }: Props) {
   const raw = find((await params).slug);
   if (!raw) notFound();
   const pick = withBlind(raw), sheets = sheetsFor(raw.slug), counted = raw.conditions.some(item => item.blind);
-  const catalog = await getCatalog(), scene = toScene(raw, catalog.products), start = opening(scene, askOf(await searchParams));
+  const catalog = await getCatalog(), scene = toScene(raw, catalog.products), start = opening(scene, askOf(await queryOf(searchParams)));
   const chosen = pick.conditions.find(item => item.id === start.condition)?.pick ?? null;
   const source = (id: string) => pick.evidence.find(item => item.id === id) as PickEvidence;
   const Ref = ({ id }: { id: string }) => <a className="ref" href={`#evidence-${id}`}>{shortName(source(id).name)}，{monthOf(source(id).testedAt)}</a>;

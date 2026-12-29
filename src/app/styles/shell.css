@@ -137,3 +137,8 @@ body:has(:is([data-tone=ink],.page-top:is([data-from=home],[data-from=unsure])))
 /* 换页要等的时候，顶上拉出一截尺子 */
 [data-going]::before{content:"";position:fixed;inset:0 0 auto;z-index:200;height:14px;background:repeating-linear-gradient(90deg,#0b0b0c 0 3px,transparent 3px 24px) 0 100%/100% 7px no-repeat,#ffd400;transform-origin:0 0;animation:pull 9s cubic-bezier(.08,.8,.2,1) forwards}
 @keyframes pull{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 6% 0 0)}}
+/* 静态版：链接里带了条件的，摆好了再亮出来。 */
+[data-asked] #main{visibility:hidden}
+[data-asked] .page::before{content:"正在照你的链接摆好…";position:absolute;left:24px;top:120px;color:var(--muted);animation:asked-in .01s .5s both}
+@keyframes asked-in{from{opacity:0}to{opacity:1}}
+.by-query.is-wait{opacity:.55;transition:opacity .2s .15s}

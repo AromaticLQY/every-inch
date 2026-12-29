@@ -3,16 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalog } from "@/lib/content";
 import { MethodRows, UpdateDate } from "@/components/cards";
+import { live } from "@/lib/live";
 
-export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 const RELATION = { duplicate: "同一件事的另一个来源", reprint: "转载", update: "后续更新" };
+export const generateStaticParams = async () => (await getCatalog()).updates.map(item => ({ slug: item.slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
   const item = catalog.updates.find(entry => (entry.slug === slug || entry.id === slug) && entry.status === "published");
   return { title: item?.title ?? "用法详情", description: item?.summary };
 }
 export default async function DiscoverDetailPage({ params }: Props) {
+  await live();
   const [catalog, { slug }] = await Promise.all([getCatalog(), params]);
   const update = catalog.updates.find(item => (item.slug === slug || item.id === slug) && item.status === "published");
   if (!update) notFound();

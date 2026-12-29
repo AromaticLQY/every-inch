@@ -1,4 +1,5 @@
 import type { Ask } from "./ask.ts";
+import { inSite } from "./mode.ts";
 /** 自己电脑装得下哪款：只有算法，不带数据，浏览器里也能用。 */
 export type Pc = "mac" | "card" | "plain";
 export interface LocalRow {
@@ -41,6 +42,6 @@ export const PC_KEYS = ["pc", "gb"] as const;
 export function readPc(ask: Ask): { pc: Pc | null; gb: number } {
   const [pc] = ask("pc"), gb = Number(ask("gb")[0]); return { pc: pc === "mac" || pc === "card" || pc === "plain" ? pc : null, gb: (STOPS as readonly number[]).includes(gb) ? gb : 16 };
 }
-export const pcHref = (pc: Pc, gb: number): string => `/local?pc=${pc}&gb=${gb}`;
+export const pcHref = (pc: Pc, gb: number): string => inSite(`/local?pc=${pc}&gb=${gb}`);
 /** 3.3、13.9、240。 */
 export const gbText = (value: number): string => value >= 100 ? String(Math.round(value)) : String(Math.round(value * 10) / 10);

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { shapeStyle } from "@/components/block";
 import { Going } from "@/components/going";
 import { fetchFinds, Palette } from "@/components/palette";
+import { inSite } from "@/lib/mode";
 
 type Item = { href: string; label: string; /** 哪些地址也算在这一项里。 */ also?: string[] };
 export type SceneLink = { slug: string; title: string };
@@ -35,7 +36,7 @@ export function SiteNav({ scenes }: { scenes: SceneLink[] }) {
   return <>
     <header className="topbar"><Link href="/" className="brand">寸有所长</Link>
       <nav aria-label="常用">{BAR.map(item => <Link key={item.href} href={item.href} aria-current={isHere(pathname, item) ? "page" : undefined}>{item.label}</Link>)}</nav>
-      <a href="/search" onPointerEnter={warm} onFocus={warm} onClick={event => { if (event.ctrlKey || event.metaKey) return; event.preventDefault(); search(); }}>搜索</a></header>
+      <a href={inSite("/search")} onPointerEnter={warm} onFocus={warm} onClick={event => { if (event.ctrlKey || event.metaKey) return; event.preventDefault(); search(); }}>搜索</a></header>
     <button type="button" className="menu-open" aria-haspopup="dialog" aria-expanded={open} aria-controls="menu" onClick={show}>全部</button>
     <nav className="bottombar" aria-label="底部">{([["/", "比一比"], ["/methods", "照着做"]] as const).map(([href, label]) => <Link key={href} href={href} aria-current={isHere(pathname, { href, label }) ? "page" : undefined}>{label}</Link>)}<button type="button" onClick={search}>搜索</button><button type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls="menu" onClick={show}>全部</button></nav>
     <dialog ref={menu} className="menu" id="menu" aria-label="全部" onClose={() => setOpen(false)}>

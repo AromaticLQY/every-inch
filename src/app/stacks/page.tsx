@@ -7,10 +7,11 @@ import { crews } from "@/lib/crew-data";
 import { benchesOf } from "@/lib/critic";
 import { detailOf } from "@/lib/things";
 import "@/app/styles/crew.css";
+import { queryOf } from "@/lib/mode";
 
 export const metadata: Metadata = { title: "怎么搭配", description: "一件事拆成几步，每一步交给哪个 AI，做完交什么给下一步，什么时候一个就够。" };
 export default async function StacksPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [raw, { products }] = await Promise.all([searchParams, getCatalog()]), all = crews(products), { slug } = readCrew(askOf(raw), all);
+  const [raw, { products }] = await Promise.all([queryOf(searchParams), getCatalog()]), all = crews(products), { slug } = readCrew(askOf(raw), all);
   return <div className="container crew-page">
     <header className="page-top"><h1>一件事，几个 AI 怎么分工</h1><p className="page-lead">动手的和挑错的换两家，最后一步留给自己。谁上哪一步，先按盲测和测评排好了，不合适就换。</p></header>
     <CrewBoard crews={all} benches={benchesOf(products)} detail={detailOf(slug, products)!} />
