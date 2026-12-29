@@ -5,6 +5,7 @@ import { startTransition, useEffect, useLayoutEffect, useRef, useState, ViewTran
 import { shapeStyle, Chip } from "./block";
 import { DoIt } from "./do-it";
 import type { Pile } from "./pile";
+import { QuickGo } from "./quick-go";
 import { fetchThing, useProgress, useThing, type Progress } from "./thing-store";
 import { emWidth } from "@/lib/shapes";
 import type { Side, Thing, ThingDetail } from "@/lib/things";
@@ -32,7 +33,7 @@ export function Opening({ things, detail }: { things: Thing[]; /** 地址里点�
   }, [thing, detail]);
   if (!thing) return <Blocks things={things} />;
   const ready = detail?.slug === thing.slug ? detail : fetched;
-  return <><Split thing={thing} things={things} />{ready === "fail" ? <p className="container notice error" role="status">这件事的步骤没取到。<button type="button" className="text-link" onClick={() => fetchThing(thing.slug)}>再取一次</button></p> : ready ? <DoIt key={thing.slug} thing={thing} detail={ready} onGo={visit} /> : <div className="do-wait" aria-hidden="true" data-scene={thing.slug} />}</>;
+  return <><Split thing={thing} things={things} detail={ready === "fail" ? null : ready ?? null} />{ready === "fail" ? <p className="container notice error" role="status">这件事的步骤没取到。<button type="button" className="text-link" onClick={() => fetchThing(thing.slug)}>再取一次</button></p> : ready ? <DoIt key={thing.slug} thing={thing} detail={ready} onGo={visit} /> : <div className="do-wait" aria-hidden="true" data-scene={thing.slug} />}</>;
 }
 
 /** 十三块积木。没有脚本时就是十三个链接，点了照样到答案。 */
@@ -68,7 +69,7 @@ function Again({ last, thing }: { last: Progress; thing?: Thing }) {
 
 const other = (side: Side) => side.ties.length ? `${glue("算上误差，和", side.ties.length > 3 ? side.ties.slice(0, 2).join("、") : joinNames(side.ties), side.ties.length > 3 ? `等 ${side.ties.length} 家分不出高下` : "分不出高下")}` : "这一边单独领先";
 /** 两半的宽窄，就是真人选它们的次数。 */
-function Split({ thing, things }: { thing: Thing; things: Thing[] }) {
+function Split({ thing, things, detail }: { thing: Thing; things: Thing[]; detail: ThingDetail | null }) {
   const bar = useRef<HTMLUListElement>(null);
   // 手机上这一排装不下十三件，选中的那件挪到中间来，看得见自己在哪。
   useLayoutEffect(() => { const row = bar.current, at = row?.querySelector<HTMLElement>("[aria-current]"); if (row && at) row.scrollLeft += at.getBoundingClientRect().left + at.offsetWidth / 2 - innerWidth / 2; }, [thing.slug]);
@@ -79,6 +80,7 @@ function Split({ thing, things }: { thing: Thing; things: Thing[] }) {
       <p className="split-times"><b>{side.times}</b> 次<span>真人盲选一百次，大约选它这么多次</span></p>
       <p className="split-name" key={side.product}>{side.product}</p>
       <p className="split-ties">{side.model}。{thing.close && from === "home" ? "算上误差，两边分不出高下" : other(side)}。</p>
+      <QuickGo key={thing.slug} thing={thing} detail={detail} from={from} />
     </div>; })}</div>
     <div className="swap-bar">
       <nav aria-label="换一件事"><ul ref={bar}>{things.map(item => <li key={item.slug}><a href={inSite(`/?do=${item.slug}`)} aria-current={item.slug === thing.slug ? "true" : undefined} data-scene={item.slug} onPointerEnter={() => fetchThing(item.slug)} onFocus={() => fetchThing(item.slug)} onClick={event => { if (!plain(event)) return; event.preventDefault(); visit(item.slug); }}><Chip scene={item.slug} size={15} />{item.label}</a></li>)}</ul></nav>

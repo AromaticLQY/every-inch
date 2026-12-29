@@ -50,11 +50,19 @@ export function things(): Thing[] {
 
 /** 这种情况推荐的，是不是刚才两半里说的那两款（Kimi Work 算 Kimi 的）。 */
 export const sameAsLead = (name: string | null, lead: { home: Pick<Side, "product">; away?: Pick<Side, "product"> }) => Boolean(name && [lead.home, lead.away].some(side => side && name.startsWith(side.product)));
+export interface Quick { url: string; step: number | null }
+/** 能聊天的，拿第一条提示词；只画图做视频的，拿轮到它的那一步。 */
+function quickOf(name: string, steps: ScenePick["steps"], products: Product[]): Quick | undefined {
+  const product = products.find(item => item.id === productOf(name)); if (!product?.url) return undefined;
+  const chat = product.category === "AI 助手", step = steps.findIndex(item => item.prompt && (chat || /选出来/.test(item.tool)));
+  return { url: product.url, step: step < 0 ? null : step };
+}
 /** 选好一件事以后才取的那一份：你的情况、头一条提示词、哪里会做砸。 */
 export interface ThingDetail {
   slug: string; label: string; ask: string; first: string;
   cases: { id: string; label: string; pick: string | null; say: string; because: string; unless: string; proof: string; blind: string | null; /** 挑错的时候换谁。 */ swap: string | null; local?: true }[];
   steps: { title: string; tool: string; check: string; prompt?: string }[]; swap: { bad: string; good: string } | null; rescues: { problem: string; fix: string }[];
+  /** 上半屏那个按钮：打开谁家，顺手带走第几步的提示词。没有能直接贴的，只打开；官网没登记的，没有这个按钮。 */ quick: { home?: Quick; away?: Quick };
   /** 工具名对应的官网，复制完直接去。 */ open: Record<string, string>; /** 这里面能聊天的几款。 */ chat: string[]; /** 榜首换得勤不勤。往期不够的没有。 */ steady: string | null; /** 顺手能接着做的下一件。 */ next: { slug: string; label: string }[];
 }
 export function detailOf(slug: string, products: Product[]): ThingDetail | null {
@@ -70,6 +78,7 @@ export function detailOf(slug: string, products: Product[]): ThingDetail | null 
     cases: pick.conditions.map(item => { const from = item.evidence.flatMap(id => pick.evidence.find(entry => entry.id === id) ?? []); return { id: item.id, label: item.label, pick: item.pick, say: item.pick ?? item.instead!, because: item.because, unless: item.unless, proof: `${strengthText(item, pick.evidence)}${from.length ? `：${from.map(entry => `${shortName(entry.name)}，${monthOf(entry.testedAt)}`).join("；")}` : ""}`, blind: crossCheck(slug, item.pick)?.say ?? null, swap: criticFor(slug, item.pick, products)?.name ?? null, ...(item.local ? { local: item.local } : {}) }; }),
     steps: pick.steps.map(({ title, tool, check, prompt }) => ({ title, tool, check, ...(prompt ? { prompt } : {}) })),
     swap: idea ? { bad: idea.bad!, good: idea.good! } : null, rescues: pick.rescues.slice(0, 4),
+    quick: { home: quickOf(sides.home.product, pick.steps, products), away: quickOf(sides.away.product, pick.steps, products) },
     open: Object.fromEntries([...new Set([sides.home.product, ...names, sides.away.product, ...pick.conditions.flatMap(item => criticFor(slug, item.pick, products)?.name ?? [])])].flatMap(name => { const link = url(name); return link ? [[name, link]] : []; })),
     chat: names.filter(name => products.find(item => item.id === productOf(name))?.category === "AI 助手"),
     steady: past ? `“${past.sheet.test.label}”这项盲测，${turnLine(past, home)}。` : null,

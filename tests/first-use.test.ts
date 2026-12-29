@@ -73,3 +73,16 @@ test("下次再做：日历文件每行不超过 75 个字节，逗号分号都�
   assert.match(text, /^BEGIN:VCALENDAR\r\n/); assert.match(text, /END:VCALENDAR/); assert.match(text.replace(/\r\n /g, ""), /定大纲，再出初稿\\;别急/);
   assert.equal((text.match(/BEGIN:VEVENT/g) ?? []).length, 1);
 });
+test("首页答案上的按钮：聊天的带走提示词，画图的带走轮到它的那一步，官网没登记的不放", () => {
+  for (const item of things()) {
+    const detail = detailOf(item.slug, CATALOG.products)!;
+    for (const from of ["home", "away"] as const) {
+      const quick = detail.quick[from], product = CATALOG.products.find(one => one.url === quick?.url);
+      if (!quick) { assert.ok(!detail.open[item[from].product], `${item.label}：${item[from].product} 有官网，该有按钮`); continue; }
+      assert.match(quick.url, /^https:\/\//); assert.equal(quick.url, detail.open[item[from].product]);
+      if (product?.category === "AI 助手") assert.ok(quick.step !== null, `${item.label}：${item[from].product} 能聊天，要带上提示词`);
+      if (quick.step !== null) assert.ok(detail.steps[quick.step].prompt);
+    }
+    assert.ok(detail.quick.home, `${item.label} 的国内那边总得点得开`);
+  }
+});

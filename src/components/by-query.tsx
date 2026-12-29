@@ -39,6 +39,12 @@ function Redraw({ view, children }: { view: ViewName; children: ReactNode }) {
   useLayoutEffect(() => { if (live && held.current >= 0) { [...box.current?.querySelectorAll<HTMLElement>("select,input,button,a") ?? []][held.current]?.focus({ preventScroll: true }); held.current = -1; } }, [live]);
   useEffect(() => { if (live || failed) settle(); }, [live, failed]);
   useEffect(() => { if (live && title) document.title = `${title} · ${NAME}`; }, [live, title]);
+  // 人还在看的时候，先把材料取好，等点了搜索、换了条件就不用等。开着省流量的不取。
+  useEffect(() => {
+    if (kept.has(view) || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const id = setTimeout(() => { takePack().then(LOAD[view]).then(made => { if (!kept.has(view)) kept.set(view, made); }, () => {}); }, 1200);
+    return () => clearTimeout(id);
+  }, [view]);
   useEffect(() => { const again = () => setTurn(now => now + 1); addEventListener("online", again); return () => removeEventListener("online", again); }, []);
   const wait = wanted && !part;
   return <div ref={box} aria-busy={wait || undefined} className={wait ? "by-query is-wait" : "by-query"}>
